@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/school-library$ python3 add100MoreBooks.py | tail -n 3
+Book {'id': 201, 'title': 'Adaptive composite open system', 'author': 'Timothy Harris', 'isbn': '978
+-0-12-673892-6'} added.
+Book {'id': 202, 'title': 'Extended local utilization', 'author': 'Sheila Myers', 'isbn': '978-1-01-
+786335-2'} added.
+Book {'id': 203, 'title': 'Virtual tangible productivity', 'author': 'Robert Jones', 'isbn': '978-1-
+161-82218-2'} added.

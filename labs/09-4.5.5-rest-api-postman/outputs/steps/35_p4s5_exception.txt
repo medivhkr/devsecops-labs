@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/school-library$ sed 's/LOGIN = "cisco"/LOGIN = "student"/' add100Rand
+omBooks.py | python3 -
+Traceback (most recent call last):
+  File "<stdin>", line 35, in <module>
+  File "<stdin>", line 19, in getAuthToken
+Exception: Status code 401 and text Unauthorized Access, while trying to Auth.

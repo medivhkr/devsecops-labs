@@ -27,8 +27,6 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// In the lab the token is copied by hand from this response into the API Key",
-              "// Value of POST /books. Newman has no GUI: the token goes to {{token}} instead.",
               "pm.collectionVariables.set(\"token\", pm.response.json().token);"
             ]
           }

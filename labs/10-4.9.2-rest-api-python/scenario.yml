@@ -1,13 +1,10 @@
 lab: "4.9.2"
 title: "Integrate a REST API in a Python Application"
-# Ключ MapQuest не хранится ни в коде, ни в сценарии: prepare.sh кладёт его из секрета
-# репозитория MAPQUEST_KEY в ~/.mapquest_env (600), а оболочка студента подключает файл.
 shell_init:
   - "[ -f ~/.mapquest_env ] && . ~/.mapquest_env"
 collect:
   - ~/labs/devnet-src/mapquest
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: env_os_python
     title: "Part 1: стенд, версия ОС и Python 3"
     cmd: "grep PRETTY_NAME /etc/os-release && python3 --version"
@@ -15,11 +12,6 @@ steps:
     title: "Part 1: модуль requests установлен"
     cmd: 'python3 -c "import requests; print(requests.__version__)"'
 
-  # ---------- Part 2: демонстрация приложения преподавателем (действий студента нет) ----------
-
-  # ---------- Part 3: Get a MapQuest API Key ----------
-  # Регистрация на developer.mapquest.com выполняется вручную в браузере; ключ хранится
-  # в секрете репозитория. Здесь только проверка, что ключ доступен (значение не выводится).
   - id: key_file
     title: "Part 3: файл ~/.mapquest_env с ключом из секрета репозитория (права 600)"
     cmd: "ls -l ~/.mapquest_env"
@@ -27,7 +19,6 @@ steps:
     title: "Part 3: ключ доступен через os.environ (значение не выводится)"
     cmd: "python3 -c 'import os; print(\"MAPQUEST_KEY set:\", bool(os.environ.get(\"MAPQUEST_KEY\")))'"
 
-  # ---------- Part 4: Build the Basic MapQuest Direction Application ----------
   - id: cd_mapquest
     title: "Part 4 Step 1: рабочий каталог ~/labs/devnet-src/mapquest"
     cmd: "cd labs/devnet-src/mapquest"
@@ -220,9 +211,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 60
-  # Вместо Chromium + JSONView: тот же URL (*** заменено на ключ из $MAPQUEST_KEY) загружается
-  # curl в /tmp, структура JSON просматривается jq. Выводятся только ключи и нужные поля:
-  # ссылки mapUrl в ответе содержат ключ, поэтому ответ целиком на экран не выводится.
   - id: api_base_var
     title: "Part 4 Step 11b: базовый адрес API в переменной оболочки"
     cmd: 'API="https://www.mapquestapi.com/directions/v2/route"'
@@ -247,7 +235,6 @@ steps:
     title: "DevSecOps: сколько раз ключ API встречается в ответе (значение не выводится)"
     cmd: 'grep -oF "key=$MAPQUEST_KEY" /tmp/route.json | wc -l'
 
-  # ---------- Part 5: Upgrade the MapQuest Directions Application ----------
   - id: v5_imperial
     title: "Part 5 Step 1a-b: mapquest_parse-json_5.py, сводка поездки (мили, галлоны)"
     write_file:
@@ -389,7 +376,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 60
-  # Part 5 Step 3: просмотр maneuvers в сохранённом ответе (вместо вкладки Chromium с JSONView)
   - id: jq_maneuvers_count
     title: "Part 5 Step 3b: число манёвров в route.legs[0].maneuvers"
     cmd: "jq '.route.legs[0].maneuvers | length' /tmp/route.json"
@@ -469,7 +455,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 60
-  # Part 5 Step 6b: JSON ответа с ошибкой (вместо Chromium + JSONView)
   - id: curl_error_json
     title: "Part 5 Step 6b: JSON для Washington, D.C. -> Beijing, China"
     cmd: 'curl -s "$API?key=$MAPQUEST_KEY&from=Washington%2C+D.C.&to=Beijing%2C+China" -o /tmp/err.json'
@@ -531,7 +516,6 @@ steps:
                 print("https://developer.mapquest.com/documentation/directions-api/status-codes")
                 print("************************************************************************\n")
 
-  # ---------- Part 6: Test Full Application Functionality ----------
   - id: run_v7_all
     title: "Part 6: все ветви mapquest_parse-json_7.py (0, 402, 611, quit)"
     cmd: "python3 mapquest_parse-json_7.py"
@@ -571,7 +555,6 @@ steps:
         send: "quit"
         timeout: 60
 
-  # ---------- DevSecOps: итоговая проверка обращения с ключом ----------
   - id: rm_saved_json
     title: "DevSecOps: удаление сохранённых ответов API (в ссылках mapUrl есть ключ)"
     cmd: "rm -f /tmp/route.json /tmp/err.json"
@@ -581,8 +564,6 @@ steps:
   - id: grep_key_handling
     title: "DevSecOps: ключ читается из окружения и маскируется при выводе во всех версиях"
     cmd: 'grep -nF -e "key = " -e "key=***" mapquest_parse-json_*.py'
-  # Служебная проверка от root (в протокол не попадает, результат в steps.json): значения ключа
-  # нет в сыром потоке терминала out/<lab>/raw.log, из которого строится transcript.txt.
   - id: key_leak_check
     title: "DevSecOps: служебная проверка, что значения ключа нет в raw.log"
     host: |

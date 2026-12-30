@@ -19,10 +19,10 @@ Book ID  Title                                      Author
 1        Python for Dummies                         Stef Maruch Aahz Maruch
 2        Linux for Networkers                       Cisco Systems Inc.
 3        NetAcad: 20 Years Of Online-Learning       Cisco Systems Inc.
-4        Inverse eco-centric function               Mary Young
-5        Reverse-engineered responsive interface    Derek Skinner
+4        Profit-focused coherent knowledgebase      Robin Contreras
+5        Face-to-face national monitoring           Jamie Hernandez
 ...
-101      Quality-focused clear-thinking Graphic Int Kathryn Hughes
-102      Networked multi-tasking open architecture  Ronald Peters
-103      Organized cohesive framework               John Thomas
+101      Mandatory context-sensitive standardizatio Diane Cook
+102      Optimized mobile Graphical User Interface  Stephanie Lewis
+103      Multi-channeled bifurcated parallelism     Paul Mills
 Total books: 104 (id 0..103)

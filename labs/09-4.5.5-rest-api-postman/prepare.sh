@@ -1,15 +1,10 @@
 #!/usr/bin/env bash
-# Подготовка стенда для лабораторной 4.5.5 (выполняется от root до записи, в протокол не попадает).
-# Воспроизводит то, что в ВМ DEVASC есть "из коробки": симулятор School Library API на
-# http://library.demo.local (порт 80), библиотеки requests и Faker, файл add100RandomBooks.py.
-# Симулятор - собственная переписанная реализация (src/school_library_sim.py), а не код Cisco.
-# Вместо Postman (GUI) ставится Newman - официальный CLI-запуск коллекций Postman.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 LAB="$REPO/labs/09-4.5.5-rest-api-postman"
 export DEBIAN_FRONTEND=noninteractive
 
-retry() {  # retry <попытки> <команда...>
+retry() {
   local attempts=$1 i
   shift
   for i in $(seq 1 "$attempts"); do
@@ -24,7 +19,7 @@ nodesource_setup() {
   curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
 }
 
-node_tarball() {  # запасной вариант: официальный архив Node.js 20 с nodejs.org (с проверкой SHA-256)
+node_tarball() {
   local base=https://nodejs.org/dist/latest-v20.x name tmp
   name="$(curl -fsSL "$base/SHASUMS256.txt" | grep -oE 'node-v20\.[0-9]+\.[0-9]+-linux-x64\.tar\.gz' | head -n 1)"
   [ -n "$name" ] || return 1
@@ -73,7 +68,6 @@ fi
 nohup python3 -u /opt/school-library-sim/school_library_sim.py --host 127.0.0.1 --port 80 \
   >/var/log/school-library-sim.log 2>&1 </dev/null &
 for i in $(seq 1 30); do
-  # проверка по /api/v1/swagger.json: GET /books ограничен по частоте, его не трогаем
   if curl -fsS -o /dev/null http://library.demo.local/api/v1/swagger.json 2>/dev/null; then break; fi
   sleep 1
 done
@@ -90,7 +84,6 @@ install -d "$D"
 install -m 0644 "$LAB/src/add100RandomBooks.py" "$D/add100RandomBooks.py"
 install -m 0644 "$LAB/src/library.postman_collection.json" /home/devasc/library.postman_collection.json
 rm -f "$D/list_all_books.py" "$D/add100MoreBooks.py" /home/devasc/token.json /home/devasc/swagger.json
-# readline: список fake.<Tab><Tab> в python3 выводится целиком, без пейджера --More--
 printf '%s\n' '$include /etc/inputrc' 'set page-completions off' 'set enable-bracketed-paste off' \
   > /home/devasc/.inputrc
 chown -R devasc:devasc /home/devasc/labs

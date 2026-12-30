@@ -1,12 +1,11 @@
 lab: "4.5.5"
-title: "Explore REST APIs with API Simulator and Postman"
+title: "Explore Rest APIs with API Simulator and Postman"
 collect:
   - ~/labs/devnet-src/school-library
   - ~/library.postman_collection.json
   - ~/swagger.json
   - /var/log/school-library-sim.log
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: p1_env
     title: "Part 1: стенд - ОС, имя хоста, версии Python и curl"
     cmd: "head -n 4 /etc/os-release && hostname && python3 --version && curl --version | head -n 1"
@@ -14,8 +13,6 @@ steps:
     title: "Part 1: процесс симулятора School Library API (переписанная реализация, порт 80)"
     cmd: "pgrep -a -f school_library_sim"
 
-  # ---------- Part 2: Explore API Documentation Using the API Simulator ----------
-  # Chromium нет (нет GUI): страницы сайта и документации запрашиваются curl, описание API - jq.
   - id: p2s1_hosts
     title: "Part 2 Step 1: имя library.demo.local (вместо запуска Chromium)"
     cmd: "getent hosts library.demo.local"
@@ -99,8 +96,6 @@ steps:
     pause: 2
     cmd: "curl -X GET \"http://library.demo.local/api/v1/books\" -H \"accept: application/json\""
 
-  # ---------- Part 3: Use Postman to Make API Calls to the API Simulator ----------
-  # Postman (GUI) заменён Newman: те же запросы вкладок Postman в коллекции v2.1.
   - id: p3s1_newman
     title: "Part 3 Step 1: Newman - официальный CLI-запуск коллекций Postman (вместо GUI Postman)"
     cmd: "node --version && newman --version"
@@ -133,8 +128,6 @@ steps:
     cmd: "newman run library.postman_collection.json --folder \"GET /books (Params)\" --verbose"
     timeout: 180
 
-  # ---------- Part 4: Use Python to Add 100 Books to the API Simulator ----------
-  # VS Code нет (нет GUI): программа просматривается cat/grep/sed.
   - id: p4s1_cd
     title: "Part 4 Step 1: каталог labs/devnet-src/school-library"
     cmd: "cd labs/devnet-src/school-library && ls -l"
@@ -156,9 +149,6 @@ steps:
         send: "fake.\t\t"
         raw: true
         timeout: 60
-      # optional: при сбое последовательность всё равно дойдёт до quit() и python3 завершится.
-      # Пробел readline принимает как ответ "y"; если readline не ждёт ответа (режим callback),
-      # пробел лишь добавится в конец строки "fake. ", которую затем сбросит Ctrl+C.
       - expect: "Display all \\d+ possibilities\\? \\(y or n\\)"
         send: " "
         raw: true
@@ -194,12 +184,16 @@ steps:
   - id: p4s5_get_auth_token
     title: "Part 4 Step 5: функция getAuthToken (POST /loginViaBasic, auth=(LOGIN, PASSWORD))"
     cmd: "sed -n '/^def getAuthToken/,/^$/p' add100RandomBooks.py"
+  - id: p4s5_exception
+    title: "Part 4 Step 5b: проверка исключения, в LOGIN записано другое имя"
+    cmd: "sed 's/LOGIN = \"cisco\"/LOGIN = \"student\"/' add100RandomBooks.py | python3 -"
+    expect_exit: 1
   - id: p4s6_add_book
     title: "Part 4 Step 6: функция addBook (POST /books, заголовок X-API-Key)"
     cmd: "sed -n '/^def addBook/,/^$/p' add100RandomBooks.py"
   - id: p4s7_main
     title: "Part 4 Step 7: вызов getAuthToken и цикл for i in range(4, 104)"
-    cmd: "sed -n '/^# Main part/,$p' add100RandomBooks.py"
+    cmd: "sed -n '/^apiKey = /,$p' add100RandomBooks.py"
   - id: p4s8_run
     title: "Part 4 Step 8a: запуск add100RandomBooks.py"
     cmd: "python3 add100RandomBooks.py"
@@ -210,12 +204,6 @@ steps:
       path: ~/labs/devnet-src/school-library/list_all_books.py
       content: |
         #!/usr/bin/env python3
-        """Read every book of the School Library the same way the web page does.
-
-        The page http://library.demo.local/ starts with GET /api/v1/books and follows the
-        'Link: <...>; rel="next"' response header page by page (10 books per page). When the
-        API answers 429 Too Many Requests it waits Retry-After seconds and repeats the call.
-        """
         import time
 
         import requests
@@ -254,7 +242,6 @@ steps:
     pause: 11
     cmd: "curl -i -X GET \"http://library.demo.local/api/v1/books?page=1\" -H \"accept: application/json\""
 
-  # ---------- Вопрос методички: как добавить ещё 100 книг ----------
   - id: pq_more_books_script
     title: "Part 4 Question: ещё 100 книг - диапазон range(104, 204)"
     cmd: "sed 's/range(4, 104)/range(104, 204)/' add100RandomBooks.py > add100MoreBooks.py && grep -n 'range' add100MoreBooks.py"

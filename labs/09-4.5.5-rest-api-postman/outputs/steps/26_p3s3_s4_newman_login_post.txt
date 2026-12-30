@@ -9,11 +9,11 @@ School Library API (DEVASC lab 4.5.5)
   200 OK ★ 12ms time ★ 313B↑ 253B↓ size ★ 9↑ 5↓ headers ★ 0 cookies
   ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 69B
   │ {
-  │     "token": "cisco|syy1R8qvvKKYPD2K2JJweCXreBYucXb6x7jyq1hIBbU"
+  │     "token": "cisco|hrs1ryErCv21xgcAI-g-oXvNgITAswyQ01tihT2C8kU"
   │ }
   └
   prepare   wait   dns-lookup   tcp-handshake   transfer-start   download   process   total
-  7ms       5ms    659µs        281µs           1ms              3ms        291µs     18ms
+  7ms       5ms    651µs        307µs           1ms              4ms        247µs     19ms
 
 
 → POST /books
@@ -35,7 +35,7 @@ School Library API (DEVASC lab 4.5.5)
   │ }
   └
   prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total
-  611µs     637µs   138µs        145µs           634µs            643µs      34µs      2ms
+  702µs     677µs   162µs        199µs           586µs            663µs      60µs      3ms
 
 
 ┌─────────────────────────┬──────────────────────┬─────────────────────┐
@@ -51,13 +51,13 @@ School Library API (DEVASC lab 4.5.5)
 ├─────────────────────────┼──────────────────────┼─────────────────────┤
 │              assertions │                    0 │                   0 │
 ├─────────────────────────┴──────────────────────┴─────────────────────┤
-│ total run duration: 69ms                                             │
+│ total run duration: 75ms                                             │
 ├──────────────────────────────────────────────────────────────────────┤
 │ total data received: 150B (approx)                                   │
 ├──────────────────────────────────────────────────────────────────────┤
 │ average response time: 7ms [min: 3ms, max: 12ms, s.d.: 4ms]          │
 ├──────────────────────────────────────────────────────────────────────┤
-│ average DNS lookup time: 398µs [min: 138µs, max: 659µs, s.d.: 260µs] │
+│ average DNS lookup time: 406µs [min: 162µs, max: 651µs, s.d.: 244µs] │
 ├──────────────────────────────────────────────────────────────────────┤
-│ average first byte time: 871µs [min: 634µs, max: 1ms, s.d.: 237µs]   │
+│ average first byte time: 812µs [min: 586µs, max: 1ms, s.d.: 225µs]   │
 └──────────────────────────────────────────────────────────────────────┘

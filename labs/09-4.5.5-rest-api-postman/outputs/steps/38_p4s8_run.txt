@@ -1,0 +1,201 @@
+devasc@labvm:~/labs/devnet-src/school-library$ python3 add100RandomBooks.py
+Book {'id': 4, 'title': 'Profit-focused coherent knowledgebase', 'author': 'Robin Contreras', 'isbn'
+: '978-0-532-54615-3'} added.
+Book {'id': 5, 'title': 'Face-to-face national monitoring', 'author': 'Jamie Hernandez', 'isbn': '97
+8-0-9723754-6-7'} added.
+Book {'id': 6, 'title': 'Right-sized tertiary help-desk', 'author': 'Samuel Brooks', 'isbn': '978-1-
+242-87213-6'} added.
+Book {'id': 7, 'title': 'Virtual bottom-line intranet', 'author': 'Jason Baker', 'isbn': '978-1-319-
+09280-1'} added.
+Book {'id': 8, 'title': 'Networked regional implementation', 'author': 'Adam Rodriguez', 'isbn': '97
+8-1-86436-585-6'} added.
+Book {'id': 9, 'title': 'Advanced actuating Internet solution', 'author': 'Michael Franklin', 'isbn'
+: '978-0-323-58288-9'} added.
+Book {'id': 10, 'title': 'Total 6thgeneration Graphical User Interface', 'author': 'Michael Wolfe',
+'isbn': '978-1-947342-19-4'} added.
+Book {'id': 11, 'title': 'Enterprise-wide content-based website', 'author': 'Sarah Pena', 'isbn': '9
+78-1-77357-322-9'} added.
+Book {'id': 12, 'title': 'Self-enabling 24hour emulation', 'author': 'Elizabeth Webb', 'isbn': '978-
+0-358-42540-3'} added.
+Book {'id': 13, 'title': 'Reactive 24/7 leverage', 'author': 'Stephanie Anderson', 'isbn': '978-1-24
+7-30896-8'} added.
+Book {'id': 14, 'title': 'Switchable holistic software', 'author': 'Veronica Huerta', 'isbn': '978-0
+-00-104677-1'} added.
+Book {'id': 15, 'title': 'Customizable bandwidth-monitored strategy', 'author': 'David Leach', 'isbn
+': '978-1-143-33820-5'} added.
+Book {'id': 16, 'title': 'Streamlined tertiary structure', 'author': 'Melissa Hernandez', 'isbn': '9
+78-0-06-023943-5'} added.
+Book {'id': 17, 'title': 'Operative mobile complexity', 'author': 'Sharon Rodriguez', 'isbn': '978-0
+-14-711314-6'} added.
+Book {'id': 18, 'title': 'Business-focused grid-enabled knowledge user', 'author': 'Jessica Larson',
+ 'isbn': '978-1-5291-6759-7'} added.
+Book {'id': 19, 'title': 'Advanced disintermediate archive', 'author': 'Danielle Dudley', 'isbn': '9
+78-0-398-52835-5'} added.
+Book {'id': 20, 'title': 'Upgradable 24hour hierarchy', 'author': 'Blake Jones', 'isbn': '978-1-119-
+96765-1'} added.
+Book {'id': 21, 'title': 'Compatible object-oriented system engine', 'author': 'Danielle Harris', 'i
+sbn': '978-1-05-237506-3'} added.
+Book {'id': 22, 'title': 'Stand-alone zero administration time-frame', 'author': 'John Carson', 'isb
+n': '978-0-10-457068-5'} added.
+Book {'id': 23, 'title': 'Re-engineered analyzing parallelism', 'author': 'Sharon Washington', 'isbn
+': '978-1-79326-732-0'} added.
+Book {'id': 24, 'title': 'Face-to-face high-level adapter', 'author': 'Rachel Mccormick', 'isbn': '9
+78-1-86834-651-6'} added.
+Book {'id': 25, 'title': 'Enterprise-wide modular contingency', 'author': 'Cynthia Lara DVM', 'isbn'
+: '978-1-227-34138-1'} added.
+Book {'id': 26, 'title': 'Ameliorated 4thgeneration artificial intelligence', 'author': 'Sharon Smit
+h', 'isbn': '978-0-7187-9246-6'} added.
+Book {'id': 27, 'title': 'Public-key full-range complexity', 'author': 'Nina Green', 'isbn': '978-0-
+7952-7789-4'} added.
+Book {'id': 28, 'title': 'Right-sized logistical initiative', 'author': 'Ashley Tran', 'isbn': '978-
+0-369-98276-6'} added.
+Book {'id': 29, 'title': 'Customizable cohesive utilization', 'author': 'Rachel Burns', 'isbn': '978
+-0-326-97732-3'} added.
+Book {'id': 30, 'title': 'Sharable needs-based methodology', 'author': 'Rebecca Wall', 'isbn': '978-
+0-635-40676-7'} added.
+Book {'id': 31, 'title': 'Optional client-driven Internet solution', 'author': 'Michelle Mahoney', '
+isbn': '978-1-08-343001-4'} added.
+Book {'id': 32, 'title': 'Total discrete ability', 'author': 'Natalie Scott', 'isbn': '978-0-03-0386
+12-1'} added.
+Book {'id': 33, 'title': 'Persevering reciprocal matrix', 'author': 'Edward Sherman', 'isbn': '978-1
+-376-95242-1'} added.
+Book {'id': 34, 'title': 'Balanced heuristic artificial intelligence', 'author': 'Adam Baird', 'isbn
+': '978-0-615-15322-3'} added.
+Book {'id': 35, 'title': 'Enterprise-wide motivating definition', 'author': 'Caroline Hayes', 'isbn'
+: '978-0-02-568227-6'} added.
+Book {'id': 36, 'title': 'Vision-oriented even-keeled throughput', 'author': 'Tiffany Martinez', 'is
+bn': '978-0-7497-8253-5'} added.
+Book {'id': 37, 'title': 'Universal uniform conglomeration', 'author': 'Gabriel Villanueva', 'isbn':
+ '978-1-63894-059-3'} added.
+Book {'id': 38, 'title': 'Switchable object-oriented concept', 'author': 'Kenneth Hughes', 'isbn': '
+978-0-16-167750-1'} added.
+Book {'id': 39, 'title': 'Pre-emptive directional adapter', 'author': 'Leah Mccullough', 'isbn': '97
+8-0-9622672-2-2'} added.
+Book {'id': 40, 'title': 'Multi-channeled solution-oriented focus group', 'author': 'Jake Adams', 'i
+sbn': '978-0-10-614683-3'} added.
+Book {'id': 41, 'title': 'Versatile neutral knowledgebase', 'author': 'Jesse Yang', 'isbn': '978-0-7
+165-0975-2'} added.
+Book {'id': 42, 'title': 'Integrated upward-trending workforce', 'author': 'Annette Castro', 'isbn':
+ '978-0-14-424011-1'} added.
+Book {'id': 43, 'title': 'Public-key asynchronous flexibility', 'author': 'Joshua Delgado', 'isbn':
+'978-0-507-62575-3'} added.
+Book {'id': 44, 'title': 'Decentralized didactic collaboration', 'author': 'Kelly Watson', 'isbn': '
+978-0-638-03554-4'} added.
+Book {'id': 45, 'title': 'Integrated responsive productivity', 'author': 'Francisco Roman', 'isbn':
+'978-1-209-35827-7'} added.
+Book {'id': 46, 'title': 'Function-based next generation secured line', 'author': 'Charles Green', '
+isbn': '978-0-345-01792-5'} added.
+Book {'id': 47, 'title': 'Automated leadingedge parallelism', 'author': 'Victoria Higgins', 'isbn':
+'978-1-56484-119-3'} added.
+Book {'id': 48, 'title': 'Versatile stable policy', 'author': 'Henry Solis', 'isbn': '978-0-16-45517
+4-7'} added.
+Book {'id': 49, 'title': 'Grass-roots user-facing neural-net', 'author': 'Frank Moss', 'isbn': '978-
+0-462-82659-2'} added.
+Book {'id': 50, 'title': 'Intuitive regional capability', 'author': 'Richard Gibbs', 'isbn': '978-1-
+05-457411-2'} added.
+Book {'id': 51, 'title': 'Horizontal mission-critical implementation', 'author': 'Barbara Gutierrez'
+, 'isbn': '978-1-140-01751-6'} added.
+Book {'id': 52, 'title': 'Front-line grid-enabled focus group', 'author': 'Robert Hardy', 'isbn': '9
+78-1-5479-6191-7'} added.
+Book {'id': 53, 'title': 'Programmable zero tolerance workforce', 'author': 'Amanda Mullen', 'isbn':
+ '978-1-207-42199-7'} added.
+Book {'id': 54, 'title': 'Team-oriented motivating concept', 'author': 'Patrick Rice Jr.', 'isbn': '
+978-1-4384-3287-8'} added.
+Book {'id': 55, 'title': 'Re-contextualized grid-enabled ability', 'author': 'Jamie White', 'isbn':
+'978-0-17-633350-8'} added.
+Book {'id': 56, 'title': 'Inverse intermediate productivity', 'author': 'Mr. John Green', 'isbn': '9
+78-0-323-98767-7'} added.
+Book {'id': 57, 'title': 'Object-based explicit website', 'author': 'David Brown', 'isbn': '978-1-19
+9-30803-0'} added.
+Book {'id': 58, 'title': 'Devolved empowering challenge', 'author': 'Brittany Nguyen DDS', 'isbn': '
+978-0-947527-20-4'} added.
+Book {'id': 59, 'title': 'Ergonomic zero administration service-desk', 'author': 'Zachary Crosby', '
+isbn': '978-1-03-621913-0'} added.
+Book {'id': 60, 'title': 'Triple-buffered responsive Internet solution', 'author': 'Eric Chaney', 'i
+sbn': '978-0-9960933-5-4'} added.
+Book {'id': 61, 'title': 'Persistent coherent open architecture', 'author': 'Larry Fisher', 'isbn':
+'978-0-688-87506-0'} added.
+Book {'id': 62, 'title': 'Compatible system-worthy projection', 'author': 'Lucas Norman', 'isbn': '9
+78-0-12-138584-2'} added.
+Book {'id': 63, 'title': 'Organized grid-enabled matrix', 'author': 'Anthony Ramirez', 'isbn': '978-
+0-7412-3290-8'} added.
+Book {'id': 64, 'title': 'User-friendly reciprocal capability', 'author': 'Jessica Gray', 'isbn': '9
+78-0-489-42410-8'} added.
+Book {'id': 65, 'title': 'Cloned impactful methodology', 'author': 'Alexandria Vargas', 'isbn': '978
+-0-692-61882-0'} added.
+Book {'id': 66, 'title': 'Self-enabling next generation workforce', 'author': 'Jessica Smith', 'isbn
+': '978-1-880481-98-1'} added.
+Book {'id': 67, 'title': 'Open-source composite database', 'author': 'Robert Ortiz', 'isbn': '978-1-
+73098-307-8'} added.
+Book {'id': 68, 'title': 'Versatile reciprocal methodology', 'author': 'Jessica Dunn', 'isbn': '978-
+1-64293-110-5'} added.
+Book {'id': 69, 'title': 'Compatible attitude-oriented service-desk', 'author': 'Anthony Page', 'isb
+n': '978-0-948744-17-4'} added.
+Book {'id': 70, 'title': 'Virtual non-volatile flexibility', 'author': 'Jennifer Hoover', 'isbn': '9
+78-0-17-434476-6'} added.
+Book {'id': 71, 'title': 'User-centric optimal frame', 'author': 'Brandon Dunn', 'isbn': '978-1-05-0
+89141-1'} added.
+Book {'id': 72, 'title': 'Extended actuating software', 'author': 'Brittany Williams', 'isbn': '978-
+1-4536-1058-9'} added.
+Book {'id': 73, 'title': 'Cross-platform executive algorithm', 'author': 'Mr. Christopher Castillo',
+ 'isbn': '978-0-437-09647-0'} added.
+Book {'id': 74, 'title': 'Focused logistical monitoring', 'author': 'Mark Jones', 'isbn': '978-0-666
+-82583-4'} added.
+Book {'id': 75, 'title': 'Optimized fault-tolerant groupware', 'author': 'Emily Roberts', 'isbn': '9
+78-0-442-26938-8'} added.
+Book {'id': 76, 'title': 'Robust logistical groupware', 'author': 'Brad Yu', 'isbn': '978-0-04-53894
+0-7'} added.
+Book {'id': 77, 'title': 'Exclusive solution-oriented strategy', 'author': 'James Schultz', 'isbn':
+'978-1-154-28536-9'} added.
+Book {'id': 78, 'title': 'Digitized intermediate instruction set', 'author': 'Kristy Blair', 'isbn':
+ '978-0-00-223122-0'} added.
+Book {'id': 79, 'title': 'Open-source systemic Internet solution', 'author': 'Olivia Carrillo', 'isb
+n': '978-1-74254-060-3'} added.
+Book {'id': 80, 'title': 'Integrated multi-tasking function', 'author': 'Paul Sanchez', 'isbn': '978
+-1-67618-899-5'} added.
+Book {'id': 81, 'title': 'Universal content-based migration', 'author': 'Bethany Pope', 'isbn': '978
+-0-01-226197-2'} added.
+Book {'id': 82, 'title': 'Visionary optimizing definition', 'author': 'Paula Hamilton', 'isbn': '978
+-0-8438-6342-0'} added.
+Book {'id': 83, 'title': 'Focused national contingency', 'author': 'Michael Wilson', 'isbn': '978-0-
+433-07015-3'} added.
+Book {'id': 84, 'title': 'Re-contextualized composite Internet solution', 'author': 'Melinda Evans',
+ 'isbn': '978-0-7790-3156-6'} added.
+Book {'id': 85, 'title': 'Versatile tangible complexity', 'author': 'Raven Richardson', 'isbn': '978
+-1-9857-7058-4'} added.
+Book {'id': 86, 'title': 'Programmable grid-enabled utilization', 'author': 'Lacey Hayes', 'isbn': '
+978-0-7780-7150-1'} added.
+Book {'id': 87, 'title': 'Extended value-added customer loyalty', 'author': 'Hayden Gonzales', 'isbn
+': '978-0-7330-3604-0'} added.
+Book {'id': 88, 'title': 'Horizontal demand-driven moratorium', 'author': 'Joshua Smith', 'isbn': '9
+78-0-7134-8883-8'} added.
+Book {'id': 89, 'title': 'Switchable fresh-thinking benchmark', 'author': 'Ashley Knight', 'isbn': '
+978-1-85395-016-2'} added.
+Book {'id': 90, 'title': 'Business-focused 6thgeneration website', 'author': 'Kendra Gross', 'isbn':
+ '978-0-14-519296-9'} added.
+Book {'id': 91, 'title': 'Down-sized next generation approach', 'author': 'Charles Bradley', 'isbn':
+ '978-0-456-30611-6'} added.
+Book {'id': 92, 'title': 'Fully-configurable methodical orchestration', 'author': 'Kristin Shaffer',
+ 'isbn': '978-0-6483876-3-3'} added.
+Book {'id': 93, 'title': 'User-friendly dedicated software', 'author': 'Sally Perez', 'isbn': '978-1
+-4677-2708-2'} added.
+Book {'id': 94, 'title': 'Decentralized intermediate attitude', 'author': 'Gerald Matthews', 'isbn':
+ '978-1-85511-403-6'} added.
+Book {'id': 95, 'title': 'Seamless secondary pricing structure', 'author': 'Jeremy Torres', 'isbn':
+'978-0-277-72356-7'} added.
+Book {'id': 96, 'title': 'Synergistic multimedia ability', 'author': 'Anthony Soto', 'isbn': '978-1-
+904158-35-6'} added.
+Book {'id': 97, 'title': 'Profound coherent challenge', 'author': 'Ryan Farmer', 'isbn': '978-0-11-9
+72612-1'} added.
+Book {'id': 98, 'title': 'Configurable logistical portal', 'author': 'Robert Escobar', 'isbn': '978-
+1-59194-483-6'} added.
+Book {'id': 99, 'title': 'Multi-lateral secondary functionalities', 'author': 'Brandon White', 'isbn
+': '978-0-527-77296-3'} added.
+Book {'id': 100, 'title': 'Expanded system-worthy challenge', 'author': 'Jake Martinez', 'isbn': '97
+8-0-465-80952-3'} added.
+Book {'id': 101, 'title': 'Mandatory context-sensitive standardization', 'author': 'Diane Cook', 'is
+bn': '978-0-928153-12-5'} added.
+Book {'id': 102, 'title': 'Optimized mobile Graphical User Interface', 'author': 'Stephanie Lewis',
+'isbn': '978-1-7332506-8-9'} added.
+Book {'id': 103, 'title': 'Multi-channeled bifurcated parallelism', 'author': 'Paul Mills', 'isbn':
+'978-0-7271-4675-5'} added.

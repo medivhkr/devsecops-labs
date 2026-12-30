@@ -15,7 +15,8 @@ def getAuthToken():
     )
     if r.status_code == 200:
         return r.json()["token"]
-    raise Exception(f"Status code {r.status_code} and text {r.text}, while trying to authenticate.")
+    else:
+        raise Exception(f"Status code {r.status_code} and text {r.text}, while trying to Auth.")
 
 def addBook(book, apiKey):
     r = requests.post(
@@ -31,15 +32,12 @@ def addBook(book, apiKey):
     else:
         raise Exception(f"Error code {r.status_code} and text {r.text}, while trying to add book {book}.")
 
-# Main part: get the API key (token) once
 apiKey = getAuthToken()
 
-# Generate 100 random books with faker and add them through the API
 fake = Faker()
 for i in range(4, 104):
     fakeTitle = fake.catch_phrase()
     fakeAuthor = fake.name()
     fakeISBN = fake.isbn13()
     book = {"id": i, "title": fakeTitle, "author": fakeAuthor, "isbn": fakeISBN}
-    # add the new random "fake" book using the API
     addBook(book, apiKey)

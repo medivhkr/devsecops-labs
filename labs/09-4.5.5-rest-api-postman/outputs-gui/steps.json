@@ -1,0 +1,57 @@
+{
+  "lab": "4.5.5",
+  "title": "Explore Rest APIs: Swagger UI, Postman and VS Code",
+  "finished": "2026-12-30T04:47:50.873016Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:46:27.260951Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh && curl -fsSL https://dl.pstmn.io/download/latest/linux_64 | tar xz -C /opt",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1125]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n###########                                                               16.7%\n##########################                                                36.8%\n########################################                                  56.5%\n#####################################################                     74.5%\n####################################################################      94.6%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "swagger",
+      "title": "",
+      "start": "2026-12-30T04:46:57.638759Z",
+      "type": "host",
+      "cmd": "sudo -u devasc -H env -u XDG_CONFIG_HOME DISPLAY=:99 python3 - < labs/09-4.5.5-rest-api-postman/src/swagger.py",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "postman",
+      "title": "",
+      "start": "2026-12-30T04:47:13.222704Z",
+      "type": "host",
+      "cmd": "sudo -u devasc -H env -u XDG_CONFIG_HOME DISPLAY=:99 python3 - < labs/09-4.5.5-rest-api-postman/src/postman.py",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_program",
+      "title": "",
+      "start": "2026-12-30T04:47:35.567846Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/school-library/add100RandomBooks.py vscode_add_books --height 1000 --run \"python3 add100RandomBooks.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_library",
+      "title": "",
+      "start": "2026-12-30T04:47:47.532089Z",
+      "type": "host",
+      "cmd": "shot web http://library.demo.local/ library_after",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

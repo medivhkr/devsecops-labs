@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-"""School Library API simulator: a re-implementation for DEVASC lab 4.5.5.
-
-The DEVASC VM runs Cisco's Flask/flask-restplus application from /opt/API-SIMULATOR,
-which is not published. This file is an independent re-implementation of its
-behaviour, written from the lab text and notes on the original application.
-Only the Python standard library is required (Python 3.8+); PyYAML is
-used for application/yaml replies when it is installed.
-
-    python3 school_library_sim.py --host 127.0.0.1 --port 80
-
-Add "127.0.0.1 library.demo.local" to /etc/hosts so that the lab URLs work unchanged.
-
-  GET    /                          School Library web page (loads the books page by page)
-  GET    /api/v1/docs               Swagger UI page ("School Library API")
-  GET    /api/v1/swagger.json       Swagger 2.0 (OpenAPI) description of the API
-  POST   /api/v1/loginViaBasic      HTTP Basic cisco / Cisco123!  -> {"token": "cisco|..."}
-  POST   /api/v1/loginViaJSON       {"username": ..., "password": ...} -> {"token": ...}
-  GET    /api/v1/books              includeISBN, sortBy, author, page; 10 books per page,
-                                    pages start at 0, RFC 5988 Link header, rate limited
-  POST   /api/v1/books              X-API-KEY; adds a book (an existing id is overwritten)
-  GET    /api/v1/books/<id>         one book
-  PUT    /api/v1/books/<id>         X-API-KEY; updates an existing book
-  DELETE /api/v1/books/<id>         X-API-KEY; deletes a book
-
-Books and tokens live in memory only, as in the original: a restart brings back the
-four seed books and invalidates every token.
-"""
 import argparse
 import base64
 import binascii
@@ -40,8 +13,8 @@ from urllib.parse import parse_qs, urlsplit
 from xml.sax.saxutils import escape
 
 try:
-    import yaml  # python3-yaml; the original answers application/yaml with yaml.dump()
-except ImportError:  # pragma: no cover
+    import yaml
+except ImportError:
     yaml = None
 
 USERS = {"cisco": "Cisco123!"}
@@ -52,22 +25,20 @@ SEED_BOOKS = (
     {"id": 3, "title": "NetAcad: 20 Years Of Online-Learning", "author": "Cisco Systems Inc.",
      "isbn": "000-0000001123"},
 )
-PAGE_SIZE = 10            # books per page of GET /books
-RATE_WINDOW = 10          # seconds; fixed windows aligned to multiples of 10 s of Unix time
-RATE_LIMIT = 5            # a call is refused when the window counter is already above 5 (6 pass)
-LINK_BASE = "http://library.demo.local/api/v1/books"   # the original hard-codes this host
+PAGE_SIZE = 10
+RATE_WINDOW = 10
+RATE_LIMIT = 5
+LINK_BASE = "http://library.demo.local/api/v1/books"
 SORT_KEYS = ("id", "title", "author", "isbn")
 MEDIA_TYPES = ("application/json", "application/xml", "application/yaml")
 VALIDATION_FAILED = "Input payload validation failed"
 
 state_lock = threading.Lock()
-books = [dict(book) for book in SEED_BOOKS]   # insertion order is kept
+books = [dict(book) for book in SEED_BOOKS]
 tokens = set()
 rate_windows = {}
 
-# ------------------------------------------------------------------ serialisers
 def to_json(data):
-    # The DEVASC VM runs Flask in debug mode: JSON is indented by 4 spaces + newline.
     return json.dumps(data, indent=4) + "\n"
 
 def _xml_node(tag, value):
@@ -89,7 +60,6 @@ def _xml_node(tag, value):
     return '<%s type="str">%s</%s>' % (tag, text, tag)
 
 def to_xml(data):
-    # Same shape as dicttoxml.dicttoxml(data): a <root> element, list members are <item>.
     if isinstance(data, dict):
         body = "".join(_xml_node(key, item) for key, item in data.items())
     elif isinstance(data, list):
@@ -101,12 +71,11 @@ def to_xml(data):
 def to_yaml(data):
     if yaml is not None:
         return yaml.safe_dump(data, default_flow_style=False)
-    return json.dumps(data, indent=2) + "\n"   # JSON is valid YAML; used only without PyYAML
+    return json.dumps(data, indent=2) + "\n"
 
 SERIALISERS = {"application/json": to_json, "application/xml": to_xml, "application/yaml": to_yaml}
 
 def negotiate(accept):
-    """Pick the reply format like werkzeug's MIMEAccept.best_match; JSON by default."""
     if not accept:
         return MEDIA_TYPES[0]
     entries = []
@@ -140,7 +109,6 @@ def negotiate(accept):
                     best, best_quality, best_specificity = offer, quality, specificity
     return best or MEDIA_TYPES[0]
 
-# ------------------------------------------------------------------- validation
 class ArgumentError(Exception):
     def __init__(self, name, message):
         Exception.__init__(self, message)
@@ -148,7 +116,6 @@ class ArgumentError(Exception):
         self.message = message
 
 def parse_boolean(value):
-    """Like flask-restplus inputs.boolean: true/1, false/0/empty, anything else is an error."""
     if not value:
         return False
     lowered = str(value).lower()
@@ -158,14 +125,12 @@ def parse_boolean(value):
         return False
     raise ValueError("Invalid literal for boolean(): %s" % lowered)
 
-# (required properties, {property: (type, min length, max length)})
 BOOK_MODEL = (("author", "title"),
               {"id": ("integer", None, None), "title": ("string", 1, 200), "author": ("string", 1, 200)})
 CREDENTIALS_MODEL = (("password", "username"),
                      {"username": ("string", 1, 32), "password": ("string", 1, 200)})
 
 def validate(payload, model):
-    """Return {} or an "errors" dictionary shaped like the jsonschema messages of flask-restplus."""
     required, properties = model
     if not isinstance(payload, dict):
         return {"": "%r is not of type 'object'" % (payload,)}
@@ -188,12 +153,10 @@ def validate(payload, model):
     return errors
 
 def marshal_book(book):
-    """What @marshal_with(Book) returns: only id, title and author; nothing found -> nulls."""
     if book is None:
         return {"id": None, "title": None, "author": None}
     return {"id": book.get("id"), "title": book.get("title"), "author": book.get("author")}
 
-# --------------------------------------------------------------- static content
 SWAGGER = {
     "swagger": "2.0",
     "basePath": "/api/v1",
@@ -355,8 +318,6 @@ th{background:#017cad;color:#fff}
 </section>
 </main>
 <script>
-// The book list is read through the API page by page: follow rel="next" of the Link
-// header and, on 429 Too Many Requests, wait Retry-After seconds before trying again.
 var generation = 0;
 function loadBooks(url, gen) {
   if (gen !== generation) { return; }
@@ -409,17 +370,15 @@ PAGES = {
 }
 BOOK_PATH = re.compile(r"/api/v1/books/(\d+)")
 
-# ----------------------------------------------------------------------- server
 class LibraryHandler(BaseHTTPRequestHandler):
     server_version = "SchoolLibrarySim/1.0"
 
-    # ---- plumbing
     def send_body(self, status, body, content_type, headers=None):
         raw = body.encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(raw)))
-        self.send_header("Access-Control-Allow-Origin", "*")       # flask-cors default
+        self.send_header("Access-Control-Allow-Origin", "*")
         for name, value in (headers or {}).items():
             self.send_header(name, str(value))
         self.end_headers()
@@ -435,34 +394,31 @@ class LibraryHandler(BaseHTTPRequestHandler):
                    {"Allow": ", ".join(sorted(set(allowed) | {"OPTIONS"}))})
 
     def read_body(self):
-        """Read the whole request body (Content-Length or chunked) so that no unread bytes are left
-        on the socket when the connection is closed after the reply."""
         if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
             data = b""
             while True:
                 size = int(self.rfile.readline(65537).split(b";")[0].strip() or b"0", 16)
                 if size == 0:
                     while self.rfile.readline(65537) not in (b"\r\n", b"\n", b""):
-                        pass                           # optional trailer lines
+                        pass
                     return data
                 data += self.rfile.read(size)
-                self.rfile.readline(65537)             # CRLF after the chunk
+                self.rfile.readline(65537)
         length = int(self.headers.get("Content-Length") or 0)
         return self.rfile.read(length) if length > 0 else b""
 
     def read_payload(self):
-        """Return (ok, payload). The payload is None unless the body is sent as JSON (like Flask)."""
         ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if ctype != "application/json" and not (ctype.startswith("application/") and ctype.endswith("+json")):
             return True, None
         try:
             return True, json.loads(self.body.decode("utf-8"))
-        except ValueError as exc:                  # JSONDecodeError and UnicodeDecodeError
+        except ValueError as exc:
             self.reply(400, {"message": "Failed to decode JSON object: %s" % exc})
             return False, None
 
     def api_key_error(self):
-        key = self.headers.get("X-API-KEY")        # header names are case-insensitive
+        key = self.headers.get("X-API-KEY")
         if key is None:
             return 400, {"error": "API key required"}
         with state_lock:
@@ -471,7 +427,6 @@ class LibraryHandler(BaseHTTPRequestHandler):
         return 401, {"error": "Invalid API key"}
 
     def take_rate_slot(self):
-        """Global fixed-window limiter of GET /books. Returns the 429 headers when refused."""
         now = time.time()
         window = int(now // RATE_WINDOW) * RATE_WINDOW
         with state_lock:
@@ -485,11 +440,10 @@ class LibraryHandler(BaseHTTPRequestHandler):
             rate_windows[window] = count + 1
         return None
 
-    # ---- dispatch
     def do_GET(self):
         self.dispatch("GET")
 
-    def do_HEAD(self):                              # Flask answers HEAD on every GET route
+    def do_HEAD(self):
         self.dispatch("GET")
 
     def do_POST(self):
@@ -504,7 +458,7 @@ class LibraryHandler(BaseHTTPRequestHandler):
     def do_PATCH(self):
         self.dispatch("PATCH")
 
-    def do_OPTIONS(self):                           # CORS preflight, answered like flask-cors
+    def do_OPTIONS(self):
         self.send_response(200)
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT")
@@ -519,7 +473,7 @@ class LibraryHandler(BaseHTTPRequestHandler):
         try:
             self.body = self.read_body()
             self.route(method)
-        except Exception:  # noqa: BLE001 - one bad request must not stop the simulator
+        except Exception:
             self.log_error("unhandled error\n%s", traceback.format_exc())
             self.reply(500, {"message": "Internal Server Error"})
 
@@ -554,7 +508,6 @@ class LibraryHandler(BaseHTTPRequestHandler):
             return self.not_allowed(("DELETE", "GET", "HEAD", "PUT"))
         self.send_body(404, NOT_FOUND_HTML, "text/html; charset=utf-8")
 
-    # ---- authentication
     def login_basic(self):
         user = password = None
         header = self.headers.get("Authorization") or ""
@@ -564,7 +517,6 @@ class LibraryHandler(BaseHTTPRequestHandler):
             except (binascii.Error, UnicodeDecodeError):
                 user = password = None
         if user is None or USERS.get(user) != password:
-            # flask-httpauth's reply; a browser reacts with its own "Sign in" dialog
             return self.send_body(401, "Unauthorized Access", "text/html; charset=utf-8",
                                   {"WWW-Authenticate": 'Basic realm="Authentication Required"'})
         self.reply(200, {"token": self.new_token(user)})
@@ -582,24 +534,23 @@ class LibraryHandler(BaseHTTPRequestHandler):
 
     @staticmethod
     def new_token(user):
-        token = user + "|" + secrets.token_urlsafe()   # cisco|<43 URL-safe characters>
+        token = user + "|" + secrets.token_urlsafe()
         with state_lock:
             tokens.add(token)
         return token
 
-    # ---- books
     @staticmethod
     def argument(query, name, convert, default=None):
         if name not in query:
             return default
-        value = query[name][0]                         # the first value wins, like reqparse
+        value = query[name][0]
         try:
             return convert(value)
         except ValueError as exc:
             raise ArgumentError(name, str(exc))
 
     def list_books(self, query):
-        refused = self.take_rate_slot()                # counted before the arguments are checked
+        refused = self.take_rate_slot()
         if refused:
             return self.reply(429, {"error": "Too many requests."}, refused)
         try:
@@ -617,13 +568,13 @@ class LibraryHandler(BaseHTTPRequestHandler):
         headers = {}
         if page < len(snapshot) // PAGE_SIZE:
             headers["Link"] = '<%s?page=%d>; rel="next"' % (LINK_BASE, page + 1)
-        chunk = snapshot[page * PAGE_SIZE:page * PAGE_SIZE + PAGE_SIZE]   # paginate first ...
+        chunk = snapshot[page * PAGE_SIZE:page * PAGE_SIZE + PAGE_SIZE]
         try:
-            chunk.sort(key=lambda book: book[sort_by])                     # ... then sort the page
-        except (KeyError, TypeError):                  # e.g. sortBy=isbn and a book without isbn
+            chunk.sort(key=lambda book: book[sort_by])
+        except (KeyError, TypeError):
             return self.reply(500, {"message": "Internal Server Error"})
         if author:
-            chunk = [book for book in chunk if book.get("author") == author]   # exact match
+            chunk = [book for book in chunk if book.get("author") == author]
         if not include_isbn:
             chunk = [marshal_book(book) for book in chunk]
         self.reply(200, chunk, headers)
@@ -632,21 +583,21 @@ class LibraryHandler(BaseHTTPRequestHandler):
         ok, payload = self.read_payload()
         if not ok:
             return
-        errors = validate(payload, BOOK_MODEL)         # the body is validated before the key
+        errors = validate(payload, BOOK_MODEL)
         if errors:
             return self.reply(400, {"errors": errors, "message": VALIDATION_FAILED})
         problem = self.api_key_error()
         if problem:
             return self.reply(*problem)
-        if "id" not in payload:                        # the original fails here with a KeyError
+        if "id" not in payload:
             return self.reply(500, {"message": "Internal Server Error"})
         with state_lock:
             existing = next((book for book in books if book["id"] == payload["id"]), None)
             if existing is not None:
-                existing.update(payload)               # silent overwrite, the reply is all nulls
+                existing.update(payload)
                 result = None
             else:
-                books.append(payload)                  # extra keys such as "isbn" are stored
+                books.append(payload)
                 result = payload
         self.reply(200, marshal_book(result))
 
@@ -654,8 +605,6 @@ class LibraryHandler(BaseHTTPRequestHandler):
         with state_lock:
             found = next((dict(book) for book in books if book["id"] == book_id), None)
         if found is None:
-            # The original returns ("Not found", 404) through @marshal_with(Book), so the fields
-            # are read from the string "Not found": "title" becomes the str.title method.
             return self.reply(404, {"id": None, "title": str("Not found".title), "author": None})
         self.reply(200, marshal_book(found))
 
@@ -671,7 +620,7 @@ class LibraryHandler(BaseHTTPRequestHandler):
             return self.reply(*problem)
         with state_lock:
             existing = next((book for book in books if book["id"] == book_id), None)
-            if existing is not None:                   # PUT never creates a book
+            if existing is not None:
                 existing.update(payload)
                 existing["id"] = book_id
             result = dict(existing) if existing is not None else None

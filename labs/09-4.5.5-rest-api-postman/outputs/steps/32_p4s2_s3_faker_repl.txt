@@ -160,22 +160,21 @@ fake.longitude(
 >>> fake.
 KeyboardInterrupt
 >>> print('My name is {}.'.format(fake.name()))
-My name is Lindsay Castillo.
+My name is Terry Morris.
 >>> print('My name is {} and I wrote "{}" (ISBN {}).'.format(fake.name(),fake.catch_phrase(),fake.is
 bn13()))
-My name is Mrs. Kaitlin Peterson and I wrote "Centralized incremental function" (ISBN 978-0-290-3255
-7-1).
+My name is Pedro White and I wrote "Intuitive foreground concept" (ISBN 978-1-80221-003-3).
 >>> for i in range(10):
 ...     print(fake.name())
 ...
-Lindsey Smith
-Rebecca Ayers
-Grace Cain
-Jennifer Aguilar
-Sherry Smith MD
-Joshua Strong
-Stephanie Jones
-Angelica Leon
-Emily Hall
-Mary Anderson
+Kerry Pham
+Lauren Smith
+Stephanie Shah
+Brittany Mathis
+Robert Parker
+Marie Henderson MD
+Vanessa Cuevas
+Terry Johnson
+Johnny Sullivan
+Kristen Fox
 >>> quit()

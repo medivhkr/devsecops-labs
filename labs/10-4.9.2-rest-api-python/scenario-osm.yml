@@ -1,15 +1,8 @@
 lab: "4.9.2"
 title: "Integrate a REST API in a Python Application (вариант без ключа: OpenStreetMap)"
-# Вариант без ключа MapQuest: место -> координаты через Nominatim (OpenStreetMap), маршрут через
-# публичный демо-сервер OSRM. Ключи и секреты не нужны. Правила публичных серверов: заголовок
-# User-Agent с названием приложения, не больше 1 запроса в секунду (скрипты ждут 1 с перед каждым
-# запросом к Nominatim). Шаги и вводы те же, что в scenario.yml (MapQuest). prepare.sh общий: ставит
-# requests, curl, jq и создаёт ~/labs/devnet-src/mapquest; без MAPQUEST_KEY только предупреждает.
-# Запуск: .github/workflows/_run-lab.yml с параметром scenario: scenario-osm.yml (см. NOTES-osm.md).
 collect:
   - ~/labs/devnet-src/mapquest
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: env_os_python
     title: "Part 1: стенд, версия ОС и Python 3"
     cmd: "grep PRETTY_NAME /etc/os-release && python3 --version"
@@ -17,11 +10,7 @@ steps:
     title: "Part 1: модуль requests установлен"
     cmd: 'python3 -c "import requests; print(requests.__version__)"'
 
-  # ---------- Part 2: демонстрация приложения преподавателем (действий студента нет) ----------
 
-  # ---------- Part 3: Get a MapQuest API Key -> замена: ключ не нужен ----------
-  # Nominatim и OSRM работают без регистрации и ключа. Вместо ключа приложение называет себя
-  # в заголовке User-Agent (стандартный User-Agent библиотек Nominatim отклоняет с HTTP 403).
   - id: ua_var
     title: "Part 3 (замена): ключ API не нужен, приложение называет себя в заголовке User-Agent"
     cmd: 'UA="DEVASC-lab-4.9.2 student script (education)"'
@@ -36,7 +25,6 @@ steps:
     timeout: 60
     expect_exit: 0
 
-  # ---------- Part 4: Build the Basic MapQuest Direction Application (OSM) ----------
   - id: cd_mapquest
     title: "Part 4 Step 1: рабочий каталог лабораторной ~/labs/devnet-src/mapquest"
     cmd: "cd labs/devnet-src/mapquest"
@@ -290,9 +278,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 90
-  # Вместо Chromium + JSONView: тот же URL маршрута, что напечатал шаг 11a, загружается curl в /tmp,
-  # структура JSON просматривается jq. Координаты в URL взяты из ответа Nominatim для
-  # "Washington, D.C." и "Baltimore, Md" (если OSM-данные изменятся, они могут немного отличаться).
   - id: api_base_var
     title: "Part 4 Step 11b: базовый адрес OSRM в переменной оболочки"
     cmd: 'API="https://router.project-osrm.org/route/v1/driving"'
@@ -317,7 +302,6 @@ steps:
     title: "Part 4 Step 11d: distance (м), duration (с) и summary; расхода топлива в ответе OSRM нет"
     cmd: "jq '.routes[0] | {distance, duration, summary: .legs[0].summary}' /tmp/route.json"
 
-  # ---------- Part 5: Upgrade the MapQuest Directions Application (OSM) ----------
   - id: v5_imperial
     title: "Part 5 Step 1a-b: osm_parse-json_5.py, сводка поездки (время ЧЧ:ММ:СС, мили, топливо)"
     write_file:
@@ -515,8 +499,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 90
-  # Part 5 Step 3: просмотр шагов маршрута в сохранённом ответе (вместо вкладки Chromium с JSONView).
-  # У OSRM нет поля narrative: текст указаний строится из maneuver.type, maneuver.modifier и name.
   - id: jq_maneuvers_count
     title: "Part 5 Step 3b: число шагов маршрута в routes[0].legs[0].steps"
     cmd: "jq '.routes[0].legs[0].steps | length' /tmp/route.json"
@@ -665,7 +647,6 @@ steps:
       - expect: "Starting Location: "
         send: "q"
         timeout: 90
-  # Part 5 Step 6b: JSON ответа с ошибкой (вместо Chromium + JSONView)
   - id: curl_error_json
     title: "Part 5 Step 6b: JSON для Washington, D.C. -> Beijing, China"
     cmd: 'curl -s -A "$UA" "$API/-77.0363849,38.8950982;116.3912972,39.9057136?$Q" -o /tmp/err.json'
@@ -677,8 +658,6 @@ steps:
   - id: jq_error_body
     title: "Part 5 Step 6b: code и message в ответе с ошибкой"
     cmd: "jq '.' /tmp/err.json"
-  # Почему в запросе есть radiuses: без него демо-сервер OSRM привязывает точку к ближайшей дороге,
-  # связанной с другой точкой, даже за тысячи км (Вашингтон -> Португалия), и отвечает code Ok.
   - id: curl_snap_json
     title: "Part 5 Step 6b (OSM): тот же маршрут без параметра radiuses"
     cmd: 'curl -s -A "$UA" "$API/-77.0363849,38.8950982;116.3912972,39.9057136" -o /tmp/snap.json'
@@ -832,9 +811,6 @@ steps:
                 print("https://project-osrm.org/docs/v5.24.0/api/#responses")
                 print("************************************************************************\n")
 
-  # ---------- Part 6: Test Full Application Functionality ----------
-  # Вводы методички; добавлена пара Washington, D.C. -> Xyzzy Qwerty 0000 для ветки "неизвестное
-  # место": "Bal" Nominatim находит (провинция Балх, Афганистан), маршрута туда нет (NoSegment).
   - id: run_v7_all
     title: "Part 6: все ветви osm_parse-json_7.py (Ok, NoSegment, неизвестное место, пустой ввод, quit)"
     cmd: "python3 osm_parse-json_7.py"
@@ -880,7 +856,6 @@ steps:
         send: "quit"
         timeout: 60
 
-  # ---------- Итог ----------
   - id: ls_final
     title: "Итог: файлы osm_parse-json_1.py ... osm_parse-json_7.py"
     cmd: "ls -l"

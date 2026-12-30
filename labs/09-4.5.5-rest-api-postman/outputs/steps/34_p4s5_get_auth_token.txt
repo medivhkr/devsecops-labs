@@ -8,4 +8,5 @@ def getAuthToken():
     )
     if r.status_code == 200:
         return r.json()["token"]
-    raise Exception(f"Status code {r.status_code} and text {r.text}, while trying to authenticate.")
+    else:
+        raise Exception(f"Status code {r.status_code} and text {r.text}, while trying to Auth.")

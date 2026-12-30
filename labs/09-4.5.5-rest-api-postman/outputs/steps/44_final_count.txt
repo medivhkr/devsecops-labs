@@ -11,8 +11,8 @@ GET http://library.demo.local/api/v1/books?page=7 -> 200, 10 books
 GET http://library.demo.local/api/v1/books?page=8 -> 200, 10 books
 GET http://library.demo.local/api/v1/books?page=9 -> 200, 10 books
 GET http://library.demo.local/api/v1/books?page=10 -> 200, 10 books
-GET http://library.demo.local/api/v1/books?page=11 -> 429 Too many requests. Loading in 10 seconds .
-..
+GET http://library.demo.local/api/v1/books?page=11 -> 429 Too many requests. Loading in 9 seconds ..
+.
 GET http://library.demo.local/api/v1/books?page=11 -> 200, 10 books
 GET http://library.demo.local/api/v1/books?page=12 -> 200, 10 books
 GET http://library.demo.local/api/v1/books?page=13 -> 200, 10 books
@@ -31,10 +31,10 @@ Book ID  Title                                      Author
 1        Python for Dummies                         Stef Maruch Aahz Maruch
 2        Linux for Networkers                       Cisco Systems Inc.
 3        NetAcad: 20 Years Of Online-Learning       Cisco Systems Inc.
-4        Inverse eco-centric function               Mary Young
-5        Reverse-engineered responsive interface    Derek Skinner
+4        Profit-focused coherent knowledgebase      Robin Contreras
+5        Face-to-face national monitoring           Jamie Hernandez
 ...
-201      Diverse client-server concept              Garrett Scott MD
-202      Re-engineered grid-enabled ability         Katrina Jones
-203      Open-source optimizing intranet            Stacey Foster
+201      Adaptive composite open system             Timothy Harris
+202      Extended local utilization                 Sheila Myers
+203      Virtual tangible productivity              Robert Jones
 Total books: 204 (id 0..203)

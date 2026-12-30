@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Read every book of the School Library the same way the web page does.
-
-The page http://library.demo.local/ starts with GET /api/v1/books and follows the
-'Link: <...>; rel="next"' response header page by page (10 books per page). When the
-API answers 429 Too Many Requests it waits Retry-After seconds and repeats the call.
-"""
 import time
 
 import requests

@@ -5,7 +5,7 @@ School Library API (DEVASC lab 4.5.5)
 
 → GET /books
   GET http://library.demo.local/api/v1/books
-  200 OK ★ 11ms time ★ 242B↑ 864B↓ size ★ 7↑ 5↓ headers ★ 0 cookies
+  200 OK ★ 12ms time ★ 242B↑ 864B↓ size ★ 7↑ 5↓ headers ★ 0 cookies
   ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 679B
   │ [
   │     {
@@ -41,7 +41,7 @@ School Library API (DEVASC lab 4.5.5)
   │ ]
   └
   prepare   wait   dns-lookup   tcp-handshake   transfer-start   download   process   total
-  7ms       5ms    598µs        273µs           991µs            3ms        258µs     18ms
+  7ms       5ms    677µs        334µs           1ms              4ms        248µs     19ms
 
 
 ┌─────────────────────────┬─────────────────────┬────────────────────┐
@@ -57,13 +57,13 @@ School Library API (DEVASC lab 4.5.5)
 ├─────────────────────────┼─────────────────────┼────────────────────┤
 │              assertions │                   0 │                  0 │
 ├─────────────────────────┴─────────────────────┴────────────────────┤
-│ total run duration: 43ms                                           │
+│ total run duration: 47ms                                           │
 ├────────────────────────────────────────────────────────────────────┤
 │ total data received: 679B (approx)                                 │
 ├────────────────────────────────────────────────────────────────────┤
-│ average response time: 11ms [min: 11ms, max: 11ms, s.d.: 0µs]      │
+│ average response time: 12ms [min: 12ms, max: 12ms, s.d.: 0µs]      │
 ├────────────────────────────────────────────────────────────────────┤
-│ average DNS lookup time: 598µs [min: 598µs, max: 598µs, s.d.: 0µs] │
+│ average DNS lookup time: 677µs [min: 677µs, max: 677µs, s.d.: 0µs] │
 ├────────────────────────────────────────────────────────────────────┤
-│ average first byte time: 991µs [min: 991µs, max: 991µs, s.d.: 0µs] │
+│ average first byte time: 1ms [min: 1ms, max: 1ms, s.d.: 0µs]       │
 └────────────────────────────────────────────────────────────────────┘

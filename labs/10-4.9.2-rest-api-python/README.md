@@ -27,4 +27,4 @@
 - [prepare.sh](prepare.sh): подготовка стенда до начала записи
 - [NOTES.md](NOTES.md): соответствие шагов методички и отличия от неё
 - [NOTES-osm.md](NOTES-osm.md): заметки к варианту OpenStreetMap
-- [outputs-osm/transcript.txt](outputs-osm/transcript.txt): протокол (OSM), [прогоны в GitHub Actions](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2-osm.yml)
+- [outputs-osm/transcript.txt](outputs-osm/transcript.txt): протокол терминала, [прогоны в GitHub Actions](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2-osm.yml)

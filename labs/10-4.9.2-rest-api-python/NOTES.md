@@ -12,7 +12,7 @@ Consumer Key, полученным в Part 3. `_run-lab.yml` передаёт е
 заканчивается ошибкой MapQuest (ответ не JSON, трейсбек `JSONDecodeError`), а ожидание следующего
 запроса `Starting Location:` завершается по таймауту (60 с на шаг).
 
-Для запуска нужен workflow `.github/workflows/lab-4.9.2.yml` по образцу `lab-7.4.7.yml`
+Для запуска нужен workflow `.github/workflows/lab-4.9.2.yml` по образцу `lab-3.6.6.yml`
 (`lab: 10-4.9.2-rest-api-python`, `env: container`). Ключа нет, поэтому такой workflow не добавлен, а работа выполнена в варианте OSM (см. NOTES-osm.md).
 
 ## Соответствие методичке
@@ -40,12 +40,3 @@ Consumer Key, полученным в Part 3. `_run-lab.yml` передаёт е
 - В ветке `else` версии 7 исправлена опечатка Cisco «Staus».
 - Время, расстояния, тексты манёвров и коды для «Bal» берутся из текущих ответов MapQuest и могут
   отличаться от методички.
-
-## Что проверить в результатах прогона
-
-- Ключа нет в артефакте: в `steps.json` у служебного шага `key_leak_check` должно быть
-  `MAPQUEST_KEY not found in out/.../raw.log`; при желании искать значение и в скачанном артефакте.
-- `MAPQUEST_KEY set: True` в шаге `key_env`, `statuscode` 0 в `jq_info`.
-- В ответе есть `fuelUsed` и `formattedTime` (иначе `KeyError` в версиях 5–7).
-- Коды ответов для Washington → Beijing и Bal; время ответа Moscow → Beijing (ожидание до 180 с).
-- Предупреждения `interact_timeouts` в выводе labrun.
