@@ -1,0 +1,6 @@
+devasc@labvm:~$ sudo ip netns exec PC-B busybox udhcpc -i eth0 -n -q -t 3 -T 2
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: no lease, failing

@@ -1,0 +1,87 @@
+{
+  "lab": "5.5.7",
+  "title": "Explore Network Protocols: web pages in the browser of PC-B",
+  "finished": "2026-12-30T08:08:59.847120Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T08:07:32.020610Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1186]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n########                                                                  11.6%\n#########################                                                 34.8%\n#########################################                                 58.0%\n##########################################################                81.0%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "pcb_dns",
+      "title": "",
+      "start": "2026-12-30T08:08:08.144528Z",
+      "type": "host",
+      "cmd": "echo 'nameserver 64.100.0.10' > /etc/netns/PC-B/resolv.conf",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_example",
+      "title": "",
+      "start": "2026-12-30T08:08:08.145607Z",
+      "type": "host",
+      "cmd": "ip netns exec PC-B shot web http://www.example.com/ web_example --height 330",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 4,
+      "id": "shot_devasc",
+      "title": "",
+      "start": "2026-12-30T08:08:11.862717Z",
+      "type": "host",
+      "cmd": "ip netns exec PC-B shot web http://www.devasc-netacad.pka/ web_devasc_http --height 330",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 5,
+      "id": "firewall",
+      "title": "",
+      "start": "2026-12-30T08:08:15.326331Z",
+      "type": "host",
+      "cmd": "ip netns exec FIREWALL iptables -D OUTSIDE-DMZ -d 192.168.2.3/32 -p tcp -m tcp --dport 80 -j ACCEPT",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 6,
+      "id": "https",
+      "title": "",
+      "start": "2026-12-30T08:08:15.341876Z",
+      "type": "host",
+      "cmd": "sh labs/12-5.5.7-pt-network-protocols/src/https.sh",
+      "exit": 0,
+      "output": "........+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.....+................+...+..+.........+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*......+.........+...........+......+...+...................+..+.+..................+..+.......+..+.........+....+.....+..........+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n...+.......+...+......+............+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+....+...+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n-----\n2026/12/30 08:08:15 [notice] 11592#11592: signal process started\n"
+    },
+    {
+      "n": 7,
+      "id": "shot_http_timeout",
+      "title": "",
+      "start": "2026-12-30T08:08:15.430283Z",
+      "type": "host",
+      "cmd": "sleep 30 && ip netns exec PC-B sysctl -w net.ipv4.tcp_syn_retries=2 && ip netns exec PC-B shot web http://www.devasc-netacad.pka/ web_http_timeout",
+      "exit": 0,
+      "output": "net.ipv4.tcp_syn_retries = 2\nsudo: unable to resolve host labvm: Temporary failure in name resolution\nPage.goto: net::ERR_CONNECTION_TIMED_OUT at http://www.devasc-netacad.pka/\n"
+    },
+    {
+      "n": 8,
+      "id": "shot_https",
+      "title": "",
+      "start": "2026-12-30T08:08:56.117099Z",
+      "type": "host",
+      "cmd": "ip netns exec PC-B shot web https://www.devasc-netacad.pka/ web_https --height 330",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    }
+  ]
+}

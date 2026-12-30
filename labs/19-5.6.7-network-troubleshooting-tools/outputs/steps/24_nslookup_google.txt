@@ -1,0 +1,14 @@
+devasc@labvm:~$ nslookup www.cisco.com 8.8.8.8
+Server:         8.8.8.8
+Address:        8.8.8.8#53
+
+Non-authoritative answer:
+www.cisco.com   canonical name = www.cisco.com.akadns.net.
+www.cisco.com.akadns.net        canonical name = wwwds.cisco.com.edgekey.net.
+wwwds.cisco.com.edgekey.net     canonical name = e2867.dsca.akamaiedge.net.
+Name:   e2867.dsca.akamaiedge.net
+Address: 23.197.220.109
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:28b::b33
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:281::b33

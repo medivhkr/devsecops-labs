@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ifconfig lab0 add 2001:db8:acad:1::2/64 && ip -br addr show dev lab0
+lab0@if2         UP             10.10.1.2/24 2001:db8:acad:1::2/64 fe80::ec3d:bff:fe6d:8030/64

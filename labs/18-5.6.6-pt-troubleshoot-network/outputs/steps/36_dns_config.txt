@@ -1,0 +1,8 @@
+devasc@labvm:~$ cat /etc/labnet/Example-Server-dns.conf; sudo ip netns exec Example-Server ss -lnup
+port=53
+listen-address=64.100.0.10
+bind-interfaces
+no-resolv
+no-hosts
+pid-file=/run/dnsmasq-Example-Server.pid
+State     Recv-Q     Send-Q          Local Address:Port           Peer Address:Port     Process

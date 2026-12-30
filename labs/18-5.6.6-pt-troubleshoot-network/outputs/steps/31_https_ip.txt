@@ -1,0 +1,9 @@
+devasc@labvm:~$ sudo ip netns exec PC-B curl -k -m 10 https://209.165.200.227
+<!DOCTYPE html>
+<html>
+<head><title>DevNet Associate</title></head>
+<body>
+<h1>DevNet Associate</h1>
+<p>www.devasc-netacad.pka</p>
+</body>
+</html>

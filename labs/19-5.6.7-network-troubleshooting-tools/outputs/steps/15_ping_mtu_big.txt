@@ -1,0 +1,7 @@
+devasc@labvm:~$ ping -c 2 -M do -s 1473 web.lab
+PING web.lab (10.10.4.10) 1473(1501) bytes of data.
+ping: local error: message too long, mtu=1500
+ping: local error: message too long, mtu=1500
+
+--- web.lab ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1033ms

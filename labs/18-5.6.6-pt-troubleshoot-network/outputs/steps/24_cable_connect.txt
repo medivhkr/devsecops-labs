@@ -1,0 +1,6 @@
+devasc@labvm:~$ sudo ip -n cables link set FIREWALL-Et0-0 master copper && sudo ip netns exec cables
+ bridge link
+2: R1-Gi0-0-0@FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forward
+ing priority 32 cost 2
+3: FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forwarding priorit
+y 32 cost 2

@@ -1,0 +1,278 @@
+{
+  "lab": "5.6.7",
+  "title": "Lab - Network Troubleshooting Tools",
+  "finished": "2026-12-29T19:04:29.965242Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "ifconfig_help",
+      "title": "Part 2 Step 1: параметры ifconfig",
+      "start": "2026-12-29T19:03:29.736755Z",
+      "type": "cmd",
+      "cmd": "ifconfig --help",
+      "exit": 0,
+      "seconds": 0.08,
+      "file": "steps/01_ifconfig_help.txt"
+    },
+    {
+      "n": 2,
+      "id": "ip_addr",
+      "title": "Part 2 Step 2: состояние всех интерфейсов",
+      "start": "2026-12-29T19:03:29.821118Z",
+      "type": "cmd",
+      "cmd": "ip addr",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/02_ip_addr.txt"
+    },
+    {
+      "n": 3,
+      "id": "ifconfig_lab0",
+      "title": "Part 2: интерфейс lab0 в выводе ifconfig",
+      "start": "2026-12-29T19:03:29.877218Z",
+      "type": "cmd",
+      "cmd": "ifconfig lab0",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/03_ifconfig_lab0.txt"
+    },
+    {
+      "n": 4,
+      "id": "shot_ifconfig_lab0",
+      "title": "",
+      "start": "2026-12-29T19:03:29.931422Z",
+      "type": "host",
+      "cmd": "terminal-shot term_ifconfig \"ifconfig lab0; ip addr show lab0\" 22 1",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "ifconfig_add",
+      "title": "Part 2: второй адрес на интерфейсе (параметр add)",
+      "start": "2026-12-29T19:03:35.441761Z",
+      "type": "cmd",
+      "cmd": "sudo ifconfig lab0 add 2001:db8:acad:1::2/64 && ip -br addr show dev lab0",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/05_ifconfig_add.txt"
+    },
+    {
+      "n": 6,
+      "id": "ifconfig_del",
+      "title": "Part 2: удаление адреса (параметр del)",
+      "start": "2026-12-29T19:03:35.502904Z",
+      "type": "cmd",
+      "cmd": "sudo ifconfig lab0 del 2001:db8:acad:1::2/64 && ip -br addr show dev lab0",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/06_ifconfig_del.txt"
+    },
+    {
+      "n": 7,
+      "id": "ifconfig_mac",
+      "title": "Part 2: смена MAC-адреса (hw ether)",
+      "start": "2026-12-29T19:03:35.564108Z",
+      "type": "cmd",
+      "cmd": "sudo ifconfig lab0 hw ether 02:de:fa:5c:00:01 && ip -br link show dev lab0",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/07_ifconfig_mac.txt"
+    },
+    {
+      "n": 8,
+      "id": "ifconfig_down",
+      "title": "Part 2: выключение интерфейса (down)",
+      "start": "2026-12-29T19:03:35.624901Z",
+      "type": "cmd",
+      "cmd": "sudo ifconfig lab0 down; ip -br link show dev lab0; ping -c 2 -W 1 10.10.1.1",
+      "exit": 1,
+      "seconds": 2.11,
+      "file": "steps/08_ifconfig_down.txt"
+    },
+    {
+      "n": 9,
+      "id": "ifconfig_up",
+      "title": "Part 2: включение интерфейса (up)",
+      "start": "2026-12-29T19:03:37.734159Z",
+      "type": "cmd",
+      "cmd": "sudo ifconfig lab0 up; sudo ip route replace 10.10.0.0/16 via 10.10.1.1; ip -br link show dev lab0; ping -c 2 10.10.1.1",
+      "exit": 0,
+      "seconds": 1.11,
+      "file": "steps/09_ifconfig_up.txt"
+    },
+    {
+      "n": 10,
+      "id": "ping_help",
+      "title": "Part 3 Step 1: параметры ping",
+      "start": "2026-12-29T19:03:38.845925Z",
+      "type": "cmd",
+      "cmd": "ping -help",
+      "exit": 2,
+      "seconds": 0.06,
+      "file": "steps/10_ping_help.txt"
+    },
+    {
+      "n": 11,
+      "id": "ping_cisco",
+      "title": "Part 3 Step 2: ping www.cisco.com",
+      "start": "2026-12-29T19:03:38.902902Z",
+      "type": "cmd",
+      "cmd": "ping -c 5 www.cisco.com",
+      "exit": 1,
+      "seconds": 14.17,
+      "file": "steps/11_ping_cisco.txt"
+    },
+    {
+      "n": 12,
+      "id": "curl_cisco",
+      "title": "Part 3 Step 2: тот же узел по HTTPS",
+      "start": "2026-12-29T19:03:53.069579Z",
+      "type": "cmd",
+      "cmd": "curl -sI -m 20 https://www.cisco.com | head -5",
+      "exit": 0,
+      "seconds": 0.14,
+      "file": "steps/12_curl_cisco.txt"
+    },
+    {
+      "n": 13,
+      "id": "ping_web",
+      "title": "Part 3 Step 2: ping узла учебной сети",
+      "start": "2026-12-29T19:03:53.206914Z",
+      "type": "cmd",
+      "cmd": "ping -c 5 web.lab",
+      "exit": 0,
+      "seconds": 4.13,
+      "file": "steps/13_ping_web.txt"
+    },
+    {
+      "n": 14,
+      "id": "ping_mtu_ok",
+      "title": "Part 3 Step 2: пакет размером ровно в MTU",
+      "start": "2026-12-29T19:03:57.342082Z",
+      "type": "cmd",
+      "cmd": "ping -c 2 -M do -s 1472 web.lab",
+      "exit": 0,
+      "seconds": 1.09,
+      "file": "steps/14_ping_mtu_ok.txt"
+    },
+    {
+      "n": 15,
+      "id": "ping_mtu_big",
+      "title": "Part 3 Step 2: пакет больше MTU",
+      "start": "2026-12-29T19:03:58.429897Z",
+      "type": "cmd",
+      "cmd": "ping -c 2 -M do -s 1473 web.lab",
+      "exit": 1,
+      "seconds": 2.11,
+      "file": "steps/15_ping_mtu_big.txt"
+    },
+    {
+      "n": 16,
+      "id": "ping_ttl",
+      "title": "Part 3: TTL 2, пакет отбрасывает второй маршрутизатор",
+      "start": "2026-12-29T19:04:00.541694Z",
+      "type": "cmd",
+      "cmd": "ping -c 2 -t 2 web.lab",
+      "exit": 1,
+      "seconds": 1.09,
+      "file": "steps/16_ping_ttl.txt"
+    },
+    {
+      "n": 17,
+      "id": "shot_ping_ttl",
+      "title": "",
+      "start": "2026-12-29T19:04:01.630454Z",
+      "type": "host",
+      "cmd": "terminal-shot term_ping \"ping -c 5 web.lab\" 14 6",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 18,
+      "id": "traceroute_help",
+      "title": "Part 4 Step 1: параметры traceroute",
+      "start": "2026-12-29T19:04:12.007786Z",
+      "type": "cmd",
+      "cmd": "traceroute --help",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/18_traceroute_help.txt"
+    },
+    {
+      "n": 19,
+      "id": "traceroute_web",
+      "title": "Part 4 Step 2: маршрут до узла учебной сети",
+      "start": "2026-12-29T19:04:12.063072Z",
+      "type": "cmd",
+      "cmd": "traceroute --resolve-hostnames web.lab",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/19_traceroute_web.txt"
+    },
+    {
+      "n": 20,
+      "id": "traceroute_icmp",
+      "title": "Part 4 Step 2: тот же маршрут запросами ICMP",
+      "start": "2026-12-29T19:04:12.117638Z",
+      "type": "cmd",
+      "cmd": "sudo traceroute -I -q 1 web.lab",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/20_traceroute_icmp.txt"
+    },
+    {
+      "n": 21,
+      "id": "shot_traceroute_icmp",
+      "title": "",
+      "start": "2026-12-29T19:04:12.177589Z",
+      "type": "host",
+      "cmd": "terminal-shot term_traceroute \"traceroute --resolve-hostnames web.lab; sudo traceroute -I -q 1 web.lab\" 16 4",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 22,
+      "id": "nslookup_cisco",
+      "title": "Part 5 Step 1: имя www.cisco.com",
+      "start": "2026-12-29T19:04:20.959191Z",
+      "type": "cmd",
+      "cmd": "nslookup www.cisco.com",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/22_nslookup_cisco.txt"
+    },
+    {
+      "n": 23,
+      "id": "nslookup_ip",
+      "title": "Part 5 Step 2: обратный запрос для 8.8.8.8",
+      "start": "2026-12-29T19:04:21.133271Z",
+      "type": "cmd",
+      "cmd": "nslookup 8.8.8.8",
+      "exit": 0,
+      "seconds": 0.07,
+      "file": "steps/23_nslookup_ip.txt"
+    },
+    {
+      "n": 24,
+      "id": "nslookup_google",
+      "title": "Part 5 Step 3: тот же запрос через сервер 8.8.8.8",
+      "start": "2026-12-29T19:04:21.205832Z",
+      "type": "cmd",
+      "cmd": "nslookup www.cisco.com 8.8.8.8",
+      "exit": 0,
+      "seconds": 0.15,
+      "file": "steps/24_nslookup_google.txt"
+    },
+    {
+      "n": 25,
+      "id": "shot_nslookup_google",
+      "title": "",
+      "start": "2026-12-29T19:04:21.356204Z",
+      "type": "host",
+      "cmd": "terminal-shot term_nslookup \"nslookup www.cisco.com; nslookup 8.8.8.8\" 24 4",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+lab: "5.6.7"
+title: "Lab - Network Troubleshooting Tools"
+collect:
+  - /var/lib/shots
+steps:
+  - id: ifconfig_help
+    title: "Part 2 Step 1: параметры ifconfig"
+    cmd: "ifconfig --help"
+  - id: ip_addr
+    title: "Part 2 Step 2: состояние всех интерфейсов"
+    cmd: "ip addr"
+  - id: ifconfig_lab0
+    title: "Part 2: интерфейс lab0 в выводе ifconfig"
+    cmd: "ifconfig lab0"
+  - id: shot_ifconfig_lab0
+    host: 'terminal-shot term_ifconfig "ifconfig lab0; ip addr show lab0" 22 1'
+  - id: ifconfig_add
+    title: "Part 2: второй адрес на интерфейсе (параметр add)"
+    cmd: "sudo ifconfig lab0 add 2001:db8:acad:1::2/64 && ip -br addr show dev lab0"
+  - id: ifconfig_del
+    title: "Part 2: удаление адреса (параметр del)"
+    cmd: "sudo ifconfig lab0 del 2001:db8:acad:1::2/64 && ip -br addr show dev lab0"
+  - id: ifconfig_mac
+    title: "Part 2: смена MAC-адреса (hw ether)"
+    cmd: "sudo ifconfig lab0 hw ether 02:de:fa:5c:00:01 && ip -br link show dev lab0"
+  - id: ifconfig_down
+    title: "Part 2: выключение интерфейса (down)"
+    cmd: "sudo ifconfig lab0 down; ip -br link show dev lab0; ping -c 2 -W 1 10.10.1.1"
+  - id: ifconfig_up
+    title: "Part 2: включение интерфейса (up)"
+    cmd: "sudo ifconfig lab0 up; sudo ip route replace 10.10.0.0/16 via 10.10.1.1; ip -br link show dev lab0; ping -c 2 10.10.1.1"
+  - id: ping_help
+    title: "Part 3 Step 1: параметры ping"
+    cmd: "ping -help"
+  - id: ping_cisco
+    title: "Part 3 Step 2: ping www.cisco.com"
+    cmd: "ping -c 5 www.cisco.com"
+  - id: curl_cisco
+    title: "Part 3 Step 2: тот же узел по HTTPS"
+    cmd: "curl -sI -m 20 https://www.cisco.com | head -5"
+  - id: ping_web
+    title: "Part 3 Step 2: ping узла учебной сети"
+    cmd: "ping -c 5 web.lab"
+  - id: ping_mtu_ok
+    title: "Part 3 Step 2: пакет размером ровно в MTU"
+    cmd: "ping -c 2 -M do -s 1472 web.lab"
+  - id: ping_mtu_big
+    title: "Part 3 Step 2: пакет больше MTU"
+    cmd: "ping -c 2 -M do -s 1473 web.lab"
+  - id: ping_ttl
+    title: "Part 3: TTL 2, пакет отбрасывает второй маршрутизатор"
+    cmd: "ping -c 2 -t 2 web.lab"
+  - id: shot_ping_ttl
+    host: 'terminal-shot term_ping "ping -c 5 web.lab" 14 6'
+  - id: traceroute_help
+    title: "Part 4 Step 1: параметры traceroute"
+    cmd: "traceroute --help"
+  - id: traceroute_web
+    title: "Part 4 Step 2: маршрут до узла учебной сети"
+    cmd: "traceroute --resolve-hostnames web.lab"
+  - id: traceroute_icmp
+    title: "Part 4 Step 2: тот же маршрут запросами ICMP"
+    cmd: "sudo traceroute -I -q 1 web.lab"
+  - id: shot_traceroute_icmp
+    host: 'terminal-shot term_traceroute "traceroute --resolve-hostnames web.lab; sudo traceroute -I -q 1 web.lab" 16 4'
+  - id: nslookup_cisco
+    title: "Part 5 Step 1: имя www.cisco.com"
+    cmd: "nslookup www.cisco.com"
+  - id: nslookup_ip
+    title: "Part 5 Step 2: обратный запрос для 8.8.8.8"
+    cmd: "nslookup 8.8.8.8"
+  - id: nslookup_google
+    title: "Part 5 Step 3: тот же запрос через сервер 8.8.8.8"
+    cmd: "nslookup www.cisco.com 8.8.8.8"
+  - id: shot_nslookup_google
+    host: 'terminal-shot term_nslookup "nslookup www.cisco.com; nslookup 8.8.8.8" 24 4'

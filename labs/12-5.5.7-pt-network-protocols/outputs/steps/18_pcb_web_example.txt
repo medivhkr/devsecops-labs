@@ -1,0 +1,19 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ sudo ip netns exec PC-B curl -i http://www.example.com
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 29 Dec 2026 20:58:42 GMT
+Content-Type: text/html
+Content-Length: 150
+Last-Modified: Tue, 29 Dec 2026 20:58:29 GMT
+Connection: keep-alive
+ETag: "6b341ef5-96"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head><title>www.example.com</title></head>
+<body>
+<h1>www.example.com</h1>
+<p>Example Server, 64.100.0.10</p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+name: "Лаб. 5.6.6: Поиск неисправностей в сети"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/18-5.6.6-pt-troubleshoot-network/scenario.yml"
+      - "labs/18-5.6.6-pt-troubleshoot-network/prepare.sh"
+      - "labs/18-5.6.6-pt-troubleshoot-network/src/**"
+      - "tools/shots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 18-5.6.6-pt-troubleshoot-network
+      env: vm

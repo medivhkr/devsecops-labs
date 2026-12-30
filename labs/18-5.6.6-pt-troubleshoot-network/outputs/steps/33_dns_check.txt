@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ip netns exec PC-B cat /etc/resolv.conf
+nameserver 64.100.0.10

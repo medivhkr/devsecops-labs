@@ -1,0 +1,10 @@
+devasc@labvm:~$ sudo ip netns exec PC-B dig +noall +answer +comments @64.100.0.10 www.devasc-netacad
+.pka
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30438
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+www.devasc-netacad.pka. 0       IN      A       209.165.200.227

@@ -1,0 +1,241 @@
+devasc@labvm:~$ for d in PC-B S3 R3 Internet R1 FIREWALL DEVASC-Server Example-Server; do echo "== $
+d"; sudo ip -n $d -4 -br addr; done
+== PC-B
+lo               UNKNOWN        127.0.0.1/8
+== S3
+lo               UNKNOWN        127.0.0.1/8
+== R3
+lo               UNKNOWN        127.0.0.1/8
+Gi0-0-0@if3      UP             10.2.2.2/30
+Gi0-0-1@if2      UP             172.16.33.1/24
+== Internet
+lo               UNKNOWN        127.0.0.1/8
+to-R1@if2        UP             10.1.1.1/30
+to-R3@if2        UP             10.2.2.1/30
+to-Example@if2   UP             64.100.0.1/24
+== R1
+lo               UNKNOWN        127.0.0.1/8
+Gi0-0-1@if2      UP             10.1.1.2/30
+Gi0-0-0@if2      UP             209.165.200.225/29
+== FIREWALL
+lo               UNKNOWN        127.0.0.1/8
+vlan3@if2        UP             192.168.2.1/24
+vlan2            UP             209.165.200.226/29 209.165.200.227/29
+== DEVASC-Server
+lo               UNKNOWN        127.0.0.1/8
+eth0@if2         UP             192.168.2.3/24
+== Example-Server
+lo               UNKNOWN        127.0.0.1/8
+eth0@if4         UP             64.100.0.10/24
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka
+curl: (6) Could not resolve host: www.devasc-netacad.pka
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.025 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.029 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.031 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.034 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3093ms
+rtt min/avg/max/mdev = 0.025/0.029/0.034/0.003 ms
+devasc@labvm:~$ sudo ip -n PC-B link show eth0
+2: eth0@if3: <BROADCAST,MULTICAST> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default qlen
+ 1000
+    link/ether 2a:fe:fa:d1:c4:73 brd ff:ff:ff:ff:ff:ff link-netns S3
+devasc@labvm:~$ sudo ip -n PC-B link set eth0 up && sudo ip -n PC-B link show eth0
+2: eth0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group de
+fault qlen 1000
+    link/ether 2a:fe:fa:d1:c4:73 brd ff:ff:ff:ff:ff:ff link-netns S3
+devasc@labvm:~$ sudo ip netns exec PC-B busybox udhcpc -i eth0 -n -q -t 3 -T 2
+udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: no lease, failing
+devasc@labvm:~$ sudo ip -n PC-B addr add 172.16.3.2/24 dev eth0 && sudo ip -n PC-B route add default
+ via 172.16.3.1
+devasc@labvm:~$ echo 'nameserver 64.100.0.10' | sudo tee /etc/netns/PC-B/resolv.conf
+nameserver 64.100.0.10
+devasc@labvm:~$ sudo ip -n PC-B -4 addr show eth0; sudo ip -n PC-B route
+2: eth0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 10
+00 link-netns S3
+    inet 172.16.3.2/24 scope global eth0
+       valid_lft forever preferred_lft forever
+default via 172.16.3.1 dev eth0
+172.16.3.0/24 dev eth0 proto kernel scope link src 172.16.3.2
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka
+curl: (6) Could not resolve host: www.devasc-netacad.pka
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 172.16.3.1
+PING 172.16.3.1 (172.16.3.1) 56(84) bytes of data.
+From 172.16.3.2 icmp_seq=1 Destination Host Unreachable
+From 172.16.3.2 icmp_seq=2 Destination Host Unreachable
+From 172.16.3.2 icmp_seq=3 Destination Host Unreachable
+From 172.16.3.2 icmp_seq=4 Destination Host Unreachable
+
+--- 172.16.3.1 ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3072ms
+pipe 4
+devasc@labvm:~$ sudo ip -n PC-B neigh
+172.16.3.1 dev eth0 FAILED
+devasc@labvm:~$ sudo ip -n R3 -4 addr show Gi0-0-1
+3: Gi0-0-1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen
+ 1000 link-netns S3
+    inet 172.16.33.1/24 scope global Gi0-0-1
+       valid_lft forever preferred_lft forever
+devasc@labvm:~$ sudo ip -n R3 addr del 172.16.33.1/24 dev Gi0-0-1 && sudo ip -n R3 addr add 172.16.3
+.1/24 dev Gi0-0-1 && sudo ip -n R3 -4 addr show Gi0-0-1
+3: Gi0-0-1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen
+ 1000 link-netns S3
+    inet 172.16.3.1/24 scope global Gi0-0-1
+       valid_lft forever preferred_lft forever
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 172.16.3.1
+PING 172.16.3.1 (172.16.3.1) 56(84) bytes of data.
+64 bytes from 172.16.3.1: icmp_seq=1 ttl=64 time=0.088 ms
+64 bytes from 172.16.3.1: icmp_seq=2 ttl=64 time=0.052 ms
+64 bytes from 172.16.3.1: icmp_seq=3 ttl=64 time=0.055 ms
+64 bytes from 172.16.3.1: icmp_seq=4 ttl=64 time=0.049 ms
+
+--- 172.16.3.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3057ms
+rtt min/avg/max/mdev = 0.049/0.061/0.088/0.015 ms
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka
+curl: (6) Could not resolve host: www.devasc-netacad.pka
+devasc@labvm:~$ sudo ip -n R1 -br link; sudo ip -n R1 -4 -br addr
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+Gi0-0-1@if2      UP             e2:88:23:a7:be:6d <BROADCAST,MULTICAST,UP,LOWER_UP>
+Gi0-0-0@if2      UP             0e:e4:cf:c3:49:3b <BROADCAST,MULTICAST,UP,LOWER_UP>
+lo               UNKNOWN        127.0.0.1/8
+Gi0-0-1@if2      UP             10.1.1.2/30
+Gi0-0-0@if2      UP             209.165.200.225/29
+devasc@labvm:~$ sudo ip netns exec PC-B traceroute -n -w 1 -q 1 -m 6 209.165.200.227
+traceroute to 209.165.200.227 (209.165.200.227), 6 hops max, 60 byte packets
+ 1  172.16.3.1  0.041 ms
+ 2  10.2.2.1  0.021 ms
+ 3  10.1.1.2  0.031 ms
+ 4  *
+ 5  *
+ 6  *
+devasc@labvm:~$ sudo ip netns exec R1 ping -c 2 -W 1 209.165.200.226; sudo ip -n R1 neigh show dev G
+i0-0-0
+PING 209.165.200.226 (209.165.200.226) 56(84) bytes of data.
+
+--- 209.165.200.226 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1042ms
+
+209.165.200.226 INCOMPLETE
+209.165.200.227 FAILED
+devasc@labvm:~$ sudo ip -n FIREWALL -4 -br addr show vlan2; sudo ip netns exec FIREWALL bridge link
+vlan2            UP             209.165.200.226/29 209.165.200.227/29
+3: Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master vlan2 state forwarding priority 32 cost
+2
+devasc@labvm:~$ sudo ip netns exec cables bridge link
+2: R1-Gi0-0-0@FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forward
+ing priority 32 cost 2
+4: FIREWALL-Et0-5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forwarding priorit
+y 32 cost 2
+devasc@labvm:~$ sudo ip -n cables link set FIREWALL-Et0-5 nomaster
+devasc@labvm:~$ sudo ip -n cables link set FIREWALL-Et0-0 master copper && sudo ip netns exec cables
+ bridge link
+2: R1-Gi0-0-0@FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forward
+ing priority 32 cost 2
+3: FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forwarding priorit
+y 32 cost 2
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka
+curl: (6) Could not resolve host: www.devasc-netacad.pka
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 209.165.200.225
+PING 209.165.200.225 (209.165.200.225) 56(84) bytes of data.
+64 bytes from 209.165.200.225: icmp_seq=1 ttl=62 time=0.049 ms
+64 bytes from 209.165.200.225: icmp_seq=2 ttl=62 time=0.069 ms
+64 bytes from 209.165.200.225: icmp_seq=3 ttl=62 time=0.062 ms
+64 bytes from 209.165.200.225: icmp_seq=4 ttl=62 time=0.067 ms
+
+--- 209.165.200.225 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3062ms
+rtt min/avg/max/mdev = 0.049/0.061/0.069/0.007 ms
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 209.165.200.227
+PING 209.165.200.227 (209.165.200.227) 56(84) bytes of data.
+64 bytes from 209.165.200.227: icmp_seq=1 ttl=60 time=0.128 ms
+64 bytes from 209.165.200.227: icmp_seq=2 ttl=60 time=0.095 ms
+64 bytes from 209.165.200.227: icmp_seq=3 ttl=60 time=0.092 ms
+64 bytes from 209.165.200.227: icmp_seq=4 ttl=60 time=0.095 ms
+
+--- 209.165.200.227 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3073ms
+rtt min/avg/max/mdev = 0.092/0.102/0.128/0.014 ms
+devasc@labvm:~$ sudo ip netns exec PC-B traceroute -n -I -w 1 -q 1 209.165.200.227
+traceroute to 209.165.200.227 (209.165.200.227), 30 hops max, 60 byte packets
+ 1  172.16.3.1  0.037 ms
+ 2  10.2.2.1  0.021 ms
+ 3  10.1.1.2  0.020 ms
+ 4  209.165.200.227  0.042 ms
+ 5  209.165.200.227  0.027 ms
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 http://209.165.200.227:80
+curl: (28) Connection timed out after 10002 milliseconds
+devasc@labvm:~$ sudo ip netns exec FIREWALL iptables -L OUTSIDE-DMZ -nv
+Chain OUTSIDE-DMZ (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    2   144 ACCEPT     1    --  *      *       0.0.0.0/0            192.168.2.3
+    0     0 ACCEPT     6    --  *      *       0.0.0.0/0            192.168.2.3          tcp dpt:443
+devasc@labvm:~$ sudo ip netns exec PC-B curl -k -m 10 https://209.165.200.227
+<!DOCTYPE html>
+<html>
+<head><title>DevNet Associate</title></head>
+<body>
+<h1>DevNet Associate</h1>
+<p>www.devasc-netacad.pka</p>
+</body>
+</html>
+devasc@labvm:~$ sudo ip netns exec PC-B cat /etc/resolv.conf
+nameserver 64.100.0.10
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 2 64.100.0.10
+PING 64.100.0.10 (64.100.0.10) 56(84) bytes of data.
+64 bytes from 64.100.0.10: icmp_seq=1 ttl=62 time=0.059 ms
+64 bytes from 64.100.0.10: icmp_seq=2 ttl=62 time=0.065 ms
+
+--- 64.100.0.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1028ms
+rtt min/avg/max/mdev = 0.059/0.062/0.065/0.003 ms
+devasc@labvm:~$ sudo ip netns exec PC-B dig +time=2 +tries=1 @64.100.0.10 www.devasc-netacad.pka
+;; communications error to 64.100.0.10#53: connection refused
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> +time=2 +tries=1 @64.100.0.10 www.devasc-netacad.pka
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+devasc@labvm:~$ cat /etc/labnet/Example-Server-dns.conf; sudo ip netns exec Example-Server ss -lnup
+port=53
+listen-address=64.100.0.10
+bind-interfaces
+no-resolv
+no-hosts
+pid-file=/run/dnsmasq-Example-Server.pid
+State     Recv-Q     Send-Q          Local Address:Port           Peer Address:Port     Process
+devasc@labvm:~$ echo 'host-record=www.devasc-netacad.pka,209.165.200.227' | sudo tee -a /etc/labnet/
+Example-Server-dns.conf
+host-record=www.devasc-netacad.pka,209.165.200.227
+devasc@labvm:~$ sudo ip netns exec Example-Server dnsmasq -C /etc/labnet/Example-Server-dns.conf &&
+sudo ip netns exec Example-Server ss -lnup
+State      Recv-Q     Send-Q         Local Address:Port           Peer Address:Port     Process
+UNCONN     0          0                64.100.0.10:53                  0.0.0.0:*         users:(("dn
+smasq",pid=11345,fd=4))
+devasc@labvm:~$ sudo ip netns exec PC-B dig +noall +answer +comments @64.100.0.10 www.devasc-netacad
+.pka
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30438
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; ANSWER SECTION:
+www.devasc-netacad.pka. 0       IN      A       209.165.200.227
+devasc@labvm:~$ sudo ip netns exec PC-B curl -k https://www.devasc-netacad.pka
+<!DOCTYPE html>
+<html>
+<head><title>DevNet Associate</title></head>
+<body>
+<h1>DevNet Associate</h1>
+<p>www.devasc-netacad.pka</p>
+</body>
+</html>
+devasc@labvm:~$

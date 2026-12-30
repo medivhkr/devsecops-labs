@@ -1,0 +1,10 @@
+devasc@labvm:~$ sudo ip netns exec PC-B ping -c 4 209.165.200.225
+PING 209.165.200.225 (209.165.200.225) 56(84) bytes of data.
+64 bytes from 209.165.200.225: icmp_seq=1 ttl=62 time=0.049 ms
+64 bytes from 209.165.200.225: icmp_seq=2 ttl=62 time=0.069 ms
+64 bytes from 209.165.200.225: icmp_seq=3 ttl=62 time=0.062 ms
+64 bytes from 209.165.200.225: icmp_seq=4 ttl=62 time=0.067 ms
+
+--- 209.165.200.225 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3062ms
+rtt min/avg/max/mdev = 0.049/0.061/0.069/0.007 ms

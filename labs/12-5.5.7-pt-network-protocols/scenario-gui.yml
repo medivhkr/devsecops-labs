@@ -1,0 +1,21 @@
+lab: "5.5.7"
+title: "Explore Network Protocols: web pages in the browser of PC-B"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: pcb_dns
+    host: "echo 'nameserver 64.100.0.10' > /etc/netns/PC-B/resolv.conf"
+  - id: shot_example
+    host: "ip netns exec PC-B shot web http://www.example.com/ web_example --height 330"
+  - id: shot_devasc
+    host: "ip netns exec PC-B shot web http://www.devasc-netacad.pka/ web_devasc_http --height 330"
+  - id: firewall
+    host: "ip netns exec FIREWALL iptables -D OUTSIDE-DMZ -d 192.168.2.3/32 -p tcp -m tcp --dport 80 -j ACCEPT"
+  - id: https
+    host: "sh labs/12-5.5.7-pt-network-protocols/src/https.sh"
+  - id: shot_http_timeout
+    host: "sleep 30 && ip netns exec PC-B sysctl -w net.ipv4.tcp_syn_retries=2 && ip netns exec PC-B shot web http://www.devasc-netacad.pka/ web_http_timeout"
+  - id: shot_https
+    host: "ip netns exec PC-B shot web https://www.devasc-netacad.pka/ web_https --height 330"

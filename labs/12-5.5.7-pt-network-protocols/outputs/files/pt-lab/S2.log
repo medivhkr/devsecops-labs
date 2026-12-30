@@ -1,0 +1,23 @@
+2026-12-29 20:58:30,080 s2 S2 emulator: SSH on 192.168.1.4:22, user administrator
+2026-12-29 20:58:30,080 s2 console line con 0 on /run/labnet/S2-console.sock
+2026-12-29 20:58:30,977 s2 SSH negotiation failed from 192.168.1.4: Error reading SSH protocol banner
+2026-12-29 20:58:49,061 s2 console session opened
+2026-12-29 20:58:49,112 csr1kv [console console] exec: enable
+2026-12-29 20:58:49,163 s2 [console console] enable: privilege level 15
+2026-12-29 20:58:49,213 csr1kv [console console] exec: show clock detail
+2026-12-29 20:58:49,264 csr1kv [console console] exec: configure terminal
+2026-12-29 20:58:49,315 csr1kv [console console] config: ntp server 192.168.1.3
+2026-12-29 20:58:49,315 s2 ntp server 192.168.1.3 configured
+2026-12-29 20:58:49,316 s2 NTP: clock synchronized to 192.168.1.3 (stratum 8, refid 127.127.1.1, offset 0.027 ms, delay 0.122 ms)
+2026-12-29 20:58:49,366 csr1kv [console console] config: exit
+2026-12-29 20:58:54,417 csr1kv [console console] exec: show clock detail
+2026-12-29 20:58:54,468 csr1kv [console console] exec: show ntp associations
+2026-12-29 20:58:54,519 csr1kv [console console] exec: exit
+2026-12-29 20:58:54,519 s2 session closed by 'exit' (console)
+2026-12-29 20:58:54,739 s2 telnet from 192.168.1.10: vty lines accept SSH only (transport input ssh), connection closed
+2026-12-29 20:58:55,050 s2 SSH session opened: administrator from 192.168.1.10
+2026-12-29 20:58:55,142 csr1kv [192.168.1.10 administrator] exec: enable
+2026-12-29 20:58:55,200 s2 [192.168.1.10 administrator] enable: privilege level 15
+2026-12-29 20:58:55,261 csr1kv [192.168.1.10 administrator] exec: exit
+2026-12-29 20:58:55,261 s2 session closed by 'exit' (192.168.1.10)
+2026-12-29 20:58:55,461 s2 SSH session closed: 192.168.1.10

@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka
+curl: (6) Could not resolve host: www.devasc-netacad.pka

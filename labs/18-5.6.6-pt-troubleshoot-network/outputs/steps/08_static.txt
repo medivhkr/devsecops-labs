@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ip -n PC-B addr add 172.16.3.2/24 dev eth0 && sudo ip -n PC-B route add default
+ via 172.16.3.1

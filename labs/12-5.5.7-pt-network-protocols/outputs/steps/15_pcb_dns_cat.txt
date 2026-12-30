@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ cat /etc/netns/PC-B/resolv.conf
+nameserver 64.100.0.10

@@ -1,0 +1,5 @@
+devasc@labvm:~$ sudo ip -n R3 -4 addr show Gi0-0-1
+3: Gi0-0-1@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen
+ 1000 link-netns S3
+    inet 172.16.33.1/24 scope global Gi0-0-1
+       valid_lft forever preferred_lft forever

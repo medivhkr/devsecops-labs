@@ -1,0 +1,5 @@
+devasc@labvm:~$ sudo ip netns exec FIREWALL iptables -L OUTSIDE-DMZ -nv
+Chain OUTSIDE-DMZ (1 references)
+ pkts bytes target     prot opt in     out     source               destination
+    2   144 ACCEPT     1    --  *      *       0.0.0.0/0            192.168.2.3
+    0     0 ACCEPT     6    --  *      *       0.0.0.0/0            192.168.2.3          tcp dpt:443

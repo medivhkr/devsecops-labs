@@ -1,0 +1,6 @@
+devasc@labvm:~$ curl -sI -m 20 https://www.cisco.com | head -5
+HTTP/2 200
+x-frame-options: SAMEORIGIN
+x-vhost: publish
+content-type: text/html;charset=utf-8
+x-content-type-options: nosniff

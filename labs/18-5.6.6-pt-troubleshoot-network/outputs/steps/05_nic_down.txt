@@ -1,0 +1,4 @@
+devasc@labvm:~$ sudo ip -n PC-B link show eth0
+2: eth0@if3: <BROADCAST,MULTICAST> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default qlen
+ 1000
+    link/ether 2a:fe:fa:d1:c4:73 brd ff:ff:ff:ff:ff:ff link-netns S3

@@ -1,0 +1,7 @@
+devasc@labvm:~$ sudo ip -n PC-B -4 addr show eth0; sudo ip -n PC-B route
+2: eth0@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 10
+00 link-netns S3
+    inet 172.16.3.2/24 scope global eth0
+       valid_lft forever preferred_lft forever
+default via 172.16.3.1 dev eth0
+172.16.3.0/24 dev eth0 proto kernel scope link src 172.16.3.2

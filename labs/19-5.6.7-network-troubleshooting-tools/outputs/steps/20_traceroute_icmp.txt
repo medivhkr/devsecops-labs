@@ -1,0 +1,6 @@
+devasc@labvm:~$ sudo traceroute -I -q 1 web.lab
+traceroute to web.lab (10.10.4.10), 64 hops max
+  1   10.10.1.1  0.002ms
+  2   10.10.2.2  0.001ms
+  3   10.10.3.2  0.001ms
+  4   10.10.4.10  0.003ms

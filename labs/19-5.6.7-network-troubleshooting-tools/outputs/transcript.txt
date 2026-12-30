@@ -1,0 +1,259 @@
+devasc@labvm:~$ ifconfig --help
+Usage:
+  ifconfig [-a] [-v] [-s] <interface> [[<AF>] <address>]
+  [add <address>[/<prefixlen>]]
+  [del <address>[/<prefixlen>]]
+  [[-]broadcast [<address>]]  [[-]pointopoint [<address>]]
+  [netmask <address>]  [dstaddr <address>]  [tunnel <address>]
+  [outfill <NN>] [keepalive <NN>]
+  [hw <HW> <address>]  [mtu <NN>]
+  [[-]trailers]  [[-]arp]  [[-]allmulti]
+  [multicast]  [[-]promisc]
+  [mem_start <NN>]  [io_addr <NN>]  [irq <NN>]  [media <type>]
+  [txqueuelen <NN>]
+  [name <newname>]
+  [[-]dynamic]
+  [up|down] ...
+
+  <HW>=Hardware Type.
+  List of possible hardware types:
+    loop (Local Loopback) slip (Serial Line IP) cslip (VJ Serial Line IP)
+    slip6 (6-bit Serial Line IP) cslip6 (VJ 6-bit Serial Line IP) adaptive (Adaptive Serial Line IP)
+
+    ash (Ash) ether (Ethernet) ax25 (AMPR AX.25)
+    netrom (AMPR NET/ROM) rose (AMPR ROSE) tunnel (IPIP Tunnel)
+    ppp (Point-to-Point Protocol) hdlc ((Cisco)-HDLC) lapb (LAPB)
+    arcnet (ARCnet) dlci (Frame Relay DLCI) frad (Frame Relay Access Device)
+    sit (IPv6-in-IPv4) fddi (Fiber Distributed Data Interface) hippi (HIPPI)
+    irda (IrLAP) ec (Econet) x25 (generic X.25)
+    eui64 (Generic EUI-64)
+  <AF>=Address family. Default: inet
+  List of possible address families:
+    unix (UNIX Domain) inet (DARPA Internet) inet6 (IPv6)
+    ax25 (AMPR AX.25) netrom (AMPR NET/ROM) rose (AMPR ROSE)
+    ipx (Novell IPX) ddp (Appletalk DDP) ec (Econet)
+    ash (Ash) x25 (CCITT X.25)
+devasc@labvm:~$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 7c:ed:8d:51:43:d6 brd ff:ff:ff:ff:ff:ff
+    inet 10.1.1.23/20 metric 100 brd 10.1.15.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::7eed:8dff:fe51:43d6/64 scope link
+       valid_lft forever preferred_lft forever
+3: ens1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master eth0 state UP group defaul
+t qlen 1000
+    link/ether 7c:ed:8d:51:43:d6 brd ff:ff:ff:ff:ff:ff
+    altname enp0s0
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default
+    link/ether f2:ce:4f:32:a5:ef brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+5: lab0@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 10
+00
+    link/ether ee:3d:0b:6d:80:30 brd ff:ff:ff:ff:ff:ff link-netns R1
+    inet 10.10.1.2/24 scope global lab0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::ec3d:bff:fe6d:8030/64 scope link
+       valid_lft forever preferred_lft forever
+devasc@labvm:~$ ifconfig lab0
+lab0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.10.1.2  netmask 255.255.255.0  broadcast 0.0.0.0
+        inet6 fe80::ec3d:bff:fe6d:8030  prefixlen 64  scopeid 0x20<link>
+        ether ee:3d:0b:6d:80:30  txqueuelen 1000  (Ethernet)
+        RX packets 8  bytes 656 (656.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 8  bytes 656 (656.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+devasc@labvm:~$ sudo ifconfig lab0 add 2001:db8:acad:1::2/64 && ip -br addr show dev lab0
+lab0@if2         UP             10.10.1.2/24 2001:db8:acad:1::2/64 fe80::ec3d:bff:fe6d:8030/64
+devasc@labvm:~$ sudo ifconfig lab0 del 2001:db8:acad:1::2/64 && ip -br addr show dev lab0
+lab0@if2         UP             10.10.1.2/24 fe80::ec3d:bff:fe6d:8030/64
+devasc@labvm:~$ sudo ifconfig lab0 hw ether 02:de:fa:5c:00:01 && ip -br link show dev lab0
+lab0@if2         UP             02:de:fa:5c:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP>
+devasc@labvm:~$ sudo ifconfig lab0 down; ip -br link show dev lab0; ping -c 2 -W 1 10.10.1.1
+lab0@if2         DOWN           02:de:fa:5c:00:01 <BROADCAST,MULTICAST>
+PING 10.10.1.1 (10.10.1.1) 56(84) bytes of data.
+
+--- 10.10.1.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1045ms
+devasc@labvm:~$ sudo ifconfig lab0 up; sudo ip route replace 10.10.0.0/16 via 10.10.1.1; ip -br link
+ show dev lab0; ping -c 2 10.10.1.1
+lab0@if2         UP             02:de:fa:5c:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP>
+PING 10.10.1.1 (10.10.1.1) 56(84) bytes of data.
+64 bytes from 10.10.1.1: icmp_seq=1 ttl=64 time=0.054 ms
+64 bytes from 10.10.1.1: icmp_seq=2 ttl=64 time=0.043 ms
+
+--- 10.10.1.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1042ms
+rtt min/avg/max/mdev = 0.043/0.048/0.054/0.005 ms
+devasc@labvm:~$ ping -help
+
+Usage
+  ping [options] <destination>
+
+Options:
+  <destination>      DNS name or IP address
+  -a                 use audible ping
+  -A                 use adaptive ping
+  -B                 sticky source address
+  -c <count>         stop after <count> replies
+  -C                 call connect() syscall on socket creation
+  -D                 print timestamps
+  -d                 use SO_DEBUG socket option
+  -e <identifier>    define identifier for ping session, default is random for
+                     SOCK_RAW and kernel defined for SOCK_DGRAM
+                     Imply using SOCK_RAW (for IPv4 only for identifier 0)
+  -f                 flood ping
+  -h                 print help and exit
+  -H                 force reverse DNS name resolution (useful for numeric
+                     destinations or for -f), override -n
+  -I <interface>     either interface name or address
+  -i <interval>      seconds between sending each packet
+  -L                 suppress loopback of multicast packets
+  -l <preload>       send <preload> number of packages while waiting replies
+  -m <mark>          tag the packets going out
+  -M <pmtud opt>     define path MTU discovery, can be one of <do|dont|want|probe>
+  -n                 no reverse DNS name resolution, override -H
+  -O                 report outstanding replies
+  -p <pattern>       contents of padding byte
+  -q                 quiet output
+  -Q <tclass>        use quality of service <tclass> bits
+  -s <size>          use <size> as number of data bytes to be sent
+  -S <size>          use <size> as SO_SNDBUF socket option value
+  -t <ttl>           define time to live
+  -U                 print user-to-user latency
+  -v                 verbose output
+  -V                 print version and exit
+  -w <deadline>      reply wait <deadline> in seconds
+  -W <timeout>       time to wait for response
+
+IPv4 options:
+  -4                 use IPv4
+  -b                 allow pinging broadcast
+  -R                 record route
+  -T <timestamp>     define timestamp, can be one of <tsonly|tsandaddr|tsprespec>
+
+IPv6 options:
+  -6                 use IPv6
+  -F <flowlabel>     define flow label, default is random
+  -N <nodeinfo opt>  use IPv6 node info query, try <help> as argument
+
+For more details see ping(8).
+devasc@labvm:~$ ping -c 5 www.cisco.com
+PING e2867.dsca.akamaiedge.net (23.197.220.109) 56(84) bytes of data.
+
+--- e2867.dsca.akamaiedge.net ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 4081ms
+devasc@labvm:~$ curl -sI -m 20 https://www.cisco.com | head -5
+HTTP/2 200
+x-frame-options: SAMEORIGIN
+x-vhost: publish
+content-type: text/html;charset=utf-8
+x-content-type-options: nosniff
+devasc@labvm:~$ ping -c 5 web.lab
+PING web.lab (10.10.4.10) 56(84) bytes of data.
+64 bytes from web.lab (10.10.4.10): icmp_seq=1 ttl=61 time=0.061 ms
+64 bytes from web.lab (10.10.4.10): icmp_seq=2 ttl=61 time=0.071 ms
+64 bytes from web.lab (10.10.4.10): icmp_seq=3 ttl=61 time=0.070 ms
+64 bytes from web.lab (10.10.4.10): icmp_seq=4 ttl=61 time=0.066 ms
+64 bytes from web.lab (10.10.4.10): icmp_seq=5 ttl=61 time=0.069 ms
+
+--- web.lab ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4080ms
+rtt min/avg/max/mdev = 0.061/0.067/0.071/0.003 ms
+devasc@labvm:~$ ping -c 2 -M do -s 1472 web.lab
+PING web.lab (10.10.4.10) 1472(1500) bytes of data.
+1480 bytes from web.lab (10.10.4.10): icmp_seq=1 ttl=61 time=0.062 ms
+1480 bytes from web.lab (10.10.4.10): icmp_seq=2 ttl=61 time=0.074 ms
+
+--- web.lab ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1033ms
+rtt min/avg/max/mdev = 0.062/0.068/0.074/0.006 ms
+devasc@labvm:~$ ping -c 2 -M do -s 1473 web.lab
+PING web.lab (10.10.4.10) 1473(1501) bytes of data.
+ping: local error: message too long, mtu=1500
+ping: local error: message too long, mtu=1500
+
+--- web.lab ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1033ms
+devasc@labvm:~$ ping -c 2 -t 2 web.lab
+PING web.lab (10.10.4.10) 56(84) bytes of data.
+From r2.lab (10.10.2.2) icmp_seq=1 Time to live exceeded
+From r2.lab (10.10.2.2) icmp_seq=2 Time to live exceeded
+
+--- web.lab ping statistics ---
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1033ms
+devasc@labvm:~$ traceroute --help
+Usage: traceroute [OPTION...] HOST
+Print the route packets trace to network host.
+
+  -f, --first-hop=NUM        set initial hop distance, i.e., time-to-live
+  -g, --gateways=GATES       list of gateways for loose source routing
+  -I, --icmp                 use ICMP ECHO as probe
+  -m, --max-hop=NUM          set maximal hop count (default: 64)
+  -M, --type=METHOD          use METHOD (`icmp' or `udp') for traceroute
+                             operations, defaulting to `udp'
+  -p, --port=PORT            use destination PORT port (default: 33434)
+  -q, --tries=NUM            send NUM probe packets per hop (default: 3)
+      --resolve-hostnames    resolve hostnames
+  -t, --tos=NUM              set type of service (TOS) to NUM
+  -w, --wait=NUM             wait NUM seconds for response (default: 3)
+  -?, --help                 give this help list
+      --usage                give a short usage message
+  -V, --version              print program version
+
+Mandatory or optional arguments to long options are also mandatory or optional
+for any corresponding short options.
+
+Report bugs to <bug-inetutils@gnu.org>.
+devasc@labvm:~$ traceroute --resolve-hostnames web.lab
+traceroute to web.lab (10.10.4.10), 64 hops max
+  1   10.10.1.1 (r1.lab)  0.002ms  0.001ms  0.001ms
+  2   10.10.2.2 (r2.lab)  0.001ms  0.001ms  0.001ms
+  3   10.10.3.2 (r3.lab)  0.001ms  0.001ms  0.001ms
+  4   10.10.4.10 (web.lab)  0.001ms  0.001ms  0.001ms
+devasc@labvm:~$ sudo traceroute -I -q 1 web.lab
+traceroute to web.lab (10.10.4.10), 64 hops max
+  1   10.10.1.1  0.002ms
+  2   10.10.2.2  0.001ms
+  3   10.10.3.2  0.001ms
+  4   10.10.4.10  0.003ms
+devasc@labvm:~$ nslookup www.cisco.com
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+www.cisco.com   canonical name = www.cisco.com.akadns.net.
+www.cisco.com.akadns.net        canonical name = wwwds.cisco.com.edgekey.net.
+wwwds.cisco.com.edgekey.net     canonical name = e2867.dsca.akamaiedge.net.
+Name:   e2867.dsca.akamaiedge.net
+Address: 23.197.220.109
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:28b::b33
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:281::b33
+devasc@labvm:~$ nslookup 8.8.8.8
+8.8.8.8.in-addr.arpa    name = dns.google.
+
+Authoritative answers can be found from:
+devasc@labvm:~$ nslookup www.cisco.com 8.8.8.8
+Server:         8.8.8.8
+Address:        8.8.8.8#53
+
+Non-authoritative answer:
+www.cisco.com   canonical name = www.cisco.com.akadns.net.
+www.cisco.com.akadns.net        canonical name = wwwds.cisco.com.edgekey.net.
+wwwds.cisco.com.edgekey.net     canonical name = e2867.dsca.akamaiedge.net.
+Name:   e2867.dsca.akamaiedge.net
+Address: 23.197.220.109
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:28b::b33
+Name:   e2867.dsca.akamaiedge.net
+Address: 2600:1404:200:281::b33
+devasc@labvm:~$

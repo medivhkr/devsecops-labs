@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ cat /etc/netns/PC-A/resolv.conf
+nameserver 192.168.1.3

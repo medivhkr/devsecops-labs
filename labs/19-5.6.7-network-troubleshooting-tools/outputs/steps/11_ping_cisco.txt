@@ -1,0 +1,5 @@
+devasc@labvm:~$ ping -c 5 www.cisco.com
+PING e2867.dsca.akamaiedge.net (23.197.220.109) 56(84) bytes of data.
+
+--- e2867.dsca.akamaiedge.net ping statistics ---
+5 packets transmitted, 0 received, 100% packet loss, time 4081ms

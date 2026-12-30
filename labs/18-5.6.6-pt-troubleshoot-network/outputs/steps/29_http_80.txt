@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ip netns exec PC-B curl -m 10 http://209.165.200.227:80
+curl: (28) Connection timed out after 10002 milliseconds

@@ -1,0 +1,89 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols/PC-B$ sudo cat /var/log/pt-lab/email.log
+2026-12-29 20:59:09,132 mail.log Available AUTH mechanisms: LOGIN(builtin) PLAIN(builtin)
+2026-12-29 20:59:09,132 mail.log Peer: ('64.100.0.10', 46642)
+2026-12-29 20:59:09,133 mail.log ('64.100.0.10', 46642) handling connection
+2026-12-29 20:59:09,133 email SMTP listening on 64.100.0.10:25 (domain www.example.com)
+2026-12-29 20:59:09,133 mail.log ('64.100.0.10', 46642) EOF received
+2026-12-29 20:59:09,133 mail.log ('64.100.0.10', 46642) Connection lost during _handle_client()
+2026-12-29 20:59:09,133 mail.log ('64.100.0.10', 46642) connection lost
+2026-12-29 20:59:09,133 email POP3 listening on 64.100.0.10:110
+2026-12-29 20:59:09,133 email EMAIL service is on: SMTP 64.100.0.10:25, POP3 64.100.0.10:110; domain
+ www.example.com; users: Student1, Student2
+2026-12-29 20:59:09,288 email POP3 209.165.200.226: connection
+2026-12-29 20:59:09,289 email POP3 209.165.200.226: CAPA
+2026-12-29 20:59:09,330 email POP3 209.165.200.226: USER Student1
+2026-12-29 20:59:09,330 email POP3 209.165.200.226: PASS ****
+2026-12-29 20:59:09,330 email POP3 209.165.200.226: user Student1 logged in, 0 message(s)
+2026-12-29 20:59:09,330 email POP3 209.165.200.226: LIST
+2026-12-29 20:59:09,371 email POP3 209.165.200.226: QUIT
+2026-12-29 20:59:09,371 email POP3 209.165.200.226: connection closed
+2026-12-29 20:59:09,440 email POP3 172.16.3.2: connection
+2026-12-29 20:59:09,440 email POP3 172.16.3.2: CAPA
+2026-12-29 20:59:09,482 email POP3 172.16.3.2: USER Student2
+2026-12-29 20:59:09,482 email POP3 172.16.3.2: PASS ****
+2026-12-29 20:59:09,482 email POP3 172.16.3.2: user Student2 logged in, 0 message(s)
+2026-12-29 20:59:09,482 email POP3 172.16.3.2: LIST
+2026-12-29 20:59:09,523 email POP3 172.16.3.2: QUIT
+2026-12-29 20:59:09,523 email POP3 172.16.3.2: connection closed
+2026-12-29 20:59:09,709 mail.log Available AUTH mechanisms: LOGIN(builtin) PLAIN(builtin)
+2026-12-29 20:59:09,709 mail.log Peer: ('172.16.3.2', 46590)
+2026-12-29 20:59:09,709 mail.log ('172.16.3.2', 46590) handling connection
+2026-12-29 20:59:09,709 mail.log ('172.16.3.2', 46590) >> b'EHLO PC-B'
+2026-12-29 20:59:09,709 mail.log ('172.16.3.2', 46590) >> b'MAIL FROM:<Student2@www.example.com> SIZ
+E=182'
+2026-12-29 20:59:09,710 mail.log ('172.16.3.2', 46590) sender: Student2@www.example.com
+2026-12-29 20:59:09,710 mail.log ('172.16.3.2', 46590) >> b'RCPT TO:<Student1@www.example.com>'
+2026-12-29 20:59:09,710 mail.log ('172.16.3.2', 46590) recip: Student1@www.example.com
+2026-12-29 20:59:09,710 mail.log ('172.16.3.2', 46590) >> b'DATA'
+2026-12-29 20:59:09,711 email SMTP 172.16.3.2: message from <Student2@www.example.com> delivered to
+mailbox Student1 (189 bytes, 1798577949710998725.24e2ed6d.eml)
+2026-12-29 20:59:09,711 mail.log ('172.16.3.2', 46590) >> b'QUIT'
+2026-12-29 20:59:09,711 mail.log ('172.16.3.2', 46590) connection lost
+2026-12-29 20:59:09,711 mail.log ('172.16.3.2', 46590) Connection lost during _handle_client()
+2026-12-29 20:59:09,834 email POP3 209.165.200.226: connection
+2026-12-29 20:59:09,834 email POP3 209.165.200.226: CAPA
+2026-12-29 20:59:09,875 email POP3 209.165.200.226: USER Student1
+2026-12-29 20:59:09,875 email POP3 209.165.200.226: PASS ****
+2026-12-29 20:59:09,875 email POP3 209.165.200.226: user Student1 logged in, 1 message(s)
+2026-12-29 20:59:09,875 email POP3 209.165.200.226: LIST
+2026-12-29 20:59:09,916 email POP3 209.165.200.226: QUIT
+2026-12-29 20:59:09,916 email POP3 209.165.200.226: connection closed
+2026-12-29 20:59:09,984 email POP3 209.165.200.226: connection
+2026-12-29 20:59:09,984 email POP3 209.165.200.226: CAPA
+2026-12-29 20:59:10,025 email POP3 209.165.200.226: USER Student1
+2026-12-29 20:59:10,025 email POP3 209.165.200.226: PASS ****
+2026-12-29 20:59:10,025 email POP3 209.165.200.226: user Student1 logged in, 1 message(s)
+2026-12-29 20:59:10,025 email POP3 209.165.200.226: RETR 1
+2026-12-29 20:59:10,066 email POP3 209.165.200.226: QUIT
+2026-12-29 20:59:10,066 email POP3 209.165.200.226: connection closed
+2026-12-29 20:59:10,197 mail.log Available AUTH mechanisms: LOGIN(builtin) PLAIN(builtin)
+2026-12-29 20:59:10,197 mail.log Peer: ('209.165.200.226', 51548)
+2026-12-29 20:59:10,197 mail.log ('209.165.200.226', 51548) handling connection
+2026-12-29 20:59:10,197 mail.log ('209.165.200.226', 51548) >> b'EHLO PC-A'
+2026-12-29 20:59:10,198 mail.log ('209.165.200.226', 51548) >> b'MAIL FROM:<Student1@www.example.com
+> SIZE=295'
+2026-12-29 20:59:10,198 mail.log ('209.165.200.226', 51548) sender: Student1@www.example.com
+2026-12-29 20:59:10,198 mail.log ('209.165.200.226', 51548) >> b'RCPT TO:<Student2@www.example.com>'
+2026-12-29 20:59:10,198 mail.log ('209.165.200.226', 51548) recip: Student2@www.example.com
+2026-12-29 20:59:10,198 mail.log ('209.165.200.226', 51548) >> b'DATA'
+2026-12-29 20:59:10,199 email SMTP 209.165.200.226: message from <Student1@www.example.com> delivere
+d to mailbox Student2 (306 bytes, 1798577950199261454.9c7bafd2.eml)
+2026-12-29 20:59:10,199 mail.log ('209.165.200.226', 51548) >> b'QUIT'
+2026-12-29 20:59:10,199 mail.log ('209.165.200.226', 51548) connection lost
+2026-12-29 20:59:10,200 mail.log ('209.165.200.226', 51548) Connection lost during _handle_client()
+2026-12-29 20:59:10,323 email POP3 172.16.3.2: connection
+2026-12-29 20:59:10,323 email POP3 172.16.3.2: CAPA
+2026-12-29 20:59:10,365 email POP3 172.16.3.2: USER Student2
+2026-12-29 20:59:10,365 email POP3 172.16.3.2: PASS ****
+2026-12-29 20:59:10,365 email POP3 172.16.3.2: user Student2 logged in, 1 message(s)
+2026-12-29 20:59:10,365 email POP3 172.16.3.2: LIST
+2026-12-29 20:59:10,406 email POP3 172.16.3.2: QUIT
+2026-12-29 20:59:10,406 email POP3 172.16.3.2: connection closed
+2026-12-29 20:59:10,474 email POP3 172.16.3.2: connection
+2026-12-29 20:59:10,474 email POP3 172.16.3.2: CAPA
+2026-12-29 20:59:10,515 email POP3 172.16.3.2: USER Student2
+2026-12-29 20:59:10,515 email POP3 172.16.3.2: PASS ****
+2026-12-29 20:59:10,515 email POP3 172.16.3.2: user Student2 logged in, 1 message(s)
+2026-12-29 20:59:10,515 email POP3 172.16.3.2: RETR 1
+2026-12-29 20:59:10,556 email POP3 172.16.3.2: QUIT
+2026-12-29 20:59:10,556 email POP3 172.16.3.2: connection closed

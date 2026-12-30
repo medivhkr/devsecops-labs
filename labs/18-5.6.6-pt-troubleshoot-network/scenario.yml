@@ -1,0 +1,127 @@
+lab: "5.6.6"
+title: "Packet Tracer - Troubleshoot Common Network Problems"
+collect:
+  - /var/lib/shots
+  - /etc/labnet/Example-Server-dns.conf
+  - /etc/labnet/DEVASC-Server.conf
+steps:
+  - id: topology
+    title: "Стенд: устройства и адреса до поиска неисправностей"
+    cmd: "for d in PC-B S3 R3 Internet R1 FIREWALL DEVASC-Server Example-Server; do echo \"== $d\"; sudo ip -n $d -4 -br addr; done"
+  - id: web_1
+    title: "Part 1 Step 1: страница DEVASC Server с PC-B"
+    cmd: "sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka"
+  - id: shot_web_1
+    host: "ip netns exec PC-B shot web https://www.devasc-netacad.pka/ web_before"
+  - id: ping_loopback
+    title: "Part 1 Step 2d: проверка стека TCP/IP"
+    cmd: "sudo ip netns exec PC-B ping -c 4 127.0.0.1"
+  - id: nic_down
+    title: "Part 1 Step 2g: состояние порта FastEthernet0"
+    cmd: "sudo ip -n PC-B link show eth0"
+  - id: nic_up
+    title: "Part 1 Step 2g: включение порта"
+    cmd: "sudo ip -n PC-B link set eth0 up && sudo ip -n PC-B link show eth0"
+  - id: dhcp
+    title: "Part 1 Step 3b: попытка получить адрес по DHCP"
+    cmd: "sudo ip netns exec PC-B busybox udhcpc -i eth0 -n -q -t 3 -T 2"
+  - id: static
+    title: "Part 1 Step 3c: статический адрес и шлюз"
+    cmd: "sudo ip -n PC-B addr add 172.16.3.2/24 dev eth0 && sudo ip -n PC-B route add default via 172.16.3.1"
+  - id: dns_client
+    title: "Part 1 Step 3c: сервер DNS"
+    cmd: "echo 'nameserver 64.100.0.10' | sudo tee /etc/netns/PC-B/resolv.conf"
+  - id: show_static
+    title: "Part 1 Step 3c: настройки PC-B"
+    cmd: "sudo ip -n PC-B -4 addr show eth0; sudo ip -n PC-B route"
+  - id: web_2
+    title: "Part 1 Step 3e: страница снова не открывается"
+    cmd: "sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka"
+  - id: ping_gw_fail
+    title: "Part 2 Step 1c: ping шлюза"
+    cmd: "sudo ip netns exec PC-B ping -c 4 172.16.3.1"
+  - id: arp_fail
+    title: "Part 2 Step 1: запись шлюза в таблице соседей"
+    cmd: "sudo ip -n PC-B neigh"
+  - id: r3_wrong
+    title: "Part 2 Step 2c: адрес интерфейса G0/0/1 на R3"
+    cmd: "sudo ip -n R3 -4 addr show Gi0-0-1"
+  - id: r3_fix
+    title: "Part 2 Step 2d: исправление адреса"
+    cmd: "sudo ip -n R3 addr del 172.16.33.1/24 dev Gi0-0-1 && sudo ip -n R3 addr add 172.16.3.1/24 dev Gi0-0-1 && sudo ip -n R3 -4 addr show Gi0-0-1"
+  - id: ping_gw_ok
+    title: "Part 2 Step 3a: ping шлюза после исправления"
+    cmd: "sudo ip netns exec PC-B ping -c 4 172.16.3.1"
+  - id: web_3
+    title: "Part 2 Step 3b: страница всё ещё не открывается"
+    cmd: "sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka"
+  - id: r1_ports
+    title: "Part 3 Step 1b: порты и адреса R1"
+    cmd: "sudo ip -n R1 -br link; sudo ip -n R1 -4 -br addr"
+  - id: trace_fail
+    title: "Part 3 Step 1: где обрывается путь"
+    cmd: "sudo ip netns exec PC-B traceroute -n -w 1 -q 1 -m 6 209.165.200.227"
+  - id: r1_fw_fail
+    title: "Part 3 Step 2: R1 не видит FIREWALL"
+    cmd: "sudo ip netns exec R1 ping -c 2 -W 1 209.165.200.226; sudo ip -n R1 neigh show dev Gi0-0-0"
+  - id: fw_ports
+    title: "Part 3 Step 2a: адрес VLAN2 и порты FIREWALL"
+    cmd: "sudo ip -n FIREWALL -4 -br addr show vlan2; sudo ip netns exec FIREWALL bridge link"
+  - id: cable_wrong
+    title: "Part 3 Step 2b: куда подключён кабель от R1"
+    cmd: "sudo ip netns exec cables bridge link"
+  - id: cable_remove
+    title: "Part 3 Step 3a: отключение кабеля"
+    cmd: "sudo ip -n cables link set FIREWALL-Et0-5 nomaster"
+  - id: cable_connect
+    title: "Part 3 Step 3b-f: кабель от R1 G0/0/0 к FIREWALL Ethernet0/0"
+    cmd: "sudo ip -n cables link set FIREWALL-Et0-0 master copper && sudo ip netns exec cables bridge link"
+  - id: web_4
+    title: "Part 3 Step 4a: страница всё ещё не открывается"
+    cmd: "sudo ip netns exec PC-B curl -m 10 https://www.devasc-netacad.pka"
+  - id: ping_r1
+    title: "Part 3 Step 4c: ping 209.165.200.225"
+    cmd: "sudo ip netns exec PC-B ping -c 4 209.165.200.225"
+  - id: ping_devasc
+    title: "Part 3 Step 4c: ping DEVASC Server"
+    cmd: "sudo ip netns exec PC-B ping -c 4 209.165.200.227"
+  - id: trace_ok
+    title: "Part 3 Step 4: путь до DEVASC Server"
+    cmd: "sudo ip netns exec PC-B traceroute -n -I -w 1 -q 1 209.165.200.227"
+  - id: http_80
+    title: "Part 4 Step 1b: порт 80"
+    cmd: "sudo ip netns exec PC-B curl -m 10 http://209.165.200.227:80"
+  - id: acl
+    title: "Part 4 Step 1b: список доступа FIREWALL"
+    cmd: "sudo ip netns exec FIREWALL iptables -L OUTSIDE-DMZ -nv"
+  - id: https_ip
+    title: "Part 4 Step 1b: HTTPS по адресу"
+    cmd: "sudo ip netns exec PC-B curl -k -m 10 https://209.165.200.227"
+  - id: shot_web_ip
+    host: "ip netns exec PC-B shot web https://209.165.200.227/ web_by_ip --height 330"
+  - id: dns_check
+    title: "Part 4 Step 2b: сервер DNS на PC-B"
+    cmd: "sudo ip netns exec PC-B cat /etc/resolv.conf"
+  - id: ping_dns
+    title: "Part 4 Step 2c: Example Server доступен"
+    cmd: "sudo ip netns exec PC-B ping -c 2 64.100.0.10"
+  - id: dig_fail
+    title: "Part 4 Step 2c: запрос к серверу DNS"
+    cmd: "sudo ip netns exec PC-B dig +time=2 +tries=1 @64.100.0.10 www.devasc-netacad.pka"
+  - id: dns_config
+    title: "Part 4 Step 3c: служба DNS на Example Server"
+    cmd: "cat /etc/labnet/Example-Server-dns.conf; sudo ip netns exec Example-Server ss -lnup"
+  - id: dns_record
+    title: "Part 4 Step 3d: запись www.devasc-netacad.pka"
+    cmd: "echo 'host-record=www.devasc-netacad.pka,209.165.200.227' | sudo tee -a /etc/labnet/Example-Server-dns.conf"
+  - id: dns_start
+    title: "Part 4 Step 3e: включение службы DNS"
+    cmd: "sudo ip netns exec Example-Server dnsmasq -C /etc/labnet/Example-Server-dns.conf && sudo ip netns exec Example-Server ss -lnup"
+  - id: dig_ok
+    title: "Part 4 Step 3: запрос после включения"
+    cmd: "sudo ip netns exec PC-B dig +noall +answer +comments @64.100.0.10 www.devasc-netacad.pka"
+  - id: web_ok
+    title: "Part 4 Step 3f: страница открывается по имени"
+    cmd: "sudo ip netns exec PC-B curl -k https://www.devasc-netacad.pka"
+  - id: shot_web_ok
+    host: "ip netns exec PC-B shot web https://www.devasc-netacad.pka/ web_after --height 330"

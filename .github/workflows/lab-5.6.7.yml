@@ -1,0 +1,22 @@
+name: "Лаб. 5.6.7: Инструменты диагностики сети"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/19-5.6.7-network-troubleshooting-tools/scenario.yml"
+      - "labs/19-5.6.7-network-troubleshooting-tools/prepare.sh"
+      - "labs/19-5.6.7-network-troubleshooting-tools/src/**"
+      - "tools/shots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 19-5.6.7-network-troubleshooting-tools
+      env: vm

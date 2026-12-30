@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ sudo journalctl -t dnsmasq-dhcp -o cat --no-pager -g 'D
+HCP(DISCOVER|OFFER|REQUEST|ACK)'
+1100410697 DHCPDISCOVER(eth0) fe:f4:97:66:66:5b
+1100410697 DHCPOFFER(eth0) 192.168.1.10 fe:f4:97:66:66:5b
+1100410697 DHCPDISCOVER(eth0) fe:f4:97:66:66:5b
+1100410697 DHCPOFFER(eth0) 192.168.1.10 fe:f4:97:66:66:5b
+1100410697 DHCPREQUEST(eth0) 192.168.1.10 fe:f4:97:66:66:5b
+1100410697 DHCPACK(eth0) 192.168.1.10 fe:f4:97:66:66:5b PC-A

@@ -1,0 +1,549 @@
+{
+ "lab_id": "5.6.6",
+ "title_ru_lines": [
+  "Поиск и устранение распространённых",
+  "неисправностей сети"
+ ],
+ "blocks": [
+  {
+   "t": "label",
+   "label": "Цель работы:",
+   "text": "найти и устранить неисправности, из-за которых с компьютера PC-B не открывается сайт www.devasc-netacad.pka, проверив по очереди настройки PC-B, маршрутизаторы R3 и R1, кабель к межсетевому экрану FIREWALL и службу DNS."
+  },
+  {
+   "t": "h1",
+   "text": "Задание"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "Проверить связь и настройки на PC-B.",
+    "Найти и устранить неисправность на маршрутизаторе R3.",
+    "Найти и устранить неисправность в подключении маршрутизатора R1.",
+    "Найти и устранить неисправность DNS."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "К шагам методички добавлено несколько проверок. На PC-B и R1 просмотрены таблицы соседей (ARP), с R1 выполнен ping межсетевого экрана, путь до сервера прослежен командой `traceroute` до и после замены кабеля, выведены счётчики списка доступа FIREWALL, а DNS-сервер опрошен командой `dig` до и после включения службы. Командой `ping` с PC-B, кроме адреса 209.165.200.225 из методички, проверены 209.165.200.227 (DEVASC Server по таблице адресации) и Example Server."
+  },
+  {
+   "t": "h1",
+   "text": "Оборудование и программное обеспечение"
+  },
+  {
+   "t": "p",
+   "text": "Состав стенда приведён в таблице {tab:env}. Номера версий указаны только у dig и udhcpc, остальные программы в протоколе их не выводили."
+  },
+  {
+   "t": "table",
+   "id": "env",
+   "caption": "Состав лабораторного стенда",
+   "header": [
+    "Компонент",
+    "Версия / параметры",
+    "Назначение"
+   ],
+   "widths": [
+    3,
+    5,
+    4
+   ],
+   "rows": [
+    [
+     "Лабораторная ВМ (аналог DEVASC)",
+     "ВМ GitHub Actions с меткой раннера ubuntu-24.04, пользователь devasc, имя хоста labvm",
+     "узел, на котором собрана топология и выполнены все команды"
+    ],
+    [
+     "Устройства топологии",
+     "8 сетевых пространств имён Linux: PC-B, S3, R3, Internet, R1, FIREWALL, DEVASC-Server, Example-Server; коммутатор S3 сделан мостом Linux",
+     "замена устройств Packet Tracer"
+    ],
+    [
+     "Кабели",
+     "пары veth; кабель от R1 к FIREWALL проходит через пространство имён cables с мостом copper",
+     "замена кабелей Packet Tracer, в том числе того, который переставляется в части 3"
+    ],
+    [
+     "FIREWALL",
+     "iptables: политика DROP для транзитных пакетов, цепочка OUTSIDE-DMZ, статический NAT адреса 192.168.2.3 в 209.165.200.227",
+     "межсетевой экран перед DEVASC Server"
+    ],
+    [
+     "DEVASC Server",
+     "nginx, HTTPS на 192.168.2.3:443; самоподписанный сертификат RSA 2048 бит, CN=www.devasc-netacad.pka, срок 30 дней",
+     "сайт, который нужно открыть с PC-B"
+    ],
+    [
+     "Example Server",
+     "dnsmasq, адрес 64.100.0.10, порт 53",
+     "DNS-сервер для PC-B"
+    ],
+    [
+     "Программы командной строки",
+     "ip, bridge, ss, ping, traceroute, curl, DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu, BusyBox udhcpc v1.36.1",
+     "замена вкладки Config и окон IP Configuration и Command Prompt, запросы страниц"
+    ],
+    [
+     "Браузер",
+     "Google Chrome на виртуальном экране Xvfb",
+     "замена окна Web Browser, снимки страниц"
+    ],
+    [
+     "Среда выполнения",
+     "GitHub Actions, 30.12.2026, шаги сценария с 04:14:02 до 04:15:05 UTC",
+     "запуск сценария и запись протокола"
+    ]
+   ],
+   "split_at": [
+    2
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Упражнение рассчитано на Cisco Packet Tracer [1], где топология с неисправностями уже подготовлена. Работа выполнялась в GitHub Actions, где Packet Tracer недоступен, поэтому топология собрана из сетевых пространств имён Linux, как в работах 5.4.6 и 5.5.7. ВМ Ubuntu 24.04 настроена скриптом `lab-env/setup-labvm.sh` с ключом `--vm` по образцу DEVASC, на ней те же имя хоста labvm, пользователь devasc и каталог `~/labs/devnet-src`. Имя пространства имён совпадает с именем устройства, только пробел заменён дефисом. Программы на устройстве запускаются командой `sudo ip netns exec <устройство> <команда>` [2], а интерфейсы настраиваются командой `sudo ip -n <устройство>`. Снимки страниц сделаны на той же ВМ скриптом `tools/shots/shot.py`. Он открывает сайт в Google Chrome на виртуальном экране Xvfb, а сам браузер запущен в пространстве имён PC-B и работает с его интерфейсами и DNS-сервером."
+  },
+  {
+   "t": "p",
+   "text": "Топологию вместе с неисправностями собирает скрипт `prepare.sh` (приложение А, листинг {lst:prepare}), он выполняется до начала записи протокола. Поиск и исправление неисправностей записаны шагами сценария `scenario.yml`, а вывод команд сохранён в папке `outputs/steps`. Кабели заменены парами виртуальных интерфейсов veth, их соединения показаны в листинге {lst:topo}. Кабель от R1 к FIREWALL проведён через отдельное пространство имён cables. В него выведены концы кабелей от порта R1 и от портов Ethernet0/0 и Ethernet0/5 межсетевого экрана, а мост copper соединяет два из них, как патч-корд. Замена порта в этом мосту соответствует перестановке кабеля. Косая черта в именах интерфейсов Linux недопустима, её заменяет дефис. GigabitEthernet0/0/0 записан как Gi0-0-0, а Ethernet0/0 как Et0-0."
+  },
+  {
+   "t": "listing",
+   "id": "topo",
+   "caption": "Схема соединений стенда (файл NOTES.md)",
+   "code": "PC-B       eth0 172.16.3.2/24 (FastEthernet0, до настройки выключен и без адреса)\n  |\nS3         мост vlan1, порты to-PC-B и to-R3\n  |\nR3         Gi0-0-1 172.16.3.1/24 (до исправления 172.16.33.1/24)\n           Gi0-0-0 10.2.2.2/30\n  |\nInternet   to-R3      10.2.2.1/30\n           to-Example 64.100.0.1/24 ------ eth0 64.100.0.10/24 Example-Server (DNS)\n           to-R1      10.1.1.1/30\n  |\nR1         Gi0-0-1 10.1.1.2/30\n           Gi0-0-0 209.165.200.225/29\n  |\ncables     мост copper: R1-Gi0-0-0 и FIREWALL-Et0-5\n           (после исправления R1-Gi0-0-0 и FIREWALL-Et0-0)\n  |\nFIREWALL   Et0-0 входит в мост vlan2, Et0-5 не входит ни в один мост\n           vlan2 209.165.200.226/29 и 209.165.200.227/29 (статический NAT)\n           vlan3 192.168.2.1/24 ---------- eth0 192.168.2.3/24 DEVASC-Server (HTTPS)",
+   "font_size": 8
+  },
+  {
+   "t": "p",
+   "text": "Адреса устройств до начала поиска показаны на рисунке {fig:topo}. На PC-B адрес есть только у петлевого интерфейса. Порта eth0 в списке нет, адрес ему ещё не назначен. У Gi0-0-1 на R3 адрес не совпадает с таблицей адресации методички, эта неисправность разобрана в части 2. Остальные адреса R3, R1, FIREWALL и обоих серверов с таблицей совпадают. На vlan2 межсетевого экрана, кроме собственного адреса 209.165.200.226, есть 209.165.200.227, под которым снаружи виден DEVASC Server (статический NAT)."
+  },
+  {
+   "t": "terminal",
+   "id": "topo",
+   "src": "steps/01_topology.txt",
+   "caption": "Адреса IPv4 устройств до начала поиска неисправностей"
+  },
+  {
+   "t": "p",
+   "text": "В таблице методички шлюзом DEVASC Server записан 192.168.1.1. Этот адрес из другой подсети, и на стенде шлюзом назначен адрес FIREWALL 192.168.2.1. Адресов маршрутизатора облака на линиях к R1 и R3 в методичке нет, 10.1.1.1 и 10.2.2.1 взяты из работ 5.4.6 и 5.5.7. PC-A и внутренняя сеть FIREWALL (VLAN1) не воспроизведены, в шагах упражнения они не используются. Процент выполнения, который показывает Packet Tracer, на стенде не вычисляется, и итогом работы считается страница, открывшаяся по имени."
+  },
+  {
+   "t": "h1",
+   "text": "Краткие теоретические сведения"
+  },
+  {
+   "t": "p",
+   "text": "В модели TCP/IP выделяют канальный, межсетевой, транспортный и прикладной уровни [3], и работа каждого зависит от уровней под ним [4]. Одна и та же ошибка в браузере может быть вызвана и выключенным портом, и неверным адресом, и остановленной службой. В книге Cisco Press описаны шесть подходов к поиску неисправностей [4]. Подход bottom-up (снизу вверх) начинается с физического подключения и поднимается к приложению. Подход follow-the-path (по пути пакета) ограничивает поиск каналами и устройствами, через которые проходят пакеты от отправителя к получателю. В работе использованы оба. Устройства проверялись в том порядке, в котором их проходит пакет от PC-B, а на PC-B и R1 порты были проверены раньше адресов."
+  },
+  {
+   "t": "p",
+   "text": "Адреса сети 127.0.0.0/8 не выходят за пределы узла [3], поэтому `ping 127.0.0.1` проверяет стек TCP/IP, но не сетевую плату. Состояние порта в Linux видно по флагам интерфейса. Флаг UP означает, что интерфейс включён, а LOWER_UP показывает, что драйвер сообщил о сигнале на физическом уровне [5]. Адрес, маску, шлюз и DNS-сервер узел получает по DHCP или вручную. Клиент DHCP рассылает широковещательное сообщение DHCPDISCOVER и отправляет его повторно, если за время ожидания ни один сервер не прислал предложение DHCPOFFER [6]."
+  },
+  {
+   "t": "p",
+   "text": "Чтобы отправить пакет соседу по сети или шлюзу, узлу нужен его MAC-адрес. По протоколу ARP узел рассылает широковещательный запрос с IP-адресом, и отвечает на него только тот, кому этот адрес принадлежит [7]. Linux хранит результаты в таблице соседей. Состояние INCOMPLETE в ней означает, что MAC-адрес ещё не определён, а FAILED означает, что все попытки закончились без ответа [8]."
+  },
+  {
+   "t": "p",
+   "text": "Команда ping построена на сообщениях ICMP. На эхо-запрос узел возвращает эхо-ответ [9], и ping выводит TTL каждого полученного ответа. Маршрутизаторы на пути уменьшают TTL хотя бы на единицу [3], и по оставшемуся значению можно посчитать, через сколько маршрутизаторов прошёл ответ. Если TTL дошёл до нуля, маршрутизатор отбрасывает пакет и может уведомить отправителя сообщением Time Exceeded [9]. Команда traceroute посылает пробы с TTL 1, 2, 3 и далее и по таким сообщениям составляет список маршрутизаторов. По умолчанию пробы отправляются по UDP на порты, которые межсетевые экраны часто фильтруют, а с ключом `-I` вместо них используются эхо-запросы ICMP [10]."
+  },
+  {
+   "t": "p",
+   "text": "Межсетевой экран на стенде сделан на iptables. Транзитные пакеты проходят цепочку FORWARD, и если пакет не подошёл ни под одно правило, решение принимает политика цепочки [11]. Адреса для NAT подменяются в таблице nat. Её цепочка PREROUTING обрабатывает пакет сразу после приёма [11], раньше фильтра, и правила фильтра видят уже внутренний адрес сервера. Сайты по HTTP по умолчанию работают на TCP-порту 80, по HTTPS на порту 443 [12]."
+  },
+  {
+   "t": "p",
+   "text": "Имя сайта в адрес переводит DNS. Узел отправляет запрос серверу, указанному в его настройках, обычно по UDP на порт 53, а адрес IPv4 получает из записи типа A [13]. Если DNS-сервер не отвечает или не знает имени, браузер не дойдёт до соединения с сайтом даже в исправной сети. Имя www.devasc-netacad.pka учебное, и адрес для него может дать только DNS-сервер топологии."
+  },
+  {
+   "t": "h1",
+   "text": "Ход работы"
+  },
+  {
+   "t": "h2",
+   "text": "Проверка связи"
+  },
+  {
+   "t": "p",
+   "text": "На шаге 1 с PC-B запрошена страница www.devasc-netacad.pka. Chrome показал ошибку `ERR_INTERNET_DISCONNECTED` и посоветовал проверить кабели, модем и маршрутизатор (рисунок {fig:before}). Браузер выводит её, когда на узле не работает ни одно сетевое подключение. Команда `curl` завершилась с кодом 6 и сообщением `Could not resolve host` (рисунок {fig:nic}). Этот код означает, что имя сервера не удалось преобразовать в адрес [14]. В методичке адрес сначала вводится без схемы, а на стенде он сразу записан с `https://`, потому что запросы HTTP к серверу межсетевой экран не пропускает. На результат шага это не повлияло, до соединения с сервером дело не дошло."
+  },
+  {
+   "t": "figure",
+   "id": "before",
+   "image": "../outputs/files/shots/web_before.png",
+   "caption": "Ошибка Chrome на PC-B при первом открытии www.devasc-netacad.pka"
+  },
+  {
+   "t": "p",
+   "text": "Поиск начат с самого PC-B (шаг 2). В Packet Tracer на неполадку указывают красные значки на линии между PC-B и S3, а на стенде состояние порта проверено командами. На `ping 127.0.0.1` пришло 4 ответа из 4 (рисунок {fig:nic}), значит, стек TCP/IP исправен. Интерфейс eth0, который соответствует порту FastEthernet0, оказался выключен. Команда `ip link show eth0` вывела `state DOWN`, а среди флагов не было ни UP, ни LOWER_UP. Вместо переключателя On порт включён командой `ip link set eth0 up`. После этого в выводе появились оба флага, порт работает и получает сигнал от S3."
+  },
+  {
+   "t": "terminal",
+   "id": "nic",
+   "src": [
+    "steps/02_web_1.txt",
+    "steps/04_ping_loopback.txt",
+    "steps/05_nic_down.txt",
+    "steps/06_nic_up.txt"
+   ],
+   "caption": "Первый запрос страницы, проверка стека TCP/IP и включение порта PC-B"
+  },
+  {
+   "t": "p",
+   "text": "На шаге 3 PC-B должен был получить адрес по DHCP (рисунок {fig:ipconf}). Клиент udhcpc трижды с паузой 2 с отправил DHCPDISCOVER, вывел сообщение `no lease, failing` и завершился с кодом 1. DHCP-сервера в сети PC-B нет, и в методичке этот запрос тоже не удаётся. Параметры из методички заданы вручную: адрес 172.16.3.2/24, шлюз 172.16.3.1 и DNS-сервер 64.100.0.10. Адрес DNS-сервера хранится в `/etc/netns/PC-B/resolv.conf`, этот файл `ip netns exec` подставляет процессам PC-B вместо `/etc/resolv.conf` [2]."
+  },
+  {
+   "t": "p",
+   "text": "Страница по-прежнему не открылась (шаг 3e), и `curl` снова вернул код 6, но только через 6,2 с. Первый запрос завершился за 0,07 с (длительность шагов записана в `outputs/steps.json`). PC-B уже знает адрес DNS-сервера и пытается его опросить, но ответа не получает."
+  },
+  {
+   "t": "terminal",
+   "id": "ipconf",
+   "src": [
+    "steps/07_dhcp.txt",
+    "steps/08_static.txt",
+    "steps/09_dns_client.txt",
+    "steps/10_show_static.txt",
+    "steps/11_web_2.txt"
+   ],
+   "caption": "Запрос DHCP, ручная настройка PC-B и второй запрос страницы"
+  },
+  {
+   "t": "h2",
+   "text": "Поиск неисправности на R3"
+  },
+  {
+   "t": "p",
+   "text": "Следующим проверен шлюз PC-B, маршрутизатор R3 (шаг 1). На четыре эхо-запроса к 172.16.3.1 не пришло ни одного ответа, и `ping` завершился с кодом 1 (рисунок {fig:gw_fail}). Packet Tracer в таком случае пишет `Request timed out`, а Linux вывел `Destination Host Unreachable`, причём отправителем сообщения указан сам PC-B (172.16.3.2). Узнать MAC-адрес шлюза не удалось, и эхо-запросы в сеть не ушли. В таблице соседей запись 172.16.3.1 находится в состоянии FAILED, то есть на запросы ARP никто не ответил. Порт PC-B включён, адрес назначен, осталось проверить настройку шлюза."
+  },
+  {
+   "t": "p",
+   "text": "К сети PC-B подключён интерфейс GigabitEthernet0/0/1 маршрутизатора R3 (шаг 2). Он включён, но его адрес 172.16.33.1/24 относится к сети 172.16.33.0/24, а не к 172.16.3.0/24. В методичке неверный адрес не назван, сказано лишь, что он не подходит для сети 172.16.3.0. На стенде заложена опечатка, лишняя тройка в третьем октете."
+  },
+  {
+   "t": "terminal",
+   "id": "gw_fail",
+   "src": [
+    "steps/12_ping_gw_fail.txt",
+    "steps/13_arp_fail.txt",
+    "steps/14_r3_wrong.txt"
+   ],
+   "caption": "Недоступный шлюз и неверный адрес интерфейса G0/0/1 на R3"
+  },
+  {
+   "t": "p",
+   "text": "Неверный адрес удалён, вместо него назначен 172.16.3.1/24 (рисунок {fig:gw_ok}). После этого шлюз ответил на 4 запроса из 4, среднее время 0,061 мс. TTL ответов равен 64. С этим значением Linux отправляет пакеты, значит, маршрутизаторов между PC-B и R3 нет. В методичке у тех же ответов TTL=255, маршрутизатор в Packet Tracer начинает отсчёт с этого значения."
+  },
+  {
+   "t": "terminal",
+   "id": "gw_ok",
+   "src": [
+    "steps/15_r3_fix.txt",
+    "steps/16_ping_gw_ok.txt",
+    "steps/17_web_3.txt"
+   ],
+   "caption": "Исправление адреса R3, ответ шлюза и третий запрос страницы"
+  },
+  {
+   "t": "p",
+   "text": "Страница снова не открылась (шаг 3b), `curl` в третий раз вернул код 6, но уже через 0,07 с. Второй запрос длился дольше, потому что PC-B ждал от шлюза ответа на запросы ARP. Причины всех отказов сведены в таблицу {tab:resolve}. После исправления R3 запрос уже доходит до Example Server, в части 4 это подтвердила команда `dig`."
+  },
+  {
+   "t": "table",
+   "id": "resolve",
+   "caption": "Четыре запроса страницы, завершившиеся с кодом 6",
+   "header": [
+    "Запрос",
+    "Длительность шага, с",
+    "Почему имя не преобразовано в адрес"
+   ],
+   "widths": [
+    3,
+    3,
+    7
+   ],
+   "rows": [
+    [
+     "часть 1, шаг 1",
+     "0,07",
+     "порт eth0 выключен, DNS-сервер на PC-B не задан"
+    ],
+    [
+     "часть 1, шаг 3",
+     "6,2",
+     "DNS-сервер задан, но шлюз не отвечает на запросы ARP, и пакеты не уходят с PC-B"
+    ],
+    [
+     "часть 2, шаг 3",
+     "0,07",
+     "пакеты доходят до Example Server, но порт 53 на нём закрыт"
+    ],
+    [
+     "часть 3, шаг 4",
+     "0,07",
+     "порт 53 всё ещё закрыт, замена кабеля на путь к Example Server не влияет"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Поиск неисправности на R1"
+  },
+  {
+   "t": "p",
+   "text": "Устройства облака Internet пропущены, по условию методички доступа к ним нет. Следующим на пути к серверу проверен R1 (шаг 1). Оба его порта включены и получают сигнал, а адреса 10.1.1.2/30 и 209.165.200.225/29 совпадают с таблицей адресации (рисунок {fig:r1}). Узлам сети 209.165.200.224/29 между R1 и FIREWALL доступны адреса с 209.165.200.225 по 209.165.200.230, и адреса обоих устройств в этот диапазон входят."
+  },
+  {
+   "t": "p",
+   "text": "Место обрыва показала трассировка с PC-B до 209.165.200.227. Ответили R3 (172.16.3.1), маршрутизатор облака (10.2.2.1) и R1 (10.1.1.2), а на следующих трёх шагах вместо адреса выведена звёздочка. Затем FIREWALL проверен с самого R1. На два эхо-запроса к 209.165.200.226 ответов не было, запись этого соседа осталась в состоянии INCOMPLETE, а запись 209.165.200.227 после трассировки перешла в FAILED. R1 и FIREWALL находятся в одной подсети, и если без ответа остаются даже запросы ARP, неисправность нужно искать в соединении между портами."
+  },
+  {
+   "t": "terminal",
+   "id": "r1",
+   "src": [
+    "steps/18_r1_ports.txt",
+    "steps/19_trace_fail.txt",
+    "steps/20_r1_fw_fail.txt"
+   ],
+   "caption": "Порты R1, обрыв трассировки после R1 и проверка FIREWALL с R1"
+  },
+  {
+   "t": "p",
+   "text": "В Packet Tracer состояние устройств смотрят, наводя на них курсор (шаг 2). На стенде вместо этого выведены адреса vlan2 и порты мостов (рисунок {fig:cable}). На FIREWALL интерфейс vlan2 включён, его адрес 209.165.200.226/29 верен, а входит в него единственный порт Et0-0. В мосту copper оказались `R1-Gi0-0-0` и `FIREWALL-Et0-5`, то есть кабель от R1 вставлен в порт Ethernet0/5, который к VLAN2 не относится. Сигнал на обоих концах кабеля есть, и по состоянию портов R1 эта ошибка не видна. Методичка номер неверного порта не называет, Ethernet0/5 выбран для стенда."
+  },
+  {
+   "t": "p",
+   "text": "В выводе `bridge link` есть две особенности стенда. Имя `FIREWALL-Et0-0` после знака `@` у порта `R1-Gi0-0-0` не означает, что они соединены. Команда знает только номер парного интерфейса (3) и подставляет имя интерфейса с таким же номером из своего пространства имён, а настоящая пара находится в R1. Порт Et0-0 на FIREWALL показан с флагом LOWER_UP, хотя кабель в него не вставлен. Сигнал ему даёт второй конец пары veth, который включён постоянно."
+  },
+  {
+   "t": "p",
+   "text": "Кабель переставлен двумя командами, которые заменили инструменты Delete и Copper Straight-Through (шаг 3). Первая убрала порт `FIREWALL-Et0-5` из моста copper, вторая включила в него `FIREWALL-Et0-0`. Теперь R1 соединён с портом Ethernet0/0. В методичке этот порт отнесён к VLAN1, но сеть 209.165.200.224/29 по её же таблице адресации находится в VLAN2, поэтому на стенде Et0-0 входит в vlan2."
+  },
+  {
+   "t": "terminal",
+   "id": "cable",
+   "src": [
+    "steps/21_fw_ports.txt",
+    "steps/22_cable_wrong.txt",
+    "steps/23_cable_remove.txt",
+    "steps/24_cable_connect.txt"
+   ],
+   "caption": "Порты VLAN2 на FIREWALL и перестановка кабеля из Ethernet0/5 в Ethernet0/0"
+  },
+  {
+   "t": "p",
+   "text": "На шаге 4 страница запрошена в четвёртый раз и снова не открылась, `curl` вернул код 6 (рисунок {fig:reach}). Имя сервера PC-B узнаёт у Example Server, путь к нему через FIREWALL не проходит, и замена кабеля на этот запрос не влияет. Затем методичка предлагает проверить DEVASC Server командой ping, но приводит адрес 209.165.200.225. По таблице адресации это порт G0/0/0 маршрутизатора R1. В выводе из методички у этого ответа TTL=253, то есть 255 минус два маршрутизатора, что тоже указывает на R1."
+  },
+  {
+   "t": "p",
+   "text": "На стенде проверены оба адреса. От R1 пришло 4 ответа из 4 с TTL 62, от DEVASC Server по внешнему адресу 209.165.200.227 тоже 4 из 4, но с TTL 60. Ответ R1 прошёл два маршрутизатора (облако и R3), а ответ сервера четыре (FIREWALL, R1, облако и R3). Первые пакеты не терялись, и ждать сходимости сети не пришлось."
+  },
+  {
+   "t": "terminal",
+   "id": "reach",
+   "src": [
+    "steps/25_web_4.txt",
+    "steps/26_ping_r1.txt",
+    "steps/27_ping_devasc.txt",
+    "steps/28_trace_ok.txt"
+   ],
+   "caption": "Четвёртый запрос страницы, ответы R1 и DEVASC Server и трассировка после замены кабеля"
+  },
+  {
+   "t": "p",
+   "text": "Повторная трассировка дошла до сервера за пять шагов. Она запущена с ключом `-I` (эхо-запросы ICMP), потому что пакеты UDP к серверу межсетевой экран не пропускает. Адрес 209.165.200.227 в выводе указан дважды. На четвёртом шаге отвечал сам FIREWALL. Проба с TTL 4 дальше него не прошла, и он вернул Time Exceeded. Ядро связало этот ответ с соединением, для которого действует статический NAT, и подставило в него внешний адрес сервера вместо собственного адреса FIREWALL [15]. На пятом шаге ответил DEVASC Server, который находится за NAT."
+  },
+  {
+   "t": "h2",
+   "text": "Поиск неисправности DNS"
+  },
+  {
+   "t": "p",
+   "text": "Сервер отвечает на ping, то есть кабели и адреса исправны, и оставшуюся причину методичка предлагает искать в протоколах. Запрос `curl -m 10 http://209.165.200.227:80` (пункт b) за 10 с не получил ответа и завершился с кодом 28 (рисунок {fig:https}). В Packet Tracer браузер в этом месте пишет `Request Timeout`. Порт 80 закрыт намеренно. В работе 5.5.7 правило для него было удалено из списка доступа, а сервер переведён на HTTPS. В цепочке OUTSIDE-DMZ разрешены только ICMP и TCP-порт 443, а остальные пакеты отбрасывает политика DROP цепочки FORWARD (строка `fw -P FORWARD DROP` в листинге {lst:prepare}). Отправителю об этом не сообщается, и curl ждёт все 10 с, заданные ключом `-m`."
+  },
+  {
+   "t": "p",
+   "text": "Счётчики правил согласуются с предыдущими проверками. Правило ICMP пропустило 2 пакета, 144 байта. Это первый эхо-запрос ping (84 байта) и первая проба traceroute, дошедшая до сервера (60 байт). Следующие эхо-запросы в этом счётчике не учтены, их раньше пропустило правило для установленных соединений. Правило порта 443 к этому моменту не сработало ни разу."
+  },
+  {
+   "t": "terminal",
+   "id": "https",
+   "src": [
+    "steps/29_http_80.txt",
+    "steps/30_acl.txt",
+    "steps/31_https_ip.txt"
+   ],
+   "caption": "Тайм-аут на порту 80, список доступа FIREWALL и ответ сервера по HTTPS"
+  },
+  {
+   "t": "p",
+   "text": "По HTTPS сервер ответил сразу. Команда `curl -k -m 10 https://209.165.200.227` вывела HTML-код страницы DevNet Associate (рисунок {fig:https}), и та же страница открылась в Chrome (рисунок {fig:by_ip}). Сертификат сервера самоподписанный, его создал `prepare.sh`, поэтому для curl понадобился ключ `-k`, который отключает проверку сертификата [14]. Chrome тоже запущен без этой проверки (параметр `ignore_https_errors` в `tools/shots/shot.py`) и показал сайт без предупреждения, но рядом с адресом стоит пометка Not secure. По адресу сайт открывается, а по имени нет. Дальше проверен DNS."
+  },
+  {
+   "t": "figure",
+   "id": "by_ip",
+   "image": "../outputs/files/shots/web_by_ip.png",
+   "caption": "Страница DEVASC Server, открытая с PC-B по адресу https://209.165.200.227"
+  },
+  {
+   "t": "p",
+   "text": "На шаге 2 проверена настройка PC-B. В `resolv.conf` указан сервер 64.100.0.10, как требует методичка, и на ping этот сервер ответил 2 раза из 2 с TTL 62 (рисунок {fig:dns_fail}). Запрос `dig` напрямую к нему получил отказ `connection refused` и завершился с кодом 9. Узел доступен, но на порту 53 запросы никто не принимает."
+  },
+  {
+   "t": "p",
+   "text": "Шаг 3 выполнен на Example Server. Вместо вкладки Services просмотрены файл настройки dnsmasq и список UDP-портов. В файле нет ни одной записи об узлах, а команда `ss -lnup` вывела только заголовок таблицы. Значит, служба DNS не запущена. В методичке на этом шаге тоже нет записей, и служба выключена."
+  },
+  {
+   "t": "p",
+   "text": "Запись о DEVASC Server добавлена в файл строкой `host-record=www.devasc-netacad.pka,209.165.200.227`, по которой dnsmasq создаёт запись типа A [16]. Служба оставалась выключенной, и следующей командой dnsmasq запущен с этим файлом. В выводе `ss` теперь есть процесс dnsmasq на адресе 64.100.0.10:53 (рисунок {fig:dns_ok}). Повторный запрос `dig` вернул статус NOERROR и запись A с адресом 209.165.200.227. Флаг `aa` означает, что за это имя отвечает сам опрошенный сервер [13]. Срок хранения записи равен 0 с. С таким сроком dnsmasq по умолчанию отдаёт записи из своего файла настройки [16]."
+  },
+  {
+   "t": "terminal",
+   "id": "dns_fail",
+   "src": [
+    "steps/33_dns_check.txt",
+    "steps/34_ping_dns.txt",
+    "steps/35_dig_fail.txt",
+    "steps/36_dns_config.txt"
+   ],
+   "caption": "Проверка DNS-сервера с PC-B и настройка службы DNS на Example Server"
+  },
+  {
+   "t": "terminal",
+   "id": "dns_ok",
+   "src": [
+    "steps/37_dns_record.txt",
+    "steps/38_dns_start.txt",
+    "steps/39_dig_ok.txt",
+    "steps/40_web_ok.txt"
+   ],
+   "caption": "Добавление записи, запуск службы DNS и запрос страницы по имени",
+   "lines": [
+    null,
+    null,
+    null,
+    "1-4,...,9"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Команда `curl -k https://www.devasc-netacad.pka` вернула ту же страницу, что и запрос по адресу. Chrome тоже открыл сайт по имени (рисунок {fig:after}). В начале работы на этот же запрос он ответил ошибкой `ERR_INTERNET_DISCONNECTED`."
+  },
+  {
+   "t": "figure",
+   "id": "after",
+   "image": "../outputs/files/shots/web_after.png",
+   "caption": "Страница DEVASC Server, открытая с PC-B по имени www.devasc-netacad.pka"
+  },
+  {
+   "t": "p",
+   "text": "Все найденные неисправности собраны в таблице {tab:faults}. Закрытый порт 80 в неё не вошёл, это настройка FIREWALL, а не ошибка."
+  },
+  {
+   "t": "table",
+   "id": "faults",
+   "caption": "Найденные неисправности и их устранение",
+   "header": [
+    "Место",
+    "Признак",
+    "Причина",
+    "Исправление"
+   ],
+   "widths": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "font_size": 11,
+   "rows": [
+    [
+     "PC-B, порт FastEthernet0",
+     "`state DOWN` у eth0",
+     "порт выключен",
+     "порт включён"
+    ],
+    [
+     "PC-B, настройки IP",
+     "udhcpc: `no lease, failing`",
+     "в сети нет DHCP-сервера, адрес не задан",
+     "вручную заданы адрес, шлюз и DNS-сервер"
+    ],
+    [
+     "R3, порт G0/0/1",
+     "шлюз не отвечает на ping, запись 172.16.3.1 в состоянии FAILED",
+     "адрес 172.16.33.1 вместо 172.16.3.1",
+     "адрес заменён"
+    ],
+    [
+     "Кабель от R1 к FIREWALL",
+     "трассировка обрывается после 10.1.1.2, запись 209.165.200.226 в состоянии INCOMPLETE",
+     "кабель вставлен в Ethernet0/5 вместо Ethernet0/0",
+     "кабель переставлен"
+    ],
+    [
+     "Example Server, служба DNS",
+     "`connection refused` на порту 53",
+     "записи о сервере нет, служба выключена",
+     "запись A добавлена, dnsmasq запущен"
+    ]
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Выводы",
+   "num": false
+  },
+  {
+   "t": "p",
+   "text": "Сайт www.devasc-netacad.pka открылся с PC-B по имени после устранения пяти неисправностей. На PC-B был выключен порт и не задан адрес, на R3 вместо 172.16.3.1 был назначен 172.16.33.1, кабель от R1 был вставлен в порт Ethernet0/5 межсетевого экрана вместо Ethernet0/0, а на Example Server не работала служба DNS и не было записи о сервере."
+  },
+  {
+   "t": "p",
+   "text": "Сообщение `Could not resolve host` появилось четыре раза, а причин у него было три, поэтому место неисправности по нему не определить. Его помогли найти состояние порта на PC-B, таблица соседей, трассировка до сервера и запрос `dig` напрямую к DNS-серверу. Адреса для проверки нужно брать из таблицы адресации. Команда `ping 209.165.200.225` из методички показывает доступность R1, а DEVASC Server отвечает по адресу 209.165.200.227."
+  },
+  {
+   "t": "p",
+   "text": "Запросы к закрытому порту 80 FIREWALL отбрасывает без ответа, и по одному тайм-ауту запрет не отличить от обрыва связи. Причину показал список доступа, и при таком тайм-ауте его нужно просмотреть раньше, чем искать обрыв. Правило для ICMP в этом списке помогло отделить исправную сеть от неработающей службы. В работе 5.4.6 такое правило было удалено, и ping там не проходил при работающем сайте, поэтому судить о доступности сайта по одному ping нельзя."
+  },
+  {
+   "t": "p",
+   "text": "Проверка сертификата в curl и Chrome была отключена, так как сертификат сервера самоподписанный. На рабочем сайте это опасно, потому что при ошибочной или подменённой записи DNS браузер без предупреждения откроет чужой сервер. Там нужен сертификат доверенного центра сертификации. Адреса и порты на стенде настроены командой `ip` и действуют только до перезагрузки. На настоящем оборудовании исправленный адрес R3 сохраняют в `startup-config`, а службу DNS включают в автозапуск. Мониторинг должен опрашивать сам порт 53. На ping Example Server отвечал и при выключенной службе DNS."
+  },
+  {
+   "t": "sources",
+   "items": [
+    "Packet Tracer - Troubleshoot Common Network Problems : практическое задание Packet Tracer 5.6.6 // DevNet Associate v1.0 / Cisco Networking Academy. – 2020. – 6 с.",
+    "ip-netns(8) : process network namespace management // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man8/ip-netns.8.html (дата обращения: 30.12.2026).",
+    "Requirements for Internet Hosts - Communication Layers : RFC 1122 / ed. R. Braden. – 1989. – URL: https://www.rfc-editor.org/rfc/rfc1122.html (дата обращения: 30.12.2026).",
+    "Ranjbar A. Troubleshooting Methods for Cisco IP Networks : Structured Troubleshooting Approaches / A. Ranjbar // Cisco Press : [сайт]. – 2015. – URL: https://www.ciscopress.com/articles/article.asp?p=2273070&seqNum=2 (дата обращения: 30.12.2026).",
+    "netdevice(7) : low-level access to Linux network devices // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man7/netdevice.7.html (дата обращения: 30.12.2026).",
+    "Droms R. Dynamic Host Configuration Protocol : RFC 2131 / R. Droms. – 1997. – URL: https://www.rfc-editor.org/rfc/rfc2131.html (дата обращения: 30.12.2026).",
+    "Plummer D. C. An Ethernet Address Resolution Protocol : RFC 826 / D. C. Plummer. – 1982. – URL: https://www.rfc-editor.org/rfc/rfc826.html (дата обращения: 30.12.2026).",
+    "ip-neighbour(8) : neighbour/arp tables management // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man8/ip-neighbour.8.html (дата обращения: 30.12.2026).",
+    "Postel J. Internet Control Message Protocol : RFC 792 / J. Postel. – 1981. – URL: https://www.rfc-editor.org/rfc/rfc792.html (дата обращения: 30.12.2026).",
+    "traceroute(8) : print the route packets trace to network host // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man8/traceroute.8.html (дата обращения: 30.12.2026).",
+    "iptables(8) : administration tool for IPv4/IPv6 packet filtering and NAT // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man8/iptables.8.html (дата обращения: 30.12.2026).",
+    "Fielding R. HTTP Semantics : RFC 9110 / R. Fielding, M. Nottingham, J. Reschke. – 2022. – URL: https://www.rfc-editor.org/rfc/rfc9110.html (дата обращения: 30.12.2026).",
+    "Mockapetris P. Domain Names - Implementation and Specification : RFC 1035 / P. Mockapetris. – 1987. – URL: https://www.rfc-editor.org/rfc/rfc1035.html (дата обращения: 30.12.2026).",
+    "curl man page // curl : [сайт]. – URL: https://curl.se/docs/manpage.html (дата обращения: 30.12.2026).",
+    "nf_nat_proto.c : модуль NAT ядра Linux, исходный код // GitHub : [сайт]. – URL: https://github.com/torvalds/linux/blob/master/net/netfilter/nf_nat_proto.c (дата обращения: 30.12.2026).",
+    "Man page of DNSMASQ : [сайт]. – URL: https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html (дата обращения: 30.12.2026)."
+   ]
+  },
+  {
+   "t": "appendix",
+   "letter": "А",
+   "title": "Скрипт подготовки стенда"
+  },
+  {
+   "t": "listing",
+   "id": "prepare",
+   "caption": "Файл prepare.sh",
+   "code": "#!/usr/bin/env bash\nset -euo pipefail\nexport DEBIAN_FRONTEND=noninteractive\nREPO=\"$(cd \"$(dirname \"$0\")/../..\" && pwd)\"\n\napt-get install -y -qq dnsmasq-base nginx busybox-static iptables openssl dnsutils traceroute >/dev/null\nsystemctl disable --now nginx >/dev/null 2>&1 || true\nbash \"$REPO/tools/shots/setup.sh\"\nid dnsmasq >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin dnsmasq\n\nfor ns in Internet R1 R3 FIREWALL S3 PC-B DEVASC-Server Example-Server cables; do\n  ip netns add \"$ns\"\n  ip netns exec \"$ns\" sysctl -qw net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1\n  ip -n \"$ns\" link set lo up\ndone\n\nlink() {\n  ip link add \"$2\" netns \"$1\" type veth peer name \"$4\" netns \"$3\"\n  ip -n \"$1\" link set \"$2\" up\n  ip -n \"$3\" link set \"$4\" up\n}\nlink Internet to-R1      R1 Gi0-0-1\nlink Internet to-R3      R3 Gi0-0-0\nlink Internet to-Example Example-Server eth0\nlink FIREWALL vlan3      DEVASC-Server eth0\nlink R3 Gi0-0-1          S3 to-R3\nlink S3 to-PC-B          PC-B eth0\nlink R1 Gi0-0-0          cables R1-Gi0-0-0\nlink FIREWALL Et0-0      cables FIREWALL-Et0-0\nlink FIREWALL Et0-5      cables FIREWALL-Et0-5\n\nip -n S3 link add vlan1 type bridge\nip -n S3 link set vlan1 up\nip -n S3 link set to-R3 master vlan1\nip -n S3 link set to-PC-B master vlan1\n\nip -n FIREWALL link add vlan2 type bridge\nip -n FIREWALL link set vlan2 up\nip -n FIREWALL link set Et0-0 master vlan2\n\nip -n cables link add copper type bridge\nip -n cables link set copper up\nip -n cables link set R1-Gi0-0-0 master copper\nip -n cables link set FIREWALL-Et0-5 master copper\n\nip -n Internet addr add 10.1.1.1/30 dev to-R1\nip -n Internet addr add 10.2.2.1/30 dev to-R3\nip -n Internet addr add 64.100.0.1/24 dev to-Example\nip -n Internet route add 209.165.200.224/29 via 10.1.1.2\nip -n Internet route add 172.16.3.0/24 via 10.2.2.2\nip -n R1 addr add 209.165.200.225/29 dev Gi0-0-0\nip -n R1 addr add 10.1.1.2/30 dev Gi0-0-1\nip -n R1 route add default via 10.1.1.1\nip -n R3 addr add 10.2.2.2/30 dev Gi0-0-0\nip -n R3 addr add 172.16.33.1/24 dev Gi0-0-1\nip -n R3 route add default via 10.2.2.1\nip -n FIREWALL addr add 209.165.200.226/29 dev vlan2\nip -n FIREWALL addr add 209.165.200.227/29 dev vlan2\nip -n FIREWALL addr add 192.168.2.1/24 dev vlan3\nip -n FIREWALL route add default via 209.165.200.225\nip -n DEVASC-Server addr add 192.168.2.3/24 dev eth0\nip -n DEVASC-Server route add default via 192.168.2.1\nip -n Example-Server addr add 64.100.0.10/24 dev eth0\nip -n Example-Server route add default via 64.100.0.1\nfor ns in Internet R1 R3 FIREWALL; do ip netns exec \"$ns\" sysctl -qw net.ipv4.ip_forward=1; done\n\nfw() { ip netns exec FIREWALL iptables \"$@\"; }\nfw -P FORWARD DROP\nfw -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\nfw -A FORWARD -i vlan3 -o vlan2 -j ACCEPT\nfw -N OUTSIDE-DMZ\nfw -A OUTSIDE-DMZ -p icmp -d 192.168.2.3 -j ACCEPT\nfw -A OUTSIDE-DMZ -p tcp -d 192.168.2.3 --dport 443 -j ACCEPT\nfw -A FORWARD -i vlan2 -j OUTSIDE-DMZ\nfw -t nat -A PREROUTING -i vlan2 -d 209.165.200.227 -j DNAT --to-destination 192.168.2.3\nfw -t nat -A POSTROUTING -o vlan2 -s 192.168.2.3 -j SNAT --to-source 209.165.200.227\n\nmkdir -p /etc/labnet /etc/netns/PC-B /srv/labnet/DEVASC-Server\nopenssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj \"/CN=www.devasc-netacad.pka\" \\\n  -keyout /etc/labnet/devasc.key -out /etc/labnet/devasc.crt 2>/dev/null\ncat > /srv/labnet/DEVASC-Server/index.html <<'HTML'\n<!DOCTYPE html>\n<html>\n<head><title>DevNet Associate</title></head>\n<body>\n<h1>DevNet Associate</h1>\n<p>www.devasc-netacad.pka</p>\n</body>\n</html>\nHTML\ncat > /etc/labnet/DEVASC-Server.conf <<'CONF'\nuser www-data;\npid /run/nginx-DEVASC-Server.pid;\nerror_log /var/log/nginx/DEVASC-Server.error.log;\nevents {}\nhttp {\n    server {\n        listen 192.168.2.3:443 ssl;\n        server_name www.devasc-netacad.pka;\n        ssl_certificate /etc/labnet/devasc.crt;\n        ssl_certificate_key /etc/labnet/devasc.key;\n        root /srv/labnet/DEVASC-Server;\n    }\n}\nCONF\nchmod -R a+rX /srv/labnet\nip netns exec DEVASC-Server nginx -c /etc/labnet/DEVASC-Server.conf\n\nprintf 'port=53\\nlisten-address=64.100.0.10\\nbind-interfaces\\nno-resolv\\nno-hosts\\npid-file=/run/dnsmasq-Example-Server.pid\\n' > /etc/labnet/Example-Server-dns.conf\nprintf 'hosts: files dns\\n' > /etc/netns/PC-B/nsswitch.conf\nprintf '127.0.0.1 localhost\\n' > /etc/netns/PC-B/hosts\n: > /etc/netns/PC-B/resolv.conf\nip -n PC-B link set eth0 down\nmkdir -p /var/lib/shots",
+   "font_size": 8
+  }
+ ]
+}

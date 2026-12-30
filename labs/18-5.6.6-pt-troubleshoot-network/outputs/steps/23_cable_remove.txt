@@ -1,0 +1,1 @@
+devasc@labvm:~$ sudo ip -n cables link set FIREWALL-Et0-5 nomaster

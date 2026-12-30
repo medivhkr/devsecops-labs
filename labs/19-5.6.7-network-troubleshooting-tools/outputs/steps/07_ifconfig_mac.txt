@@ -1,0 +1,2 @@
+devasc@labvm:~$ sudo ifconfig lab0 hw ether 02:de:fa:5c:00:01 && ip -br link show dev lab0
+lab0@if2         UP             02:de:fa:5c:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP>

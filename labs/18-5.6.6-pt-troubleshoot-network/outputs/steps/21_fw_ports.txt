@@ -1,0 +1,4 @@
+devasc@labvm:~$ sudo ip -n FIREWALL -4 -br addr show vlan2; sudo ip netns exec FIREWALL bridge link
+vlan2            UP             209.165.200.226/29 209.165.200.227/29
+3: Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master vlan2 state forwarding priority 32 cost
+2

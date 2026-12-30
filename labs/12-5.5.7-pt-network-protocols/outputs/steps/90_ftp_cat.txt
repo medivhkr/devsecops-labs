@@ -1,0 +1,10 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ cat /etc/labnet/Corporate-ftp.ini
+[ftp]
+service = on
+address = 192.168.1.3
+root = /srv/labnet/Corporate/ftp
+banner = Welcome to Corporate FTP server
+
+[user Student]
+password = class
+permissions = write, read, delete, rename, list

@@ -1,0 +1,8 @@
+devasc@labvm:~$ ping -c 2 -M do -s 1472 web.lab
+PING web.lab (10.10.4.10) 1472(1500) bytes of data.
+1480 bytes from web.lab (10.10.4.10): icmp_seq=1 ttl=61 time=0.062 ms
+1480 bytes from web.lab (10.10.4.10): icmp_seq=2 ttl=61 time=0.074 ms
+
+--- web.lab ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1033ms
+rtt min/avg/max/mdev = 0.062/0.068/0.074/0.006 ms

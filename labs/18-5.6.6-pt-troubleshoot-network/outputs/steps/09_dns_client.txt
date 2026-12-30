@@ -1,0 +1,2 @@
+devasc@labvm:~$ echo 'nameserver 64.100.0.10' | sudo tee /etc/netns/PC-B/resolv.conf
+nameserver 64.100.0.10

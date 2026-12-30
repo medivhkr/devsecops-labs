@@ -1,0 +1,3 @@
+devasc@labvm:~$ echo 'host-record=www.devasc-netacad.pka,209.165.200.227' | sudo tee -a /etc/labnet/
+Example-Server-dns.conf
+host-record=www.devasc-netacad.pka,209.165.200.227

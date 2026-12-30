@@ -1,0 +1,4 @@
+devasc@labvm:~$ nslookup 8.8.8.8
+8.8.8.8.in-addr.arpa    name = dns.google.
+
+Authoritative answers can be found from:

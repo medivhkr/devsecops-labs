@@ -1,0 +1,7 @@
+devasc@labvm:~$ sudo ip -n R1 -br link; sudo ip -n R1 -4 -br addr
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+Gi0-0-1@if2      UP             e2:88:23:a7:be:6d <BROADCAST,MULTICAST,UP,LOWER_UP>
+Gi0-0-0@if2      UP             0e:e4:cf:c3:49:3b <BROADCAST,MULTICAST,UP,LOWER_UP>
+lo               UNKNOWN        127.0.0.1/8
+Gi0-0-1@if2      UP             10.1.1.2/30
+Gi0-0-0@if2      UP             209.165.200.225/29

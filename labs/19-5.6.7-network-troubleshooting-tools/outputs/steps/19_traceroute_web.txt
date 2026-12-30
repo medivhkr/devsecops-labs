@@ -1,0 +1,6 @@
+devasc@labvm:~$ traceroute --resolve-hostnames web.lab
+traceroute to web.lab (10.10.4.10), 64 hops max
+  1   10.10.1.1 (r1.lab)  0.002ms  0.001ms  0.001ms
+  2   10.10.2.2 (r2.lab)  0.001ms  0.001ms  0.001ms
+  3   10.10.3.2 (r3.lab)  0.001ms  0.001ms  0.001ms
+  4   10.10.4.10 (web.lab)  0.001ms  0.001ms  0.001ms

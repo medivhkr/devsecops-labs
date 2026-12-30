@@ -1,0 +1,5 @@
+devasc@labvm:~$ sudo ip netns exec cables bridge link
+2: R1-Gi0-0-0@FIREWALL-Et0-0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forward
+ing priority 32 cost 2
+4: FIREWALL-Et0-5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master copper state forwarding priorit
+y 32 cost 2

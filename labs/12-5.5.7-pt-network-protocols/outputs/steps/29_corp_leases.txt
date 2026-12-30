@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/pt-protocols$ sudo cat /var/lib/misc/dnsmasq.leases
+1798664326 fe:f4:97:66:66:5b 192.168.1.10 PC-A 01:fe:f4:97:66:66:5b

@@ -1,0 +1,18 @@
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+-A PREROUTING -i VLAN2 -d 209.165.200.227/32 -m comment --comment "static NAT 209.165.200.227 -> 192.168.2.3" -j DNAT --to-destination 192.168.2.3
+-A POSTROUTING -o VLAN2 -s 192.168.2.3/32 -m comment --comment "static NAT 192.168.2.3 -> 209.165.200.227" -j SNAT --to-source 209.165.200.227
+-A POSTROUTING -o VLAN2 -s 192.168.1.0/24 -m comment --comment "PAT inside -> outside interface" -j MASQUERADE
+COMMIT
+
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment "stateful: return traffic" -j ACCEPT
+-A FORWARD -i VLAN1 -m comment --comment "inside(100) -> dmz/outside: permit" -j ACCEPT
+-A FORWARD -i VLAN3 -o VLAN2 -m comment --comment "dmz(70) -> outside(0): permit" -j ACCEPT
+COMMIT

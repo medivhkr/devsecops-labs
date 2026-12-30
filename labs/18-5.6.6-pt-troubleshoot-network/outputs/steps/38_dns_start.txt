@@ -1,0 +1,5 @@
+devasc@labvm:~$ sudo ip netns exec Example-Server dnsmasq -C /etc/labnet/Example-Server-dns.conf &&
+sudo ip netns exec Example-Server ss -lnup
+State      Recv-Q     Send-Q         Local Address:Port           Peer Address:Port     Process
+UNCONN     0          0                64.100.0.10:53                  0.0.0.0:*         users:(("dn
+smasq",pid=11345,fd=4))
