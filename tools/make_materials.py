@@ -15,7 +15,6 @@ PROTOCOLS = {
     "outputs-install": "протокол установки",
     "outputs-gui": "протокол запуска программ",
     "outputs-vi": "протокол работы в vi",
-    "outputs-osm": "протокол терминала",
 }
 TEXT_EXT = {".py", ".yml", ".yaml", ".json", ".txt", ".cfg", ".conf", ".xml", ".sh", ".md", ".rules", ""}
 
@@ -115,10 +114,8 @@ def main():
         for extra, desc in (("scenario.yml", "команды работы в порядке методички"),
                             ("scenario-gui.yml", "запуск программ с графическим интерфейсом"),
                             ("scenario-vi.yml", "правка файла в редакторе vi"),
-                            ("scenario-osm.yml", "вариант сценария на OpenStreetMap"),
                             ("prepare.sh", "подготовка стенда до начала записи"),
-                            ("NOTES.md", "соответствие шагов методички и отличия от неё"),
-                            ("NOTES-osm.md", "заметки к варианту OpenStreetMap")):
+                            ("NOTES.md", "соответствие шагов методички и отличия от неё")):
             if os.path.exists(os.path.join(lab_dir, extra)):
                 md.append("- [{}]({}): {}".format(extra, extra, desc))
         for o in outs:

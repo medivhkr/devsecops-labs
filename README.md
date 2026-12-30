@@ -38,7 +38,7 @@
 | № | Тема | Отчёт | Материалы и снимки | Протокол выполнения | Прогон в CI |
 |---|------|-------|------------------|---------------------|-------------|
 | [4.5.5](labs/09-4.5.5-rest-api-postman) | Изучение REST API с помощью симулятора API и Postman | [PDF](reports/lab-4.5.5.pdf) · [DOCX](reports/lab-4.5.5.docx) | [материалы](labs/09-4.5.5-rest-api-postman/materials) · [снимки](labs/09-4.5.5-rest-api-postman#снимки-экрана) | [протокол](labs/09-4.5.5-rest-api-postman/outputs/transcript.txt) | [![4.5.5](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.5.5.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.5.5.yml) |
-| [4.9.2](labs/10-4.9.2-rest-api-python) | Интеграция REST API в приложение на Python | [PDF](reports/lab-4.9.2.pdf) · [DOCX](reports/lab-4.9.2.docx) | [материалы](labs/10-4.9.2-rest-api-python/materials) | [протокол](labs/10-4.9.2-rest-api-python/outputs-osm/transcript.txt) | [![4.9.2](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2-osm.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2-osm.yml) |
+| [4.9.2](labs/10-4.9.2-rest-api-python) | Интеграция REST API в приложение на Python | [PDF](reports/lab-4.9.2.pdf) · [DOCX](reports/lab-4.9.2.docx) | [материалы](labs/10-4.9.2-rest-api-python/materials) · [снимки](labs/10-4.9.2-rest-api-python#снимки-экрана) | [протокол](labs/10-4.9.2-rest-api-python/outputs/transcript.txt) | [![4.9.2](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-4.9.2.yml) |
 
 ### Модуль 5. Основы сетей
 
@@ -73,6 +73,7 @@
 | [8.3.5](labs/23-8.3.5-yang-models) | Изучение моделей YANG | [PDF](reports/lab-8.3.5.pdf) · [DOCX](reports/lab-8.3.5.docx) | [материалы](labs/23-8.3.5-yang-models/materials) · [снимки](labs/23-8.3.5-yang-models#снимки-экрана) | [протокол](labs/23-8.3.5-yang-models/outputs/transcript.txt) | [![8.3.5](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.3.5.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.3.5.yml) |
 | [8.3.6](labs/24-8.3.6-netconf) | Доступ к устройству IOS XE по протоколу NETCONF | [PDF](reports/lab-8.3.6.pdf) · [DOCX](reports/lab-8.3.6.docx) | [материалы](labs/24-8.3.6-netconf/materials) · [снимки](labs/24-8.3.6-netconf#снимки-экрана) | [протокол](labs/24-8.3.6-netconf/outputs/transcript.txt) | [локальный стенд](tools/csr1000v) |
 | [8.3.7](labs/25-8.3.7-restconf) | Доступ к устройству IOS XE по протоколу RESTCONF | [PDF](reports/lab-8.3.7.pdf) · [DOCX](reports/lab-8.3.7.docx) | [материалы](labs/25-8.3.7-restconf/materials) · [снимки](labs/25-8.3.7-restconf#снимки-экрана) | [протокол](labs/25-8.3.7-restconf/outputs/transcript.txt) | [локальный стенд](tools/csr1000v) |
+| [8.6.7](labs/26-8.6.7-webex-teams) | Создание программ на Python для управления Webex Teams | [PDF](reports/lab-8.6.7.pdf) · [DOCX](reports/lab-8.6.7.docx) | [материалы](labs/26-8.6.7-webex-teams/materials) · [снимки](labs/26-8.6.7-webex-teams#снимки-экрана) | [протокол](labs/26-8.6.7-webex-teams/outputs/transcript.txt) | [запуск вручную](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.6.7.yml) |
 | [8.8.2](labs/27-8.8.2-pt-sdn-controller) | Сравнение управления сетью через CLI и контроллер SDN | [PDF](reports/lab-8.8.2.pdf) · [DOCX](reports/lab-8.8.2.docx) | [материалы](labs/27-8.8.2-pt-sdn-controller/materials) · [снимки](labs/27-8.8.2-pt-sdn-controller#снимки-экрана) | [протокол](labs/27-8.8.2-pt-sdn-controller/outputs/transcript.txt) | [![8.8.2](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.8.2.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.8.2.yml) |
 | [8.8.3](labs/28-8.8.3-pt-sdn-rest-api) | Использование REST API контроллера SDN | [PDF](reports/lab-8.8.3.pdf) · [DOCX](reports/lab-8.8.3.docx) | [материалы](labs/28-8.8.3-pt-sdn-rest-api/materials) · [снимки](labs/28-8.8.3-pt-sdn-rest-api#снимки-экрана) | [протокол](labs/28-8.8.3-pt-sdn-rest-api/outputs/transcript.txt) | [![8.8.3](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.8.3.yml/badge.svg)](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-8.8.3.yml) |
 
@@ -113,10 +114,9 @@
 - Симулятор School Library API из ВМ DEVASC не опубликован, для работы 4.5.5 он написан заново по
   описанию в методичке. Запросы к нему отправлены из Swagger UI, Postman и программы на Python.
   В 8.3.7 запросы к маршрутизатору выполнял Newman, консольный раннер Postman.
-- Для работы 4.9.2 нужен личный ключ MapQuest. Приложение выполнено на открытых сервисах
-  OpenStreetMap (Nominatim и OSRM), которым ключ не нужен, с теми же семью этапами, что в методичке.
-  Вариант для MapQuest (`scenario.yml`) тоже подготовлен, но не запускался: для него нужен личный
-  ключ в переменной окружения `MAPQUEST_KEY` (подробнее в `NOTES.md` этой работы).
+- Для работ 4.9.2 и 8.6.7 нужны личный ключ Graphhopper и токен Webex. Программы читают их из переменных
+  окружения `GRAPHHOPPER_KEY` и `WEBEX_TOKEN`, которые GitHub Actions берёт из секретов репозитория.
+  Токен Webex действует 12 часов, поэтому работа 8.6.7 запускается только вручную.
 - Для работ с GitHub созданы отдельные репозитории, в которые сценарии отправляют коммиты по SSH
   с ключами развёртывания: [devasc-study-team](https://github.com/medivhkr/devasc-study-team)
   (работа 3.3.11) и [sample-app](https://github.com/medivhkr/sample-app) (работа 6.3.6).
@@ -152,9 +152,9 @@ CSR1kv, пароль testbed pyATS, почтовые ящики Student1 и Stud
 работы 3.6.6. Ещё одно исключение относится к закрытому ключу TLS в старом протоколе работы 5.5.7: его
 создала команда `openssl genrsa` на одноразовой ВМ для учебного HTTPS-сервера, больше он нигде не
 использовался и из репозитория удалён.
-Ключи развёртывания для работ 3.3.11 и 6.3.6 хранятся в секретах GitHub Actions и в репозиторий
-не попадают. В программе работы 4.9.2 ключ MapQuest тоже не записан: он читается из переменной
-окружения `MAPQUEST_KEY`, а в выводе URL заменяется на `key=***`.
+Ключи развёртывания для работ 3.3.11 и 6.3.6, ключ Graphhopper и токен Webex хранятся в секретах GitHub
+Actions и в репозиторий не попадают. Программы работы 4.9.2 печатают адрес запроса, поэтому ключ в нём
+заменяется на `***`. В протоколе 8.6.7 сокращены идентификаторы Webex, а адреса почты заменены примерами.
 
 ## Как повторить
 

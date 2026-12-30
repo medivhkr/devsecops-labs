@@ -82,7 +82,8 @@ python tools/report-builder/fit_layout.py labs/<папка>
 Типы блоков: `h1`, `h2`, `h3` (`"num": false` — без номера, `"newpage": true` — с новой страницы),
 `p`, `label`, `bullets` (маркер «–»; `;` и `.` в конце пунктов ставятся автоматически), `numbered`
 (`"style": "dot"` даёт «1.», по умолчанию «1)»), `terminal`, `figure` (`image` — путь к PNG
-относительно папки report), `listing`, `table`, `note`, `pagebreak`, `sources`, `appendix`.
+относительно папки report, `crop` — какую долю высоты снимка оставить, если низ пустой), `listing`,
+`table`, `note`, `pagebreak`, `sources`, `appendix`.
 В тексте допускаются `**жирный**` и `` `код` ``.
 
 ## Вёрстка

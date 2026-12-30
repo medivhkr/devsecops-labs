@@ -22,7 +22,6 @@ PROTOCOLS = {
     "outputs-install": "установка",
     "outputs": "протокол",
     "outputs-vi": "редактор vi",
-    "outputs-osm": "протокол",
 }
 
 

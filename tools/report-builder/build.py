@@ -7,6 +7,8 @@ import re
 import subprocess
 import sys
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
@@ -50,6 +52,11 @@ def resolve(lab_dir):
     os.makedirs(figs, exist_ok=True)
     n = 0
     for b in spec["blocks"]:
+        if b.get("t") == "figure" and b.get("crop"):
+            png = os.path.join(figs, "{}.png".format(b["id"]))
+            with Image.open(os.path.join(rep_dir, b["image"])) as im:
+                im.crop((0, 0, im.width, int(im.height * b["crop"]))).save(png)
+            b["image"] = os.path.relpath(png, rep_dir).replace("\\", "/")
         if b.get("t") != "terminal":
             continue
         n += 1
