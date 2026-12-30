@@ -1,0 +1,4 @@
+devasc@labvm:~$ python3 -c 'import sys, requests; print(sys.version); print("requests", requests.__v
+ersion__)'
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+requests 2.31.0

@@ -1,0 +1,174 @@
+{
+  "hints": {
+    "visited_nodes.sum": 1539,
+    "visited_nodes.average": 1539.0
+  },
+  "info": {
+    "copyrights": [
+      "GraphHopper",
+      "OpenStreetMap contributors"
+    ],
+    "took": 20,
+    "road_data_timestamp": "2026-12-25T05:00:00Z"
+  },
+  "paths": [
+    {
+      "distance": 62071.758,
+      "weight": 40858.0,
+      "time": 3155254,
+      "transfers": 0,
+      "legs": [],
+      "points_encoded": true,
+      "points_encoded_multiplier": 100000.0,
+      "bbox": [
+        -77.033627,
+        38.894994,
+        -76.611075,
+        39.291254
+      ],
+      "points": "utklFbsduM{G?_N@Ca@yEqRe@kBSeA{AkGsGuWK[?cLiD@?q@CKeByG@a@Qu@W]Qu@}@sD?S]iBgBmH[[}@{DB]sBoIwAuFyD{OUu@mDwNaAwDUcASw@i@}ByGeXo@uBIMk@gCuA{F}Ie^a@{BwAyFqEoRqM{h@Mq@Iw@E[EaAS}_@B{F?y@AuCOwNAyB@wAR{LF_CZgJj@s]BqA?sACu@IcAK}@S_Aw@aCoD_JsAmDg@uAU_AI]McAMgACi@IuB?mADkAFsA`Euc@NsBHcC@uA?wBCqAGkBMsBQkB]cDWmBcAiGg@qCa@eBg@eBm@cBUk@s@}Au@wAsAuBe@o@}@gAe@i@kEoEiBgBsDcDaDaCiMoIgK}GiCgBqAiAgBmBo@w@e@q@w@oAm@eAq@uAi@qAk@}Aa@sAiD{L_A_D[i@_AoBo@kAw@oAq@aA_@s@}CuCq@i@iAcAyAm@wAo@_CaAyBcAg@YgAo@u@g@w@k@y@u@u@s@iCsCiB{BiDkDq@m@mB}AoA}@gAm@eAe@_A_@eA]{@SoAWeAQoAMcAIsACgAAgABkK\\uA@gA?w@CeAEuBS}@OuBc@_AW_A[y@[o@Ys@[}@g@gAq@aIqFiBmAq@a@oAo@s@[gAa@{Ae@oB_@q@KaAMy@EaEOiDKeBIsAOkAQiDw@q@SgA_@oAe@kAg@gAm@iAo@_Ao@kHgFmAy@mAw@gBcAeBaA_Bw@qB}@oEiBaBu@uAu@cAk@aBeA}AkAqAiAiAeAwFyF_B}AeAaAkA_AmA{@}AaAoAs@_Bw@kAg@gAa@wAe@iD_AcM_DsA_@eDcAmBo@aFmBqAk@_Bw@_EeCYMQKiCmByBmBuAoA_AaA_AaA{@gAmAsAu@_As@_AO[mBiCgCwDu@oAwAsCs@{AOi@_AaC}@mCi@oBg@wBwAeHmCcO]}ByAyGm@}Bm@}Bs@}ByAgEaB_E_AqBsAkCeAiBiAkB}@oA_AoAcAmAiAiAcAaAqAeA{AgAyA}@gB}@sBeAkHkC_F{AkBi@kBi@yB_@oo@aNkFoAqBg@_KqCkCw@_GmBmQeG_QiGmHoCuF}BUEe@QsOgG{LkFwDgB_J_E_HaDyGcDsFsCoH{D}BsAyEiC{JsFmDiByGeDwCqA}DcB}EgBgK}DaHoCoW}JoCiAWSyGsCqDgB{BmAaGeDcDmBaDqByGqEwB{AaI_GcCkBuGkF_DmCaDoC_DsC_DyCmDkDkDmDuCcDqA}AaBsBkBkCiBoC}Wga@iBmC{B_D}B}CoBgCwBmC{BmCeCsCcCoCaCeCwK}KyEcFi@c@{DaEqE_FwCiDkImKiAuAcEyFyAwB}BkDEO{CoEeR}Z{CwEsCeE}CgE_AmAoJyLmHmJgC}C}AuBgEcGeDgFmI{N_AeBiH}Lc@aA}FkJeDaFcEyFuCwDoA{AWa@qGcHeDgDaEyDgEqDyD}CiKoH{CqB}CmB_E_CuGqDiEyBmG}CoGuCgHwCuGeCoLgEiA]mY{JuWiJqBw@uCuAkAq@mAs@}AcAc@]qCwBuE}E_@UQQ_V}WeHeI{FcG}]o`@QI{AaBiCiCwAsAgFuEoIoHGOeBsA{AsAcT_R_sAujAg`@_]uAqAmAoAwAcB_BoB}@oAiAeBeAgBcAkBaAkBu@cBy@qBu@mBk@eBg@aBe@aBsA{Em@eCmFwQ_B_Gu@uCk@_Cw@iCYgA{BgFu@yAu@oA{AwBm@w@q@u@s@s@eAaAgA{@uCoBk@e@i@o@cAeA_AeAy@gAaUq\\{@oAaAaBw@gAoAaC_AqBy@sBa@iAo@oBq@aCmHgZ@KgCuJg@oB}I}^wEiRgBmHy@wDsCeLMo@iAqEMU_BwEc@gAk@uAk@oA{@eBI[aCmD}B}CcAkAcAeAwAwAgAaAiA_AkAw@oAq@qAi@_AW_AUk@IcCUq_@yCop@eF_ESgEOkEYiCUcAMy@Q_ASmBk@uAk@{@a@qBmAo@g@w@m@q@o@w@y@cBqBy@gA}BcD{\\of@q@}@[_@k@k@q@i@u@g@uAq@}@W_@Ku@M}@IaOcAiOeAsG_@kPa@qEK_AGy@Ky@Qw@WaCgAg@[i@_@k@e@a@c@gBqBq@w@mEuFyA{B{D_FoBqC{HkKaBsBuCiDi@c@g@_@]Q{Ao@aRyGoDqA}@Ww@KUEo@AaMXuABc@EWGUIMG[USUS]a@w@OUQQ[UOGYIKAwABsQd@GwDKqJIaG@qAEQKeGGyFgDJS?}BB_@yXjAE",
+      "instructions": [
+        {
+          "distance": 424.025,
+          "heading": 1.09,
+          "sign": 0,
+          "interval": [
+            0,
+            2
+          ],
+          "text": "Continue onto 15th Street Northwest",
+          "time": 47703,
+          "street_name": "15th Street Northwest"
+        },
+        {
+          "distance": 910.212,
+          "sign": 2,
+          "interval": [
+            2,
+            9
+          ],
+          "text": "Turn right onto New York Avenue Northwest",
+          "time": 92996,
+          "street_name": "New York Avenue Northwest"
+        },
+        {
+          "distance": 181.568,
+          "sign": 1,
+          "interval": [
+            9,
+            10
+          ],
+          "text": "Turn slight right onto K Street Northwest",
+          "time": 18157,
+          "street_name": "K Street Northwest"
+        },
+        {
+          "distance": 94.795,
+          "sign": -2,
+          "interval": [
+            10,
+            11
+          ],
+          "text": "Turn left onto 7th Street Northwest",
+          "time": 9480,
+          "street_name": "7th Street Northwest"
+        },
+        {
+          "distance": 4827.876,
+          "sign": 2,
+          "interval": [
+            11,
+            53
+          ],
+          "text": "Turn right onto New York Avenue Northwest",
+          "time": 423900,
+          "street_name": "New York Avenue Northwest"
+        },
+        {
+          "street_ref": "US 50",
+          "distance": 2779.288,
+          "sign": 0,
+          "interval": [
+            53,
+            89
+          ],
+          "text": "Continue onto New York Avenue Northeast",
+          "time": 155519,
+          "street_name": "New York Avenue Northeast"
+        },
+        {
+          "distance": 51664.915,
+          "sign": -7,
+          "interval": [
+            89,
+            587
+          ],
+          "text": "Keep left onto Baltimore-Washington Parkway and drive toward Baltimore",
+          "time": 2255811,
+          "street_destination": "Baltimore",
+          "street_name": "Baltimore-Washington Parkway"
+        },
+        {
+          "distance": 614.863,
+          "sign": 2,
+          "interval": [
+            587,
+            594
+          ],
+          "text": "Turn right onto West Baltimore Street",
+          "time": 69172,
+          "street_name": "West Baltimore Street"
+        },
+        {
+          "distance": 175.116,
+          "sign": -2,
+          "interval": [
+            594,
+            597
+          ],
+          "text": "Turn left onto North Charles Street",
+          "time": 19700,
+          "street_name": "North Charles Street"
+        },
+        {
+          "distance": 355.982,
+          "sign": 2,
+          "interval": [
+            597,
+            598
+          ],
+          "text": "Turn right onto East Lexington Street",
+          "time": 58251,
+          "street_name": "East Lexington Street"
+        },
+        {
+          "distance": 43.118,
+          "sign": 2,
+          "interval": [
+            598,
+            599
+          ],
+          "text": "Turn right onto Guilford Avenue",
+          "time": 4565,
+          "street_name": "Guilford Avenue"
+        },
+        {
+          "distance": 0.0,
+          "sign": 4,
+          "last_heading": 176.67153612858934,
+          "interval": [
+            599,
+            599
+          ],
+          "text": "Arrive at destination",
+          "time": 0,
+          "street_name": ""
+        }
+      ],
+      "details": {},
+      "ascend": 470.39711775437786,
+      "descend": 467.95703125,
+      "snapped_waypoints": "utklFbsduMgilA}oqA"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ jq 'keys, (.paths[0] | {distance, weight, time, transfer
+s, points_encoded})' route.json
+[
+  "hints",
+  "info",
+  "paths"
+]
+{
+  "distance": 62071.758,
+  "weight": 40858.0,
+  "time": 3155254,
+  "transfers": 0,
+  "points_encoded": true
+}

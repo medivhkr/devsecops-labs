@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ curl -s -o /dev/null -D - "$ROUTE?key=$GRAPHHOPPER_KEY&p
+oint=$FROM&point=$TO" | grep -i x-ratelimit
+access-control-expose-headers: X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset,X-RateLimit
+-Credits
+x-ratelimit-limit: 500
+x-ratelimit-remaining: 471
+x-ratelimit-reset: 51681
+x-ratelimit-credits: 1

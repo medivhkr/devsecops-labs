@@ -1,0 +1,18 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ grep -n -e '^key = ' -e 'replace(key' graphhopper_parse-
+json_*.py
+graphhopper_parse-json_1.py:9:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_2.py:8:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_2.py:41:              + url.replace(key, "***"))
+graphhopper_parse-json_3.py:6:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_3.py:39:              + url.replace(key, "***"))
+graphhopper_parse-json_4.py:6:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_4.py:42:              + url.replace(key, "***"))
+graphhopper_parse-json_5.py:6:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_5.py:42:              + url.replace(key, "***"))
+graphhopper_parse-json_5.py:68:              + paths_url.replace(key, "***"))
+graphhopper_parse-json_6.py:6:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_6.py:42:              + url.replace(key, "***"))
+graphhopper_parse-json_6.py:68:              + paths_url.replace(key, "***"))
+graphhopper_parse-json_7.py:6:key = os.environ["GRAPHHOPPER_KEY"]
+graphhopper_parse-json_7.py:42:              + url.replace(key, "***"))
+graphhopper_parse-json_7.py:82:              + paths_url.replace(key, "***"))

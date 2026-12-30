@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ python3 graphhopper_parse-json_2.py
+Geocoding API URL for Washington, D.C.:
+https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=***
+(200, 38.8950982, -77.0363849)
+Geocoding API URL for Baltimore, Maryland:
+https://graphhopper.com/api/1/geocode?q=Baltimore%2C+Maryland&limit=1&key=***
+(200, 39.2908816, -76.610759)

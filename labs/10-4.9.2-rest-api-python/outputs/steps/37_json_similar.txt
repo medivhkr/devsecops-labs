@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ for q in slkdjf %23 %21; do curl -s "$GEO?q=$q&limit=1&k
+ey=$GRAPHHOPPER_KEY" | jq -c ".hits[0] | [.name, .state, .country, .osm_value]"; done
+["Sakdje","Nord","Cameroun","village"]
+["Gárgyán-erdő","Alföld és Észak","Magyarország","locality"]
+["Gárgyán-erdő","Alföld és Észak","Magyarország","locality"]

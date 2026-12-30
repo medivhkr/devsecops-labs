@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ curl -s "$GEO?q=slkdjfqwxz&limit=1&key=$GRAPHHOPPER_KEY"
+ | jq .
+{
+  "hits": [],
+  "locale": "default"
+}

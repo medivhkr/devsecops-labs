@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ python3 graphhopper_parse-json_4.py
+Starting Location: slkdjfqwxz
+(200, 'null', 'null', 'slkdjfqwxz')
+Destination: #
+Geocoding API URL for Gárgyán-erdő, Alföld és Észak, Magyarország (Location Type: locality)
+https://graphhopper.com/api/1/geocode?q=%23&limit=1&key=***
+(200, 46.2066919, 19.7919371, 'Gárgyán-erdő, Alföld és Észak, Magyarország')
+Starting Location: q

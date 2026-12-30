@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ GEO=https://graphhopper.com/api/1/geocode ROUTE=https://
+graphhopper.com/api/1/route

@@ -1,0 +1,11 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ curl -s "$ROUTE?key=$GRAPHHOPPER_KEY&point=40.190632%2C1
+16.412144&point=$FROM" | jq .
+{
+  "message": "Connection between locations not found",
+  "hints": [
+    {
+      "message": "Connection between locations not found",
+      "details": "com.graphhopper.util.exceptions.ConnectionNotFoundException"
+    }
+  ]
+}

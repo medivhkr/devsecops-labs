@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ python3 graphhopper_parse-json_4.py
+Starting Location: Washington, D.C.
+Geocode API status: 401
+Error message: Wrong credentials. Register and get a valid API key at https://www.graphhopper.com/de
+velopers/
+(401, 'null', 'null', 'Washington, D.C.')
+Destination: q

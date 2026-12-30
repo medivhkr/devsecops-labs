@@ -1,2 +1,0 @@
-devasc@labvm:~$ python3 -c "import requests; print(requests.__version__)"
-2.22.0

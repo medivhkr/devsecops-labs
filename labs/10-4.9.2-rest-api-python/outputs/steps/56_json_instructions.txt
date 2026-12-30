@@ -1,0 +1,27 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ jq '.paths[0].instructions | length, .[:2]' route.json
+12
+[
+  {
+    "distance": 424.025,
+    "heading": 1.09,
+    "sign": 0,
+    "interval": [
+      0,
+      2
+    ],
+    "text": "Continue onto 15th Street Northwest",
+    "time": 47703,
+    "street_name": "15th Street Northwest"
+  },
+  {
+    "distance": 910.212,
+    "sign": 2,
+    "interval": [
+      2,
+      9
+    ],
+    "text": "Turn right onto New York Avenue Northwest",
+    "time": 92996,
+    "street_name": "New York Avenue Northwest"
+  }
+]

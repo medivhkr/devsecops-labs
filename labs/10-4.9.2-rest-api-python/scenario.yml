@@ -1,578 +1,1390 @@
 lab: "4.9.2"
-title: "Integrate a REST API in a Python Application"
+title: "Lab - Integrate a REST API in a Python Application"
 shell_init:
-  - "[ -f ~/.mapquest_env ] && . ~/.mapquest_env"
+  - source ~/.graphhopper
 collect:
-  - ~/labs/devnet-src/mapquest
+  - ~/labs/devnet-src/graphhopper
+  - /var/lib/shots
 steps:
-  - id: env_os_python
-    title: "Part 1: стенд, версия ОС и Python 3"
-    cmd: "grep PRETTY_NAME /etc/os-release && python3 --version"
-  - id: env_requests
-    title: "Part 1: модуль requests установлен"
-    cmd: 'python3 -c "import requests; print(requests.__version__)"'
-
-  - id: key_file
-    title: "Part 3: файл ~/.mapquest_env с ключом из секрета репозитория (права 600)"
-    cmd: "ls -l ~/.mapquest_env"
-  - id: key_env
-    title: "Part 3: ключ доступен через os.environ (значение не выводится)"
-    cmd: "python3 -c 'import os; print(\"MAPQUEST_KEY set:\", bool(os.environ.get(\"MAPQUEST_KEY\")))'"
-
-  - id: cd_mapquest
-    title: "Part 4 Step 1: рабочий каталог ~/labs/devnet-src/mapquest"
-    cmd: "cd labs/devnet-src/mapquest"
-  - id: ls_mapquest
-    title: "Part 4 Step 1: содержимое каталога до начала работы"
-    cmd: "ls -l"
+  - id: versions
+    title: 'Part 1: среда выполнения'
+    cmd: 'python3 -c ''import sys, requests; print(sys.version); print("requests", requests.__version__)'''
+  - id: shot_home
+    host: 'shot web https://www.graphhopper.com/ web_home --wait 6 --hide ''#cookieNotification'''
+  - id: shot_docs
+    host: 'shot web https://docs.graphhopper.com/openapi/geocoding web_docs --wait 8'
+  - id: folder
+    title: 'Part 4 Step 1: каталог graphhopper'
+    cmd: 'mkdir -p ~/labs/devnet-src/graphhopper && cd ~/labs/devnet-src/graphhopper'
   - id: v1_imports
-    title: "Part 4 Step 2a: mapquest_parse-json_1.py, импорт модулей"
+    title: 'Part 4 Step 2a: импорт модулей'
     write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_1.py
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_1.py
       content: |
-        import urllib.parse
         import requests
-  - id: run_v1_imports
-    title: "Part 4 Step 2b: запуск, вывода и ошибок нет"
-    cmd: "python3 mapquest_parse-json_1.py"
-    timeout: 60
-    expect_exit: 0
-  - id: v1_url
-    title: "Part 4 Step 3: URL запроса и GET-запрос, ключ из переменной окружения"
+        import urllib.parse
+  - id: run_imports
+    title: 'Part 4 Step 2c: проверка без ошибок'
+    cmd: 'python3 graphhopper_parse-json_1.py'
+  - id: v1
+    title: 'Part 4 Step 3: адрес запроса и вывод ответа'
     write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_1.py
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_1.py
       content: |
         import os
-        import re
-        import urllib.parse
         import requests
+        import urllib.parse
 
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        orig = "Washington, D.C."
-        dest = "Baltimore, Md"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
+        geocode_url = "https://graphhopper.com/api/1/geocode?"
+        route_url = "https://graphhopper.com/api/1/route?"
+        loc1 = "Washington, D.C."
+        loc2 = "Baltimore, Maryland"
+        key = os.environ["GRAPHHOPPER_KEY"]
 
-        url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
+        url = geocode_url + urllib.parse.urlencode({"q":loc1, "limit": "1", "key":key})
 
-        json_data = requests.get(url).json()
-        # the reply repeats the key in its mapUrl links, so every key=... is masked
-        print(re.sub(r"key=[^&'\"]*", "key=***", str(json_data)))
-  - id: cat_v1
-    title: "Part 4 Step 3d: проверка текста скрипта"
-    cmd: "cat mapquest_parse-json_1.py"
+        replydata = requests.get(url)
+        json_data = replydata.json()
+        json_status = replydata.status_code
+        print(json_data)
   - id: run_v1
-    title: "Part 4 Step 4: ответ API в виде словаря Python (ключ замаскирован)"
-    cmd: "python3 mapquest_parse-json_1.py"
-    timeout: 120
-    expect_exit: 0
+    title: 'Part 4 Step 4a: запуск'
+    cmd: 'python3 graphhopper_parse-json_1.py'
+  - id: shot_vscode_v1
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_1.py vscode_v1 --run "python3 graphhopper_parse-json_1.py"'
+  - id: rome
+    title: 'Part 4 Step 4c: другое место'
+    cmd: 'sed -i ''s/Washington, D.C./Rome, Italy/'' *_1.py && python3 graphhopper_parse-json_1.py'
   - id: v2_status
-    title: "Part 4 Step 5: mapquest_parse-json_2.py, вывод URL и проверка statuscode"
+    title: 'Part 4 Step 5: адрес запроса и код ответа'
     write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_2.py
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_2.py
       content: |
         import os
-        import re
-        import urllib.parse
         import requests
+        import urllib.parse
 
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        orig = "Washington, D.C."
-        dest = "Baltimore, Md"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
+        geocode_url = "https://graphhopper.com/api/1/geocode?"
+        route_url = "https://graphhopper.com/api/1/route?"
+        loc1 = "Washington, D.C."
+        loc2 = "Baltimore, Maryland"
+        key = os.environ["GRAPHHOPPER_KEY"]
 
-        url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-        # the URL is printed with the API key masked
-        print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
+        url = geocode_url + urllib.parse.urlencode({"q":loc1, "limit": "1", "key":key})
 
-        json_data = requests.get(url).json()
-        json_status = json_data["info"]["statuscode"]
-
-        if json_status == 0:
-            print("API Status: " + str(json_status) + " = A successful route call.\n")
-  - id: run_v2
-    title: "Part 4 Step 6: запуск, URL и состояние API"
-    cmd: "python3 mapquest_parse-json_2.py"
-    timeout: 120
-    expect_exit: 0
-  - id: v3_input
-    title: "Part 4 Step 7: mapquest_parse-json_3.py, ввод мест в цикле while"
+        replydata = requests.get(url)
+        json_data = replydata.json()
+        json_status = replydata.status_code
+        if json_status == 200:
+            print("Geocoding API URL for " + loc1 + ":\n" + url.replace(key, "***"))
+  - id: run_v2_status
+    title: 'Part 4 Step 5: запуск'
+    cmd: 'python3 graphhopper_parse-json_2.py'
+  - id: api
+    title: 'Part 4 Step 6a: адреса API'
+    cmd: 'GEO=https://graphhopper.com/api/1/geocode ROUTE=https://graphhopper.com/api/1/route'
+  - id: json_washington
+    title: 'Part 4 Step 6b: ответ в формате JSON'
+    cmd: 'curl -s "$GEO?q=Washington%2C+D.C.&limit=1&key=$GRAPHHOPPER_KEY" | jq . | tee washington.json'
+  - id: shot_vscode_json
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/washington.json vscode_json'
+  - id: v2_function
+    title: 'Part 4 Step 7: функция geocoding'
     write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_3.py
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_2.py
       content: |
         import os
-        import re
-        import urllib.parse
         import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            dest = input("Destination: ")
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-  - id: run_v3_ctrl_c
-    title: "Part 4 Step 8: ввод мест, повторный запрос и остановка по Ctrl+C"
-    cmd: "python3 mapquest_parse-json_3.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        delay: 0.5
-        sendcontrol: "c"
-        timeout: 60
-  - id: v4_quit
-    title: "Part 4 Step 9: mapquest_parse-json_4.py, выход по quit или q"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_4.py
-      content: |
-        import os
-        import re
         import urllib.parse
-        import requests
 
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
+        route_url = "https://graphhopper.com/api/1/route?"
+        loc1 = "Washington, D.C."
+        loc2 = "Baltimore, Maryland"
+        key = os.environ["GRAPHHOPPER_KEY"]
 
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-  - id: run_v4_q_start
-    title: "Part 4 Step 10: q в запросе Starting Location"
-    cmd: "python3 mapquest_parse-json_4.py"
-    timeout: 60
-    interact:
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 30
-  - id: run_v4_quit_start
-    title: "Part 4 Step 10: quit в запросе Starting Location"
-    cmd: "python3 mapquest_parse-json_4.py"
-    timeout: 60
-    interact:
-      - expect: "Starting Location: "
-        send: "quit"
-        timeout: 30
-  - id: run_v4_q_dest
-    title: "Part 4 Step 10: q в запросе Destination"
-    cmd: "python3 mapquest_parse-json_4.py"
-    timeout: 60
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C"
-        timeout: 30
-      - expect: "Destination: "
-        send: "q"
-        timeout: 30
-  - id: run_v4_quit_dest
-    title: "Part 4 Step 10: quit в запросе Destination"
-    cmd: "python3 mapquest_parse-json_4.py"
-    timeout: 60
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "quit"
-        timeout: 30
-  - id: run_v4_valid
-    title: "Part 4 Step 11a: запуск с допустимой парой мест, URL для просмотра JSON"
-    cmd: "python3 mapquest_parse-json_4.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: api_base_var
-    title: "Part 4 Step 11b: базовый адрес API в переменной оболочки"
-    cmd: 'API="https://www.mapquestapi.com/directions/v2/route"'
-  - id: curl_route_json
-    title: "Part 4 Step 11b: JSON по URL из шага 11a (curl вместо Chromium), ключ из $MAPQUEST_KEY"
-    cmd: 'curl -s "$API?key=$MAPQUEST_KEY&from=Washington%2C+D.C.&to=Baltimore%2C+Md" -o /tmp/route.json'
-    timeout: 120
-    expect_exit: 0
-  - id: jq_root_keys
-    title: "Part 4 Step 11c: ключи корня JSON (route свёрнут)"
-    cmd: "jq 'keys' /tmp/route.json"
-  - id: jq_info
-    title: "Part 4 Step 11c: объект info и statuscode"
-    cmd: "jq '.info' /tmp/route.json"
-  - id: jq_route_keys
-    title: "Part 4 Step 11d: ключи объекта route (route развёрнут)"
-    cmd: "jq '.route | keys_unsorted' /tmp/route.json"
-  - id: jq_route_summary
-    title: "Part 4 Step 11d: hasTollRoad, hasBridge, distance, formattedTime, time, fuelUsed"
-    cmd: "jq '.route | {hasTollRoad, hasBridge, distance, formattedTime, time, fuelUsed}' /tmp/route.json"
-  - id: key_in_reply
-    title: "DevSecOps: сколько раз ключ API встречается в ответе (значение не выводится)"
-    cmd: 'grep -oF "key=$MAPQUEST_KEY" /tmp/route.json | wc -l'
+        def geocoding (location, key):
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
 
-  - id: v5_imperial
-    title: "Part 5 Step 1a-b: mapquest_parse-json_5.py, сводка поездки (мили, галлоны)"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_5.py
-      content: |
-        import os
-        import re
-        import urllib.parse
-        import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-                print("=============================================")
-                print("Directions from " + orig + " to " + dest)
-                print("Trip Duration:   " + json_data["route"]["formattedTime"])
-                print("Miles:           " + str(json_data["route"]["distance"]))
-                print("Fuel Used (Gal): " + str(json_data["route"]["fuelUsed"]))
-                print("=============================================")
-  - id: run_v5_imperial
-    title: "Part 5 Step 1c: запуск, сводка в милях и галлонах"
-    cmd: "python3 mapquest_parse-json_5.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: v5_metric
-    title: "Part 5 Step 1d: перевод в километры и литры"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_5.py
-      content: |
-        import os
-        import re
-        import urllib.parse
-        import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-                print("=============================================")
-                print("Directions from " + orig + " to " + dest)
-                print("Trip Duration:   " + json_data["route"]["formattedTime"])
-                print("Kilometers:      " + str(json_data["route"]["distance"] * 1.61))
-                print("Fuel Used (Ltr): " + str(json_data["route"]["fuelUsed"] * 3.78))
-                print("=============================================")
-  - id: run_v5_metric
-    title: "Part 5 Step 1e: запуск, значения без округления"
-    cmd: "python3 mapquest_parse-json_5.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: v5_rounded
-    title: "Part 5 Step 1f: округление до двух знаков методом format()"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_5.py
-      content: |
-        import os
-        import re
-        import urllib.parse
-        import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-                print("=============================================")
-                print("Directions from " + orig + " to " + dest)
-                print("Trip Duration:   " + json_data["route"]["formattedTime"])
-                print("Kilometers:      " + "{:.2f}".format(json_data["route"]["distance"] * 1.61))
-                print("Fuel Used (Ltr): " + "{:.2f}".format(json_data["route"]["fuelUsed"] * 3.78))
-                print("=============================================")
-  - id: run_v5_rounded
-    title: "Part 5 Step 2: запуск, сводка в метрических единицах с округлением"
-    cmd: "python3 mapquest_parse-json_5.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: jq_maneuvers_count
-    title: "Part 5 Step 3b: число манёвров в route.legs[0].maneuvers"
-    cmd: "jq '.route.legs[0].maneuvers | length' /tmp/route.json"
-  - id: jq_maneuver_keys
-    title: "Part 5 Step 3c: ключи первого манёвра"
-    cmd: "jq '.route.legs[0].maneuvers[0] | keys_unsorted' /tmp/route.json"
-  - id: jq_maneuver_first
-    title: "Part 5 Step 3c: narrative и distance первого манёвра"
-    cmd: "jq '.route.legs[0].maneuvers[0] | {narrative, distance}' /tmp/route.json"
-  - id: v6_maneuvers
-    title: "Part 5 Step 4: mapquest_parse-json_6.py, цикл for по маршруту"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_6.py
-      content: |
-        import os
-        import re
-        import urllib.parse
-        import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-                print("=============================================")
-                print("Directions from " + orig + " to " + dest)
-                print("Trip Duration:   " + json_data["route"]["formattedTime"])
-                print("Kilometers:      " + "{:.2f}".format(json_data["route"]["distance"] * 1.61))
-                print("Fuel Used (Ltr): " + "{:.2f}".format(json_data["route"]["fuelUsed"] * 3.78))
-                print("=============================================")
-                for each in json_data["route"]["legs"][0]["maneuvers"]:
-                    print(each["narrative"] + " (" + "{:.2f}".format(each["distance"] * 1.61) + " km)")
-                print("=============================================\n")
-  - id: run_v6
-    title: "Part 5 Step 5: запуск, пошаговый маршрут"
-    cmd: "python3 mapquest_parse-json_6.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: run_v6_invalid
-    title: "Part 5 Step 6a: недопустимые места (Beijing, China и Bal)"
-    cmd: "python3 mapquest_parse-json_6.py"
-    timeout: 120
-    interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Beijing, China"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 60
-      - expect: "Destination: "
-        send: "Bal"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "q"
-        timeout: 60
-  - id: curl_error_json
-    title: "Part 5 Step 6b: JSON для Washington, D.C. -> Beijing, China"
-    cmd: 'curl -s "$API?key=$MAPQUEST_KEY&from=Washington%2C+D.C.&to=Beijing%2C+China" -o /tmp/err.json'
-    timeout: 120
-    expect_exit: 0
-  - id: jq_error_route
-    title: "Part 5 Step 6b: содержимое route в ответе с ошибкой"
-    cmd: "jq '.route | keys' /tmp/err.json"
-  - id: jq_error_info
-    title: "Part 5 Step 6b: statuscode и сообщение в info"
-    cmd: "jq '.info' /tmp/err.json"
-  - id: v7_errors
-    title: "Part 5 Step 6c-d: mapquest_parse-json_7.py, обработка кодов 402, 611 и прочих"
-    write_file:
-      path: ~/labs/devnet-src/mapquest/mapquest_parse-json_7.py
-      content: |
-        import os
-        import re
-        import urllib.parse
-        import requests
-
-        main_api = "https://www.mapquestapi.com/directions/v2/route?"
-        key = os.environ.get("MAPQUEST_KEY")   # API key from the environment
-
-        while True:
-            orig = input("Starting Location: ")
-            if orig == "quit" or orig == "q":
-                break
-            dest = input("Destination: ")
-            if dest == "quit" or dest == "q":
-                break
-            url = main_api + urllib.parse.urlencode({"key": key, "from": orig, "to": dest})
-            # the URL is printed with the API key masked
-            print("URL: " + re.sub(r"key=[^&]*", "key=***", url))
-            json_data = requests.get(url).json()
-            json_status = json_data["info"]["statuscode"]
-            if json_status == 0:
-                print("API Status: " + str(json_status) + " = A successful route call.\n")
-                print("=============================================")
-                print("Directions from " + orig + " to " + dest)
-                print("Trip Duration:   " + json_data["route"]["formattedTime"])
-                print("Kilometers:      " + "{:.2f}".format(json_data["route"]["distance"] * 1.61))
-                print("Fuel Used (Ltr): " + "{:.2f}".format(json_data["route"]["fuelUsed"] * 3.78))
-                print("=============================================")
-                for each in json_data["route"]["legs"][0]["maneuvers"]:
-                    print(each["narrative"] + " (" + "{:.2f}".format(each["distance"] * 1.61) + " km)")
-                print("=============================================\n")
-            elif json_status == 402:
-                print("**********************************************")
-                print("Status Code: " + str(json_status) + "; Invalid user inputs for one or both locations.")
-                print("**********************************************\n")
-            elif json_status == 611:
-                print("**********************************************")
-                print("Status Code: " + str(json_status) + "; Missing an entry for one or both locations.")
-                print("**********************************************\n")
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            print("Geocoding API URL for " + location + ":\n" + url.replace(key, "***"))
+            if json_status == 200:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
             else:
-                print("************************************************************************")
-                print("For Status Code: " + str(json_status) + "; Refer to:")
-                print("https://developer.mapquest.com/documentation/directions-api/status-codes")
-                print("************************************************************************\n")
+                lat="null"
+                lng="null"
+            return json_status,lat,lng
 
-  - id: run_v7_all
-    title: "Part 6: все ветви mapquest_parse-json_7.py (0, 402, 611, quit)"
-    cmd: "python3 mapquest_parse-json_7.py"
-    timeout: 180
+        orig = geocoding(loc1, key)
+        print(orig)
+        dest = geocoding(loc2, key)
+        print(dest)
+  - id: run_v2_function
+    title: 'Part 4 Step 8: проверка функции'
+    cmd: 'python3 graphhopper_parse-json_2.py'
+  - id: v2_names
+    title: 'Part 4 Step 9: название, регион и страна'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_2.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        loc1 = "Washington, D.C."
+        loc2 = "Baltimore, Maryland"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200:
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+            return json_status,lat,lng,new_loc
+
+        orig = geocoding(loc1, key)
+        print(orig)
+        dest = geocoding(loc2, key)
+        print(dest)
+  - id: run_v2_names
+    title: 'Part 4 Step 9d: запуск'
+    cmd: 'python3 graphhopper_parse-json_2.py'
+  - id: shot_vscode_names
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_2.py vscode_names --line 33 --run "python3 graphhopper_parse-json_2.py"'
+  - id: v3_input
+    title: 'Part 4 Step 10: ввод мест в цикле'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_3.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200:
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: run_ctrl_c
+    title: 'Part 4 Step 11: остановка по Ctrl+C'
+    cmd: 'python3 graphhopper_parse-json_3.py'
     interact:
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 30
-      - expect: "Destination: "
-        send: "Baltimore, Md"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "Moscow, Russia"
-        timeout: 60
-      - expect: "Destination: "
-        send: "Beijing, China"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 180
-      - expect: "Destination: "
-        send: "Beijing, China"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 60
-      - expect: "Destination: "
-        send: "Bal"
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "Washington, D.C."
-        timeout: 60
-      - expect: "Destination: "
-        send: ""
-        timeout: 30
-      - expect: "Starting Location: "
-        send: "quit"
-        timeout: 60
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        sendcontrol: c
+  - id: v3_quit
+    title: 'Part 4 Step 12: выход по q и quit'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_3.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
 
-  - id: rm_saved_json
-    title: "DevSecOps: удаление сохранённых ответов API (в ссылках mapUrl есть ключ)"
-    cmd: "rm -f /tmp/route.json /tmp/err.json"
-  - id: ls_final
-    title: "Итог: файлы mapquest_parse-json_1.py ... mapquest_parse-json_7.py"
-    cmd: "ls -l"
-  - id: grep_key_handling
-    title: "DevSecOps: ключ читается из окружения и маскируется при выводе во всех версиях"
-    cmd: 'grep -nF -e "key = " -e "key=***" mapquest_parse-json_*.py'
-  - id: key_leak_check
-    title: "DevSecOps: служебная проверка, что значения ключа нет в raw.log"
-    host: |
-      [ -f /home/devasc/.mapquest_env ] || { echo "no key file, check skipped"; exit 0; }
-      . /home/devasc/.mapquest_env
-      [ -n "$MAPQUEST_KEY" ] || { echo "empty key, check skipped"; exit 0; }
-      for f in out/*/raw.log; do
-        [ -f "$f" ] || continue
-        if grep -qF -- "$MAPQUEST_KEY" "$f"; then echo "MAPQUEST_KEY FOUND in $f"; exit 1; fi
-        echo "MAPQUEST_KEY not found in $f"
-      done
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200:
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: quit_1
+    title: 'Part 4 Step 13: q в начале'
+    cmd: 'python3 graphhopper_parse-json_3.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: quit_2
+    title: 'Part 4 Step 13: quit в начале'
+    cmd: 'python3 graphhopper_parse-json_3.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'quit'
+  - id: quit_3
+    title: 'Part 4 Step 13: q на втором вопросе'
+    cmd: 'python3 graphhopper_parse-json_3.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'q'
+  - id: quit_4
+    title: 'Part 4 Step 13: quit на втором вопросе'
+    cmd: 'python3 graphhopper_parse-json_3.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'quit'
+  - id: shot_vscode_quit
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_3.py vscode_quit --line 46 --run "python3 graphhopper_parse-json_3.py" --answer "Washington, D.C." --answer "Baltimore, Maryland" --answer "q"'
+  - id: v4_again
+    title: 'Part 4 Step 14b: повторный вопрос при пустом вводе'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_4.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200:
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: run_empty
+    title: 'Part 4 Step 14c: пустой ввод'
+    cmd: 'python3 graphhopper_parse-json_4.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: ''
+      - expect: 'location again: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: ''
+      - expect: 'location again: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: json_wrong_key
+    title: 'Part 4 Step 14d: лишний символ в ключе'
+    cmd: 'curl -s "$GEO?q=Washington%2C+D.C.&limit=1&key=${GRAPHHOPPER_KEY}1" | jq .'
+  - id: shot_wrong_key
+    host: 'shot web ''https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=wrong-key'' web_wrong_key --wait 3'
+  - id: v4_message
+    title: 'Part 4 Step 14e: вывод сообщения об ошибке'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_4.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200:
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: break_key
+    title: 'Part 4 Step 14f: лишний символ в ключе'
+    cmd: 'sed -i ''/^key = /s/$/ + "1"/'' *_4.py && grep ''^key = '' *_4.py'
+  - id: run_wrong_key
+    title: 'Part 4 Step 14f: запуск с неверным ключом'
+    cmd: 'python3 graphhopper_parse-json_4.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'q'
+  - id: fix_key
+    title: 'Part 4 Step 14g: верный ключ'
+    cmd: 'sed -i ''/^key = /s/ + "1"$//'' *_4.py && grep ''^key = '' *_4.py'
+  - id: json_similar
+    title: 'Part 4 Step 14h: ответы на ввод из методички'
+    cmd: 'for q in slkdjf %23 %21; do curl -s "$GEO?q=$q&limit=1&key=$GRAPHHOPPER_KEY" | jq -c ".hits[0] | [.name, .state, .country, .osm_value]"; done'
+  - id: run_index_error
+    title: 'Part 4 Step 14h: несуществующее место'
+    cmd: 'python3 graphhopper_parse-json_4.py'
+    expect_exit: 1
     timeout: 60
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'slkdjfqwxz'
+  - id: json_empty
+    title: 'Part 4 Step 14i-j: пустой список hits'
+    cmd: 'curl -s "$GEO?q=slkdjfqwxz&limit=1&key=$GRAPHHOPPER_KEY" | jq .'
+  - id: v4_hits
+    title: 'Part 4 Step 14k: проверка числа найденных мест'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_4.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: run_key_error
+    title: 'Part 4 Step 14l: запуск'
+    cmd: 'python3 graphhopper_parse-json_4.py'
+    expect_exit: 1
+    timeout: 60
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'slkdjfqwxz'
+  - id: v4_final
+    title: 'Part 4 Step 14l: вложенный if'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_4.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            print(orig)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print(dest)
+  - id: run_v4_final
+    title: 'Part 4 Step 14l: проверка'
+    cmd: 'python3 graphhopper_parse-json_4.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'slkdjfqwxz'
+      - expect: 'Destination: '
+        delay: 2
+        send: '#'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: shot_vscode_errors
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_4.py vscode_errors --line 17 --run "python3 graphhopper_parse-json_4.py" --answer "" --answer "slkdjfqwxz" --answer "q"'
+  - id: v5_url
+    title: 'Part 5 Step 1: запрос маршрута'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_5.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+  - id: run_v5_url
+    title: 'Part 5 Step 1e: запуск'
+    cmd: 'python3 graphhopper_parse-json_5.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 35
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: points
+    title: 'Part 5 Step 2a: координаты двух мест'
+    cmd: 'FROM=38.8950368%2C-77.0365427 TO=39.2908816%2C-76.610759'
+  - id: json_route
+    title: 'Part 5 Step 2a: ответ Routing API'
+    cmd: 'curl -s "$ROUTE?key=$GRAPHHOPPER_KEY&point=$FROM&point=$TO" | jq . > route.json'
+  - id: limits
+    title: 'Part 5 Step 2: расход кредитов'
+    cmd: 'curl -s -o /dev/null -D - "$ROUTE?key=$GRAPHHOPPER_KEY&point=$FROM&point=$TO" | grep -i x-ratelimit'
+  - id: json_summary
+    title: 'Part 5 Step 2b: корневые словари, расстояние и время'
+    cmd: 'jq ''keys, (.paths[0] | {distance, weight, time, transfers, points_encoded})'' route.json'
+  - id: v5_summary
+    title: 'Part 5 Step 2c: расстояние и время'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_5.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+                print("=================================================")
+                print("Directions from " + orig[3] + " to " + dest[3])
+                print("=================================================")
+                if paths_status == 200:
+                    print("Distance Traveled: " + str(paths_data["paths"][0]["distance"]) + " m")
+                    print("Trip Duration: " + str(paths_data["paths"][0]["time"]) + " millisec")
+                    print("=================================================")
+  - id: run_v5_summary
+    title: 'Part 5 Step 2d: запуск'
+    cmd: 'python3 graphhopper_parse-json_5.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 60
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: v5_units
+    title: 'Part 5 Step 2e-h: мили, километры и часы'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_5.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+                print("=================================================")
+                print("Directions from " + orig[3] + " to " + dest[3])
+                print("=================================================")
+                if paths_status == 200:
+                    miles = (paths_data["paths"][0]["distance"])/1000/1.61
+                    km = (paths_data["paths"][0]["distance"])/1000
+                    sec = int(paths_data["paths"][0]["time"]/1000%60)
+                    min = int(paths_data["paths"][0]["time"]/1000/60%60)
+                    hr = int(paths_data["paths"][0]["time"]/1000/60/60)
+                    print("Distance Traveled: {0:.1f} miles / {1:.1f} km".format(miles, km))
+                    print("Trip Duration: {0:02d}:{1:02d}:{2:02d}".format(hr, min, sec))
+                    print("=================================================")
+  - id: run_v5_units
+    title: 'Part 5 Step 3: запуск'
+    cmd: 'python3 graphhopper_parse-json_5.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 35
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: shot_vscode_v5
+    host: 'sleep 25 && shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_5.py vscode_v5 --line 73 --run "python3 graphhopper_parse-json_5.py" --answer "Washington, D.C." --answer "Baltimore, Maryland" --answer "q" --height 950'
+  - id: json_instructions
+    title: 'Part 5 Step 4: список instructions'
+    cmd: 'jq ''.paths[0].instructions | length, .[:2]'' route.json'
+  - id: shot_vscode_route
+    host: 'shot code /home/devasc/labs/devnet-src/graphhopper/route.json vscode_route --line "$(grep -n -m 1 ''"instructions"'' /home/devasc/labs/devnet-src/graphhopper/route.json | cut -d: -f1)"'
+  - id: v6_steps
+    title: 'Part 5 Step 5: цикл по instructions'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_6.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(state) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+                print("=================================================")
+                print("Directions from " + orig[3] + " to " + dest[3])
+                print("=================================================")
+                if paths_status == 200:
+                    miles = (paths_data["paths"][0]["distance"])/1000/1.61
+                    km = (paths_data["paths"][0]["distance"])/1000
+                    sec = int(paths_data["paths"][0]["time"]/1000%60)
+                    min = int(paths_data["paths"][0]["time"]/1000/60%60)
+                    hr = int(paths_data["paths"][0]["time"]/1000/60/60)
+                    print("Distance Traveled: {0:.1f} miles / {1:.1f} km".format(miles, km))
+                    print("Trip Duration: {0:02d}:{1:02d}:{2:02d}".format(hr, min, sec))
+                    print("=================================================")
+                    for each in range(len(paths_data["paths"][0]["instructions"])):
+                        path = paths_data["paths"][0]["instructions"][each]["text"]
+                        distance = paths_data["paths"][0]["instructions"][each]["distance"]
+                        print("{0} ( {1:.1f} km / {2:.1f} miles )".format(path, distance/1000, distance/1000/1.61))
+                    print("=================================================")
+  - id: run_v6_steps
+    title: 'Part 5 Step 6: запуск'
+    cmd: 'python3 graphhopper_parse-json_6.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 35
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: shot_vscode_v6
+    host: 'sleep 25 && shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_6.py vscode_v6 --line 81 --run "python3 graphhopper_parse-json_6.py" --answer "Washington, D.C." --answer "Baltimore, Maryland" --answer "q" --top --height 1000'
+  - id: run_beijing
+    title: 'Part 5 Step 7a: маршрута не существует'
+    cmd: 'python3 graphhopper_parse-json_6.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 35
+        send: 'Beijing, China'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: json_beijing
+    title: 'Part 5 Step 7b: сообщение об ошибке'
+    cmd: 'curl -s "$ROUTE?key=$GRAPHHOPPER_KEY&point=40.190632%2C116.412144&point=$FROM" | jq .'
+  - id: v6_error
+    title: 'Part 5 Step 7b: вывод сообщения, исправленное условие для страны'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_6.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(country) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+                print("=================================================")
+                print("Directions from " + orig[3] + " to " + dest[3])
+                print("=================================================")
+                if paths_status == 200:
+                    miles = (paths_data["paths"][0]["distance"])/1000/1.61
+                    km = (paths_data["paths"][0]["distance"])/1000
+                    sec = int(paths_data["paths"][0]["time"]/1000%60)
+                    min = int(paths_data["paths"][0]["time"]/1000/60%60)
+                    hr = int(paths_data["paths"][0]["time"]/1000/60/60)
+                    print("Distance Traveled: {0:.1f} miles / {1:.1f} km".format(miles, km))
+                    print("Trip Duration: {0:02d}:{1:02d}:{2:02d}".format(hr, min, sec))
+                    print("=================================================")
+                    for each in range(len(paths_data["paths"][0]["instructions"])):
+                        path = paths_data["paths"][0]["instructions"][each]["text"]
+                        distance = paths_data["paths"][0]["instructions"][each]["distance"]
+                        print("{0} ( {1:.1f} km / {2:.1f} miles )".format(path, distance/1000, distance/1000/1.61))
+                    print("=================================================")
+                else:
+                    print("Error message: " + paths_data["message"])
+                    print("*************************************************")
+  - id: run_v6_error
+    title: 'Part 5 Step 7b: запуск'
+    cmd: 'python3 graphhopper_parse-json_6.py'
+    interact:
+      - expect: 'Starting Location: '
+        delay: 60
+        send: 'Beijing, China'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'q'
+  - id: v7
+    title: 'Part 5 Step 8: виды транспорта'
+    write_file:
+      path: ~/labs/devnet-src/graphhopper/graphhopper_parse-json_7.py
+      content: |
+        import os
+        import requests
+        import urllib.parse
+
+        route_url = "https://graphhopper.com/api/1/route?"
+        key = os.environ["GRAPHHOPPER_KEY"]
+
+        def geocoding (location, key):
+            while location == "":
+                location = input("Enter the location again: ")
+            geocode_url = "https://graphhopper.com/api/1/geocode?"
+            url = geocode_url + urllib.parse.urlencode({"q":location, "limit": "1", "key":key})
+
+            replydata = requests.get(url)
+            json_data = replydata.json()
+            json_status = replydata.status_code
+            if json_status == 200 and len(json_data["hits"]) !=0:
+                json_data = requests.get(url).json()
+                lat = json_data["hits"][0]["point"]["lat"]
+                lng = json_data["hits"][0]["point"]["lng"]
+                name = json_data["hits"][0]["name"]
+                value = json_data["hits"][0]["osm_value"]
+
+                if "country" in json_data["hits"][0]:
+                    country = json_data["hits"][0]["country"]
+                else:
+                    country=""
+
+                if "state" in json_data["hits"][0]:
+                    state = json_data["hits"][0]["state"]
+                else:
+                    state=""
+
+                if len(state) !=0 and len(country) !=0:
+                    new_loc = name + ", " + state + ", " + country
+                elif len(country) !=0:
+                    new_loc = name + ", " + country
+                else:
+                    new_loc = name
+
+                print("Geocoding API URL for " + new_loc + " (Location Type: " + value + ")\n"
+                      + url.replace(key, "***"))
+            else:
+                lat="null"
+                lng="null"
+                new_loc=location
+                if json_status != 200:
+                    print("Geocode API status: " + str(json_status) + "\nError message: " + json_data["message"])
+            return json_status,lat,lng,new_loc
+
+        while True:
+            print("\n+++++++++++++++++++++++++++++++++++++++++++++")
+            print("Vehicle profiles available on Graphhopper:")
+            print("+++++++++++++++++++++++++++++++++++++++++++++")
+            print("car, bike, foot")
+            print("+++++++++++++++++++++++++++++++++++++++++++++")
+            profile=["car", "bike", "foot"]
+            vehicle = input("Enter a vehicle profile from the list above: ")
+            if vehicle == "quit" or vehicle == "q":
+                break
+            elif vehicle in profile:
+                vehicle = vehicle
+            else:
+                vehicle = "car"
+                print("No valid vehicle profile was entered. Using the car profile.")
+            loc1 = input("Starting Location: ")
+            if loc1 == "quit" or loc1 == "q":
+                break
+            orig = geocoding(loc1, key)
+            loc2 = input("Destination: ")
+            if loc2 == "quit" or loc2 == "q":
+                break
+            dest = geocoding(loc2, key)
+            print("=================================================")
+            if orig[0] == 200 and dest[0] == 200:
+                op="&point="+str(orig[1])+"%2C"+str(orig[2])
+                dp="&point="+str(dest[1])+"%2C"+str(dest[2])
+                paths_url = route_url + urllib.parse.urlencode({"key":key, "vehicle":vehicle}) + op + dp
+                paths_status = requests.get(paths_url).status_code
+                paths_data = requests.get(paths_url).json()
+                print("Routing API Status: " + str(paths_status) + "\nRouting API URL:\n"
+                      + paths_url.replace(key, "***"))
+                print("=================================================")
+                print("Directions from " + orig[3] + " to " + dest[3] + " by " + vehicle)
+                print("=================================================")
+                if paths_status == 200:
+                    miles = (paths_data["paths"][0]["distance"])/1000/1.61
+                    km = (paths_data["paths"][0]["distance"])/1000
+                    sec = int(paths_data["paths"][0]["time"]/1000%60)
+                    min = int(paths_data["paths"][0]["time"]/1000/60%60)
+                    hr = int(paths_data["paths"][0]["time"]/1000/60/60)
+                    print("Distance Traveled: {0:.1f} miles / {1:.1f} km".format(miles, km))
+                    print("Trip Duration: {0:02d}:{1:02d}:{2:02d}".format(hr, min, sec))
+                    print("=================================================")
+                    for each in range(len(paths_data["paths"][0]["instructions"])):
+                        path = paths_data["paths"][0]["instructions"][each]["text"]
+                        distance = paths_data["paths"][0]["instructions"][each]["distance"]
+                        print("{0} ( {1:.1f} km / {2:.1f} miles )".format(path, distance/1000, distance/1000/1.61))
+                    print("=================================================")
+                else:
+                    print("Error message: " + paths_data["message"])
+                    print("*************************************************")
+  - id: run_v7
+    title: 'Part 6: проверка всего приложения'
+    cmd: 'python3 graphhopper_parse-json_7.py'
+    interact:
+      - expect: 'list above: '
+        delay: 35
+        send: 'bike'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'list above: '
+        delay: 35
+        send: ''
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Baltimore, Maryland'
+      - expect: 'list above: '
+        delay: 35
+        send: 'car'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Beijing, China'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Washington, D.C.'
+      - expect: 'list above: '
+        delay: 35
+        send: ''
+      - expect: 'Starting Location: '
+        delay: 2
+        send: ''
+      - expect: 'location again: '
+        delay: 2
+        send: 'Leeds, England'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'London, England'
+      - expect: 'list above: '
+        delay: 35
+        send: 'foot'
+      - expect: 'Starting Location: '
+        delay: 2
+        send: 'Tempe, Arizona'
+      - expect: 'Destination: '
+        delay: 2
+        send: 'Mesa, Arizona'
+      - expect: 'list above: '
+        delay: 2
+        send: 'q'
+  - id: shot_vscode_v7
+    host: 'sleep 25 && shot code /home/devasc/labs/devnet-src/graphhopper/graphhopper_parse-json_7.py vscode_v7 --line 57 --run "python3 graphhopper_parse-json_7.py" --answer "bike" --answer "Washington, D.C." --answer "Baltimore, Maryland" --answer "q" --top --height 1000 && sleep 30'
+  - id: profile_param
+    title: 'Part 6: параметры vehicle и profile'
+    cmd: 'for p in vehicle profile; do curl -s "$ROUTE?key=$GRAPHHOPPER_KEY&$p=bike&point=$FROM&point=$TO" | jq -c ".paths[0] | [.distance, .time]"; done'
+  - id: key_source
+    title: 'Ключ в файлах: переменная окружения и маска при выводе'
+    cmd: 'grep -n -e ''^key = '' -e ''replace(key'' graphhopper_parse-json_*.py'
+  - id: key_leak_check
+    host: |
+      . /home/devasc/.graphhopper
+      ! grep -rlF -- "$GRAPHHOPPER_KEY" out /home/devasc/labs/devnet-src/graphhopper

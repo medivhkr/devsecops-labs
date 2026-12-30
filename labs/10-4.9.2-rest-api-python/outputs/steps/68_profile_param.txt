@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ for p in vehicle profile; do curl -s "$ROUTE?key=$GRAPHH
+OPPER_KEY&$p=bike&point=$FROM&point=$TO" | jq -c ".paths[0] | [.distance, .time]"; done
+[79162.969,15997022]
+[79162.969,15997022]

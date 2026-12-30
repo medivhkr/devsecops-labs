@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ curl -s "$GEO?q=Washington%2C+D.C.&limit=1&key=${GRAPHHO
+PPER_KEY}1" | jq .
+{
+  "message": "Wrong credentials. Register and get a valid API key at https://www.graphhopper.com/dev
+elopers/"
+}

@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ curl -s "$ROUTE?key=$GRAPHHOPPER_KEY&point=$FROM&point=$
+TO" | jq . > route.json

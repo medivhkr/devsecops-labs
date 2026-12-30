@@ -1,0 +1,385 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ python3 graphhopper_parse-json_7.py
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above: bike
+Starting Location: Washington, D.C.
+Geocoding API URL for Washington, District of Columbia, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=***
+Destination: Baltimore, Maryland
+Geocoding API URL for Baltimore, Maryland, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Baltimore%2C+Maryland&limit=1&key=***
+=================================================
+Routing API Status: 200
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&vehicle=bike&point=38.8950982%2C-77.0363849&point=39.290
+8816%2C-76.610759
+=================================================
+Directions from Washington, District of Columbia, United States to Baltimore, Maryland, United State
+s by bike
+=================================================
+Distance Traveled: 49.2 miles / 79.1 km
+Trip Duration: 04:26:28
+=================================================
+Continue ( 0.0 km / 0.0 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right onto Ellipse Road Northwest ( 0.1 km / 0.1 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn left ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right onto Pennsylvania Avenue Northwest Cycle Track ( 0.6 km / 0.4 miles )
+Continue onto Pennsylvania Avenue Northwest Cycle Track ( 0.7 km / 0.5 miles )
+Keep right onto Pennsylvania Avenue Northwest Cycle Track ( 0.3 km / 0.2 miles )
+Turn left onto 3rd Street Northwest ( 0.0 km / 0.0 miles )
+Keep right onto 3rd Street Northwest ( 0.0 km / 0.0 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn sharp left ( 0.1 km / 0.0 miles )
+Turn right ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Keep left onto Louisiana Avenue Northwest ( 0.5 km / 0.3 miles )
+Keep right onto Louisiana Avenue Northeast ( 0.2 km / 0.1 miles )
+Turn left ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Keep left onto 1st Street Northeast Cycletrack ( 0.1 km / 0.0 miles )
+Keep left onto 1st Street Northeast Cycletrack ( 0.9 km / 0.6 miles )
+Keep right onto M Street Bike Path ( 0.2 km / 0.1 miles )
+Turn left onto Metropolitan Branch Trail ( 2.0 km / 1.2 miles )
+Keep right onto Metropolitan Branch Trail ( 0.5 km / 0.3 miles )
+Turn right onto Metropolitan Branch Trail ( 0.7 km / 0.5 miles )
+Turn right ( 0.4 km / 0.2 miles )
+Turn left onto 12th Street Northeast ( 0.1 km / 0.1 miles )
+Turn right onto Newton Street Northeast ( 2.0 km / 1.2 miles )
+Turn right onto 28th Street Northeast ( 0.1 km / 0.1 miles )
+Keep right onto 28th Street Northeast ( 0.0 km / 0.0 miles )
+Turn sharp left onto Monroe Street Northeast ( 0.6 km / 0.4 miles )
+Turn slight left onto 34th Street ( 0.3 km / 0.2 miles )
+Keep right onto 34th Street ( 0.0 km / 0.0 miles )
+At roundabout, take exit 1 onto Perry Street ( 0.6 km / 0.4 miles )
+Turn right onto 38th Street ( 0.1 km / 0.1 miles )
+Turn left onto Cottage Terrace ( 0.7 km / 0.4 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right ( 0.2 km / 0.1 miles )
+Turn sharp left ( 0.0 km / 0.0 miles )
+Continue onto Anacostia Riverwalk Trail ( 0.9 km / 0.5 miles )
+Keep right onto Northeast Branch Trail ( 2.7 km / 1.6 miles )
+Keep right onto Northeast Branch Trail ( 1.5 km / 0.9 miles )
+Keep left onto Northeast Branch Trail ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn right onto Campus Drive ( 0.3 km / 0.2 miles )
+Keep right onto Campus Drive ( 4.5 km / 2.8 miles )
+Turn sharp right onto Edgerton Drive ( 0.2 km / 0.1 miles )
+Turn left onto Desen Drive ( 0.1 km / 0.1 miles )
+Turn right onto Dawnwood Drive ( 0.1 km / 0.0 miles )
+Turn left onto Greenfield Drive ( 0.3 km / 0.2 miles )
+Turn right onto Princess Garden Parkway ( 0.8 km / 0.5 miles )
+Turn left onto Hickory Hill Avenue ( 0.6 km / 0.4 miles )
+Turn left onto Cipriano Road ( 0.0 km / 0.0 miles )
+Turn right onto 5th Street ( 0.3 km / 0.2 miles )
+Turn left onto Main Street ( 0.1 km / 0.1 miles )
+Turn right onto 4th Street ( 0.7 km / 0.4 miles )
+Turn right onto 94th Avenue ( 0.1 km / 0.1 miles )
+Turn right onto Lanham Severn Road ( 0.2 km / 0.1 miles )
+Turn left onto Carter Avenue ( 0.7 km / 0.4 miles )
+Turn left ( 2.1 km / 1.3 miles )
+Turn slight left ( 0.0 km / 0.0 miles )
+Turn left onto Washington, Baltimore & Annapolis Trail ( 0.8 km / 0.5 miles )
+Continue onto Washington, Baltimore & Annapolis Trail ( 0.9 km / 0.5 miles )
+Turn left onto Washington, Baltimore & Annapolis Trail ( 3.8 km / 2.4 miles )
+Turn left onto Washington, Baltimore & Annapolis Trail ( 2.2 km / 1.4 miles )
+Turn slight left onto Washington, Baltimore & Annapolis Trail ( 1.4 km / 0.9 miles )
+Turn left ( 0.2 km / 0.1 miles )
+Keep left onto Washington, Baltimore & Annapolis Trail ( 0.0 km / 0.0 miles )
+Turn left onto Washington, Baltimore & Annapolis Trail ( 1.7 km / 1.0 miles )
+Turn right onto Washington, Baltimore & Annapolis Trail ( 7.4 km / 4.6 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left onto Old Waugh Chapel Road ( 0.0 km / 0.0 miles )
+Turn left onto Washington, Baltimore & Annapolis Trail ( 1.9 km / 1.2 miles )
+Continue ( 0.0 km / 0.0 miles )
+Turn left onto Railroad Avenue ( 0.0 km / 0.0 miles )
+Turn right onto Piney Orchard Parkway ( 1.1 km / 0.7 miles )
+Keep right onto Telegraph Road ( 1.1 km / 0.7 miles )
+Turn right onto Old Mill Road ( 0.7 km / 0.4 miles )
+Turn left onto Burns Crossing Road ( 1.5 km / 0.9 miles )
+Keep right onto WB&A Road ( 1.2 km / 0.7 miles )
+Turn right onto Delmont Road ( 0.0 km / 0.0 miles )
+Turn left onto Delmont Road ( 0.5 km / 0.3 miles )
+Turn left onto Thompson Avenue ( 0.0 km / 0.0 miles )
+Turn right onto WB&A Road ( 3.9 km / 2.4 miles )
+Turn right onto BWI Trail ( 2.5 km / 1.6 miles )
+Turn left onto BWI Trail ( 4.4 km / 2.7 miles )
+Turn right ( 0.5 km / 0.3 miles )
+Keep left ( 0.3 km / 0.2 miles )
+Keep left ( 0.4 km / 0.3 miles )
+Turn right onto West Maple Road ( 0.1 km / 0.1 miles )
+Turn left onto North Camp Meade Road ( 0.3 km / 0.2 miles )
+Keep right onto North Camp Meade Road ( 1.0 km / 0.6 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right ( 0.1 km / 0.0 miles )
+Turn left onto Baltimore Annapolis Boulevard ( 5.2 km / 3.2 miles )
+Turn right onto Waterview Avenue ( 0.1 km / 0.0 miles )
+Turn left onto Waterview Avenue ( 0.0 km / 0.0 miles )
+Turn slight right onto Annapolis Road ( 0.0 km / 0.0 miles )
+Turn right onto Indiana Avenue ( 0.0 km / 0.0 miles )
+Turn left ( 0.4 km / 0.3 miles )
+Turn left onto Manokin Street ( 0.0 km / 0.0 miles )
+Turn right onto Annapolis Road ( 0.3 km / 0.2 miles )
+Turn right onto Clare Street ( 0.0 km / 0.0 miles )
+Turn left onto Middle Branch Trail ( 0.1 km / 0.1 miles )
+Continue onto Middle Branch Trail ( 0.4 km / 0.2 miles )
+Continue onto Middle Branch Trail ( 0.2 km / 0.1 miles )
+Turn left ( 0.1 km / 0.0 miles )
+Keep left ( 0.0 km / 0.0 miles )
+Turn right onto Haines Street ( 0.1 km / 0.1 miles )
+Turn left onto Warner Street ( 0.5 km / 0.3 miles )
+Turn right onto Stockholm Street ( 0.8 km / 0.5 miles )
+Turn sharp left onto Gwynns Falls Trail ( 0.2 km / 0.1 miles )
+Turn right onto West Henrietta Street ( 0.5 km / 0.3 miles )
+Turn left onto Light Street ( 0.2 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left onto Gwynns Falls Trail ( 0.3 km / 0.2 miles )
+Continue onto Gwynns Falls Trail ( 0.1 km / 0.1 miles )
+Keep left onto Jones Falls Trail ( 0.1 km / 0.0 miles )
+Keep right onto Jones Falls Trail ( 0.2 km / 0.2 miles )
+Keep left onto Jones Falls Trail ( 0.1 km / 0.1 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right onto East Pratt Street ( 0.0 km / 0.0 miles )
+Turn left onto Commerce Street ( 0.4 km / 0.3 miles )
+Turn sharp left onto East Fayette Street ( 0.1 km / 0.0 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Arrive at destination ( 0.0 km / 0.0 miles )
+=================================================
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above:
+No valid vehicle profile was entered. Using the car profile.
+Starting Location: Washington, D.C.
+Geocoding API URL for Washington, District of Columbia, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=***
+Destination: Baltimore, Maryland
+Geocoding API URL for Baltimore, Maryland, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Baltimore%2C+Maryland&limit=1&key=***
+=================================================
+Routing API Status: 200
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&vehicle=car&point=38.8950982%2C-77.0363849&point=39.2908
+816%2C-76.610759
+=================================================
+Directions from Washington, District of Columbia, United States to Baltimore, Maryland, United State
+s by car
+=================================================
+Distance Traveled: 38.5 miles / 62.1 km
+Trip Duration: 00:52:34
+=================================================
+Continue onto 15th Street Northwest ( 0.4 km / 0.3 miles )
+Turn right onto New York Avenue Northwest ( 0.9 km / 0.6 miles )
+Turn slight right onto K Street Northwest ( 0.2 km / 0.1 miles )
+Turn left onto 7th Street Northwest ( 0.1 km / 0.1 miles )
+Turn right onto New York Avenue Northwest ( 4.8 km / 3.0 miles )
+Continue onto New York Avenue Northeast ( 2.8 km / 1.7 miles )
+Keep left onto Baltimore-Washington Parkway and drive toward Baltimore ( 51.7 km / 32.1 miles )
+Turn right onto West Baltimore Street ( 0.6 km / 0.4 miles )
+Turn left onto North Charles Street ( 0.2 km / 0.1 miles )
+Turn right onto East Lexington Street ( 0.4 km / 0.2 miles )
+Turn right onto Guilford Avenue ( 0.0 km / 0.0 miles )
+Arrive at destination ( 0.0 km / 0.0 miles )
+=================================================
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above: car
+Starting Location: Beijing, China
+Geocoding API URL for 北京市, 中国 (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Beijing%2C+China&limit=1&key=***
+Destination: Washington, D.C.
+Geocoding API URL for Washington, District of Columbia, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=***
+=================================================
+Routing API Status: 400
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&vehicle=car&point=39.9057136%2C116.3912972&point=38.8950
+982%2C-77.0363849
+=================================================
+Directions from 北京市, 中国 to Washington, District of Columbia, United States by car
+=================================================
+Error message: Connection between locations not found
+*************************************************
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above:
+No valid vehicle profile was entered. Using the car profile.
+Starting Location:
+Enter the location again: Leeds, England
+Geocoding API URL for Leeds, England, United Kingdom (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Leeds%2C+England&limit=1&key=***
+Destination: London, England
+Geocoding API URL for London, England, United Kingdom (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=London%2C+England&limit=1&key=***
+=================================================
+Routing API Status: 200
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&vehicle=car&point=53.7974185%2C-1.5437941&point=51.50744
+56%2C-0.1277653
+=================================================
+Directions from Leeds, England, United Kingdom to London, England, United Kingdom by car
+=================================================
+Distance Traveled: 194.4 miles / 313.1 km
+Trip Duration: 03:26:47
+=================================================
+Continue ( 0.0 km / 0.0 miles )
+Turn right onto Albion Street ( 0.1 km / 0.1 miles )
+Turn right onto The Headrow ( 0.4 km / 0.2 miles )
+Turn right onto Vicar Lane ( 0.2 km / 0.1 miles )
+Continue onto New Market Street ( 0.1 km / 0.1 miles )
+Turn left onto Call Lane ( 0.1 km / 0.1 miles )
+Keep right onto Call Lane ( 0.1 km / 0.1 miles )
+Turn left onto Bridge End ( 0.9 km / 0.5 miles )
+Keep right toward M621 ( 0.0 km / 0.0 miles )
+Keep left and take M621, M1 toward The North ( 298.0 km / 185.1 miles )
+Keep left onto M1 and take A406 toward North Circular (East), Central London, Brent Cross ( 0.8 km /
+ 0.5 miles )
+Keep right onto North Circular Road ( 0.5 km / 0.3 miles )
+Keep left onto A406 ( 0.2 km / 0.1 miles )
+At roundabout, take exit 3 onto A41 ( 2.7 km / 1.6 miles )
+Turn right onto Finchley Road ( 4.3 km / 2.6 miles )
+At roundabout, take exit 2 onto Park Road ( 0.7 km / 0.4 miles )
+Keep left onto Park Road ( 0.3 km / 0.2 miles )
+Turn slight left onto Allsop Place ( 0.3 km / 0.2 miles )
+Turn left onto Marylebone Road ( 0.5 km / 0.3 miles )
+Turn right onto Park Square West ( 0.2 km / 0.1 miles )
+Turn right onto Portland Place ( 2.2 km / 1.3 miles )
+Keep left onto Haymarket ( 0.0 km / 0.0 miles )
+Turn left onto Pall Mall East ( 0.3 km / 0.2 miles )
+At roundabout, take exit 5 onto Charing Cross ( 0.1 km / 0.1 miles )
+Arrive at destination ( 0.0 km / 0.0 miles )
+=================================================
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above: foot
+Starting Location: Tempe, Arizona
+Geocoding API URL for Tempe, Arizona, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Tempe%2C+Arizona&limit=1&key=***
+Destination: Mesa, Arizona
+Geocoding API URL for Mesa, Arizona, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Mesa%2C+Arizona&limit=1&key=***
+=================================================
+Routing API Status: 200
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&vehicle=foot&point=33.3863214%2C-111.9264368&point=33.41
+54636%2C-111.7361591
+=================================================
+Directions from Tempe, Arizona, United States to Mesa, Arizona, United States by foot
+=================================================
+Distance Traveled: 13.1 miles / 21.1 km
+Trip Duration: 04:13:16
+=================================================
+Continue ( 0.0 km / 0.0 miles )
+Turn sharp left ( 0.2 km / 0.1 miles )
+Keep left ( 0.3 km / 0.2 miles )
+Keep left ( 0.1 km / 0.0 miles )
+Turn right ( 0.2 km / 0.2 miles )
+Turn left ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Keep right ( 0.5 km / 0.3 miles )
+Keep left ( 0.1 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left onto South Dorsey Lane ( 0.0 km / 0.0 miles )
+Turn right ( 0.2 km / 0.1 miles )
+Keep left ( 0.3 km / 0.2 miles )
+Keep left ( 0.1 km / 0.0 miles )
+Keep left ( 0.2 km / 0.1 miles )
+Keep left ( 0.0 km / 0.0 miles )
+Turn slight left ( 0.4 km / 0.2 miles )
+Keep left ( 0.1 km / 0.1 miles )
+Keep left ( 0.1 km / 0.1 miles )
+Keep left ( 0.1 km / 0.1 miles )
+Keep left ( 0.1 km / 0.1 miles )
+Keep left ( 0.2 km / 0.1 miles )
+Keep left ( 0.6 km / 0.4 miles )
+Turn left ( 0.2 km / 0.1 miles )
+Turn left ( 0.2 km / 0.2 miles )
+Turn left ( 0.9 km / 0.5 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn slight right ( 0.3 km / 0.2 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right ( 0.5 km / 0.3 miles )
+Turn left ( 0.5 km / 0.3 miles )
+Keep left ( 0.0 km / 0.0 miles )
+Turn right ( 0.3 km / 0.2 miles )
+Turn right ( 0.3 km / 0.2 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn slight right ( 0.0 km / 0.0 miles )
+Turn slight left ( 0.4 km / 0.2 miles )
+Keep right ( 0.4 km / 0.2 miles )
+Turn slight left ( 0.0 km / 0.0 miles )
+Keep right ( 0.0 km / 0.0 miles )
+Turn right ( 0.8 km / 0.5 miles )
+Keep right ( 0.0 km / 0.0 miles )
+Turn slight right ( 0.0 km / 0.0 miles )
+Keep left ( 0.6 km / 0.4 miles )
+Keep right ( 0.2 km / 0.1 miles )
+Turn right ( 0.1 km / 0.1 miles )
+Turn right ( 0.2 km / 0.1 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn right onto South Center Street ( 0.0 km / 0.0 miles )
+Continue onto South Center Street ( 0.0 km / 0.0 miles )
+Turn left onto East 10th Avenue ( 0.4 km / 0.2 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn sharp left onto South Pasadena ( 0.1 km / 0.0 miles )
+Turn right ( 0.4 km / 0.2 miles )
+Turn left onto South Mesa Drive ( 0.0 km / 0.0 miles )
+Turn right onto East 9th Avenue ( 0.9 km / 0.6 miles )
+Turn left onto South Nevada Way ( 0.2 km / 0.1 miles )
+Turn right onto East 8th Avenue ( 3.9 km / 2.5 miles )
+Turn left onto South Lindsay Road ( 0.1 km / 0.1 miles )
+Keep right onto South Lindsay Road ( 0.0 km / 0.0 miles )
+Keep left ( 0.0 km / 0.0 miles )
+Keep right onto South Lindsay Road ( 0.2 km / 0.1 miles )
+Turn right onto East Pueblo Avenue ( 0.1 km / 0.0 miles )
+Turn left onto South Robin Lane ( 0.2 km / 0.2 miles )
+Turn right onto East Coralbell Avenue ( 0.7 km / 0.5 miles )
+Turn left onto South 32nd Street ( 0.0 km / 0.0 miles )
+Turn right onto East Coralbell Avenue ( 0.5 km / 0.3 miles )
+Turn left onto South 34th Place ( 0.1 km / 0.1 miles )
+Turn right onto East Carol Avenue ( 0.7 km / 0.4 miles )
+Turn left onto South Val Vista Villas ( 0.3 km / 0.2 miles )
+Turn left onto South Val Vista Villas ( 0.1 km / 0.0 miles )
+Turn right onto East Broadway Road ( 0.4 km / 0.2 miles )
+Turn left ( 0.1 km / 0.0 miles )
+Turn right ( 0.0 km / 0.0 miles )
+Turn left onto South 40th Street ( 0.6 km / 0.4 miles )
+Turn right onto East Alder Avenue ( 0.3 km / 0.2 miles )
+Turn left onto South Norfolk ( 0.1 km / 0.0 miles )
+Turn right ( 0.4 km / 0.3 miles )
+Turn left ( 0.0 km / 0.0 miles )
+Turn right onto East Main Street ( 0.1 km / 0.1 miles )
+Arrive at destination ( 0.0 km / 0.0 miles )
+=================================================
+
++++++++++++++++++++++++++++++++++++++++++++++
+Vehicle profiles available on Graphhopper:
++++++++++++++++++++++++++++++++++++++++++++++
+car, bike, foot
++++++++++++++++++++++++++++++++++++++++++++++
+Enter a vehicle profile from the list above: q

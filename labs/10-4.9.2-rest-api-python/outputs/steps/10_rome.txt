@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ sed -i 's/Washington, D.C./Rome, Italy/' *_1.py && pytho
+n3 graphhopper_parse-json_1.py
+{'hits': [{'point': {'lat': 41.8933203, 'lng': 12.4829321}, 'extent': [12.2344416, 41.6556417, 12.85
+57603, 42.1410285], 'name': 'Roma', 'country': 'Italia', 'countrycode': 'IT', 'state': 'Lazio', 'osm
+_id': 41485, 'osm_type': 'R', 'osm_key': 'place', 'osm_value': 'city'}], 'locale': 'default'}

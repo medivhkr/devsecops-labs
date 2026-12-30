@@ -1,0 +1,25 @@
+{
+  "hits": [
+    {
+      "point": {
+        "lat": 38.8950982,
+        "lng": -77.0363849
+      },
+      "extent": [
+        -77.1197949,
+        38.7916303,
+        -76.909366,
+        38.995968
+      ],
+      "name": "Washington",
+      "country": "United States",
+      "countrycode": "US",
+      "state": "District of Columbia",
+      "osm_id": 5396194,
+      "osm_type": "R",
+      "osm_key": "place",
+      "osm_value": "city"
+    }
+  ],
+  "locale": "default"
+}

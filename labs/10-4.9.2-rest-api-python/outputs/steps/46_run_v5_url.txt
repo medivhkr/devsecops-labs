@@ -1,0 +1,13 @@
+devasc@labvm:~/labs/devnet-src/graphhopper$ python3 graphhopper_parse-json_5.py
+Starting Location: Washington, D.C.
+Geocoding API URL for Washington, District of Columbia, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Washington%2C+D.C.&limit=1&key=***
+Destination: Baltimore, Maryland
+Geocoding API URL for Baltimore, Maryland, United States (Location Type: city)
+https://graphhopper.com/api/1/geocode?q=Baltimore%2C+Maryland&limit=1&key=***
+=================================================
+Routing API Status: 200
+Routing API URL:
+https://graphhopper.com/api/1/route?key=***&point=38.8950982%2C-77.0363849&point=39.2908816%2C-76.61
+0759
+Starting Location: q
