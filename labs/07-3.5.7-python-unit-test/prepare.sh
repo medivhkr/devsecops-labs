@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Подготовка стенда для лабораторной 3.5.7 (root, в протокол не попадает).
-# Воспроизводит каталог ~/labs/devnet-src/unittest из ВМ DEVASC: файл с данными test_data.py
-# и две заготовки с одной строкой комментария, в которые студент вписывает код.
-# Пакеты не нужны: unittest входит в стандартную библиотеку Python 3.8 (ставится setup-labvm.sh).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 D=/home/devasc/labs/devnet-src/unittest

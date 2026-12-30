@@ -1,0 +1,15 @@
+lab: "3.3.11"
+title: "Software Version Control with Git: merge conflict in VS Code and the repository on GitHub"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: branches
+    host: "sudo -u devasc -H bash < labs/05-3.3.11-git-version-control/src/branches.sh"
+  - id: shot_conflict
+    host: 'shot code /home/devasc/labs/devnet-src/git-intro/DEVASC.txt vscode_conflict --run "git merge test" --run "git status"'
+  - id: shot_repository
+    host: "shot web https://github.com/medivhkr/devasc-study-team github_repository --wait 6"
+  - id: shot_file
+    host: "shot web https://github.com/medivhkr/devasc-study-team/blob/master/DEVASC.txt github_file --wait 6"

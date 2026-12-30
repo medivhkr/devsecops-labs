@@ -1,0 +1,57 @@
+{
+  "lab": "3.6.6",
+  "title": "Parse Different Data Types with Python: scripts in VS Code",
+  "finished": "2026-12-30T04:25:56.048977Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:24:47.278872Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1107]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n#                                                                          2.5%\n##                                                                         3.3%\n######                                                                     9.3%\n###########                                                               16.0%\n#############                                                             18.5%\n################                                                          23.1%\n#######################                                                   32.3%\n###########################                                               38.1%\n###############################                                           43.7%\n####################################                                      50.7%\n##########################################                                59.3%\n##############################################                            64.5%\n#################################################                         69.3%\n#######################################################                   76.5%\n############################################################              83.5%\n##################################################################        92.1%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "scripts",
+      "title": "",
+      "start": "2026-12-30T04:25:20.219189Z",
+      "type": "host",
+      "cmd": "install -o devasc -g devasc -m 0644 labs/08-3.6.6-parse-data-formats/materials/parsing/*.py /home/devasc/labs/devnet-src/parsing",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_parsexml",
+      "title": "",
+      "start": "2026-12-30T04:25:20.221219Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/parsing/parsexml.py vscode_parsexml --run \"python3 parsexml.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_parsejson",
+      "title": "",
+      "start": "2026-12-30T04:25:32.238359Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/parsing/parsejson.py vscode_parsejson --run \"python3 parsejson.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_parseyaml",
+      "title": "",
+      "start": "2026-12-30T04:25:44.453258Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/parsing/parseyaml.py vscode_parseyaml --run \"python3 parseyaml.py\"",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

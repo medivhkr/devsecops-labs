@@ -1,0 +1,15 @@
+lab: "3.5.7"
+title: "Create a Python Unit Test: function and tests in VS Code"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: scripts
+    host: "install -o devasc -g devasc -m 0644 labs/07-3.5.7-python-unit-test/materials/unittest/*.py /home/devasc/labs/devnet-src/unittest"
+  - id: shot_test_data
+    host: "shot code /home/devasc/labs/devnet-src/unittest/test_data.py vscode_test_data"
+  - id: shot_function
+    host: 'shot code /home/devasc/labs/devnet-src/unittest/recursive_json_search.py vscode_recursive_json_search --height 900 --run "python3 recursive_json_search.py"'
+  - id: shot_tests
+    host: 'shot code /home/devasc/labs/devnet-src/unittest/test_json_search.py vscode_test_json_search --height 900 --run "python3 -m unittest -v"'

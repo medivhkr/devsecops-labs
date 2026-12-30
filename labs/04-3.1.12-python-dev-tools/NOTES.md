@@ -2,17 +2,18 @@
 
 ## Среда
 
-`env: container`: Ubuntu 20.04, `python3`, `python3-venv` и `pip3` из apt, как в ВМ DEVASC
+Основной сценарий, `env: container`: Ubuntu 20.04, `python3`, `python3-venv` и `pip3` из apt, как в ВМ DEVASC
 (в методичке Python 3.8.2, в контейнере 3.8.10). Внутри venv работает pip 20.0.2 из Ubuntu
 20.04, такой же, как в ВМ DEVASC. pip не обновлялся, потому что методичка этого не делает.
-systemd не нужен. На ВМ 24.04 были бы Python 3.12 и PEP 668, это дальше от методички.
-Нужен доступ к PyPI.
+systemd не нужен. На ВМ 24.04 стоит Python 3.12 и действует PEP 668, это дальше от методички, поэтому там
+выполнен только второй сценарий со снимком VS Code. Обоим сценариям нужен доступ к PyPI.
 
 `prepare.sh` создаёт пустой каталог `~/labs/devnet-src/python`, который в ВМ DEVASC есть заранее.
 Он удаляет `devfun`, `devnew`, `requirements.txt` и кэш pip, оставшиеся от прошлого прогона, поэтому
 повторный запуск даёт тот же результат.
 
-Запуск в CI: workflow `.github/workflows/lab-3.1.12.yml` (`lab: 04-3.1.12-python-dev-tools`, `env: container`).
+Запуск в CI: workflow `.github/workflows/lab-3.1.12.yml` (`lab: 04-3.1.12-python-dev-tools`), задание `lab`
+в среде `container` и задание `gui` в среде `vm`.
 
 ## Соответствие шагов (файлы `steps/NN_id.txt`)
 
@@ -38,6 +39,13 @@ systemd не нужен. На ВМ 24.04 были бы Python 3.12 и PEP 668, �
 Дополнительные шаги только показывают состояние и ничего не меняют. В артефакт `files/python/`
 попадают `requirements.txt` и `pyvenv.cfg` обоих окружений.
 
+## Снимок VS Code (`scenario-gui.yml`)
+
+Снимок `outputs-gui/files/shots/vscode_devnew.png` относится к Part 4 d, e, f. Прогон 30.12.2026 на ВМ Ubuntu 24.04
+(Python 3.12.3). `requirements.txt` из основного прогона скопирован на ВМ и открыт в VS Code (code-server), во встроенном
+терминале выполнены `python3 -m venv devnew`, `source devnew/bin/activate`, `pip3 install -r requirements.txt` и
+`pip3 freeze`. В методичке редактора в этой работе нет, снимок показывает тот же файл на другой системе.
+
 ## Отличия от методички
 
 1. Part 1: ВМ DEVASC в VirtualBox не запускается. Вместо неё используется контейнер ubuntu:20.04
@@ -51,13 +59,14 @@ systemd не нужен. На ВМ 24.04 были бы Python 3.12 и PEP 668, �
 4. `python3 -m pip freeze` (шаги 14–15) показывает системные пакеты контейнера: ansible 2.9.6 из apt
    с зависимостями, paramiko, pexpect, pyte и т.д. Это не список образа DEVASC.
 5. Файлов от лабораторной 1.3.3 в каталоге нет. Поэтому `ls` в Part 4 c (шаг 19) покажет только
-   `devfun` и `requirements.txt`. В методичке там уже виден `devnew`, потому что снимок сделан после
+   `devfun` и `requirements.txt`. В методичке там уже виден `devnew`, потому что её вывод снят после
    шага d. Итоговый `ls` (шаг 26) показывает все три объекта.
 
 ## Проверка протокола
 
 - Шаги 10 и 23 заканчиваются строкой `Successfully installed ...`, в шаге 23 все пакеты берутся из кэша
   (`Using cached`).
-- Списки в шагах 11, 20 и 24 совпадают.
+- Списки в шагах 11, 20 и 24 совпадают. На снимке `vscode_devnew.png` те же пять строк в редакторе и в выводе
+  `pip3 freeze`. На ВМ пакеты скачаны с PyPI (`Downloading`), потому что `prepare.sh` очистил кэш pip.
 - Шаг 15 находит строки с requests (код возврата grep 0).
 - В логе CI нет `WARNING` о таймаутах.

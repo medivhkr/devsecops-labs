@@ -1,18 +1,18 @@
 devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest -v test_json_search
 []
 test_is_a_list (test_json_search.json_search_test)
-the return value must always be a list ... ok
+Should return a list ... ok
 test_search_found (test_json_search.json_search_test)
-existing key: the returned list must not be empty ... FAIL
+key should be found, return list should not be empty ... FAIL
 test_search_not_found (test_json_search.json_search_test)
-missing key: the returned list must be empty ... ok
+key should not be found, should return an empty list ... ok
 
 ======================================================================
 FAIL: test_search_found (test_json_search.json_search_test)
-existing key: the returned list must not be empty
+key should be found, return list should not be empty
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 11, in test_search_found
+  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 10, in test_search_found
     self.assertTrue([]!=json_search(key1,data))
 AssertionError: False is not true
 

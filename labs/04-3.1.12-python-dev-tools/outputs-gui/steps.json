@@ -1,0 +1,37 @@
+{
+  "lab": "3.1.12",
+  "title": "Explore Python Development Tools: virtual environment in VS Code",
+  "finished": "2026-12-30T04:25:02.456205Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:24:03.858424Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1003]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n##O#-#                                                                         \n\n###                                                                        5.4%\n########                                                                  11.4%\n############                                                              17.1%\n##################                                                        25.4%\n#######################                                                   32.2%\n############################                                              39.9%\n###############################                                           44.4%\n######################################                                    53.4%\n#############################################                             62.9%\n#################################################                         68.1%\n#####################################################                     74.5%\n############################################################              83.7%\n###############################################################           87.5%\n#####################################################################     96.6%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "requirements",
+      "title": "",
+      "start": "2026-12-30T04:24:37.803990Z",
+      "type": "host",
+      "cmd": "install -D -o devasc -g devasc -m 0644 labs/04-3.1.12-python-dev-tools/materials/python/requirements.txt /home/devasc/labs/devnet-src/python/requirements.txt",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_devnew",
+      "title": "",
+      "start": "2026-12-30T04:24:37.805980Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/requirements.txt vscode_devnew --run \"python3 -m venv devnew\" --run \"source devnew/bin/activate\" --run \"pip3 install -r requirements.txt\" --run \"pip3 freeze\"",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

@@ -1,16 +1,12 @@
 lab: "3.4.6"
-title: "Python Classes Review"
+title: "Explore Python Classes"
 collect:
   - ~/labs/devnet-src/python
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: env
     title: "Part 1: стенд вместо ВМ DEVASC (ОС, имя хоста, версия Python)"
     cmd: "head -n 4 /etc/os-release && hostname && python3 --version"
 
-  # ---------- Part 2: Review Functions, Methods, and Classes ----------
-  # В методичке здесь только псевдокод (намеренно не Python). Дополнительно выполняются
-  # исполняемые аналоги в интерпретаторе: ничего не сохраняется, как и в методичке.
   - id: repl_function
     title: "Part 2 Step 1: функция (дополнительно: исполняемый аналог псевдокода в интерпретаторе)"
     cmd: "python3"
@@ -85,7 +81,6 @@ steps:
         send: "exit()"
         timeout: 30
 
-  # ---------- Part 3: Define a Function ----------
   - id: cd_python
     title: "Part 3a: переход в каталог ~/labs/devnet-src/python"
     cmd: "cd ~/labs/devnet-src/python"
@@ -116,7 +111,6 @@ steps:
     timeout: 60
     expect_exit: 0
 
-  # ---------- Part 4: Define a Class with Methods ----------
   - id: location_init
     title: "Part 4 Step 1a-c: файл myLocation.py, класс Location и метод __init__()"
     write_file:
@@ -181,9 +175,7 @@ steps:
             def myLocation(self):
                 print("Hi, my name is " + self.name + " and I live in " + self.country + ".")
 
-        # first Location object
         loc1 = Location("Tomas", "Portugal")
-        # call the myLocation() method of that object
         loc1.myLocation()
   - id: run_location_3
     title: "Part 4 Step 3b: запуск с одним объектом"
@@ -203,9 +195,7 @@ steps:
             def myLocation(self):
                 print("Hi, my name is " + self.name + " and I live in " + self.country + ".")
 
-        # first Location object
         loc1 = Location("Tomas", "Portugal")
-        # call the myLocation() method of that object
         loc1.myLocation()
 
         loc2 = Location("Ying", "China")
@@ -223,16 +213,11 @@ steps:
     title: "Part 4 Step 4: итоговый скрипт myLocation.py"
     cmd: "cat myLocation.py"
 
-  # ---------- Part 5: Review the circleClass.py Script ----------
-  # В методичке скрипт только разбирается. Дополнительно он сохраняется в файл и запускается.
   - id: circle_file
     title: "Part 5: скрипт circleClass.py из методички (дополнительно: сохранён в файл)"
     write_file:
       path: ~/labs/devnet-src/python/circleClass.py
       content: |
-        # circleClass.py: given a radius, print the circumference of a circle
-        # formula: c = pi * 2 * radius
-
         class Circle:
 
             def __init__(self, radius):
@@ -247,11 +232,9 @@ steps:
                 myCircumference = self.circumference()
                 print ("Circumference of a circle with a radius of " + str(self.radius) + " is " + str(myCircumference))
 
-        # first Circle object and its circumference
         circle1 = Circle(2)
         circle1.printCircumference()
 
-        # two more Circle objects and their method calls
         circle2 = Circle(5)
         circle2.printCircumference()
 

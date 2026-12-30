@@ -1,11 +1,9 @@
 lab: "3.6.6"
 title: "Parse Different Data Types with Python"
-# Любой шаг с ненулевым кодом возврата или тайм-аутом делает прогон CI неуспешным.
 strict: true
 collect:
   - ~/labs/devnet-src/parsing
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: env
     title: "Part 1 Step 1: стенд вместо ВМ DEVASC (ОС, имя хоста, версия Python)"
     cmd: "cat /etc/os-release | head -4 && hostname && python3 --version"
@@ -17,7 +15,6 @@ steps:
     expect_exit: 0
     timeout: 60
 
-  # ---------- Part 2: Parse XML in Python ----------
   - id: cd_parsing
     title: "Part 2 Step 1a: переход в каталог ~/labs/devnet-src/parsing"
     cmd: "cd ~/labs/devnet-src/parsing"
@@ -57,7 +54,6 @@ steps:
     expect_exit: 0
     timeout: 60
 
-  # ---------- Part 3: Parse JSON in Python ----------
   - id: cat_json
     title: "Part 3 Step 1a: исходные данные myfile.json (ответ на запрос токена)"
     cmd: "cat myfile.json"
@@ -121,7 +117,6 @@ steps:
     expect_exit: 0
     timeout: 60
 
-  # ---------- Part 4: Parse YAML in Python ----------
   - id: cat_yaml
     title: "Part 4 Step 1a: исходные данные myfile.yaml (те же данные токена в YAML)"
     cmd: "cat myfile.yaml"

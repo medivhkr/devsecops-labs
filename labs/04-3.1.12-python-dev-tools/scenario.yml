@@ -1,15 +1,12 @@
 lab: "3.1.12"
 title: "Explore Python Development Tools"
 collect:
-  # requirements.txt и pyvenv.cfg обоих окружений (bin/lib/include/share labrun не копирует)
   - ~/labs/devnet-src/python
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
   - id: env
     title: "Part 1 Step 1: стенд вместо ВМ DEVASC (ОС, пользователь, имя хоста)"
     cmd: "cat /etc/os-release | head -4 && whoami && hostname"
 
-  # ---------- Part 2: Review the Python Installation ----------
   - id: python_version
     title: "Part 2 Step a: версия Python 3"
     cmd: "python3 -V"
@@ -20,7 +17,6 @@ steps:
     title: "Part 2 Step b: (дополнительно) версия системного pip"
     cmd: "pip3 --version"
 
-  # ---------- Part 3: PIP and Python Virtual Environments ----------
   - id: cd_python
     title: "Part 3 Step 1a: переход в каталог labs/devnet-src/python"
     cmd: "cd labs/devnet-src/python/"
@@ -62,7 +58,6 @@ steps:
     cmd: "python3 -m pip freeze | grep requests"
     timeout: 120
 
-  # ---------- Part 4: Sharing Your Virtual Environment ----------
   - id: reactivate_devfun
     title: "Part 4 Step a: повторная активация devfun"
     cmd: "source devfun/bin/activate"

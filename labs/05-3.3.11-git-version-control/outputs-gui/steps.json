@@ -1,0 +1,57 @@
+{
+  "lab": "3.3.11",
+  "title": "Software Version Control with Git: merge conflict in VS Code and the repository on GitHub",
+  "finished": "2026-12-30T04:44:55.915238Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:43:49.068513Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1100]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n##O#-#                                                                         \n\n                                                                           0.0%\n###                                                                        4.6%\n######                                                                     9.5%\n#########                                                                 12.8%\n#########                                                                 13.8%\n##########                                                                13.9%\n##########                                                                14.0%\n#############                                                             18.2%\n################                                                          22.7%\n###################                                                       26.7%\n######################                                                    31.7%\n##########################                                                36.8%\n#############################                                             41.5%\n#################################                                         47.2%\n####################################                                      50.8%\n#######################################                                   55.3%\n############################################                              61.6%\n###############################################                           66.4%\n###################################################                       71.2%\n######################################################                    75.8%\n#########################################################                 79.4%\n###########################################################               82.9%\n############################################################              83.4%\n###############################################################           87.7%\n##################################################################        92.0%\n#######################################################################   99.2%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "branches",
+      "title": "",
+      "start": "2026-12-30T04:44:23.265514Z",
+      "type": "host",
+      "cmd": "sudo -u devasc -H bash < labs/05-3.3.11-git-version-control/src/branches.sh",
+      "exit": 0,
+      "output": "warning: unable to access '/home/runner/.config/git/config': Permission denied\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nInitialized empty Git repository in /home/devasc/labs/devnet-src/git-intro/.git/\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\n[master (root-commit) ced791e] Committing DEVASC.txt to begin tracking changes\n 1 file changed, 1 insertion(+)\n create mode 100644 DEVASC.txt\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\n[master 37cbe7f] Added additional line to file\n 1 file changed, 1 insertion(+)\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\n[master ed5ae59] Added a third line in feature branch\n 1 file changed, 1 insertion(+)\nSwitched to a new branch 'test'\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\n[test fd554e1] Change Cisco to NetAcad\n 1 file changed, 1 insertion(+), 1 deletion(-)\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nSwitched to branch 'master'\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\nwarning: unable to access '/home/runner/.config/git/ignore': Permission denied\nwarning: unable to access '/home/runner/.config/git/attributes': Permission denied\n[master 90cb191] Changed Cisco to DevNet\n 1 file changed, 1 insertion(+), 1 deletion(-)\n"
+    },
+    {
+      "n": 3,
+      "id": "shot_conflict",
+      "title": "",
+      "start": "2026-12-30T04:44:23.314165Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/git-intro/DEVASC.txt vscode_conflict --run \"git merge test\" --run \"git status\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_repository",
+      "title": "",
+      "start": "2026-12-30T04:44:39.582866Z",
+      "type": "host",
+      "cmd": "shot web https://github.com/medivhkr/devasc-study-team github_repository --wait 6",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_file",
+      "title": "",
+      "start": "2026-12-30T04:44:47.854891Z",
+      "type": "host",
+      "cmd": "shot web https://github.com/medivhkr/devasc-study-team/blob/master/DEVASC.txt github_file --wait 6",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

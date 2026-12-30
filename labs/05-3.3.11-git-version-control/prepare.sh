@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Подготовка стенда для лабораторной 3.3.11 (выполняется от root до записи, в протокол не попадает).
-#  1) Исходное состояние, как в ВМ DEVASC до работы: каталога ~/labs/devnet-src/git-intro нет,
-#     user.name и user.email в Git не заданы (их задаёт студент в Part 2).
-#  2) Part 7: SSH-ключ развёртывания (deploy key с правом записи) репозитория medivhkr/devasc-study-team
-#     из секрета DEVASC_STUDY_TEAM_KEY -> /home/devasc/.ssh/id_ed25519, ключи хоста github.com -> known_hosts.
-#     Сам ключ никуда не выводится.
 set -euo pipefail
 
 U=devasc
@@ -13,7 +7,6 @@ SSH_DIR="$H/.ssh"
 KEY_FILE="$SSH_DIR/id_ed25519"
 KNOWN_HOSTS="$SSH_DIR/known_hosts"
 REMOTE="git@github.com:medivhkr/devasc-study-team.git"
-# Опубликованные отпечатки ключей хоста github.com (ED25519 и RSA), docs.github.com
 GITHUB_FP="SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s"
 
 as_devasc() { (cd "$H" && sudo -u "$U" -H "$@"); }
@@ -36,8 +29,6 @@ if [ -n "${DEVASC_STUDY_TEAM_KEY:-}" ]; then
   export DEVASC_STUDY_TEAM_KEY
   rm -f "$KEY_FILE" "$KEY_FILE.pub"
   install -m 600 -o "$U" -g "$U" /dev/null "$KEY_FILE"
-  # Канонический вид ключа: секрет мог быть сохранён с CRLF, одной строкой с литеральными \n
-  # или целиком в base64. Python читает ключ из окружения и пишет только в файл ключа.
   if ! python3 - > "$KEY_FILE" <<'PY'
 import base64, os, re, sys, textwrap
 key = os.environ.get("DEVASC_STUDY_TEAM_KEY", "").strip()
@@ -105,7 +96,6 @@ rm -f "$scan"
 chown "$U:$U" "$KNOWN_HOSTS"
 chmod 644 "$KNOWN_HOSTS"
 
-# Диагностика для журнала CI (только чтение): push пройдёт, только если репозиторий пуст.
 if [ "$KEY_OK" = 1 ]; then
   echo "== GitHub: репозиторий $REMOTE должен быть пустым"
   err="$(mktemp)"

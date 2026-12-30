@@ -3,10 +3,10 @@ devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest test_json_search
 ..F
 ======================================================================
 FAIL: test_search_not_found (test_json_search.json_search_test)
-missing key: the returned list must be empty
+key should not be found, should return an empty list
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 14, in test_search_not_foun
+  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 13, in test_search_not_foun
 d
     self.assertTrue([]==json_search(key2,data))
 AssertionError: False is not true

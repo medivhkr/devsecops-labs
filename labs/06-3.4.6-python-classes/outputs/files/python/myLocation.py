@@ -6,9 +6,7 @@ class Location:
     def myLocation(self):
         print("Hi, my name is " + self.name + " and I live in " + self.country + ".")
 
-# first Location object
 loc1 = Location("Tomas", "Portugal")
-# call the myLocation() method of that object
 loc1.myLocation()
 
 loc2 = Location("Ying", "China")

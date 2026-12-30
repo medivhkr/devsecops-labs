@@ -4,11 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "labs/08-3.6.6-parse-data-formats/scenario.yml"
+      - "labs/08-3.6.6-parse-data-formats/scenario*.yml"
       - "labs/08-3.6.6-parse-data-formats/prepare.sh"
       - "labs/08-3.6.6-parse-data-formats/src/**"
       - "tools/labrun/**"
-      - "tools/csr1kv_emulator/**"
       - "lab-env/**"
   workflow_dispatch:
 
@@ -22,3 +21,11 @@ jobs:
     with:
       lab: 08-3.6.6-parse-data-formats
       env: container
+  gui:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 08-3.6.6-parse-data-formats
+      env: vm
+      scenario: scenario-gui.yml
+      artifact: 08-3.6.6-parse-data-formats-gui

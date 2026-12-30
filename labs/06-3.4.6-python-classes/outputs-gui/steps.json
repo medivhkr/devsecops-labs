@@ -1,0 +1,57 @@
+{
+  "lab": "3.4.6",
+  "title": "Explore Python Classes: scripts in VS Code",
+  "finished": "2026-12-30T04:24:53.468186Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:23:55.039620Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[980]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n######                                                                     9.2%\n##############                                                            20.5%\n#############################                                             41.4%\n###########################################                               59.8%\n########################################################                  78.7%\n##########################################################                81.4%\n####################################################################      94.8%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "scripts",
+      "title": "",
+      "start": "2026-12-30T04:24:17.941626Z",
+      "type": "host",
+      "cmd": "install -o devasc -g devasc -m 0644 labs/06-3.4.6-python-classes/materials/python/*.py /home/devasc/labs/devnet-src/python",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_my_city",
+      "title": "",
+      "start": "2026-12-30T04:24:17.944120Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/myCity.py vscode_my_city --run \"python3 myCity.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_my_location",
+      "title": "",
+      "start": "2026-12-30T04:24:30.019008Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/myLocation.py vscode_my_location --run \"python3 myLocation.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_circle_class",
+      "title": "",
+      "start": "2026-12-30T04:24:41.455955Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/circleClass.py vscode_circle_class --run \"python3 circleClass.py\"",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

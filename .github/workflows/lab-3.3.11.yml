@@ -1,18 +1,29 @@
 name: "Лаб. 3.3.11: Контроль версий Git"
 
-# Работа отправляет коммиты в отдельный репозиторий medivhkr/devasc-study-team.
-# Повторный запуск возможен только вручную и только после очистки этого репозитория,
-# иначе git push будет отклонён (история на GitHub уже содержит коммиты из первого прогона).
 on:
   workflow_dispatch:
+    inputs:
+      lab:
+        description: "Выполнить саму работу (репозиторий devasc-study-team должен быть пустым)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   lab:
+    if: inputs.lab
     uses: ./.github/workflows/_run-lab.yml
     secrets: inherit
     with:
       lab: 05-3.3.11-git-version-control
       env: container
+  gui:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 05-3.3.11-git-version-control
+      env: vm
+      scenario: scenario-gui.yml
+      artifact: 05-3.3.11-git-version-control-gui

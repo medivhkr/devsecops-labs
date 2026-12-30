@@ -1,0 +1,57 @@
+{
+  "lab": "3.5.7",
+  "title": "Create a Python Unit Test: function and tests in VS Code",
+  "finished": "2026-12-30T04:25:34.281126Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:24:32.373626Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1113]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n#                                                                          2.7%\n########                                                                  11.5%\n#############                                                             18.5%\n###################                                                       27.1%\n######################                                                    31.5%\n##########################                                                36.8%\n#################################                                         46.1%\n#######################################                                   55.2%\n##############################################                            64.5%\n##################################################                        70.2%\n########################################################                  78.3%\n##############################################################            87.4%\n#####################################################################     96.6%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "scripts",
+      "title": "",
+      "start": "2026-12-30T04:25:01.385183Z",
+      "type": "host",
+      "cmd": "install -o devasc -g devasc -m 0644 labs/07-3.5.7-python-unit-test/materials/unittest/*.py /home/devasc/labs/devnet-src/unittest",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_test_data",
+      "title": "",
+      "start": "2026-12-30T04:25:01.387109Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/unittest/test_data.py vscode_test_data",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_function",
+      "title": "",
+      "start": "2026-12-30T04:25:09.492123Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/unittest/recursive_json_search.py vscode_recursive_json_search --height 900 --run \"python3 recursive_json_search.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_tests",
+      "title": "",
+      "start": "2026-12-30T04:25:22.073769Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/unittest/test_json_search.py vscode_test_json_search --height 900 --run \"python3 -m unittest -v\"",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

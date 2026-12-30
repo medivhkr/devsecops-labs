@@ -1,16 +1,11 @@
 lab: "3.3.11"
 title: "Software Version Control with Git"
-# git log / git diff / git branch / git config --list выводятся без пейджера less (нажимать q не нужно).
-# GIT_EDITOR=true - страховка: ни один шаг редактор не открывает (все фиксации с -m).
 shell_init:
   - "export GIT_PAGER=cat GIT_EDITOR=true"
 collect:
   - ~/labs/devnet-src/git-intro
 steps:
-  # ---------- Part 1: Launch the DEVASC VM ----------
-  # ВМ DEVASC заменена контейнером ubuntu:20.04 (пользователь devasc, имя хоста labvm), см. NOTES.md.
 
-  # ---------- Part 2: Initializing Git ----------
   - id: env
     title: "Part 2 Step 1: терминал devasc@labvm, ОС, имя хоста и версия Git стенда"
     cmd: "grep PRETTY_NAME /etc/os-release && hostname && git --version"
@@ -46,7 +41,6 @@ steps:
     title: "Part 2 Step 2g: состояние пустого репозитория"
     cmd: "git status"
 
-  # ---------- Part 3: Staging and Committing a File in the Repository ----------
   - id: echo_create
     title: "Part 3 Step 1a: создание файла DEVASC.txt"
     cmd: 'echo "I am on my way to passing the Cisco DEVASC exam" > DEVASC.txt'
@@ -73,7 +67,6 @@ steps:
     title: "Part 3 Step 5: история фиксаций git log"
     cmd: "git log"
 
-  # ---------- Part 4: Modifying the File and Tracking the Changes ----------
   - id: echo_append
     title: "Part 4 Step 1a: добавление второй строки (>>)"
     cmd: 'echo "I am beginning to understand Git!" >> DEVASC.txt'
@@ -97,7 +90,6 @@ steps:
     title: "Part 4 Step 5b: различия первой (HEAD~1) и последней (HEAD) фиксаций"
     cmd: "git diff HEAD~1 HEAD"
 
-  # ---------- Part 5: Branches and Merging ----------
   - id: branch_feature
     title: "Part 5 Step 1: создание ветки feature"
     cmd: "git branch feature"
@@ -153,7 +145,6 @@ steps:
     title: "Part 5 Step 9c: осталась только ветка master"
     cmd: "git branch"
 
-  # ---------- Part 6: Handling Merge Conflicts ----------
   - id: branch_test
     title: "Part 6 Step 1: создание ветки test"
     cmd: "git branch test"
@@ -224,9 +215,6 @@ steps:
     title: "Part 6 Step 16: фиксация слияния в истории (строка Merge)"
     cmd: "git log"
 
-  # ---------- Part 7: Integrating Git with GitHub ----------
-  # Steps 1-3 (учётная запись, вход, создание пустого репозитория devasc-study-team) выполнены
-  # заранее в веб-интерфейсе GitHub. Доступ по SSH-ключу развёртывания, его ставит prepare.sh.
   - id: cd_git_intro_again
     title: "Part 7 Step 4a: каталог git-intro"
     cmd: "cd ~/labs/devnet-src/git-intro"

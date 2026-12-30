@@ -1,0 +1,11 @@
+lab: "3.1.12"
+title: "Explore Python Development Tools: virtual environment in VS Code"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: requirements
+    host: "install -D -o devasc -g devasc -m 0644 labs/04-3.1.12-python-dev-tools/materials/python/requirements.txt /home/devasc/labs/devnet-src/python/requirements.txt"
+  - id: shot_devnew
+    host: 'shot code /home/devasc/labs/devnet-src/python/requirements.txt vscode_devnew --run "python3 -m venv devnew" --run "source devnew/bin/activate" --run "pip3 install -r requirements.txt" --run "pip3 freeze"'

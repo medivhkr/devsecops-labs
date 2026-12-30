@@ -25,9 +25,17 @@
 - [stand/parsing/parsexml.py](materials/stand/parsing/parsexml.py) (60 Б)
 - [stand/parsing/parseyaml.py](materials/stand/parsing/parseyaml.py) (61 Б)
 
+## Снимки экрана
+
+<table>
+<tr><td width="50%"><a href="outputs-gui/files/shots/vscode_parsexml.png"><img src="outputs-gui/files/shots/vscode_parsexml.png"></a><br>Скрипт parsexml.py и результат его запуска в VS Code</td><td width="50%"><a href="outputs-gui/files/shots/vscode_parsejson.png"><img src="outputs-gui/files/shots/vscode_parsejson.png"></a><br>Итоговая версия parsejson.py и конец её вывода в VS Code</td></tr>
+<tr><td width="50%"><a href="outputs-gui/files/shots/vscode_parseyaml.png"><img src="outputs-gui/files/shots/vscode_parseyaml.png"></a><br>Итоговая версия parseyaml.py и конец её вывода в VS Code</td></tr>
+</table>
+
 ## Как выполнялась работа
 
 - [scenario.yml](scenario.yml): команды работы в порядке методички
+- [scenario-gui.yml](scenario-gui.yml): запуск программ с графическим интерфейсом
 - [prepare.sh](prepare.sh): подготовка стенда до начала записи
 - [NOTES.md](NOTES.md): соответствие шагов методички и отличия от неё
 - [outputs/transcript.txt](outputs/transcript.txt): протокол терминала, [прогоны в GitHub Actions](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-3.6.6.yml)

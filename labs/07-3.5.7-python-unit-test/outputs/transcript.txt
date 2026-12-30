@@ -90,9 +90,9 @@ For test discovery all test modules must be importable from the top level direct
 project.
 devasc@labvm:~/labs/devnet-src$ ls -l unittest
 total 16
--rw-r--r-- 1 devasc devasc   36 Nov 14 10:11 recursive_json_search.py
--rw-r--r-- 1 devasc devasc 4272 Nov 14 10:11 test_data.py
--rw-r--r-- 1 devasc devasc   36 Nov 14 10:11 test_json_search.py
+-rw-r--r-- 1 devasc devasc   36 Dec 29 20:57 recursive_json_search.py
+-rw-r--r-- 1 devasc devasc 4272 Dec 29 20:57 test_data.py
+-rw-r--r-- 1 devasc devasc   36 Dec 29 20:57 test_json_search.py
 devasc@labvm:~/labs/devnet-src$ more unittest/test_data.py
 key1 = "issueSummary"
 key2 = "XY&^$#*@!1234%^&"
@@ -149,18 +149,18 @@ devasc@labvm:~/labs/devnet-src/unittest$ cat -n recursive_json_search.py
      2  from test_data import *
      3  def json_search(key,input_object):
      4      ret_val=[]
-     5      if isinstance(input_object, dict): # walk through a dictionary
-     6          for k, v in input_object.items(): # compare each key with the wanted key
+     5      if isinstance(input_object, dict):
+     6          for k, v in input_object.items():
      7              if k == key:
      8                  temp={k:v}
      9                  ret_val.append(temp)
-    10              if isinstance(v, dict): # value is a nested dict: search it too
+    10              if isinstance(v, dict):
     11                  json_search(key,v)
-    12              elif isinstance(v, list): # value is a list
+    12              elif isinstance(v, list):
     13                  for item in v:
-    14                      if not isinstance(item, (str,int)): # nested dict/list: recurse
+    14                      if not isinstance(item, (str,int)):
     15                          json_search(key,item)
-    16      else: # input is a list (some APIs wrap JSON objects in a list)
+    16      else:
     17          for val in input_object:
     18              if not isinstance(val, (str,int)):
     19                  json_search(key,val)
@@ -179,28 +179,27 @@ devasc@labvm:~/labs/devnet-src/unittest$ cat -n test_json_search.py
      5
      6
      7  class json_search_test(unittest.TestCase):
-     8      '''unit tests for json_search() defined in `recursive_json_search.py`'''
-     9      def test_search_found(self):
-    10          '''existing key: the returned list must not be empty'''
-    11          self.assertTrue([]!=json_search(key1,data))
-    12      def test_search_not_found(self):
-    13          '''missing key: the returned list must be empty'''
-    14          self.assertTrue([]==json_search(key2,data))
-    15      def test_is_a_list(self):
-    16          '''the return value must always be a list'''
-    17          self.assertIsInstance(json_search(key1,data),list)
-    18
-    19  if __name__ == '__main__':
-    20      unittest.main()
+     8      def test_search_found(self):
+     9          '''key should be found, return list should not be empty'''
+    10          self.assertTrue([]!=json_search(key1,data))
+    11      def test_search_not_found(self):
+    12          '''key should not be found, should return an empty list'''
+    13          self.assertTrue([]==json_search(key2,data))
+    14      def test_is_a_list(self):
+    15          '''Should return a list'''
+    16          self.assertIsInstance(json_search(key1,data),list)
+    17
+    18  if __name__ == '__main__':
+    19      unittest.main()
 devasc@labvm:~/labs/devnet-src/unittest$ python3 test_json_search.py
 []
 .F.
 ======================================================================
 FAIL: test_search_found (__main__.json_search_test)
-existing key: the returned list must not be empty
+key should be found, return list should not be empty
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "test_json_search.py", line 11, in test_search_found
+  File "test_json_search.py", line 10, in test_search_found
     self.assertTrue([]!=json_search(key1,data))
 AssertionError: False is not true
 
@@ -211,18 +210,18 @@ FAILED (failures=1)
 devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest -v test_json_search
 []
 test_is_a_list (test_json_search.json_search_test)
-the return value must always be a list ... ok
+Should return a list ... ok
 test_search_found (test_json_search.json_search_test)
-existing key: the returned list must not be empty ... FAIL
+key should be found, return list should not be empty ... FAIL
 test_search_not_found (test_json_search.json_search_test)
-missing key: the returned list must be empty ... ok
+key should not be found, should return an empty list ... ok
 
 ======================================================================
 FAIL: test_search_found (test_json_search.json_search_test)
-existing key: the returned list must not be empty
+key should be found, return list should not be empty
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 11, in test_search_found
+  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 10, in test_search_found
     self.assertTrue([]!=json_search(key1,data))
 AssertionError: False is not true
 
@@ -235,18 +234,18 @@ devasc@labvm:~/labs/devnet-src/unittest$ cat -n recursive_json_search.py
      2  from test_data import *
      3  ret_val=[]
      4  def json_search(key,input_object):
-     5      if isinstance(input_object, dict): # walk through a dictionary
-     6          for k, v in input_object.items(): # compare each key with the wanted key
+     5      if isinstance(input_object, dict):
+     6          for k, v in input_object.items():
      7              if k == key:
      8                  temp={k:v}
      9                  ret_val.append(temp)
-    10              if isinstance(v, dict): # value is a nested dict: search it too
+    10              if isinstance(v, dict):
     11                  json_search(key,v)
-    12              elif isinstance(v, list): # value is a list
+    12              elif isinstance(v, list):
     13                  for item in v:
-    14                      if not isinstance(item, (str,int)): # nested dict/list: recurse
+    14                      if not isinstance(item, (str,int)):
     15                          json_search(key,item)
-    16      else: # input is a list (some APIs wrap JSON objects in a list)
+    16      else:
     17          for val in input_object:
     18              if not isinstance(val, (str,int)):
     19                  json_search(key,val)
@@ -259,10 +258,10 @@ devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest test_json_search
 ..F
 ======================================================================
 FAIL: test_search_not_found (test_json_search.json_search_test)
-missing key: the returned list must be empty
+key should not be found, should return an empty list
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 14, in test_search_not_foun
+  File "/home/devasc/labs/devnet-src/unittest/test_json_search.py", line 13, in test_search_not_foun
 d
     self.assertTrue([]==json_search(key2,data))
 AssertionError: False is not true
@@ -294,33 +293,26 @@ twork Device 10.10.20.82 Is Unreachable From Controller'}, {'issueSummary': 'Net
 devasc@labvm:~/labs/devnet-src/unittest$ cat -n recursive_json_search.py
      1  from test_data import *
      2  def json_search(key,input_object):
-     3      """
-     4      Find every key:value pair whose key equals `key`; return them as a list of dicts
-     5      key : name of the key to look for (case sensitive)
-     6      input_object : parsed JSON (dict or list), here the data object from test_data.py
-     7      inner_function() does the actual recursive walk; the list is created anew per call
-     8      returns an empty list when the key is not present
-     9      """
-    10      ret_val=[]
-    11      def inner_function(key,input_object):
-    12          if isinstance(input_object, dict): # walk through a dictionary
-    13              for k, v in input_object.items(): # compare each key with the wanted key
-    14                  if k == key:
-    15                      temp={k:v}
-    16                      ret_val.append(temp)
-    17                  if isinstance(v, dict): # value is a nested dict: search it too
-    18                      inner_function(key,v)
-    19                  elif isinstance(v, list):
-    20                      for item in v:
-    21                          if not isinstance(item, (str,int)): # nested dict/list: recurse
-    22                              inner_function(key,item)
-    23          else: # input is a list (some APIs wrap JSON objects in a list)
-    24              for val in input_object:
-    25                  if not isinstance(val, (str,int)):
-    26                      inner_function(key,val)
-    27      inner_function(key,input_object)
-    28      return ret_val
-    29  print(json_search("issueSummary",data))
+     3      ret_val=[]
+     4      def inner_function(key,input_object):
+     5          if isinstance(input_object, dict):
+     6              for k, v in input_object.items():
+     7                  if k == key:
+     8                      temp={k:v}
+     9                      ret_val.append(temp)
+    10                  if isinstance(v, dict):
+    11                      inner_function(key,v)
+    12                  elif isinstance(v, list):
+    13                      for item in v:
+    14                          if not isinstance(item, (str,int)):
+    15                              inner_function(key,item)
+    16          else:
+    17              for val in input_object:
+    18                  if not isinstance(val, (str,int)):
+    19                      inner_function(key,val)
+    20      inner_function(key,input_object)
+    21      return ret_val
+    22  print(json_search("issueSummary",data))
 devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest
 [{'issueSummary': 'Network Device 10.10.20.82 Is Unreachable From Controller'}]
 ...
@@ -331,11 +323,11 @@ OK
 devasc@labvm:~/labs/devnet-src/unittest$ python3 -m unittest -v
 [{'issueSummary': 'Network Device 10.10.20.82 Is Unreachable From Controller'}]
 test_is_a_list (test_json_search.json_search_test)
-the return value must always be a list ... ok
+Should return a list ... ok
 test_search_found (test_json_search.json_search_test)
-existing key: the returned list must not be empty ... ok
+key should be found, return list should not be empty ... ok
 test_search_not_found (test_json_search.json_search_test)
-missing key: the returned list must be empty ... ok
+key should not be found, should return an empty list ... ok
 
 ----------------------------------------------------------------------
 Ran 3 tests in 0.000s

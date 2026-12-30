@@ -1,0 +1,15 @@
+lab: "3.6.6"
+title: "Parse Different Data Types with Python: scripts in VS Code"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: scripts
+    host: "install -o devasc -g devasc -m 0644 labs/08-3.6.6-parse-data-formats/materials/parsing/*.py /home/devasc/labs/devnet-src/parsing"
+  - id: shot_parsexml
+    host: 'shot code /home/devasc/labs/devnet-src/parsing/parsexml.py vscode_parsexml --run "python3 parsexml.py"'
+  - id: shot_parsejson
+    host: 'shot code /home/devasc/labs/devnet-src/parsing/parsejson.py vscode_parsejson --run "python3 parsejson.py"'
+  - id: shot_parseyaml
+    host: 'shot code /home/devasc/labs/devnet-src/parsing/parseyaml.py vscode_parseyaml --run "python3 parseyaml.py"'

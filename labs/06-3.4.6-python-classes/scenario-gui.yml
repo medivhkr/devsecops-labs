@@ -1,0 +1,15 @@
+lab: "3.4.6"
+title: "Explore Python Classes: scripts in VS Code"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: scripts
+    host: "install -o devasc -g devasc -m 0644 labs/06-3.4.6-python-classes/materials/python/*.py /home/devasc/labs/devnet-src/python"
+  - id: shot_my_city
+    host: 'shot code /home/devasc/labs/devnet-src/python/myCity.py vscode_my_city --run "python3 myCity.py"'
+  - id: shot_my_location
+    host: 'shot code /home/devasc/labs/devnet-src/python/myLocation.py vscode_my_location --run "python3 myLocation.py"'
+  - id: shot_circle_class
+    host: 'shot code /home/devasc/labs/devnet-src/python/circleClass.py vscode_circle_class --run "python3 circleClass.py"'
