@@ -1,0 +1,642 @@
+{
+ "lab_id": "2.2.7",
+ "title_ru_lines": [
+  "Изучение ресурсов Cisco DevNet"
+ ],
+ "blocks": [
+  {
+   "t": "label",
+   "label": "Цель работы:",
+   "text": "изучить разделы сайта Cisco DevNet (учебные ролики и лаборатории, песочницы, Code Exchange, страницы платформ) и научиться находить в них то, что нужно для начала разработки."
+  },
+  {
+   "t": "h1",
+   "text": "Задание"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "Изучить страницу Start Now.",
+    "Изучить страницу видеокурсов Video Courses.",
+    "Изучить страницу песочниц Sandbox.",
+    "Изучить страницу Code Exchange.",
+    "Изучить платформы Cisco Developer."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Методичка [1] состоит из одной части «Explore More Resources», поэтому в списке перечислены её шаги. Сверх методички просмотр сайта записан в сценарий `devnet_tour.py`. Он открывает страницы в Microsoft Edge, сохраняет 12 снимков и считает ролики, модули и лаборатории. Подсчёт можно повторить одной командой. Кроме того, проверены адреса разделов, которых на сайте больше нет, найдены сведения об их прежнем содержании и просмотрено состояние выбранного проекта на GitHub."
+  },
+  {
+   "t": "h1",
+   "text": "Оборудование и программное обеспечение"
+  },
+  {
+   "t": "p",
+   "text": "Состав стенда приведён в таблице {tab:env}."
+  },
+  {
+   "t": "table",
+   "id": "env",
+   "caption": "Состав лабораторного стенда",
+   "header": [
+    "Компонент",
+    "Версия / параметры",
+    "Назначение"
+   ],
+   "widths": [
+    3,
+    5,
+    4
+   ],
+   "rows": [
+    [
+     "Персональный компьютер",
+     "Windows 11, доступ в интернет",
+     "рабочее место, с которого открывался сайт"
+    ],
+    [
+     "Microsoft Edge",
+     "установленный в системе браузер, канал `msedge`, без видимого окна; область просмотра 1440×900, масштаб 1,5, язык en-US",
+     "просмотр страниц и снимки"
+    ],
+    [
+     "Python и библиотека Playwright",
+     "номера версий не записывались",
+     "запуск сценария и управление браузером"
+    ],
+    [
+     "Сценарий `src/devnet_tour.py`",
+     "8 функций обхода, до 4 экземпляров браузера одновременно",
+     "открытие страниц, снимки, подсчёт роликов и модулей"
+    ],
+    [
+     "Сайт Cisco DevNet",
+     "developer.cisco.com, состояние на 30.12.2026, без входа в учётную запись",
+     "предмет изучения"
+    ],
+    [
+     "Результаты обхода",
+     "12 снимков 2160×1350 в `outputs/files/shots` и файл `outputs/files/summary.json`",
+     "исходные данные для рисунков и подсчётов"
+    ]
+   ],
+   "split_at": [
+    4
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Работа выполнялась 30.12.2026 на персональном компьютере с Windows 11. Методичка требует компьютер с любой операционной системой и доступ в интернет, а ВМ DEVASC называет необязательной, поэтому виртуальная машина не запускалась."
+  },
+  {
+   "t": "p",
+   "text": "Страницы открывал сценарий на Python с библиотекой Playwright, которая управляет установленным в системе Microsoft Edge через канал `msedge`. Баннер согласия на cookie скрыт стилем, кнопки на нём не нажимались. Строка с паролем песочницы ACI размывается перед снимком. Номера версий Edge, Python и Playwright сценарий не выводит, поэтому в таблице их нет."
+  },
+  {
+   "t": "p",
+   "text": "Методичка начинается с кнопок SIGN UP FREE и LOG IN, но вход в учётную запись Cisco не выполнялся: все просмотренные страницы открылись и без него. Учётная запись Cisco.com нужна для бронирования песочницы [2], поэтому песочницы не запускались. Вход на сервер APIC методичка оставляет на самостоятельное время, он тоже не выполнялся."
+  },
+  {
+   "t": "h1",
+   "text": "Краткие теоретические сведения"
+  },
+  {
+   "t": "p",
+   "text": "На сайте Cisco DevNet собраны описания API, наборы SDK, песочницы и сообщество для разработчиков программ и сетевых инженеров [3]. Учебные материалы сайта различаются по объёму. Лаборатория (Learning Lab) занимает меньше часа, модуль (Learning Module) состоит из нескольких лабораторий подряд и рассчитан на часы, трек (Learning Track) собран из модулей и занимает дни [4]."
+  },
+  {
+   "t": "p",
+   "text": "Песочница (Sandbox) — готовая среда с продуктом Cisco, в которой уже настроены сеть, серверы и инструменты. Пользоваться песочницами можно бесплатно. Среда always on работает постоянно, ею пользуются сразу многие, и административные права в ней ограничены. Среда on demand создаётся для одного бронирования, даёт полный административный доступ, но готовится дольше. После окончания сеанса среда удаляется вместе со всем, что в ней настроено. Одновременно можно держать только одно активное бронирование [2]."
+  },
+  {
+   "t": "p",
+   "text": "Песочница из методички моделирует фабрику Cisco ACI (Application Centric Infrastructure). Фабрика работает как единая система под управлением контроллера APIC (Application Policy Infrastructure Controller). Её конфигурация и текущее состояние описаны объектной моделью, к которой обращаются через REST API [5]. Программе, которая настраивает ACI, достаточно отправлять контроллеру запросы HTTP."
+  },
+  {
+   "t": "p",
+   "text": "Code Exchange — каталог проектов GitHub, связанных с технологиями Cisco [1]. У каждого проекта своя лицензия. Лицензия MIT разрешает использовать, копировать, изменять и распространять программу, если в копиях сохранены уведомление об авторских правах и текст лицензии. Гарантий она не даёт, программа передаётся «как есть» [6]."
+  },
+  {
+   "t": "p",
+   "text": "Часть содержимого сайта собрана из веб-компонентов с теневым деревом DOM (shadow DOM). Метод `document.querySelectorAll()` элементы внутри теневого дерева не находит. Если дерево создано в режиме `open`, код на JavaScript получает его корень через свойство `shadowRoot` [7]."
+  },
+  {
+   "t": "p",
+   "text": "О переезде или отсутствии страницы сервер сообщает кодом состояния HTTP. Код 301 (Moved Permanently) означает, что у ресурса новый постоянный адрес. Код 404 (Not Found) означает, что сервер не нашёл ресурс или не хочет сообщать о его существовании, а временно ли он отсутствует, по этому коду определить нельзя [8]."
+  },
+  {
+   "t": "h1",
+   "text": "Ход работы"
+  },
+  {
+   "t": "h2",
+   "text": "Подготовка обхода сайта"
+  },
+  {
+   "t": "p",
+   "text": "Методичка датирована 2020–2023 годами, и с тех пор сайт developer.cisco.com переделали: часть разделов убрана, часть переименована. Расхождения по шагам собраны в таблице {tab:changes}. Ответы на вопросы о пропавших разделах взяты из архивных копий и публикаций Cisco. Рядом для сравнения приведены числа с сайта на 30.12.2026."
+  },
+  {
+   "t": "table",
+   "id": "changes",
+   "caption": "Разделы из методички и их состояние на сайте",
+   "header": [
+    "Шаг",
+    "В методичке",
+    "На сайте 30.12.2026"
+   ],
+   "widths": [
+    1,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "1",
+     "меню Learn, пункт Start Now, ссылка Networking 101 на набор лабораторных",
+     "на странице Start Now ролики и ссылки на библиотеку Learning Labs, раздела Networking 101 нет"
+    ],
+    [
+     "2",
+     "меню Learn, пункт Video Courses, модули из роликов",
+     "пункта Video Courses нет, адрес `/video/` отвечает кодом 404, ролики есть на странице Start Now и на YouTube"
+    ],
+    [
+     "3",
+     "Sandboxes, кнопка Learn More, раздел Data Center, песочница ACI Simulator AlwaysOn V6",
+     "описание типов песочниц в документации `/docs/sandbox/`, каталог с фильтром Data Center, песочница ACI Simulator Always On"
+    ],
+    [
+     "4",
+     "Code Exchange, кнопка Explore repos, Webex в списке Cisco Products",
+     "ссылка Search all repos, флажок Webex в списке Cisco Product"
+    ],
+    [
+     "5",
+     "категории платформ на главной странице",
+     "категории на главной странице и в меню Technologies"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Сценарий `devnet_tour.py` приведён в приложении А (листинг {lst:tour}). Для каждого раздела сайта в нём есть своя функция: `menus`, `start_now`, `networking_modules`, `sandbox`, `data_center`, `code_exchange`, `repository` и `platform`. Функция `run` запускает для каждой отдельный экземпляр Edge с областью просмотра 1440×900 и масштабом 1,5, поэтому снимки имеют размер 2160×1350 точек. Одновременно работают не больше четырёх экземпляров, а после открытия каждой страницы сценарий ждёт 5 с, пока загрузится её содержимое."
+  },
+  {
+   "t": "p",
+   "text": "Меню, карточки роликов и карточки модулей находятся в теневых деревьях, и свойство `innerText` страницы их пропускает: на Start Now в нём нет ни одной длительности ролика. Поэтому текст собирает функция на JavaScript из константы `PAGE_TEXT`. Она рекурсивно обходит узлы страницы, заходит в `shadowRoot` каждого элемента и возвращает найденный текст списком строк."
+  },
+  {
+   "t": "p",
+   "text": "Сценарий запускается командой `python labs/17-2.2.7-devnet-resources/src/devnet_tour.py <каталог>`. В указанный каталог он записывает снимки и файл `summary.json` с результатами подсчёта. Прежние адреса разделов и их архивные копии, поиск и общее число материалов в библиотеке, число песочниц в каталоге, ссылки со страниц Start Now и Catalyst Center и проект на GitHub проверены в тот же день отдельно, в `summary.json` этих данных нет."
+  },
+  {
+   "t": "h2",
+   "text": "Страница Start Now"
+  },
+  {
+   "t": "p",
+   "text": "На главной странице сайта открыто меню Learn (рисунок {fig:menu_learn}). В столбце Learn остались пункты Start Now и Learning Labs. Столбец Code объединяет Cisco Metrics Search Engine (CMSE), Sandboxes и Code Exchange. В столбце Resources две внешние ссылки: Videos ведёт на канал Cisco DevNet в YouTube, а Latest Blogs в блог для разработчиков."
+  },
+  {
+   "t": "p",
+   "text": "На странице Start Now (`/startnow/`) методичка предлагает открыть ссылку Networking 101 на набор лабораторных по основам сетей. Теперь почти всю страницу занимают ролики, сгруппированные по темам (рисунок {fig:start_now}). Внизу есть блок Continue your learning journey со ссылками на 3 трека, 3 модуля и 3 лаборатории. Раздела Networking 101 среди них нет, ближе всего к нему по названию модуль Networking."
+  },
+  {
+   "t": "figure",
+   "id": "menu_learn",
+   "image": "../outputs/files/shots/menu_learn.png",
+   "caption": "Меню Learn на главной странице Cisco DevNet"
+  },
+  {
+   "t": "figure",
+   "id": "start_now",
+   "image": "../outputs/files/shots/start_now.png",
+   "caption": "Разделы Data formats и APIs на странице Start Now"
+  },
+  {
+   "t": "p",
+   "text": "Все девять ссылок этого блока проверены. Свои страницы открыли два трека (NSO Basics for Network Automation и Cisco XDR) и две лаборатории (NSO Simple Python и Using Python to interact with the Cisco SD-WAN REST API). Остальные пять, в том числе модуль Networking с адресом `/learning/modules/networking-labs/`, ведут в общий список библиотеки Learning Labs [4]. Поиск по словам Networking 101 нашёл в библиотеке 23 лаборатории, 0 модулей и 0 треков, материала с таким названием среди найденных нет."
+  },
+  {
+   "t": "p",
+   "text": "Прежний состав раздела сохранился в Архиве Интернета (web.archive.org). В копии от 25.11.2022 у трека Networking 101 с адресом `/learning/tracks/Networking-101-v0/` один модуль и три лаборатории: «Networking basics and software-defined networks», «Networking topologies and models» и «IPv4 addresses and subnets» [9]. Сама копия открывается пустой, состав трека записан в её исходном коде в разметке JSON-LD. Из тех же трёх лабораторий состоял модуль Networking Basics, на который блог Cisco в январе 2021 года отводил 1 ч 20 мин [10]. Теперь сервер отвечает на адрес трека кодом 200, а затем страница сама переходит в общий список библиотеки."
+  },
+  {
+   "t": "p",
+   "text": "Для подсчёта взята категория Networking в библиотеке (рисунок {fig:library}). В ней 109 материалов: 87 лабораторий, 20 модулей и 2 трека. Во всей библиотеке в тот же день было 290 материалов, из них 244 лаборатории, 43 модуля и 3 трека. На карточке модуля указаны время прохождения и число лабораторий, например 3 ч и 3 лаборатории у модуля YANG for NSO."
+  },
+  {
+   "t": "p",
+   "text": "Функция `networking_modules` прошла обе страницы списка модулей и сложила числа с карточек. В 20 модулях категории Networking 76 лабораторий общей продолжительностью 57 ч. Некоторые лаборатории входят в несколько модулей, например «Learn NSO: The Easy Way» есть и в NSO Basics for Network Automation, и в Service Provider Labs, поэтому разных лабораторий меньше 76."
+  },
+  {
+   "t": "figure",
+   "id": "library",
+   "image": "../outputs/files/shots/library_networking.png",
+   "caption": "Модули категории Networking в библиотеке Learning Labs"
+  },
+  {
+   "t": "h2",
+   "text": "Видеокурсы"
+  },
+  {
+   "t": "p",
+   "text": "Пункта Video Courses в меню Learn нет (рисунок {fig:menu_learn}), а прежний адрес видеокурсов `/video/` отвечает кодом 404, и страница сообщает, что её не существует. Раньше там был курс Network Programmability Basics, 28 роликов в шести модулях: Introduction, Programming Fundamentals, Network Device APIs, Network Controllers, Application Hosting and the Network, NetDevOps [11]. Примеры кода к нему остались на GitHub в репозитории `CiscoDevNet/netprog_basics`. По оглавлению репозитория в модуле Network Device APIs пять уроков: о моделях YANG, о NETCONF, о RESTCONF и два о NX-API [12]. Всего в оглавлении 27 уроков, вместе с вводным роликом получаются те же 28."
+  },
+  {
+   "t": "p",
+   "text": "На самом сайте видео остались в разделе Start Now. Щелчок по карточке открывает проигрыватель YouTube поверх страницы. Под роликом «What is JSON?» есть ссылка на лабораторию Parsing JSON with Python по той же теме."
+  },
+  {
+   "t": "p",
+   "text": "Функция `start_now` (листинг {lst:start_now}) считает ролики по тексту страницы. Она запоминает последний встретившийся заголовок раздела, находит строки вида «3:37» и складывает длительности в секундах."
+  },
+  {
+   "t": "listing",
+   "id": "start_now",
+   "caption": "Функция start_now из сценария devnet_tour.py",
+   "code": "def start_now(page, shot):\n    open_page(page, \"/startnow/\")\n    scroll_to(page.get_by_text(\"Data formats\", exact=True).first)\n    shot(\"start_now\")\n    seconds, section = {}, None\n    for part in page.evaluate(PAGE_TEXT):\n        section = part if part in VIDEO_SECTIONS else section\n        if re.fullmatch(r\"\\d+:\\d\\d\", part):\n            minutes, rest = part.split(\":\")\n            seconds.setdefault(section, []).append(int(minutes) * 60 + int(rest))\n    total = sum(map(sum, seconds.values()))\n    return {\n        \"videos\": {name: len(items) for name, items in seconds.items()},\n        \"videos_total\": sum(map(len, seconds.values())),\n        \"length\": f\"{total // 3600}:{total % 3600 // 60:02}:{total % 60:02}\",\n    }",
+   "font_size": 8.5
+  },
+  {
+   "t": "p",
+   "text": "На странице 16 роликов в шести разделах общей длительностью 1 ч 1 мин 46 с (листинг {lst:summary}). Длительность каждого раздела и темы роликов приведены в таблице {tab:videos}."
+  },
+  {
+   "t": "listing",
+   "id": "summary",
+   "caption": "Фрагмент summary.json с числом роликов и модулей",
+   "code": "  \"start_now\": {\n    \"videos\": {\n      \"Start here\": 1,\n      \"Data formats\": 5,\n      \"APIs\": 3,\n      \"REST APIs\": 2,\n      \"Tools and programming languages\": 4,\n      \"Infrastructure as Code\": 1\n    },\n    \"videos_total\": 16,\n    \"length\": \"1:01:46\"\n  },\n  \"networking_modules\": {\n    \"modules\": 20,\n    \"labs\": 76,\n    \"hours\": 57\n  }",
+   "font_size": 8.5
+  },
+  {
+   "t": "table",
+   "id": "videos",
+   "caption": "Ролики на странице Start Now",
+   "header": [
+    "Раздел",
+    "Роликов",
+    "Длительность",
+    "Темы"
+   ],
+   "widths": [
+    3.2,
+    1.5,
+    2.3,
+    5
+   ],
+   "rows": [
+    [
+     "Start here",
+     "1",
+     "4 мин 7 с",
+     "работа сетевого инженера с программируемыми сетями"
+    ],
+    [
+     "Data formats",
+     "5",
+     "18 мин 54 с",
+     "сериализация данных, XML, JSON, YAML и их сравнение"
+    ],
+    [
+     "APIs",
+     "3",
+     "14 мин 28 с",
+     "устройство API, примеры API, протоколы NETCONF и RESTCONF"
+    ],
+    [
+     "REST APIs",
+     "2",
+     "7 мин 51 с",
+     "что такое REST API и как он работает"
+    ],
+    [
+     "Tools and programming languages",
+     "4",
+     "14 мин 7 с",
+     "выбор Python, библиотеки, виртуальные окружения, Ansible"
+    ],
+    [
+     "Infrastructure as Code",
+     "1",
+     "2 мин 19 с",
+     "что такое инфраструктура как код"
+    ],
+    [
+     "Всего",
+     "16",
+     "1 ч 1 мин 46 с",
+     "–"
+    ]
+   ],
+   "split_at": [
+    3
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Модуля Network Device APIs, о котором спрашивает методичка, среди разделов Start Now нет. Ближе всего к нему раздел APIs. Из трёх его роликов сетевым устройствам посвящён один, «What are NETCONF and RESTCONF?» длительностью 3 мин 18 с. В соседнем разделе REST APIs ещё два ролика."
+  },
+  {
+   "t": "h2",
+   "text": "Песочницы Sandbox"
+  },
+  {
+   "t": "p",
+   "text": "Пункт Sandboxes ведёт на адрес `/site/sandbox/`, откуда сервер перенаправляет браузер на `/sandbox/` кодом 301. Кнопки Learn More, которая в методичке открывает обзор песочниц, на странице нет. Ссылка Learn more осталась в каталоге, но ведёт на описание платформы Stack Automation by Quali, на которой работают песочницы. Два типа песочниц сравниваются в документации [2] (рисунок {fig:sandbox_types})."
+  },
+  {
+   "t": "p",
+   "text": "Закрытый доступ даёт тип on demand: среда создаётся под одно бронирование, и пользователь получает полный административный доступ к её устройствам. Среда always on общая, зато готова за несколько минут. Документация предупреждает, что смена настроек управления, учётных данных или интерфейсов в общей песочнице затрагивает всех, кто в ней работает."
+  },
+  {
+   "t": "p",
+   "text": "Помощь вызывается кнопкой Get help (рисунок {fig:sandbox_help}). Панель предлагает документацию и форум DevNet Sandbox в Cisco Community, где помогают бесплатно, но без гарантированного времени ответа. Для сообщения на форум приготовлен шаблон из трёх строк: что ожидалось, что произошло и что было сделано. Вверху страницы показано объявление, что песочницы Secure Firewall Management Center и CML недоступны."
+  },
+  {
+   "t": "figure",
+   "id": "sandbox_types",
+   "image": "../outputs/files/shots/sandbox_types.png",
+   "caption": "Сравнение типов песочниц в документации DevNet Sandbox"
+  },
+  {
+   "t": "figure",
+   "id": "sandbox_help",
+   "image": "../outputs/files/shots/sandbox_help.png",
+   "caption": "Панель Get help на странице Sandbox"
+  },
+  {
+   "t": "p",
+   "text": "Песочницы собраны в общий каталог `/sandbox/search`, технология выбирается фильтром. На 30.12.2026 в каталоге было 29 песочниц, из них 21 on demand и 8 always on. Фильтр Data Center оставил пять (рисунок {fig:sandbox_dc}), их типы и способ запуска указаны в таблице {tab:dc}."
+  },
+  {
+   "t": "figure",
+   "id": "sandbox_dc",
+   "image": "../outputs/files/shots/sandbox_data_center.png",
+   "caption": "Песочницы категории Data Center в каталоге"
+  },
+  {
+   "t": "table",
+   "id": "dc",
+   "caption": "Песочницы категории Data Center",
+   "header": [
+    "Песочница",
+    "Тип",
+    "Продукт Cisco",
+    "Запуск"
+   ],
+   "widths": [
+    4,
+    2,
+    2.4,
+    4
+   ],
+   "rows": [
+    [
+     "vNexus Dashboard Fabric Controller",
+     "on demand",
+     "Nexus Dashboard",
+     "бронирование (Reserve)"
+    ],
+    [
+     "Nexus Dashboard",
+     "on demand",
+     "Nexus Dashboard",
+     "бронирование (Reserve)"
+    ],
+    [
+     "ACI Simulator Always On",
+     "always on",
+     "ACI",
+     "сразу (Launch) или бронирование (Reserve)"
+    ],
+    [
+     "NX-OS Always On",
+     "always on",
+     "NX-OS",
+     "отмечена как Under maintenance (на обслуживании)"
+    ],
+    [
+     "ACI Simulator",
+     "on demand",
+     "ACI",
+     "бронирование (Reserve)"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Песочница, которую методичка называет ACI Simulator AlwaysOn V6, в каталоге записана как ACI Simulator Always On [13]. В её описании указана версия 6, как и в прежнем названии (рисунок {fig:aci}). Кнопка Launch запускает песочницу сразу на 6 ч, Reserve позволяет выбрать время, но не дольше 5 суток. Раздел Instructions содержит описание среды, данные для входа, схему и правила работы. На схеме показаны контроллер apic1 и коммутаторы Spine-201, Leaf-101 и Leaf-102. Справа по методичке должна быть структура ресурсов, а на странице там указаны тип доступа, длительность сеанса, категория и продукт."
+  },
+  {
+   "t": "figure",
+   "id": "aci",
+   "image": "../outputs/files/shots/aci_access.png",
+   "caption": "Страница песочницы ACI Simulator Always On"
+  },
+  {
+   "t": "p",
+   "text": "На рисунке {fig:aci} видна только верхняя часть страницы. Функция `scroll_to` прокручивает окно, а содержимое этой страницы прокручивается внутри элемента `main`, поэтому до данных для входа снимок не дошёл. Адрес сервера функция `data_center` (листинг {lst:data_center}) взяла из текста страницы и записала в поле `aci_url` файла `summary.json`. К серверу ACI подключаются по адресу `https://sandboxapicdc.cisco.com`."
+  },
+  {
+   "t": "listing",
+   "id": "data_center",
+   "caption": "Функция data_center из сценария devnet_tour.py",
+   "code": "def data_center(page, shot):\n    open_page(page, \"/sandbox/search?categories=Data+Center\")\n    shot(\"sandbox_data_center\")\n    open_page(page, \"/sandbox/detail/aci-simulator-always-on\")\n    page.locator(\"li\", has_text=\"password:\").evaluate(\"item => item.style.filter = 'blur(6px)'\")\n    scroll_to(page.get_by_role(\"heading\", name=\"About this environment\"), 100)\n    shot(\"aci_access\")\n    text = page_text(page)\n    return {\"aci_url\": re.search(r\"url: (https://\\S+)\", text).group(1), \"rules\": re.search(r\"This ACI Server resource is shared.*?instance of ACI\\.\", text).group()}",
+   "font_size": 8.5
+  },
+  {
+   "t": "p",
+   "text": "Рядом с адресом опубликованы имя и пароль администратора, одинаковые для всех. В отчёте пароль не приводится. Раздел Good Citizen Code of Conduct напоминает, что сервер общий и объекты одного разработчика видны остальным. Правила запрещают удалять чужие объекты, загружать очень большие ресурсы, которые отнимают ёмкость у других пользователей, и испытывать производительность сервера."
+  },
+  {
+   "t": "p",
+   "text": "О бронировании страница песочницы и документация говорят разное. На странице сказано, что бронь для always on не нужна, а документация [2] требует её для обоих типов, потому что при бронировании создаются учётные данные."
+  },
+  {
+   "t": "h2",
+   "text": "Каталог Code Exchange"
+  },
+  {
+   "t": "p",
+   "text": "Вместо кнопки Explore repos на странице Code Exchange есть ссылка Search all repos, которая ведёт на поиск `/codeexchange/search/`. В списке Cisco Product отмечен Webex (рисунок {fig:ce}). Фильтр оставил 142 репозитория на 12 страницах, у 121 из них указана категория Collaboration."
+  },
+  {
+   "t": "figure",
+   "id": "ce",
+   "image": "../outputs/files/shots/code_exchange_webex.png",
+   "caption": "Репозитории с фильтром Webex в Code Exchange"
+  },
+  {
+   "t": "p",
+   "text": "Для просмотра взят первый проект в списке, `webexteamsbot` (рисунок {fig:repo}). Это пакет на Python для создания чат-ботов Webex Teams. На странице проекта [14] показаны README с инструкциями по установке (`pip install webexteamsbot`), использованию и загрузке исходного кода (`git clone`), кнопка View code on GitHub, владелец hpreston, категория Collaboration, продукт Webex и язык Python. Значок в README показывает версию пакета в PyPI, 0.1.4.2. Лицензия указана ниже видимой части страницы, функция `repository` записала её в `summary.json` вместе с остальными полями (листинг {lst:fields})."
+  },
+  {
+   "t": "figure",
+   "id": "repo",
+   "image": "../outputs/files/shots/repository.png",
+   "caption": "Страница проекта webexteamsbot в Code Exchange"
+  },
+  {
+   "t": "listing",
+   "id": "fields",
+   "caption": "Фрагмент summary.json с данными Code Exchange",
+   "code": "  \"code_exchange\": {\n    \"webex_repositories\": 142\n  },\n  \"repository\": {\n    \"Categories\": \"Collaboration\",\n    \"Products\": \"Webex\",\n    \"Programming Languages\": \"Python\",\n    \"License\": \"MIT License\"\n  }",
+   "font_size": 8.5
+  },
+  {
+   "t": "p",
+   "text": "С вопросами страница проекта направляет в сообщество Code Exchange Community (рисунок {fig:support}). Внизу страницы есть оговорка, что каталог публикуется «with no support of any kind», а упоминание проекта не означает, что Cisco его одобряет [14]."
+  },
+  {
+   "t": "figure",
+   "id": "support",
+   "image": "../outputs/files/shots/repository_support.png",
+   "caption": "Блок Code Exchange Community на странице проекта"
+  },
+  {
+   "t": "p",
+   "text": "Проект просмотрен и на GitHub [15]. Там у него 55 звёзд, 11 наблюдателей и 32 форка, а в каталоге 50, 11 и 35, то есть каталог показывает не текущие значения. В репозитории три ветки: `master` с последним коммитом от 16.11.2022 и две ветки Dependabot с обновлениями pip и wheel, которые в `master` не слиты. Открыты 7 обращений (Issues) и 5 запросов на слияние. Обращение № 10 от 29.12.2020 касается безопасности: в пакете нельзя задать секрет, по которому проверяется подпись веб-хука. Код это подтверждает. Вызов `webhooks.create` параметра `secret` не содержит, и бот не проверяет, что запрос пришёл от Webex."
+  },
+  {
+   "t": "h2",
+   "text": "Платформы Cisco Developer"
+  },
+  {
+   "t": "p",
+   "text": "Категории платформ есть в блоке Build with Cisco DevNet technology and services на главной странице и в меню Technologies (рисунок {fig:menu_tech}). В меню их восемь: Networking, Security, Observability, IoT, Data Center, Collaboration, Customer Experience и Tools. Выбрана категория Networking. Платформы в ней разбиты на группы. В группу Access Networking входят Catalyst Center, Catalyst Center Global Manager, Catalyst SD-WAN и Meraki, в группу Network Device Services системы IOS XE, IOS XR, NX-OS и SONiC и раздел об интерфейсах YANG, NETCONF и RESTCONF."
+  },
+  {
+   "t": "figure",
+   "id": "menu_tech",
+   "image": "../outputs/files/shots/menu_technologies.png",
+   "caption": "Платформы категории Networking в меню Technologies"
+  },
+  {
+   "t": "p",
+   "text": "Изучена платформа Cisco Catalyst Center (рисунок {fig:catalyst}). Раньше она называлась Cisco DNA Center [16], и пункт меню до сих пор ведёт на `/dnacenter/`, откуда сервер перенаправляет браузер на `/catalyst-center/` кодом 301. Платформа автоматизирует работу с кампусной сетью: развёртывает и настраивает устройства, применяет политики, следит за состоянием сети. Внешние программы обращаются к ней через Intent API, получают уведомления о событиях и связывают её с системами учёта заявок (ITSM) [16]."
+  },
+  {
+   "t": "figure",
+   "id": "catalyst",
+   "image": "../outputs/files/shots/catalyst_center.png",
+   "caption": "Страница платформы Cisco Catalyst Center"
+  },
+  {
+   "t": "p",
+   "text": "В верхней строке страницы четыре ссылки: Learn, Docs, Sandbox и Community. Docs открывает документацию API версии 3.1.6. Learn указывает на модуль `dnac-rest-apis`, которого в библиотеке больше нет, и браузер попадает в общий список модулей. Sandbox указывает на старый каталог `devnetsandbox.cisco.com`, откуда происходит переход на главную страницу песочниц, хотя в новом каталоге есть три песочницы с продуктом Catalyst Center."
+  },
+  {
+   "t": "h1",
+   "text": "Ответы на контрольные вопросы"
+  },
+  {
+   "t": "p",
+   "text": "**Сколько лабораторных работ перечислено на странице Networking 101?** Три. Они перечислены в копии страницы от 25.11.2022 в Архиве Интернета [9]. На самом сайте этой страницы больше нет, её адрес ведёт в общий список библиотеки. В категории Networking, ближайшей по теме, 87 лабораторий (рисунок {fig:library}), а в её 20 модулях их 76 с учётом повторов."
+  },
+  {
+   "t": "p",
+   "text": "**Какова общая продолжительность этих лабораторных работ?** 1 ч 20 мин. Столько блог Cisco в январе 2021 года отводил на модуль Networking Basics из тех же трёх лабораторий [10]. Сумма времени на карточках нынешних 20 модулей категории Networking равна 57 ч (листинг {lst:summary})."
+  },
+  {
+   "t": "p",
+   "text": "**Сколько модулей доступно в виде видео?** В курсе Network Programmability Basics их было шесть, всего 28 роликов [11]. Страницы Video Courses теперь нет, её адрес отвечает кодом 404. На странице Start Now есть 16 роликов в шести разделах общей длительностью 1 ч 1 мин 46 с (таблица {tab:videos})."
+  },
+  {
+   "t": "p",
+   "text": "**Сколько роликов в модуле Network Device APIs?** Пять: о моделях YANG, о NETCONF, о RESTCONF и два о NX-API [12]. На сайте такого модуля больше нет, ближе всего к нему раздел APIs страницы Start Now. В нём три ролика, из них о сетевых устройствах один, про NETCONF и RESTCONF."
+  },
+  {
+   "t": "p",
+   "text": "**Какой тип песочницы даёт закрытый доступ к готовой среде?** On demand. Среда создаётся для одного бронирования, другие пользователи в неё не попадают, а у владельца полные административные права (рисунок {fig:sandbox_types})."
+  },
+  {
+   "t": "p",
+   "text": "**Куда обратиться за помощью или с вопросом о песочницах?** К документации Sandbox documentation и на форум DevNet Sandbox в Cisco Community. Обе ссылки находятся на панели Get help (рисунок {fig:sandbox_help}). На форуме помогают бесплатно, но срок ответа не гарантируется."
+  },
+  {
+   "t": "p",
+   "text": "**По какому адресу подключаются к серверу ACI?** По адресу `https://sandboxapicdc.cisco.com`. Адрес указан в разделе Access Details на странице песочницы ACI Simulator Always On [13]."
+  },
+  {
+   "t": "p",
+   "text": "**Почему нельзя загружать в эту песочницу очень большие ресурсы?** Сервер ACI один на всех пользователей. Большая загрузка займёт его ёмкость, и другим разработчикам её не хватит [13]."
+  },
+  {
+   "t": "p",
+   "text": "**Как называется выбранный проект?** `webexteamsbot`, владелец hpreston (рисунок {fig:repo})."
+  },
+  {
+   "t": "p",
+   "text": "**К какой категории относится проект?** К категории Collaboration, других категорий у него нет. Продукт указан Webex, язык Python (листинг {lst:fields})."
+  },
+  {
+   "t": "p",
+   "text": "**Какую поддержку предлагает проект?** Со стороны Cisco поддержки нет, об этом сказано в оговорке на странице проекта. Вопрос можно задать в сообществе Code Exchange Community (рисунок {fig:support}), а сообщить об ошибке или предложить исправление на GitHub в разделах Issues и Pull requests [15]. Лицензия MIT гарантий не даёт [6]."
+  },
+  {
+   "t": "p",
+   "text": "**Какая категория платформ выбрана?** Networking, первая из восьми в меню Technologies (рисунок {fig:menu_tech})."
+  },
+  {
+   "t": "p",
+   "text": "**Какая платформа изучена?** Cisco Catalyst Center, прежнее название Cisco DNA Center (рисунок {fig:catalyst})."
+  },
+  {
+   "t": "h1",
+   "text": "Выводы",
+   "num": false
+  },
+  {
+   "t": "p",
+   "text": "Пройдены все пять шагов методички. С момента её издания на сайте сильнее всего изменилась учебная часть: раздела Networking 101 и страницы Video Courses больше нет. На четыре из тринадцати вопросов нынешний сайт не отвечает. Ответы на них найдены в Архиве Интернета, блоге Cisco и репозитории курса. Для сравнения посчитаны 20 модулей категории Networking (76 лабораторий, 57 ч) и 16 роликов страницы Start Now (1 ч 1 мин 46 с). Остальные девять ответов нашлись в разделах Sandbox, Code Exchange и Technologies."
+  },
+  {
+   "t": "p",
+   "text": "Для пробных запросов к API подходит песочница always on: ACI Simulator Always On запускается сразу на 6 ч. Но это общий сервер с опубликованным паролем администратора, поэтому загружать в него рабочие конфигурации, адреса и учётные данные нельзя, их увидит любой, кто войдёт на сервер. Изменения настроек проверяют в песочнице on demand, где среда принадлежит одному пользователю. Нужные файлы сохраняют до конца сеанса, потому что после него среда удаляется."
+  },
+  {
+   "t": "p",
+   "text": "Публикация в Code Exchange не говорит о качестве проекта. У `webexteamsbot` последний коммит сделан в ноябре 2022 года, два обновления зависимостей не приняты, а подпись веб-хука не проверяется. Перед использованием такого кода нужно посмотреть дату последнего изменения, открытые обращения, зависимости и лицензию."
+  },
+  {
+   "t": "p",
+   "text": "Сценарий на Playwright сосчитал материалы без ручного перебора карточек, повторный запуск в тот же день дал те же числа. Результат зависит от вёрстки сайта: на странице песочницы ACI прокрутка не сработала, и адрес сервера взят из текста страницы, а не со снимка. Устаревают и ссылки самого сайта. Пять из девяти ссылок блока Continue your learning journey и две из четырёх ссылок страницы Catalyst Center ведут не на указанный материал, а на общие страницы."
+  },
+  {
+   "t": "sources",
+   "items": [
+    "Lab - Explore DevNet Resources : лабораторная работа 2.2.7 // DevNet Associate v1.0 / Cisco Networking Academy. – 2023. – 3 с.",
+    "DevNet Sandbox: free, ready-to-use Cisco environments // Cisco DevNet : [сайт]. – URL: https://developer.cisco.com/docs/sandbox/ (дата обращения: 30.12.2026).",
+    "Cisco DevNet: APIs, SDKs, Sandbox, and Community for software developers and network engineers : [сайт]. – URL: https://developer.cisco.com/ (дата обращения: 30.12.2026).",
+    "Learning Labs Center // Cisco DevNet : [сайт]. – URL: https://developer.cisco.com/learning/ (дата обращения: 30.12.2026).",
+    "Application Centric Infrastructure (ACI) REST API Guide // Cisco DevNet : [сайт]. – URL: https://developer.cisco.com/docs/aci/ (дата обращения: 30.12.2026).",
+    "The MIT License // Open Source Initiative : [сайт]. – URL: https://opensource.org/license/mit (дата обращения: 30.12.2026).",
+    "Using shadow DOM // MDN Web Docs : [сайт]. – URL: https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM (дата обращения: 30.12.2026).",
+    "HTTP Semantics : RFC 9110 / ed. R. Fielding, M. Nottingham, J. Reschke. – 2022. – URL: https://www.rfc-editor.org/rfc/rfc9110.html (дата обращения: 30.12.2026).",
+    "Networking 101 : копия страницы от 25.11.2022 в Архиве Интернета // Cisco DevNet Learning Labs Center : [сайт]. – URL: https://web.archive.org/web/20221125083108/https://developer.cisco.com/learning/tracks/Networking-101-v0/ (дата обращения: 30.12.2026).",
+    "Lightfoot D. These 5 Learning Labs will Kick Start Your Network Automation Skills / D. Lightfoot // Cisco Blogs : [сайт]. – 2021. – URL: https://blogs.cisco.com/cisco-devnet/kick-start-network-automation-skills (дата обращения: 30.12.2026).",
+    "Preston H. Introducing the Network Programmability Video Course / H. Preston // Cisco Blogs : [сайт]. – 2018. – URL: https://blogs.cisco.com/cisco-devnet/netprog-video-course (дата обращения: 30.12.2026).",
+    "CiscoDevNet/netprog_basics : Code, Examples, and Resources for the Network Programmability Basics Video Course // GitHub : [сайт]. – URL: https://github.com/CiscoDevNet/netprog_basics (дата обращения: 30.12.2026).",
+    "ACI Simulator Always On // Cisco DevNet : [сайт]. – URL: https://developer.cisco.com/sandbox/detail/aci-simulator-always-on (дата обращения: 30.12.2026).",
+    "hpreston/webexteamsbot // Cisco Code Exchange : [сайт]. – URL: https://developer.cisco.com/codeexchange/github/repo/hpreston/webexteamsbot/ (дата обращения: 30.12.2026).",
+    "hpreston/webexteamsbot : Python package for creating Webex Teams chat bots // GitHub : [сайт]. – URL: https://github.com/hpreston/webexteamsbot (дата обращения: 30.12.2026).",
+    "Introduction : Cisco Catalyst Center API 3.1.6 // Cisco DevNet : [сайт]. – URL: https://developer.cisco.com/docs/catalyst-center/ (дата обращения: 30.12.2026)."
+   ]
+  },
+  {
+   "t": "appendix",
+   "letter": "А",
+   "title": "Сценарий обхода сайта"
+  },
+  {
+   "t": "listing",
+   "id": "tour",
+   "caption": "Файл src/devnet_tour.py",
+   "code": "import json\nimport re\nimport sys\nfrom concurrent.futures import ThreadPoolExecutor\nfrom pathlib import Path\n\nfrom playwright.sync_api import sync_playwright\n\nSITE = \"https://developer.cisco.com\"\nOUT = Path(sys.argv[1])\nVIDEO_SECTIONS = (\n    \"Start here\",\n    \"Data formats\",\n    \"APIs\",\n    \"REST APIs\",\n    \"Tools and programming languages\",\n    \"Infrastructure as Code\",\n)\nPAGE_TEXT = \"\"\"() => {\n  const parts = [];\n  const walk = node => {\n    for (const child of node.childNodes) {\n      if (child.nodeType === 3 && child.textContent.trim()) parts.push(child.textContent.trim());\n      if (child.nodeType === 1 && ![\"SCRIPT\", \"STYLE\", \"NOSCRIPT\"].includes(child.tagName)) {\n        if (child.shadowRoot) walk(child.shadowRoot);\n        walk(child);\n      }\n    }\n  };\n  walk(document.body);\n  return parts;\n}\"\"\"\nMENU_POINT = \"\"\"name => {\n  let found = null;\n  const walk = root => root.querySelectorAll(\"*\").forEach(item => {\n    if (item.shadowRoot) walk(item.shadowRoot);\n    const box = item.getBoundingClientRect();\n    if (item.textContent.trim() === name && box.width && box.top < 60) found = [box.x + box.width / 2, box.y + box.height / 2];\n  });\n  walk(document);\n  return found;\n}\"\"\"\n\n\ndef page_text(page):\n    return \" \".join(\" \".join(page.evaluate(PAGE_TEXT)).split())\n\n\ndef open_page(page, path):\n    page.goto(SITE + path, wait_until=\"domcontentloaded\")\n    page.wait_for_timeout(5000)\n    page.add_style_tag(content=\"#onetrust-consent-sdk { display: none !important }\")\n\n\ndef scroll_to(target, offset=130):\n    target.evaluate(\"(item, offset) => scrollTo(0, scrollY + item.getBoundingClientRect().y - offset)\", offset)\n    target.page.wait_for_timeout(1500)\n\n\ndef menus(page, shot):\n    for name in (\"Learn\", \"Technologies\"):\n        open_page(page, \"/\")\n        page.mouse.click(*page.evaluate(MENU_POINT, name))\n        page.wait_for_timeout(1500)\n        shot(f\"menu_{name.lower()}\")\n\n\ndef start_now(page, shot):\n    open_page(page, \"/startnow/\")\n    scroll_to(page.get_by_text(\"Data formats\", exact=True).first)\n    shot(\"start_now\")\n    seconds, section = {}, None\n    for part in page.evaluate(PAGE_TEXT):\n        section = part if part in VIDEO_SECTIONS else section\n        if re.fullmatch(r\"\\d+:\\d\\d\", part):\n            minutes, rest = part.split(\":\")\n            seconds.setdefault(section, []).append(int(minutes) * 60 + int(rest))\n    total = sum(map(sum, seconds.values()))\n    return {\n        \"videos\": {name: len(items) for name, items in seconds.items()},\n        \"videos_total\": sum(map(len, seconds.values())),\n        \"length\": f\"{total // 3600}:{total % 3600 // 60:02}:{total % 60:02}\",\n    }\n\n\ndef networking_modules(page, shot):\n    found = []\n    for number in (1, 2):\n        open_page(page, f\"/learning/search/?categories=Networking&contentType=module&page={number}\")\n        if number == 1:\n            shot(\"library_networking\")\n        found += re.findall(r\"(\\d+) hr (?:s )?\\| (\\d+) Start Module\", page_text(page))\n    return {\"modules\": len(found), \"labs\": sum(int(labs) for _, labs in found), \"hours\": sum(int(hours) for hours, _ in found)}\n\n\ndef sandbox(page, shot):\n    open_page(page, \"/sandbox\")\n    page.get_by_role(\"button\", name=\"Get help\").click()\n    page.wait_for_timeout(1000)\n    shot(\"sandbox_help\")\n    open_page(page, \"/docs/sandbox/\")\n    scroll_to(page.get_by_text(\"Environment\", exact=True).first, 220)\n    shot(\"sandbox_types\")\n\n\ndef data_center(page, shot):\n    open_page(page, \"/sandbox/search?categories=Data+Center\")\n    shot(\"sandbox_data_center\")\n    open_page(page, \"/sandbox/detail/aci-simulator-always-on\")\n    page.locator(\"li\", has_text=\"password:\").evaluate(\"item => item.style.filter = 'blur(6px)'\")\n    scroll_to(page.get_by_role(\"heading\", name=\"About this environment\"), 100)\n    shot(\"aci_access\")\n    text = page_text(page)\n    return {\"aci_url\": re.search(r\"url: (https://\\S+)\", text).group(1), \"rules\": re.search(r\"This ACI Server resource is shared.*?instance of ACI\\.\", text).group()}\n\n\ndef code_exchange(page, shot):\n    open_page(page, \"/codeexchange/search/\")\n    page.locator(\"label\", has_text=\"Webex\").locator(\"input\").first.check(force=True)\n    page.wait_for_timeout(3000)\n    page.evaluate(\"scrollTo(0, 0)\")\n    page.wait_for_timeout(500)\n    shot(\"code_exchange_webex\")\n    return {\"webex_repositories\": int(re.search(r\"Showing (\\d+)\", page_text(page)).group(1))}\n\n\ndef repository(page, shot):\n    open_page(page, \"/codeexchange/github/repo/hpreston/webexteamsbot/\")\n    shot(\"repository\")\n    scroll_to(page.get_by_text(\"Code Exchange Community\", exact=True).first, 200)\n    shot(\"repository_support\")\n    text = page.evaluate(PAGE_TEXT)\n    fields = (\"Categories\", \"Products\", \"Programming Languages\", \"License\")\n    return {name: text[len(text) - text[::-1].index(name)] for name in fields}\n\n\ndef platform(page, shot):\n    open_page(page, \"/catalyst-center/\")\n    shot(\"catalyst_center\")\n\n\ndef run(step):\n    with sync_playwright() as play:\n        browser = play.chromium.launch(channel=\"msedge\")\n        page = browser.new_page(viewport={\"width\": 1440, \"height\": 900}, device_scale_factor=1.5, locale=\"en-US\")\n        result = step(page, lambda name: page.screenshot(path=OUT / f\"{name}.png\"))\n        browser.close()\n    return step.__name__, result\n\n\nOUT.mkdir(parents=True, exist_ok=True)\nsteps = (menus, start_now, networking_modules, sandbox, data_center, code_exchange, repository, platform)\nwith ThreadPoolExecutor(4) as pool:\n    results = {name: result for name, result in pool.map(run, steps) if result}\nPath(OUT, \"summary.json\").write_text(json.dumps(results, ensure_ascii=False, indent=2) + \"\\n\", encoding=\"utf-8\", newline=\"\\n\")\nprint(json.dumps(results, ensure_ascii=False, indent=2))",
+   "font_size": 7
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "start_now": {
+    "videos": {
+      "Start here": 1,
+      "Data formats": 5,
+      "APIs": 3,
+      "REST APIs": 2,
+      "Tools and programming languages": 4,
+      "Infrastructure as Code": 1
+    },
+    "videos_total": 16,
+    "length": "1:01:46"
+  },
+  "networking_modules": {
+    "modules": 20,
+    "labs": 76,
+    "hours": 57
+  },
+  "data_center": {
+    "aci_url": "https://sandboxapicdc.cisco.com",
+    "rules": "This ACI Server resource is shared. This means that you can see other developer's resources, and they can see yours. Please, do not erase resources you have not created yourself. Do not upload very large resources or you may drain capacity from other users. Also, do not perform performance testing against this shared instance of ACI."
+  },
+  "code_exchange": {
+    "webex_repositories": 142
+  },
+  "repository": {
+    "Categories": "Collaboration",
+    "Products": "Webex",
+    "Programming Languages": "Python",
+    "License": "MIT License"
+  }
+}
