@@ -1,0 +1,3 @@
+#!/bin/bash
+/usr/bin/python3 "$@" | /usr/bin/python3 ~/.local/mask.py
+exit "${PIPESTATUS[0]}"

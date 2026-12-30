@@ -1,0 +1,3 @@
+devasc@labvm:~$ cd ~/labs/devnet-src/webex-teams && ls
+authentication.py           create-membership.py  get-room-details.py  list-people.py
+create-markdown-message.py  create-rooms.py       list-memberships.py  list-rooms.py

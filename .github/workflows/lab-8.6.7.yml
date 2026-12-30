@@ -1,0 +1,15 @@
+name: "Лаб. 8.6.7: Webex Teams"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 26-8.6.7-webex-teams
+      env: vm

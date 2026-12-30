@@ -1,0 +1,32 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-people.py
+{
+    "items": [
+        {
+            "id": "Y2l...5MDk",
+            "emails": [
+                "user@example.com"
+            ],
+            "displayName": "Adis Azamatov",
+            "nickName": "Adis",
+            "firstName": "Adis",
+            "lastName": "Azamatov",
+            "orgId": "Y2l...1ODg",
+            "created": "2026-12-30T09:06:27.742Z",
+            "lastModified": "2026-12-30T09:07:28.814Z",
+            "timeZone": "America/Los_Angeles",
+            "status": "unknown",
+            "type": "person",
+            "addresses": [
+                {
+                    "country": "US",
+                    "locality": "",
+                    "region": "",
+                    "streetAddress": "",
+                    "type": "work",
+                    "postalCode": ""
+                }
+            ]
+        }
+    ],
+    "notFoundIds": null
+}

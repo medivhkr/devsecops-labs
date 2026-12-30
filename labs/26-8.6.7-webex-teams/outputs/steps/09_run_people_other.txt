@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ WEBEX_EMAIL=$WEBEX_PERSON python3 list-people.py
+{
+    "items": [],
+    "notFoundIds": null
+}

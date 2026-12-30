@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 create-rooms.py
+{'id': 'Y2l...OGUx', 'title': 'DevNet Associate Training!', 'type': 'group', 'lastActivity': '2026-1
+2-30T09:30:09.802Z', 'creatorId': 'Y2l...5MDk', 'created': '2026-12-30T09:30:09.802Z', 'ownerId': 'Y
+2l...1ODg', 'isPublic': False, 'isLocked': False}

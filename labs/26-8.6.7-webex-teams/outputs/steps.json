@@ -1,0 +1,351 @@
+{
+  "lab": "8.6.7",
+  "title": "Lab - Construct a Python Script to Manage Webex Teams",
+  "finished": "2026-12-30T09:31:15.624894Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "cd",
+      "title": "Part 3 Step 2a: каталог webex-teams",
+      "start": "2026-12-30T09:29:02.272174Z",
+      "type": "cmd",
+      "cmd": "cd ~/labs/devnet-src/webex-teams && ls",
+      "exit": 0,
+      "seconds": 0.08,
+      "file": "steps/01_cd.txt"
+    },
+    {
+      "n": 2,
+      "id": "shot_web_token",
+      "title": "",
+      "start": "2026-12-30T09:29:02.352757Z",
+      "type": "host",
+      "cmd": "shot web https://developer.webex.com/docs/getting-started web_token --wait 6 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "code_auth",
+      "title": "Part 3 Step 2c: authentication.py",
+      "start": "2026-12-30T09:29:14.609645Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/authentication.py",
+      "content": "import os\nimport requests\nimport json\n\naccess_token = os.environ['WEBEX_TOKEN']\nurl = 'https://webexapis.com/v1/people/me'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token)\n}\nres = requests.get(url, headers=headers)\nprint(json.dumps(res.json(), indent=4))\n"
+    },
+    {
+      "n": 4,
+      "id": "run_auth",
+      "title": "Part 3 Step 2d: проверка токена",
+      "start": "2026-12-30T09:29:14.613927Z",
+      "type": "cmd",
+      "cmd": "python3 authentication.py",
+      "exit": 0,
+      "seconds": 0.34,
+      "file": "steps/04_run_auth.txt"
+    },
+    {
+      "n": 5,
+      "id": "shot_vscode_auth",
+      "title": "",
+      "start": "2026-12-30T09:29:14.956627Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/authentication.py vscode_auth --run \"python3 authentication.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 6,
+      "id": "shot_web_people",
+      "title": "",
+      "start": "2026-12-30T09:29:28.112745Z",
+      "type": "host",
+      "cmd": "shot web https://developer.webex.com/docs/api/v1/people/list-people web_people --wait 6 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 7,
+      "id": "code_people",
+      "title": "Part 4 Step 2b: list-people.py",
+      "start": "2026-12-30T09:29:39.083561Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/list-people.py",
+      "content": "import os\nimport requests\nimport json\n\naccess_token = os.environ['WEBEX_TOKEN']\nurl = 'https://webexapis.com/v1/people'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams = {\n    'email': os.environ['WEBEX_EMAIL']\n}\nres = requests.get(url, headers=headers, params=params)\nprint(json.dumps(res.json(), indent=4))\n"
+    },
+    {
+      "n": 8,
+      "id": "run_people",
+      "title": "Part 4 Step 2c: поиск пользователя по адресу",
+      "start": "2026-12-30T09:29:39.087979Z",
+      "type": "cmd",
+      "cmd": "python3 list-people.py",
+      "exit": 0,
+      "seconds": 0.4,
+      "file": "steps/08_run_people.txt"
+    },
+    {
+      "n": 9,
+      "id": "run_people_other",
+      "title": "Part 4 Step 2c: адрес из другой организации",
+      "start": "2026-12-30T09:29:39.488570Z",
+      "type": "cmd",
+      "cmd": "WEBEX_EMAIL=$WEBEX_PERSON python3 list-people.py",
+      "exit": 0,
+      "seconds": 1.13,
+      "file": "steps/09_run_people_other.txt"
+    },
+    {
+      "n": 10,
+      "id": "code_details",
+      "title": "Part 4 Step 3a: сведения по id",
+      "start": "2026-12-30T09:29:40.621520Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/list-people.py",
+      "content": "import os\nimport requests\nimport json\n\naccess_token = os.environ['WEBEX_TOKEN']\nurl = 'https://webexapis.com/v1/people'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams = {\n    'email': os.environ['WEBEX_EMAIL']\n}\nres = requests.get(url, headers=headers, params=params)\nprint(json.dumps(res.json(), indent=4))\n\nperson_id = res.json()['items'][0]['id']\nurl = 'https://webexapis.com/v1/people/{}'.format(person_id)\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nres = requests.get(url, headers=headers)\nprint(json.dumps(res.json(), indent=4))\n"
+    },
+    {
+      "n": 11,
+      "id": "run_details",
+      "title": "Part 4 Step 3b: два запроса подряд",
+      "start": "2026-12-30T09:29:40.625564Z",
+      "type": "cmd",
+      "cmd": "python3 list-people.py",
+      "exit": 0,
+      "seconds": 0.63,
+      "file": "steps/11_run_details.txt"
+    },
+    {
+      "n": 12,
+      "id": "shot_vscode_people",
+      "title": "",
+      "start": "2026-12-30T09:29:41.256038Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/list-people.py vscode_people",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 13,
+      "id": "shot_web_rooms",
+      "title": "",
+      "start": "2026-12-30T09:29:49.913518Z",
+      "type": "host",
+      "cmd": "shot web https://developer.webex.com/docs/api/v1/rooms/create-a-room web_rooms --wait 6 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 14,
+      "id": "code_rooms",
+      "title": "Part 5 Step 2c: list-rooms.py",
+      "start": "2026-12-30T09:30:00.134526Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/list-rooms.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams={'max': '100'}\nres = requests.get(url, headers=headers, params=params)\nprint(res.json())\n"
+    },
+    {
+      "n": 15,
+      "id": "run_rooms",
+      "title": "Part 5 Step 2d: список комнат",
+      "start": "2026-12-30T09:30:00.138622Z",
+      "type": "cmd",
+      "cmd": "python3 list-rooms.py",
+      "exit": 0,
+      "seconds": 0.34,
+      "file": "steps/15_run_rooms.txt"
+    },
+    {
+      "n": 16,
+      "id": "code_create",
+      "title": "Part 5 Step 4b: create-rooms.py",
+      "start": "2026-12-30T09:30:00.483312Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/create-rooms.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams={'title': 'DevNet Associate Training!'}\nres = requests.post(url, headers=headers, json=params)\nprint(res.json())\n\nwith open(os.path.expanduser('~/room_id.txt'), 'w') as file:\n    file.write(res.json()['id'])\n"
+    },
+    {
+      "n": 17,
+      "id": "shot_vscode_create",
+      "title": "",
+      "start": "2026-12-30T09:30:00.487173Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/create-rooms.py vscode_create",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 18,
+      "id": "run_create",
+      "title": "Part 5 Step 4c: новая комната",
+      "start": "2026-12-30T09:30:09.462427Z",
+      "type": "cmd",
+      "cmd": "python3 create-rooms.py",
+      "exit": 0,
+      "seconds": 0.57,
+      "file": "steps/18_run_create.txt"
+    },
+    {
+      "n": 19,
+      "id": "rooms_after",
+      "title": "Part 5 Step 4d: комната появилась в списке",
+      "start": "2026-12-30T09:30:10.029545Z",
+      "type": "cmd",
+      "cmd": "python3 list-rooms.py",
+      "exit": 0,
+      "seconds": 0.37,
+      "file": "steps/19_rooms_after.txt"
+    },
+    {
+      "n": 20,
+      "id": "code_meeting",
+      "title": "Part 5 Step 5b: get-room-details.py",
+      "start": "2026-12-30T09:30:10.399474Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/get-room-details.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nroom_id = open(os.path.expanduser('~/room_id.txt')).read()\nurl = 'https://webexapis.com/v1/rooms/{}/meetingInfo'.format(room_id)\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nres = requests.get(url, headers=headers)\nprint(res.json())\n"
+    },
+    {
+      "n": 21,
+      "id": "run_meeting",
+      "title": "Part 5 Step 5c: данные для встречи",
+      "start": "2026-12-30T09:30:10.403604Z",
+      "type": "cmd",
+      "cmd": "python3 get-room-details.py",
+      "exit": 0,
+      "seconds": 0.37,
+      "file": "steps/21_run_meeting.txt"
+    },
+    {
+      "n": 22,
+      "id": "shot_vscode_meeting",
+      "title": "",
+      "start": "2026-12-30T09:30:10.768884Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/get-room-details.py vscode_meeting --run \"python3 get-room-details.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 23,
+      "id": "shot_web_memberships",
+      "title": "",
+      "start": "2026-12-30T09:30:23.374212Z",
+      "type": "host",
+      "cmd": "shot web https://developer.webex.com/docs/api/v1/memberships/create-a-membership web_memberships --wait 6 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 24,
+      "id": "code_members",
+      "title": "Part 6 Step 2b: list-memberships.py",
+      "start": "2026-12-30T09:30:33.280333Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/list-memberships.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nroom_id = open(os.path.expanduser('~/room_id.txt')).read()\nurl = 'https://webexapis.com/v1/memberships'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams = {'roomId': room_id}\nres = requests.get(url, headers=headers, params=params)\nprint(res.json())\n"
+    },
+    {
+      "n": 25,
+      "id": "run_members",
+      "title": "Part 6 Step 2c: участники комнаты",
+      "start": "2026-12-30T09:30:33.284678Z",
+      "type": "cmd",
+      "cmd": "python3 list-memberships.py",
+      "exit": 0,
+      "seconds": 0.36,
+      "file": "steps/25_run_members.txt"
+    },
+    {
+      "n": 26,
+      "id": "code_invite",
+      "title": "Part 6 Step 4b: create-membership.py",
+      "start": "2026-12-30T09:30:33.649242Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/create-membership.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nroom_id = open(os.path.expanduser('~/room_id.txt')).read()\nperson_email = os.environ['WEBEX_PERSON']\nurl = 'https://webexapis.com/v1/memberships'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams = {'roomId': room_id, 'personEmail': person_email}\nres = requests.post(url, headers=headers, json=params)\nprint(res.json())\n"
+    },
+    {
+      "n": 27,
+      "id": "shot_vscode_invite",
+      "title": "",
+      "start": "2026-12-30T09:30:33.653277Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/create-membership.py vscode_invite",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 28,
+      "id": "run_invite",
+      "title": "Part 6 Step 4c: новый участник",
+      "start": "2026-12-30T09:30:42.533241Z",
+      "type": "cmd",
+      "cmd": "python3 create-membership.py",
+      "exit": 0,
+      "seconds": 0.54,
+      "file": "steps/28_run_invite.txt"
+    },
+    {
+      "n": 29,
+      "id": "members_after",
+      "title": "Part 6 Step 4: участников стало двое",
+      "start": "2026-12-30T09:30:43.072972Z",
+      "type": "cmd",
+      "cmd": "python3 list-memberships.py",
+      "exit": 0,
+      "seconds": 0.35,
+      "file": "steps/29_members_after.txt"
+    },
+    {
+      "n": 30,
+      "id": "shot_vscode_members",
+      "title": "",
+      "start": "2026-12-30T09:30:43.426604Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/list-memberships.py vscode_members --run \"python3 list-memberships.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 31,
+      "id": "shot_web_messages",
+      "title": "",
+      "start": "2026-12-30T09:30:55.747044Z",
+      "type": "host",
+      "cmd": "shot web https://developer.webex.com/docs/api/v1/messages/create-a-message web_messages --wait 6 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 32,
+      "id": "code_message",
+      "title": "Part 7 Step 2b: create-markdown-message.py",
+      "start": "2026-12-30T09:31:05.889958Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/webex-teams/create-markdown-message.py",
+      "content": "import os\nimport requests\n\naccess_token = os.environ['WEBEX_TOKEN']\nroom_id = open(os.path.expanduser('~/room_id.txt')).read()\nmessage = 'Hello **DevNet Associates**!!'\nurl = 'https://webexapis.com/v1/messages'\nheaders = {\n    'Authorization': 'Bearer {}'.format(access_token),\n    'Content-Type': 'application/json'\n}\nparams = {'roomId': room_id, 'markdown': message}\nres = requests.post(url, headers=headers, json=params)\nprint(res.json())\n"
+    },
+    {
+      "n": 33,
+      "id": "shot_vscode_message",
+      "title": "",
+      "start": "2026-12-30T09:31:05.894792Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/webex-teams/create-markdown-message.py vscode_message",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 34,
+      "id": "run_message",
+      "title": "Part 7 Step 2c: сообщение в комнату",
+      "start": "2026-12-30T09:31:15.005301Z",
+      "type": "cmd",
+      "cmd": "python3 create-markdown-message.py",
+      "exit": 0,
+      "seconds": 0.56,
+      "file": "steps/34_run_message.txt"
+    }
+  ]
+}

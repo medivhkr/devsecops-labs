@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-memberships.py
+{'items': [{'id': 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...1ZWM
+', 'personEmail': 'new-user@example.com', 'personDisplayName': 'personDisplayName', 'personOrgId': '
+Y2l...1NmE', 'isModerator': False, 'isMonitor': False, 'created': '2026-12-30T09:30:42.964Z'}, {'id'
+: 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...5MDk', 'personEmail'
+: 'user@example.com', 'personDisplayName': 'Adis Azamatov', 'personOrgId': 'Y2l...1ODg', 'isModerato
+r': False, 'isMonitor': False, 'created': '2026-12-30T09:30:09.894Z'}]}

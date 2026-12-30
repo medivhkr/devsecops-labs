@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 create-membership.py
+{'id': 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...1ZWM', 'personE
+mail': 'new-user@example.com', 'personDisplayName': 'personDisplayName', 'personOrgId': 'Y2l...1NmE'
+, 'isModerator': False, 'isMonitor': False, 'isRoomHidden': False, 'created': '2026-12-30T09:30:42.9
+64Z'}

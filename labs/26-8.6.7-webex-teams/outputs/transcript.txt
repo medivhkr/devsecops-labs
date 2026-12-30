@@ -1,0 +1,163 @@
+devasc@labvm:~$ cd ~/labs/devnet-src/webex-teams && ls
+authentication.py           create-membership.py  get-room-details.py  list-people.py
+create-markdown-message.py  create-rooms.py       list-memberships.py  list-rooms.py
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 authentication.py
+{
+    "id": "Y2l...5MDk",
+    "emails": [
+        "user@example.com"
+    ],
+    "phoneNumbers": [],
+    "displayName": "Adis Azamatov",
+    "nickName": "Adis",
+    "firstName": "Adis",
+    "lastName": "Azamatov",
+    "userName": "user@example.com",
+    "orgId": "Y2l...1ODg",
+    "created": "2026-12-30T09:06:27.742Z",
+    "lastModified": "2026-12-30T09:07:28.814Z",
+    "timeZone": "America/Los_Angeles",
+    "status": "unknown",
+    "type": "person",
+    "addresses": [
+        {
+            "country": "US",
+            "locality": "",
+            "region": "",
+            "streetAddress": "",
+            "type": "work",
+            "postalCode": ""
+        }
+    ]
+}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-people.py
+{
+    "items": [
+        {
+            "id": "Y2l...5MDk",
+            "emails": [
+                "user@example.com"
+            ],
+            "displayName": "Adis Azamatov",
+            "nickName": "Adis",
+            "firstName": "Adis",
+            "lastName": "Azamatov",
+            "orgId": "Y2l...1ODg",
+            "created": "2026-12-30T09:06:27.742Z",
+            "lastModified": "2026-12-30T09:07:28.814Z",
+            "timeZone": "America/Los_Angeles",
+            "status": "unknown",
+            "type": "person",
+            "addresses": [
+                {
+                    "country": "US",
+                    "locality": "",
+                    "region": "",
+                    "streetAddress": "",
+                    "type": "work",
+                    "postalCode": ""
+                }
+            ]
+        }
+    ],
+    "notFoundIds": null
+}
+devasc@labvm:~/labs/devnet-src/webex-teams$ WEBEX_EMAIL=$WEBEX_PERSON python3 list-people.py
+{
+    "items": [],
+    "notFoundIds": null
+}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-people.py
+{
+    "items": [
+        {
+            "id": "Y2l...5MDk",
+            "emails": [
+                "user@example.com"
+            ],
+            "displayName": "Adis Azamatov",
+            "nickName": "Adis",
+            "firstName": "Adis",
+            "lastName": "Azamatov",
+            "orgId": "Y2l...1ODg",
+            "created": "2026-12-30T09:06:27.742Z",
+            "lastModified": "2026-12-30T09:07:28.814Z",
+            "timeZone": "America/Los_Angeles",
+            "status": "unknown",
+            "type": "person",
+            "addresses": [
+                {
+                    "country": "US",
+                    "locality": "",
+                    "region": "",
+                    "streetAddress": "",
+                    "type": "work",
+                    "postalCode": ""
+                }
+            ]
+        }
+    ],
+    "notFoundIds": null
+}
+{
+    "id": "Y2l...5MDk",
+    "emails": [
+        "user@example.com"
+    ],
+    "phoneNumbers": [],
+    "displayName": "Adis Azamatov",
+    "nickName": "Adis",
+    "firstName": "Adis",
+    "lastName": "Azamatov",
+    "userName": "user@example.com",
+    "orgId": "Y2l...1ODg",
+    "created": "2026-12-30T09:06:27.742Z",
+    "lastModified": "2026-12-30T09:07:28.814Z",
+    "timeZone": "America/Los_Angeles",
+    "status": "unknown",
+    "type": "person",
+    "addresses": [
+        {
+            "country": "US",
+            "locality": "",
+            "region": "",
+            "streetAddress": "",
+            "type": "work",
+            "postalCode": ""
+        }
+    ]
+}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-rooms.py
+{'items': []}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 create-rooms.py
+{'id': 'Y2l...OGUx', 'title': 'DevNet Associate Training!', 'type': 'group', 'lastActivity': '2026-1
+2-30T09:30:09.802Z', 'creatorId': 'Y2l...5MDk', 'created': '2026-12-30T09:30:09.802Z', 'ownerId': 'Y
+2l...1ODg', 'isPublic': False, 'isLocked': False}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-rooms.py
+{'items': [{'id': 'Y2l...OGUx', 'title': 'DevNet Associate Training!', 'type': 'group', 'lastActivit
+y': '2026-12-30T09:30:09.802Z', 'creatorId': 'Y2l...5MDk', 'created': '2026-12-30T09:30:09.802Z', 'o
+wnerId': 'Y2l...1ODg', 'isPublic': False, 'isReadOnly': False, 'isLocked': False}]}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 get-room-details.py
+{}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-memberships.py
+{'items': [{'id': 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...5MDk
+', 'personEmail': 'user@example.com', 'personDisplayName': 'Adis Azamatov', 'personOrgId': 'Y2l...1O
+Dg', 'isModerator': False, 'isMonitor': False, 'created': '2026-12-30T09:30:09.894Z'}]}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 create-membership.py
+{'id': 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...1ZWM', 'personE
+mail': 'new-user@example.com', 'personDisplayName': 'personDisplayName', 'personOrgId': 'Y2l...1NmE'
+, 'isModerator': False, 'isMonitor': False, 'isRoomHidden': False, 'created': '2026-12-30T09:30:42.9
+64Z'}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-memberships.py
+{'items': [{'id': 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...1ZWM
+', 'personEmail': 'new-user@example.com', 'personDisplayName': 'personDisplayName', 'personOrgId': '
+Y2l...1NmE', 'isModerator': False, 'isMonitor': False, 'created': '2026-12-30T09:30:42.964Z'}, {'id'
+: 'Y2l...hlMQ', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'personId': 'Y2l...5MDk', 'personEmail'
+: 'user@example.com', 'personDisplayName': 'Adis Azamatov', 'personOrgId': 'Y2l...1ODg', 'isModerato
+r': False, 'isMonitor': False, 'created': '2026-12-30T09:30:09.894Z'}]}
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 create-markdown-message.py
+{'id': 'Y2l...ZTg2', 'roomId': 'Y2l...OGUx', 'roomType': 'group', 'text': 'Hello DevNet Associates!!
+', 'personId': 'Y2l...5MDk', 'personEmail': 'user@example.com', 'markdown': 'Hello **DevNet Associat
+es**!!', 'html': '<p>Hello <strong>DevNet Associates</strong>!!</p>', 'created': '2026-12-30T09:31:1
+5.497Z'}
+devasc@labvm:~/labs/devnet-src/webex-teams$

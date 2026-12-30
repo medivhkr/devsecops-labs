@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/webex-teams$ python3 list-rooms.py
+{'items': [{'id': 'Y2l...OGUx', 'title': 'DevNet Associate Training!', 'type': 'group', 'lastActivit
+y': '2026-12-30T09:30:09.802Z', 'creatorId': 'Y2l...5MDk', 'created': '2026-12-30T09:30:09.802Z', 'o
+wnerId': 'Y2l...1ODg', 'isPublic': False, 'isReadOnly': False, 'isLocked': False}]}
