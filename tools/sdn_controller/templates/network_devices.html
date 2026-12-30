@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Network Devices <small>{{ devices|length }}</small></h1>
+  <table>
+    <tr><th></th><th>Hostname</th><th>Type</th><th>Product ID</th><th>IP Address</th><th>MAC Address</th><th>Software Version</th><th>Reachability</th><th>Status</th></tr>
+    {% for name, device in devices.items() %}
+    <tr>
+      <td><a class="gear" href="{{ url_for('network_device', name=name) }}" aria-label="{{ name }}"><svg><use href="#gear"/></svg></a></td>
+      <td><b>{{ name }}</b></td><td>{{ device.data.type }}</td><td>{{ device.data.productId }}</td><td>{{ device.data.managementIpAddress }}</td>
+      <td>{{ device.data.macAddress }}</td><td>{{ device.data.softwareVersion }}</td>
+      <td><span class="state {{ device.data.reachabilityStatus }}">{{ device.data.reachabilityStatus }}</span></td><td>{{ device.data.collectionStatus }}</td>
+    </tr>
+    {% else %}<tr><td colspan="9" class="none">No network devices</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

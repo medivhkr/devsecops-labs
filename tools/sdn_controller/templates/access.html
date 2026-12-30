@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<form class="card access" method="post">
+  <h1>{{ "User Setup" if first else "User Login" }}</h1>
+  <label>Username<input name="username" autocomplete="off" autofocus required></label>
+  <label>Password<input name="password" type="password" required></label>
+  {% if first %}<label>Confirm Password<input name="confirm" type="password" required></label>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <button class="main">{{ "SETUP" if first else "LOG IN" }}</button>
+</form>
+{% endblock %}

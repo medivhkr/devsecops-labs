@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+{% if waiting %}<meta http-equiv="refresh" content="3">{% endif %}
+<title>Network Controller</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include "icons.html" %}
+<header>
+  {% if session.user %}<button class="burger" aria-label="Menu" onclick="drawer.toggleAttribute('hidden')"><svg><use href="#menu"/></svg></button>{% endif %}
+  <a class="brand" href="{{ url_for('dashboard') }}"><svg><use href="#logo"/></svg>Network Controller</a>
+  {% if session.user %}<span class="who">{{ session.user }}</span><a class="leave" href="{{ url_for('logout') }}">LOG OUT</a>{% endif %}
+</header>
+{% if session.user %}
+<nav id="drawer" hidden>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  {% for name, tabs in sections.items() %}<a href="{{ url_for(tabs|first) }}">{{ name }}</a>{% endfor %}
+  <a href="{{ url_for('api_docs') }}">API Docs</a>
+</nav>
+{% endif %}
+{% if section %}
+<nav class="tabs">
+  <b>{{ section }}</b>
+  {% for name, title in sections[section].items() %}<a href="{{ url_for(name) }}"{% if name == page %} class="on"{% endif %}>{{ title }}</a>{% endfor %}
+</nav>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+{% if message %}<div class="toast" role="status">{{ message }}</div>{% endif %}
+</body>
+</html>

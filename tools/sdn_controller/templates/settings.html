@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card settings">
+  <h1>Network Settings <button class="main" onclick="push.showModal()">PUSH CONFIG</button></h1>
+  <div>
+    <nav>{% for name in settings %}<a href="{{ url_for('network_settings', kind=name) }}"{% if name == kind %} class="on"{% endif %}>{{ name|upper }}</a>{% endfor %}</nav>
+    <form method="post">
+      <h2>{{ kind|upper }}</h2>
+      {% for field, value in settings[kind].items() %}<label>{{ labels[field] }}<input name="{{ field }}" value="{{ value }}" autocomplete="off" required></label>{% endfor %}
+      <p class="row"><button class="main">SAVE</button></p>
+    </form>
+  </div>
+  <p class="note">Note: This functionality is only supported on devices running IOS-XE OS and Switch 2960-24TT</p>
+</section>
+<dialog id="push">
+  <form method="post" action="{{ url_for('push_config') }}">
+    <h1>Push All Network Settings</h1>
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <table class="facts">
+      {% for name, fields in settings.items() %}{% for field, value in fields.items() %}<tr><th>{{ name|upper }} {{ labels[field] }}</th><td>{{ value }}</td></tr>{% endfor %}{% endfor %}
+    </table>
+    <p class="row"><button type="button" onclick="push.close()">CANCEL</button><button class="main">OKAY</button></p>
+  </form>
+</dialog>
+{% endblock %}

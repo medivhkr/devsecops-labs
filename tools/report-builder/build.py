@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Сборка отчёта лабораторной работы: JSON -> рисунки терминала -> DOCX -> PDF.
-
-  python tools/report-builder/build.py labs/14-7.4.7-ansible-backup-config [--no-pdf]
-
-Ожидается labs/<lab>/report/report.json. Блоки "terminal" ссылаются на реальные
-протоколы из labs/<lab>/outputs/steps/*.txt и превращаются в рисунки.
-Результат: reports/lab-<id>.docx и reports/lab-<id>.pdf
-"""
 
 import argparse
 import json
@@ -18,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
-from render_terminal import render  # noqa: E402
+from render_terminal import render
 
 PROMPT_CWD_RE = re.compile(r"^(?:\([\w.-]+\) )?([\w.-]+@[\w.-]+):([^$#]*)[$#]")
 
@@ -30,7 +22,7 @@ def select_lines(text, spec):
     out = []
     for part in str(spec).split(","):
         part = part.strip()
-        if part == "...":  # пропущенные строки протокола обозначаются многоточием
+        if part == "...":
             out.append("...")
             continue
         if "-" in part:

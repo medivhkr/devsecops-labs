@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""Отрисовка фрагмента реального протокола терминальной сессии в PNG.
-
-Текст берётся из протоколов labrun (outputs/steps/*.txt) без изменений: картинка
-лишь показывает его так, как он выглядел в окне терминала. Строки длиннее
---cols переносятся, как это сделал бы терминал такой ширины.
-"""
 
 import argparse
 import os
@@ -21,7 +15,6 @@ BOLD_CANDIDATES = [
     "C:/Windows/Fonts/consolab.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
 ]
-# Запасные шрифты для символов, которых нет в основном (★ у Newman, ⠋ у индикаторов, иероглифы в названиях улиц)
 FALLBACK_CANDIDATES = [
     "C:/Windows/Fonts/CascadiaMono.ttf",
     "C:/Windows/Fonts/seguisym.ttf",
@@ -52,7 +45,6 @@ _CMAPS = {}
 
 
 def has_glyph(path, ch):
-    """Есть ли в шрифте глиф для символа (по таблице cmap)."""
     if path not in _CMAPS:
         try:
             from fontTools.ttLib import TTFont
@@ -71,7 +63,6 @@ def first_existing(cands):
 
 
 def draw_text(d, x, y, text, font, font_path, fallbacks, fill):
-    """Рисует строку, подставляя запасной шрифт для отсутствующих символов. Возвращает новую x."""
     run, run_font = "", font
     for ch in text:
         f = font

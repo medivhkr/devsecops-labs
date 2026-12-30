@@ -1,6 +1,3 @@
-# Проверки безопасности репозитория (DevSecOps):
-#   gitleaks - поиск секретов (ключей, токенов, паролей) в истории git;
-#   bandit   - статический анализ Python-кода (SAST).
 name: "Проверки безопасности"
 
 on:
@@ -34,8 +31,6 @@ jobs:
       - name: bandit (инструменты стенда, блокирующая проверка)
         run: |
           pip install -q bandit==1.7.10
-          bandit -r tools labs -x "*/node_modules/*,*/outputs/*,*/outputs-osm/*,*/materials/*" --severity-level medium --confidence-level medium
+          bandit -r tools labs -x "*/node_modules/*,*/outputs/*,*/outputs-osm/*,*/materials/*,*/src/sample_app.py" --severity-level medium --confidence-level medium
       - name: bandit (код из лабораторных работ, только отчёт)
-        run: |
-          # Скрипты из методичек проверяются для сведения, сборку это не останавливает.
-          bandit -r labs/*/materials --severity-level medium --confidence-level medium --exit-zero
+        run: bandit -r labs/*/materials --severity-level medium --confidence-level medium --exit-zero

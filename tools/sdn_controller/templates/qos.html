@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid two">
+  <section class="card">
+    <h1>Scope <button class="main" onclick="scope.showModal()">+ SCOPE</button></h1>
+    <table>
+      <tr><th>Name</th><th>Network Devices</th></tr>
+      {% for row in scopes %}<tr><td><b>{{ row.name }}</b></td><td>{{ row.devices|join(", ") }}</td></tr>
+      {% else %}<tr><td colspan="2" class="none">No scopes</td></tr>{% endfor %}
+    </table>
+  </section>
+  <section class="card">
+    <h1>Policy <button class="main" onclick="policy.showModal()">+ POLICY</button></h1>
+    <table>
+      <tr><th>Name</th><th>Scope</th><th>Relevance</th></tr>
+      {% for row in policies %}<tr><td><b>{{ row.name }}</b></td><td>{{ row.scope }}</td><td>{{ row.relevance }}</td></tr>
+      {% else %}<tr><td colspan="3" class="none">No policies</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+<dialog id="scope">
+  <form method="post">
+    <h1>New Scope</h1>
+    <input type="hidden" name="form" value="scope">
+    <label>Name<input name="name" autocomplete="off" required></label>
+    <label>Network Devices<select name="devices" multiple size="9" required>{% for name in devices %}<option>{{ name }}</option>{% endfor %}</select></label>
+    <p class="row"><button type="button" onclick="scope.close()">CANCEL</button><button class="main">OKAY</button></p>
+  </form>
+</dialog>
+<dialog id="policy">
+  <form method="post">
+    <h1>New Policy</h1>
+    <input type="hidden" name="form" value="policy">
+    <label>Name<input name="name" autocomplete="off" required></label>
+    <label>Scope<select name="scope" required>{% for row in scopes %}<option>{{ row.name }}</option>{% endfor %}</select></label>
+    <label>Relevance<select name="relevance"><option>Business Relevant</option><option>Default</option><option>Business Irrelevant</option></select></label>
+    <p class="row"><button type="button" onclick="policy.close()">CANCEL</button><button class="main">OKAY</button></p>
+  </form>
+</dialog>
+{% endblock %}

@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""Эмулятор CLI маршрутизатора Cisco CSR1000v (IOS XE 16.9) для лабораторных работ.
-
-Образ CSR1000v выдаёт только преподаватель (шаг 1 лабораторной 7.0.3), поэтому
-для повторяемых прогонов в CI используется этот эмулятор. Он поднимает SSH-сервер
-(paramiko) и реализует подмножество команд IOS XE, которое нужно в лабораторных
-7.0.3, 7.4.7 и 7.6.3: show version, show running-config, show ip interface brief,
-show ipv6 interface [brief], режим конфигурации интерфейса, IPv6-адреса и т.д.
-
-Состояние устройства хранится в памяти: изменения, внесённые через Ansible или
-вручную, сразу видны в выводе show-команд.
-
-Запуск:  python3 csr1kv_emulator.py --host 192.168.56.101 --port 22
-"""
 
 import argparse
 import datetime as dt
@@ -52,7 +39,6 @@ CISCO_B64 = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 
 
 def cisco_b64(data):
-    """Кодирование base64 с алфавитом Cisco (как в хэшах type 8/9)."""
     bits = 0
     nbits = 0
     out = []
@@ -68,14 +54,12 @@ def cisco_b64(data):
 
 
 def type9_hash(password):
-    """Хэш пароля Cisco type 9 (scrypt N=16384, r=1, p=1)."""
     salt = "".join(secrets.choice(CISCO_B64) for _ in range(14))
     digest = hashlib.scrypt(password.encode(), salt=salt.encode(), n=16384, r=1, p=1, dklen=32)
     return "$9${}${}".format(salt, cisco_b64(digest))
 
 
 def fmt_uptime(seconds):
-    """Формат аптайма как в IOS: '2 days, 6 hours, 26 minutes'."""
     minutes = int(seconds // 60)
     weeks, minutes = divmod(minutes, 7 * 24 * 60)
     days, minutes = divmod(minutes, 24 * 60)
@@ -89,7 +73,6 @@ def fmt_uptime(seconds):
 
 
 def solicited_node(addr):
-    """Адрес multicast-группы solicited-node для IPv6-адреса (FF02::1:FFxx:xxxx)."""
     low24 = int(addr) & 0xFFFFFF
     return ipaddress.IPv6Address((0xFF02 << 112) | (1 << 32) | (0xFF << 24) | low24)
 
@@ -101,15 +84,15 @@ def v6(addr):
 class Interface(object):
     def __init__(self, name, mac, description="", ipv4=None, ipv4_mask=None, ipv4_method="DHCP"):
         self.name = name
-        self.mac = mac  # строка вида 0800.2773.d79f
+        self.mac = mac
         self.description = description
         self.ipv4 = ipv4
         self.ipv4_mask = ipv4_mask
         self.ipv4_method = ipv4_method
         self.dhcp = ipv4_method == "DHCP"
         self.shutdown = False
-        self.ipv6_global = []  # список IPv6Interface
-        self.ipv6_link_local = None  # IPv6Address, если задан вручную
+        self.ipv6_global = []
+        self.ipv6_link_local = None
         self.ipv6_enable = False
 
     @property
@@ -145,7 +128,6 @@ class Device(object):
             "GigabitEthernet1": Interface("GigabitEthernet1", "0800.2773.d79f", "VBox", ipv4, "255.255.255.0", "DHCP"),
         }
 
-    # ---------- вывод show-команд ----------
     def show_version(self):
         up = fmt_uptime(time.time() - self.boot_time)
         up_cp = fmt_uptime(time.time() - self.boot_time + 60)
@@ -456,10 +438,7 @@ class Device(object):
         self.last_change_by = user
 
 
-# ---------------- разбор команд ----------------
-
 def match_kw(token, keywords):
-    """Сопоставление сокращённого ключевого слова (как в IOS): 'sh' -> 'show'."""
     t = token.lower()
     if t in keywords:
         return t
@@ -470,7 +449,6 @@ def match_kw(token, keywords):
 
 
 def parse_interface(tokens):
-    """Разбирает имя интерфейса: 'gig 1', 'g1', 'GigabitEthernet1'. Возвращает (имя, израсходовано токенов)."""
     if not tokens:
         return None, 0
     first = tokens[0].lower()
@@ -489,14 +467,13 @@ def parse_interface(tokens):
 
 
 class Session(object):
-    """Одна CLI-сессия пользователя (vty)."""
 
     def __init__(self, device, chan, user, peer):
         self.dev = device
         self.chan = chan
         self.user = user
         self.peer = peer
-        self.mode = "exec"  # exec | config | config-if | config-line
+        self.mode = "exec"
         self.cur_if = None
         self.buf = ""
         self.history = []
@@ -549,16 +526,16 @@ class Session(object):
                     if self.buf:
                         self.buf = self.buf[:-1]
                         self.send("\b \b")
-                elif c == b"\x1a":  # Ctrl+Z
+                elif c == b"\x1a":
                     self.buf = ""
                     if self.mode != "exec":
                         self.mode = "exec"
                         self.cur_if = None
                     self.send("^Z\r\n" + self.prompt())
-                elif c == b"\x03":  # Ctrl+C
+                elif c == b"\x03":
                     self.buf = ""
                     self.send("^C\r\n" + self.prompt())
-                elif c == b"\x15":  # Ctrl+U
+                elif c == b"\x15":
                     self.send("\b \b" * len(self.buf))
                     self.buf = ""
                 elif ch >= 32 and ch < 127:
@@ -581,7 +558,6 @@ class Session(object):
     pipe = None
 
     def apply_pipe(self, text):
-        """Фильтры вывода IOS: | include, | exclude, | begin, | section."""
         import re as _re
         lines = text.replace("\r\n", "\n").split("\n")
         for kind, expr in self.pipe:
@@ -614,7 +590,6 @@ class Session(object):
         caret = " " * (len(self.prompt()) + pos) + "^"
         self.out(caret + "\r\n" + INVALID)
 
-    # ---- выполнение строки ----
     def execute(self, line):
         raw = line
         line = line.strip()
@@ -624,7 +599,6 @@ class Session(object):
         self.history.append(line)
         self.pipe = None
         if "|" in line:
-            # как в IOS: один фильтр, всё после ключевого слова считается регулярным выражением
             head, _, rest = line.partition("|")
             words = rest.strip().split(None, 1)
             kind = match_kw(words[0], ["include", "exclude", "begin", "section"]) if len(words) == 2 else None
@@ -658,7 +632,6 @@ class Session(object):
             if self.mode == "config-if":
                 ok = self.if_cfg(tokens, raw)
                 if ok is None:
-                    # IOS позволяет вводить глобальные команды из подрежима
                     return self.global_cfg(tokens, raw)
                 return ok
             if self.mode == "config-line":
@@ -780,7 +753,7 @@ class Session(object):
                 self.dev.logging_console = True
             return True
         if kw in ("ip", "ipv6", "service", "username", "banner", "no"):
-            return True  # принимается без изменения модели
+            return True
         self.invalid(raw)
         return True
 
@@ -921,7 +894,7 @@ def handle_client(sock, addr, device, host_key):
     server = SshServer(device)
     try:
         transport.start_server(server=server)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         LOG.warning("SSH negotiation failed from %s: %s", peer, exc)
         return
     chan = transport.accept(30)
@@ -960,7 +933,6 @@ def main():
     if args.log:
         handlers.append(logging.FileHandler(args.log))
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s", handlers=handlers)
-    # проверки доступности порта без SSH-рукопожатия не должны засорять журнал
     logging.getLogger("paramiko").setLevel(logging.CRITICAL)
 
     if args.host_key and os.path.exists(args.host_key):

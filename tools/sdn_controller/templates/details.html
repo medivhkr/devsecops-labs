@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid {{ 'details' if neighbors }}">
+  <section class="card">
+    <h1>{{ title }}</h1>
+    <table class="facts">{% for key, value in data.items() if value %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</table>
+  </section>
+  {% if neighbors %}
+  <section class="card">
+    <h1>Connected Devices</h1>
+    <table>
+      <tr><th>Interface</th><th>Neighbor</th><th>Neighbor Interface</th><th>IP Address</th></tr>
+      {% for row in neighbors %}<tr><td>{{ row.local }}</td><td><b>{{ row.name }}</b></td><td>{{ row.port }}</td><td>{{ row.address }}</td></tr>{% endfor %}
+    </table>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

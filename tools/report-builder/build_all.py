@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Сборка всех отчётов (DOCX + PDF) и автоматические проверки результата.
-
-  python tools/report-builder/build_all.py [--qa-dir DIR] [папки...]
-
-Проверки по PDF: число страниц, неразрешённые ссылки (??), остатки разметки (**, `),
-подписи рисунков/таблиц с точкой в конце, пустые страницы. Для визуальной проверки
-страницы сохраняются в PNG (--qa-dir).
-"""
 
 import argparse
 import json
@@ -42,7 +34,6 @@ def check_pdf(pdf, qa_dir=None, dpi=80):
 
 
 def contact_sheet(qa_dir, n, cols=5):
-    """Все страницы отчёта на одном изображении для быстрого просмотра вёрстки."""
     from PIL import Image, ImageDraw
     pages = [Image.open(os.path.join(qa_dir, "p{:02d}.png".format(i + 1))) for i in range(n)]
     w, h = pages[0].size

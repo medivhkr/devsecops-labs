@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid map">
+  <section class="card"><svg id="map" viewBox="0 0 900 590"></svg></section>
+  <section class="card" id="info"><h1>Device</h1><p>Click a device to see its details</p></section>
+</div>
+<script id="graph" type="application/json">{{ graph|tojson }}</script>
+<script src="{{ url_for('static', filename='topology.js') }}"></script>
+{% endblock %}

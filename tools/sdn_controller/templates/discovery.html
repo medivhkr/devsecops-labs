@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Discovery <button class="main" onclick="add.showModal()">+ DISCOVERY</button></h1>
+  <table>
+    <tr><th>Name</th><th>Type</th><th>IP Address</th><th>CLI Credential</th><th>Devices</th><th>Status</th></tr>
+    {% for row in discoveries %}
+    <tr><td><b>{{ row.name }}</b></td><td>CDP</td><td>{{ row.address }}</td>
+    <td>{{ credentials[row.credential].username }} - {{ credentials[row.credential].description }}</td><td>{{ row.count }}</td>
+    <td><span class="state {{ row.status.split()[0] }}">{{ row.status }}</span></td></tr>
+    {% else %}<tr><td colspan="6" class="none">No discoveries</td></tr>
+    {% endfor %}
+  </table>
+</section>
+<dialog id="add">
+  <form method="post">
+    <h1>New Discovery</h1>
+    <label>Name<input name="name" autocomplete="off" required></label>
+    <label>IP Address<input name="address" autocomplete="off" required></label>
+    <label>CLI Credential List<select name="credential" required><option value=""></option>
+      {% for number, row in credentials.items() %}<option value="{{ number }}">{{ row.username }} - {{ row.description }}</option>{% endfor %}</select></label>
+    <p class="row"><button type="button" onclick="add.close()">CANCEL</button><button class="main">ADD</button></p>
+  </form>
+</dialog>
+{% endblock %}

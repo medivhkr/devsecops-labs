@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Упаковка готовых отчётов в один архив с понятными русскими именами файлов.
-
-  python tools/package_reports.py <out.zip>
-"""
 
 import json
 import os

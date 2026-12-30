@@ -1,6 +1,3 @@
-# Общий сценарий прогона лабораторной работы.
-# container: Ubuntu 20.04 (как ВМ DEVASC), имя хоста labvm, пользователь devasc.
-# vm:        полноценная ВМ Ubuntu 24.04 с systemd (для служб: sshd, apache2 и т.п.).
 name: run-lab
 
 on:
@@ -68,6 +65,10 @@ jobs:
         env:
           DEVASC_STUDY_TEAM_KEY: ${{ secrets.DEVASC_STUDY_TEAM_KEY }}
           MAPQUEST_KEY: ${{ secrets.MAPQUEST_KEY }}
+          SAMPLE_APP_KEY: ${{ secrets.SAMPLE_APP_KEY }}
+          WEBEX_TOKEN: ${{ secrets.WEBEX_TOKEN }}
+          WEBEX_PERSON: ${{ secrets.WEBEX_PERSON }}
+          READ_TOKEN: ${{ github.token }}
         run: if [ -f "labs/${{ inputs.lab }}/prepare.sh" ]; then sudo -E bash "labs/${{ inputs.lab }}/prepare.sh"; fi
       - name: Выполнение лабораторной
         run: sudo python3 tools/labrun/labrun.py "labs/${{ inputs.lab }}/${{ inputs.scenario }}" --out "out/${{ inputs.lab }}"

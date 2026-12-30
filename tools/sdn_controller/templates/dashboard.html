@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Dashboard</h1>
+<div class="grid two">
+  {% for title, word, good, total in charts %}
+  {% set percent = (100 * good / total)|round|int if total else 0 %}
+  <section class="card chart">
+    <svg viewBox="0 0 42 42" role="img" aria-label="{{ title }} {{ percent }}%">
+      <circle cx="21" cy="21" r="15.9155" class="ring"/>
+      <circle cx="21" cy="21" r="15.9155" class="part" stroke-dasharray="{{ percent }} {{ 100 - percent }}"/>
+      <text x="21" y="23.6">{{ percent }}%</text>
+    </svg>
+    <div><h2>{{ title }}</h2><p>{{ good }} of {{ total }} {{ word }}</p></div>
+  </section>
+  {% endfor %}
+</div>
+<div class="grid three">
+  {% for title, count, page in [("QoS", policies|length, "qos"), ("Network Device", devices|length, "network_devices"), ("Host", hosts|length, "host_list")] %}
+  <section class="card tile"><div><h2>{{ title }}</h2><strong>{{ count }}</strong></div>
+  <a class="gear" href="{{ url_for(page) }}" aria-label="{{ title }}"><svg><use href="#gear"/></svg></a></section>
+  {% endfor %}
+</div>
+{% endblock %}

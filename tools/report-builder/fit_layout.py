@@ -1,25 +1,4 @@
 #!/usr/bin/env python3
-"""Подгонка вёрстки: пустые места перед рисунками и переносы таблиц.
-
-Когда рисунок вместе с подписью не помещается в остаток страницы, Word переносит
-его на следующую, и внизу остаётся пустое место. ГОСТ 7.32 разрешает размещать
-рисунок «на следующей странице» после ссылки на него, поэтому скрипт делает то же,
-что сделал бы человек в Word:
-
-  1. если рисунку не хватает совсем немного места, слегка уменьшает его (не меньше 80 %);
-  2. иначе поднимает перед рисунком следующие за ним абзацы текста, и они заполняют
-     страницу, а рисунок открывает следующую;
-  3. если ни то ни другое невозможно (за рисунком сразу заголовок), разрыв остаётся.
-
-Кроме того, если таблица не поместилась на страницу и Word перенёс её часть,
-скрипт отмечает строку переноса (split_at), и над перенесённой частью появляется
-надпись «Продолжение таблицы N» (ГОСТ 7.32-2017, 6.6.6).
-
-Скрипт собирает PDF, находит первый по порядку дефект, правит report.json и повторяет.
-Запускать после всех правок текста: любая правка сдвигает страницы.
-
-  python tools/report-builder/fit_layout.py labs/<папка> [labs/<папка> ...]
-"""
 
 import argparse
 import json
@@ -34,9 +13,9 @@ import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 PT2MM = 25.4 / 72
-MARGIN_PT = 1134 / 20            # поля сверху и снизу 2 см (в пунктах)
-GAP_SHARE = 0.33                 # разрыв больше трети страницы считается дефектом
-MIN_SCALE = 0.80                 # мельче рисунок терминала становится трудно читать
+MARGIN_PT = 1134 / 20
+GAP_SHARE = 0.33
+MIN_SCALE = 0.80
 MOVABLE = {"p", "bullets", "numbered", "note"}
 NO_MOVE_RE = re.compile(r"\b(выше|ниже|следующ\w* рисун\w*)\b", re.I)
 
@@ -57,7 +36,6 @@ def content_bottom(page):
 
 
 def find_gaps(pdf):
-    """[(страница, свободно_пт, высота_рисунка_пт, ширина_рисунка_пт, высота_подписи_пт, номер_рисунка)]"""
     doc = pymupdf.open(pdf)
     gaps = []
     for i in range(1, doc.page_count - 1):
@@ -75,15 +53,13 @@ def find_gaps(pdf):
             continue
         im = imgs[0]["bbox"]
         if any(b[3] <= im[1] + 1 for b in nxt.get_text("blocks")):
-            continue  # над рисунком есть текст: страница начинается не с рисунка
-        # подпись: первый текстовый блок, который заканчивается ниже рисунка
-        # (Word иногда включает в него пустую строку абзаца с рисунком)
+            continue
         cap = sorted((b for b in nxt.get_text("blocks") if b[3] > im[3] and b[6] == 0), key=lambda b: b[1])
         if not cap:
             continue
         m = re.match(r"Рисунок (\d+) –", cap[0][4].strip())
         if not m:
-            continue  # рисунок приложения (А.1) или не рисунок
+            continue
         gaps.append((i + 1, free, im[3] - im[1], im[2] - im[0], cap[0][3] - im[3], int(m.group(1))))
     return gaps
 
@@ -93,20 +69,17 @@ def plain(text):
 
 
 def est_height_pt(b):
-    """Грубая оценка высоты блока текста: ~70 знаков в строке, 1,5 интервала при 14 пт."""
     texts = [b.get("text", "")] if b["t"] in ("p", "note") else list(b.get("items", []))
     lines = sum(max(1, math.ceil((len(plain(t if isinstance(t, str) else json.dumps(t))) + 6) / 70)) for t in texts)
     return lines * 24.2
 
 
 def caption_height_pt(num, caption):
-    """Высота подписи по её длине: ~68 знаков в строке, 1,5 интервала, 10 пт после абзаца."""
     n = len("Рисунок {} – ".format(num)) + len(plain(caption))
     return math.ceil(n / 68) * 24.2 + 10
 
 
 def apply_fix(spec, gap, log, state):
-    """state[номер рисунка] = исходная ширина в мм: рисунок только уменьшается, не ниже MIN_SCALE."""
     page, free, fig_h, fig_w, _, num = gap
     blocks = spec["blocks"]
     first_app = next((i for i, b in enumerate(blocks) if b["t"] == "appendix"), len(blocks))
@@ -119,7 +92,6 @@ def apply_fix(spec, gap, log, state):
     tag = "рисунок {} (стр. {}, свободно {:.0f} мм)".format(num, page, free * PT2MM)
 
     def shrink():
-        # по расчёту рисунок уже должен помещаться: уменьшаем шагами по 3 %, пока Word не поставит его
         new = w_mm * min(need, 0.97)
         if new < orig * MIN_SCALE:
             return False
@@ -152,16 +124,10 @@ def apply_fix(spec, gap, log, state):
 
 
 def norm(text):
-    """Текст ячейки без разметки и пробелов: так его можно сравнить с текстом из PDF."""
     return re.sub(r"\s+", "", plain(text).replace("\u00a0", " ")).replace("\u2011", "-")
 
 
 def find_table_splits(pdf):
-    """Страницы, которые начинаются с продолжения таблицы без надписи «Продолжение таблицы N».
-
-    Word переносит таблицу сам и повторяет её шапку (tableHeader). Возвращает
-    [(страница, номер_таблицы, текст первой ячейки первой перенесённой строки)].
-    """
     doc = pymupdf.open(pdf)
     out = []
     last_tab = None
@@ -180,7 +146,6 @@ def find_table_splits(pdf):
             if starts_with_table:
                 first = [s for s in spans if s["bbox"][1] < top + 4]
                 if not any("Продолжение таблицы" in s["text"] for s in first):
-                    # строка шапки ограничена первыми двумя линиями, первая строка данных - второй и третьей
                     rows = [y for k, y in enumerate(hlines) if k == 0 or y - hlines[k - 1] > 3]
                     if len(rows) >= 3:
                         y0, y1 = rows[1], rows[2]
@@ -218,11 +183,10 @@ def apply_table_split(spec, split, log):
 
 
 def fit(lab_dir, max_iter=30):
-    """Исправляет дефекты по порядку страниц: правка на странице N меняет только страницы после N."""
     path = os.path.join(lab_dir, "report", "report.json")
     spec = json.load(open(path, encoding="utf-8"))
     for b in spec["blocks"]:
-        b.pop("split_at", None)  # места переноса таблиц определяются заново при каждом запуске
+        b.pop("split_at", None)
     save(path, spec)
     log, skip, state = [], set(), {}
     for _ in range(max_iter):

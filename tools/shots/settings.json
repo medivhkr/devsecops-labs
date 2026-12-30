@@ -1,0 +1,28 @@
+{
+  "workbench.startupEditor": "none",
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.tips.enabled": false,
+  "chat.disableAIFeatures": true,
+  "chat.commandCenter.enabled": false,
+  "security.workspace.trust.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "extensions.ignoreRecommendations": true,
+  "git.openRepositoryInParentFolders": "never",
+  "editor.minimap.enabled": false,
+  "editor.fontSize": 14,
+  "terminal.integrated.fontSize": 13,
+  "files.autoSave": "off",
+  "editor.occurrencesHighlight": "off",
+  "editor.selectionHighlight": false,
+  "terminal.integrated.gpuAcceleration": "off",
+  "terminal.integrated.shellIntegration.decorationsEnabled": "never",
+  "terminal.integrated.stickyScroll.enabled": false,
+  "terminal.integrated.enablePersistentSessions": false,
+  "terminal.integrated.environmentChangesRelaunch": false,
+  "window.restoreWindows": "none",
+  "terminal.integrated.env.linux": {
+    "PATH": "/home/devasc/.local/bin:${env:PATH}"
+  },
+  "remote.autoForwardPorts": false
+}

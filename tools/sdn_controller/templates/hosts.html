@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Hosts <small>{{ hosts|length }}</small></h1>
+  <table>
+    <tr><th></th><th>Hostname</th><th>Type</th><th>IP Address</th><th>MAC Address</th><th>Network Device</th><th>Interface</th><th>Ping</th></tr>
+    {% for name, host in hosts.items() %}
+    <tr>
+      <td><a class="gear" href="{{ url_for('host', name=name) }}" aria-label="{{ name }}"><svg><use href="#gear"/></svg></a></td>
+      <td><b>{{ name }}</b></td><td>{{ host.hostType }}</td><td>{{ host.hostIp }}</td><td>{{ host.hostMac }}</td>
+      <td>{{ host.connectedNetworkDeviceName }} ({{ host.connectedNetworkDeviceIpAddress }})</td><td>{{ host.connectedInterfaceName }}</td>
+      <td><span class="state {{ host.pingStatus }}">{{ host.pingStatus }}</span></td>
+    </tr>
+    {% else %}<tr><td colspan="8" class="none">No hosts</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

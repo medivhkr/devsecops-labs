@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid docs">
+  <section class="card">
+    <h1>Network Controller API</h1>
+    {% for group in methods|groupby("group", case_sensitive=True) %}
+    <h2>{{ group.grouper }}</h2>
+    <ul>{% for method in group.list %}<li><a href="{{ url_for('api_docs', name=method.name) }}"{% if method is sameas chosen %} class="on"{% endif %}>{{ method.name }}</a></li>{% endfor %}</ul>
+    {% endfor %}
+  </section>
+  <section class="card">
+    {% if chosen %}
+    <h1>{{ chosen.name }}</h1>
+    <p class="call"><b class="{{ chosen.verb }}">{{ chosen.verb }}</b> <code>{{ chosen.url }}</code></p>
+    <p>{{ chosen.about }}</p>
+    <h2>Request Headers</h2>
+    <table class="facts">{% for key, value in chosen.header.items() %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</table>
+    {% if chosen.body %}<h2>Request Body</h2><pre>{{ chosen.body|tojson }}</pre>{% endif %}
+    <h2>Response</h2>
+    <pre>{{ chosen.answer|tojson(indent=4) }}</pre>
+    <table class="facts">{% for key, value in chosen.codes.items() %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</table>
+    {% else %}
+    <h1>REST API Methods</h1>
+    <table>
+      <tr><th>Method</th><th>Request</th><th>Description</th></tr>
+      {% for method in methods %}<tr class="link" onclick="location='{{ url_for('api_docs', name=method.name) }}'"><td><b>{{ method.name }}</b></td><td><code>{{ method.verb }} {{ method.url }}</code></td><td>{{ method.about }}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

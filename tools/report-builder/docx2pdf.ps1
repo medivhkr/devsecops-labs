@@ -1,6 +1,4 @@
 param([string]$In, [string]$Out)
-# DOCX открывается в Microsoft Word (COM): обновляются поля, документ сохраняется
-# средствами Word и экспортируется в PDF.
 $ErrorActionPreference = "Stop"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false

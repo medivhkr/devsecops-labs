@@ -1,0 +1,5 @@
+[Unit]
+Description=PT-Controller0 external access, port 58000
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:58000,bind=127.0.0.1,fork,reuseaddr "EXEC:/usr/sbin/ip netns exec PT-Controller socat STDIO TCP\\:192.168.101.254\\:80"

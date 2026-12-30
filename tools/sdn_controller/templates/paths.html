@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card">
+  <h1>Path Trace <button class="main" onclick="add.showModal()">+ PATH</button></h1>
+  <table>
+    <tr><th>Source</th><th>Destination</th><th>Created</th></tr>
+    {% for row in paths %}
+    <tr class="link{% if row is sameas report %} on{% endif %}" onclick="location='{{ url_for('path_report', number=loop.index0) }}'"><td><b>{{ row.source }}</b></td><td><b>{{ row.target }}</b></td><td>{{ row.created }}</td></tr>
+    {% else %}<tr><td colspan="3" class="none">No paths</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% if report %}
+<section class="card">
+  <h1>Route <small>{{ report.source }} → {{ report.target }}</small></h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <ol class="route">{% for hop in hops %}<li><svg><use href="#{{ hop.kind }}"/></svg><b>{{ hop.device }}</b></li>{% endfor %}</ol>
+  <table>
+    <tr><th>Hop</th><th>Device</th><th>IP Address</th><th>Ingress Interface</th><th>Egress Interface</th></tr>
+    {% for hop in hops %}<tr><td>{{ loop.index }}</td><td><b>{{ hop.device }}</b></td><td>{{ hop.address }}</td><td>{{ hop.in }}</td><td>{{ hop.out }}</td></tr>{% endfor %}
+  </table>
+</section>
+{% endif %}
+<dialog id="add">
+  <form method="post">
+    <h1>New Path</h1>
+    <label>Source<input name="source" autocomplete="off" required></label>
+    <label>Destination<input name="target" autocomplete="off" required></label>
+    <p class="row"><button type="button" onclick="add.close()">CANCEL</button><button class="main">OKAY</button></p>
+  </form>
+</dialog>
+{% endblock %}

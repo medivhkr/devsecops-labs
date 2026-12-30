@@ -1,9 +1,3 @@
-// Сборка отчёта по лабораторной работе в формате DOCX (docx-js).
-// Оформление: титульный лист КГТУ (по образцу отчёта по практике), ГОСТ 7.32-2017:
-// A4, поля 30/15/20/20 мм, Times New Roman 14, межстрочный 1,5, абзацный отступ 1,25 см.
-//
-// Использование: node build-report.js <report.resolved.json> <out.docx>
-
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -15,10 +9,10 @@ const {
 
 const FONT = "Times New Roman";
 const MONO = "Courier New";
-const PT = (n) => n * 2; // half-points
-const TEXT_WIDTH = 9354; // 210 - 30 - 15 мм = 165 мм в twips
+const PT = (n) => n * 2;
+const TEXT_WIDTH = 9354;
 const LINE_15 = 360;
-const INDENT = 709; // 1,25 см
+const INDENT = 709;
 
 const specPath = process.argv[2];
 const outPath = process.argv[3];
@@ -26,7 +20,6 @@ const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
 const baseDir = path.dirname(specPath);
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"));
 
-// ---------- нумерация объектов ----------
 const counters = { fig: 0, tab: 0, lst: 0 };
 const labels = {};
 let appendixLetter = null;
@@ -47,7 +40,6 @@ function preassign(blocks) {
   }
 }
 
-// ---------- inline-разметка: **жирный**, `код`, {fig:id} ----------
 function resolveRefs(text) {
   return text.replace(/\{(fig|tab|lst):([\w.-]+)\}/g, (m, k, id) => {
     const v = labels[`${k}:${id}`];
@@ -56,8 +48,6 @@ function resolveRefs(text) {
   });
 }
 
-// Неразрывные пробелы по правилам русской типографики: ссылка [N] не отрывается от слова,
-// «рисунок 5», «часть 2», «15 с», «5,7 МБ», «Р. Филдинг» не разрываются, строка не начинается с тире.
 const NBSP = " ";
 function typo(text) {
   return text
@@ -69,8 +59,6 @@ function typo(text) {
     .replace(/ (—|–) /g, `${NBSP}$1 `);
 }
 
-// Код внутри строки: дефис неразрывный, чтобы Word не переносил команды и пути по дефису
-// («lab-env/setup-» / «labvm.sh», «ключом -» / «-hostname»). Длинные токены переносить можно.
 function codeChildren(text) {
   if (text.length > 40 || !text.includes("-")) return [text];
   const parts = text.split("-");
@@ -82,7 +70,6 @@ function codeChildren(text) {
   return out;
 }
 
-// Строка листинга: неразрывные дефисы внутри отдельных слов, перенос возможен по пробелам.
 function codeLineChildren(line) {
   const out = [];
   for (const tok of line.split(/( +)/)) {
@@ -112,7 +99,6 @@ function runs(text, base = {}) {
   return out;
 }
 
-// ---------- базовые абзацы ----------
 const P = (text, opts = {}) => new Paragraph({ children: runs(text, opts.run || {}), ...opts.para });
 
 function body(text) {
@@ -156,9 +142,7 @@ function caption(text, align) {
 
 function imageSize(file) {
   const buf = fs.readFileSync(file);
-  // PNG: ширина и высота в IHDR
   if (buf.readUInt32BE(0) === 0x89504e47) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20), buf, type: "png" };
-  // JPEG: ищем SOF0/SOF2
   let i = 2;
   while (i < buf.length) {
     const marker = buf.readUInt16BE(i);
@@ -169,10 +153,12 @@ function imageSize(file) {
   throw new Error("unknown image " + file);
 }
 
+const SHOT_BORDER = { type: "solidFill", solidFillType: "rgb", value: "BFBFBF", width: 6350 };
+
 function figure(b) {
   const file = path.resolve(baseDir, b.image);
   const { w, h, buf, type } = imageSize(file);
-  const maxW = (b.width_mm || (b.terminal ? 155 : 165)) / 25.4 * 96; // px при 96 dpi
+  const maxW = (b.width_mm || (b.terminal ? 155 : 165)) / 25.4 * 96;
   const scale = Math.min(1, maxW / w, (b.max_height_mm || 215) / 25.4 * 96 / h);
   const width = Math.round(w * scale);
   const height = Math.round(h * scale);
@@ -182,7 +168,7 @@ function figure(b) {
       indent: { firstLine: 0 },
       keepNext: true,
       spacing: { before: 120, after: 60, line: 240 },
-      children: [new ImageRun({ type, data: buf, transformation: { width, height }, altText: { title: b.caption, description: b.caption, name: b.id || "figure" } })],
+      children: [new ImageRun({ type, data: buf, transformation: { width, height }, altText: { title: b.caption, description: b.caption, name: b.id || "figure" }, ...(b.terminal ? {} : { outline: SHOT_BORDER }) })],
     }),
     caption(`Рисунок ${b._num} – ${b.caption}`, AlignmentType.CENTER),
   ];
@@ -192,19 +178,17 @@ function listing(b) {
   const out = [caption(`Листинг ${b._num} – ${b.caption}`, AlignmentType.LEFT)];
   const lines = String(b.code).replace(/\t/g, "    ").replace(/\s+$/, "").split("\n");
   const size = PT(b.font_size || 10);
-  const charW = Math.round((b.font_size || 10) * 0.6 * 20); // ширина символа Courier New в twips
+  const charW = Math.round((b.font_size || 10) * 0.6 * 20);
   const border = { style: BorderStyle.SINGLE, size: 4, color: "8C8C8C", space: 3 };
   lines.forEach((line, i) => {
     out.push(new Paragraph({
       alignment: AlignmentType.LEFT,
-      // перенесённая часть длинной строки сдвинута на два символа, чтобы её не путали с новой строкой
       indent: { firstLine: 0, left: 57 + 2 * charW, hanging: 2 * charW, right: 57 },
       spacing: { before: 0, after: i === lines.length - 1 ? 160 : 0, line: 240 },
       keepLines: true,
       keepNext: lines.length <= 25 && i < lines.length - 1,
       border: { top: border, bottom: border, left: border, right: border },
       shading: { type: ShadingType.CLEAR, fill: "F4F4F4", color: "auto" },
-      // знак абзаца того же размера, что текст: иначе пустые строки листинга выше остальных
       run: { font: MONO, size },
       children: [new TextRun({ children: line.length ? codeLineChildren(line) : [" "], font: MONO, size })],
     }));
@@ -241,8 +225,6 @@ function table(b) {
       children: String(c).split("\n").map((line) => cellPara(line, { bold: isHeader, align: isHeader ? AlignmentType.CENTER : AlignmentType.LEFT, size: b.font_size || 12 })),
     })),
   });
-  // ГОСТ 7.32-2017, 6.6.6: над перенесённой частью таблицы пишут «Продолжение таблицы N».
-  // Номера строк, с которых начинается новая страница, проставляет fit_layout.py (split_at).
   const cuts = [...new Set((b.split_at || []).filter((r) => r > 0 && r < b.rows.length))].sort((x, y) => x - y);
   const bounds = [0, ...cuts, b.rows.length];
   for (let k = 0; k + 1 < bounds.length; k++) {
@@ -279,7 +261,6 @@ function plainList(items, ref, align = AlignmentType.JUSTIFIED) {
   return items.map((it) => new Paragraph({ alignment: align, numbering: { reference: ref, level: 0 }, children: runs(it) }));
 }
 
-// ---------- титульный лист ----------
 function titlePage() {
   const c = (text, o = {}) => new Paragraph({
     alignment: AlignmentType.CENTER,
@@ -314,7 +295,6 @@ function titlePage() {
   ];
 }
 
-// ---------- основная часть ----------
 function render(blocks) {
   const out = [];
   for (const b of blocks) {

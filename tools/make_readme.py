@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""Генерация README.md: таблица работ со ссылками на отчёты, протоколы и статус CI."""
-
 import json
 import os
 import re
@@ -11,11 +9,21 @@ GH = "https://github.com/" + SLUG
 
 MODULES = [
     ("1", "Модуль 1. Введение в курс"),
+    ("2", "Модуль 2. Среда разработки DevNet"),
     ("3", "Модуль 3. Разработка и проектирование программного обеспечения"),
     ("4", "Модуль 4. Понимание и использование API"),
     ("5", "Модуль 5. Основы сетей"),
+    ("6", "Модуль 6. Развёртывание приложений и безопасность"),
     ("7", "Модуль 7. Инфраструктура и автоматизация"),
+    ("8", "Модуль 8. Платформы Cisco и разработка"),
 ]
+
+PROTOCOLS = {
+    "outputs-install": "установка",
+    "outputs": "протокол",
+    "outputs-vi": "редактор vi",
+    "outputs-osm": "протокол",
+}
 
 
 def lab_rows():
@@ -34,25 +42,29 @@ def lab_rows():
         docx = "reports/lab-{}.docx".format(lab)
         has_pdf = os.path.exists(os.path.join(REPO, pdf))
         wfdir = os.path.join(REPO, ".github", "workflows")
-        wfs = sorted(f for f in os.listdir(wfdir) if f == "lab-{}.yml".format(lab) or f.startswith("lab-{}-".format(lab)))
+        wfs = sorted(f for f in os.listdir(wfdir) if "lab: {}\n".format(folder) in open(os.path.join(wfdir, f), encoding="utf-8").read())
         def badge(wf):
             text = open(os.path.join(wfdir, wf), encoding="utf-8").read()
-            if "push:" not in text:  # работа запускается только вручную (workflow_dispatch)
+            if "push:" not in text:
                 return "[запуск вручную]({}/actions/workflows/{})".format(GH, wf)
             return "[![{0}]({1}/actions/workflows/{2}/badge.svg)]({1}/actions/workflows/{2})".format(lab, GH, wf)
         badges = " ".join(badge(wf) for wf in wfs)
         protos = []
-        for out in sorted(os.listdir(os.path.join(REPO, "labs", folder))):
-            if out.startswith("outputs") and os.path.exists(os.path.join(REPO, "labs", folder, out, "transcript.txt")):
-                label = "протокол" if out == "outputs" else "протокол ({})".format(out.split("-", 1)[1].upper())
+        for out, label in PROTOCOLS.items():
+            if os.path.exists(os.path.join(REPO, "labs", folder, out, "transcript.txt")):
                 protos.append("[{}](labs/{}/{}/transcript.txt)".format(label, folder, out))
+        page = os.path.join(REPO, "labs", folder)
+        links = []
+        if os.path.isdir(os.path.join(page, "materials")):
+            links.append("[материалы](labs/{}/materials)".format(folder))
+        if any(os.path.isdir(os.path.join(page, out, "files", "shots")) for out in os.listdir(page) if out.startswith("outputs")):
+            links.append("[снимки](labs/{}#снимки-экрана)".format(folder))
         rows.append({
-            "lab": lab, "folder": folder, "title": title, "module": lab.split(".")[0],
+            "lab": "[{}](labs/{})".format(lab, folder), "title": title, "module": lab.split(".")[0],
             "report": "[PDF]({}) · [DOCX]({})".format(pdf, docx) if has_pdf else "в работе",
-            "materials": "[материалы](labs/{}/materials) · [описание](labs/{})".format(folder, folder)
-            if os.path.isdir(os.path.join(REPO, "labs", folder, "materials")) else "—",
+            "materials": " · ".join(links) or "—",
             "protocol": "<br>".join(protos) if protos else "—",
-            "badge": badges,
+            "badge": badges or ("[локальный стенд](tools/csr1000v)" if protos else "—"),
         })
     return rows
 
@@ -71,7 +83,7 @@ def main():
         if not mrows:
             continue
         out.append("### {}\n".format(name))
-        out.append("| № | Тема | Отчёт | Материалы работы | Протокол выполнения | Прогон в CI |")
+        out.append("| № | Тема | Отчёт | Материалы и снимки | Протокол выполнения | Прогон в CI |")
         out.append("|---|------|-------|------------------|---------------------|-------------|")
         for r in mrows:
             out.append("| {lab} | {title} | {report} | {materials} | {protocol} | {badge} |".format(**r))

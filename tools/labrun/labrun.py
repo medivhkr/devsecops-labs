@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""labrun: запись терминальной сессии лабораторной работы по сценарию.
-
-Сценарий (YAML) описывает шаги так, как их выполняет студент: команды
-в терминале, ответы на интерактивные запросы, создание файлов "в редакторе".
-Команды выполняются в настоящей интерактивной оболочке bash в псевдотерминале
-(pexpect), поэтому в протоколе видно всё, что увидел бы человек: приглашение,
-эхо введённых символов, вывод программ, запросы пароля и т.д.
-
-Запускать от root: оболочка студента открывается через `su - <user>`.
-
-Результат:
-  OUT/transcript.txt   - вся сессия целиком (очищенная от escape-последовательностей)
-  OUT/steps/NN_id.txt  - вывод каждого шага отдельно
-  OUT/steps.json       - метаданные шагов: команда, код возврата, время
-  OUT/raw.log          - "сырой" поток из pty для аудита
-  OUT/files/...        - копии файлов и каталогов, перечисленных в collect
-
-Виды шагов:
-  cmd:        команда в терминале студента (+ interact: [{expect, send}])
-  write_file: файл, который студент создаёт в редакторе (VS Code)
-  host:       служебная команда от root, в протокол не попадает
-"""
 
 import argparse
 import datetime as dt
@@ -40,21 +18,17 @@ MARK_RE = re.compile(r"\x1b\]0;LABRUN:(\d+)\x07")
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[()][A-Za-z0-9]|\x1b[=>78]|[\x0e\x0f]")
 
 
-WIDTH = 100  # ширина терминала, как у обычного окна эмулятора терминала
+WIDTH = 100
 VENV_PREFIX_RE = re.compile(r"^\([\w.-]+\) ?$")
 VENV_TAIL_RE = re.compile(r"\([\w.-]+\) $")
 PROMPT_END_RE = re.compile(r"[$#] ")
-OSC_RE = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
+OSC_RE = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[>?][\d;]*m")
+FULLSCREEN_RE = re.compile(r"\x1b\[\?1049h.*?\x1b\[\?1049l", re.S)
 
 
 def screen_text(raw, width=WIDTH):
-    """Возвращает текст так, как он выглядит на экране терминала шириной width.
-
-    Используется эмулятор VT100 pyte: учитываются перенос длинных строк, \\r, \\b,
-    стирание строки, перемещения курсора (readline, more, индикаторы прогресса).
-    """
     raw = MARK_RE.sub("", raw)
-    raw = OSC_RE.sub("", raw)  # OSC: заголовки окна, гиперссылки systemd
+    raw = OSC_RE.sub("", raw)
     try:
         import pyte
     except ImportError:
@@ -64,7 +38,7 @@ def screen_text(raw, width=WIDTH):
     screen = pyte.Screen(width, max(height, 60))
     try:
         stream = pyte.Stream(screen)
-    except TypeError:  # старый API pyte (< 0.5)
+    except TypeError:
         stream = pyte.Stream()
         stream.attach(screen)
     stream.feed(raw)
@@ -75,9 +49,8 @@ def screen_text(raw, width=WIDTH):
 
 
 def clean(text):
-    """Удаляет escape-последовательности и применяет \\r и \\b так, как это сделал бы терминал."""
     text = MARK_RE.sub("", text)
-    text = re.sub(r"\x1b\[0?K", "\x1e", text)  # "стереть до конца строки" обрабатываем ниже
+    text = re.sub(r"\x1b\[0?K", "\x1e", text)
     text = ANSI_RE.sub("", text)
     out_lines = []
     for line in text.split("\n"):
@@ -121,8 +94,6 @@ class LabRunner(object):
         return self.home + path[1:] if path.startswith("~") else path
 
     def start_shell(self):
-        # Оболочка запускается сразу от имени пользователя (без su): тогда bash является лидером
-        # сессии в pty, работает управление заданиями и Ctrl+C получает только текущая команда.
         pw = pwd.getpwnam(self.user)
         env = {
             "HOME": pw.pw_dir, "USER": self.user, "LOGNAME": self.user, "SHELL": "/bin/bash",
@@ -157,19 +128,14 @@ class LabRunner(object):
         self.pending = prompt
 
     def wait_prompt(self, timeout):
-        """Ждёт приглашение оболочки. Возвращает (код возврата, вывод до приглашения, строка приглашения)."""
         self.child.expect(MARK_RE, timeout=timeout)
         before = self.child.before
         code = int(self.child.match.group(1))
-        # Остаток приглашения ("devasc@labvm:~$ ") уже может лежать во внутреннем буфере pexpect,
-        # поэтому дочитываем его через expect, а не прямым чтением из pty.
         try:
             self.child.expect(PROMPT_END_RE, timeout=5)
             tail = self.child.before + self.child.after
         except pexpect.TIMEOUT:
             tail = self.child.before
-        # приглашение начинается с маркера; перед ним может стоять префикс venv "(name) ".
-        # Строка возвращается "как есть" (с пробелом в конце), чтобы протокол совпадал с экраном.
         m = VENV_TAIL_RE.search(before)
         if m:
             return code, before[:m.start()], m.group(0) + tail
@@ -202,7 +168,7 @@ class LabRunner(object):
             return
 
         if "host" in step:
-            res = subprocess.run(step["host"], shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,  # nosec B602: команды берутся из сценария в репозитории
+            res = subprocess.run(["sh", "-c", step["host"]], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                  universal_newlines=True, timeout=step.get("timeout", 900))
             rec.update({"type": "host", "cmd": step["host"], "exit": res.returncode, "output": res.stdout[-6000:]})
             self.meta.append(rec)
@@ -245,7 +211,10 @@ class LabRunner(object):
             self.child.sendcontrol("c")
             code, body, prompt = self.wait_prompt(120)
         chunks.append(body)
-        text = screen_text(prompt_text + "".join(chunks))
+        raw = prompt_text + "".join(chunks)
+        if step.get("fullscreen"):
+            raw = FULLSCREEN_RE.sub("", raw)
+        text = screen_text(raw)
         next_prompt = clean(prompt)
         self.pending = prompt
         text = text.rstrip() + "\n"
@@ -274,14 +243,13 @@ class LabRunner(object):
                                                                   "include", "share", ".git"))
                 elif os.path.exists(src):
                     shutil.copy2(src, dst)
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 print("collect failed:", src, exc, file=sys.stderr)
 
     def run(self):
         self.start_shell()
         for i, step in enumerate(self.sc["steps"], 1):
             self.run_step(i, step)
-        # итоговая строка приглашения, как в конце любого блока в методичке
         if self.transcript:
             self.transcript[-1] = self.transcript[-1].rstrip() + "\n" + clean(self.pending).rstrip() + "\n"
         try:

@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
-"""Сбор материалов каждой работы в labs/<работа>/materials/ и README.md работы.
-
-materials/ содержит итоговые версии файлов, созданных в ходе работы (плейбуки, inventory,
-скрипты, testbed, резервные копии и т.п.). Источник - каталог outputs*/files/, то есть файлы,
-снятые со стенда после реального выполнения сценария. Файлы стенда из src/ (симуляторы,
-коллекции Postman, скрипты топологий) копируются в materials/stand/.
-
-  python tools/make_materials.py            # все работы, у которых есть протокол
-"""
-
 import fnmatch
+import html
 import json
 import os
 import re
@@ -17,9 +8,15 @@ import shutil
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SLUG = "medivhkr/devsecops-labs"
-SKIP = {"__pycache__", ".pytest_cache"}
-# закрытые ключи стенда в материалы не попадают
+SKIP = {"__pycache__", ".pytest_cache", "shots"}
 PRIVATE_KEYS = ("*.key", "*.pem", "id_rsa*", "id_ecdsa*", "id_ed25519*", "*.p12", "*.pfx")
+PROTOCOLS = {
+    "outputs": "протокол терминала",
+    "outputs-install": "протокол установки",
+    "outputs-gui": "протокол запуска программ",
+    "outputs-vi": "протокол работы в vi",
+    "outputs-osm": "протокол терминала",
+}
 TEXT_EXT = {".py", ".yml", ".yaml", ".json", ".txt", ".cfg", ".conf", ".xml", ".sh", ".md", ".rules", ""}
 
 
@@ -44,6 +41,17 @@ def tree_lines(base, rel_prefix):
             size = os.path.getsize(p)
             lines.append("- [{0}]({1}/{0}) ({2})".format(rel, rel_prefix, human(size)))
     return lines
+
+
+def gallery(lab_dir):
+    with open(os.path.join(lab_dir, "report", "report.json"), encoding="utf-8") as report:
+        blocks = json.load(report)["blocks"]
+    cells = ['<td width="50%"><a href="{0}"><img src="{0}"></a><br>{1}</td>'.format(b["image"][3:], html.escape(b["caption"]))
+             for b in blocks if "/files/shots/" in b.get("image", "")]
+    if not cells:
+        return []
+    rows = ["<tr>" + "".join(cells[i:i + 2]) + "</tr>" for i in range(0, len(cells), 2)]
+    return ["", "## Снимки экрана", "", "<table>"] + rows + ["</table>"]
 
 
 def human(n):
@@ -97,26 +105,28 @@ def main():
             md += ["- [PDF](../../reports/lab-{0}.pdf) · [DOCX](../../reports/lab-{0}.docx)".format(lab), ""]
         else:
             md += ["- готовится", ""]
+        files = tree_lines(mat, "materials")
         md += ["## Материалы работы", "",
-               "Итоговые версии файлов, созданных при выполнении работы (сняты со стенда после прогона):", ""]
-        md += tree_lines(mat, "materials") or ["- нет"]
+               "Итоговые версии файлов, созданных при выполнении работы (сняты со стенда после прогона):" if files
+               else "Отдельных файлов в этой работе не создавалось, результат записан в протоколе и на снимках экрана."]
+        md += [""] + files if files else []
+        md += gallery(lab_dir)
         md += ["", "## Как выполнялась работа", ""]
-        md.append("- [scenario.yml](scenario.yml): команды работы в порядке методички")
-        for extra, desc in (("scenario-osm.yml", "вариант сценария на OpenStreetMap"),
+        for extra, desc in (("scenario.yml", "команды работы в порядке методички"),
+                            ("scenario-gui.yml", "запуск программ с графическим интерфейсом"),
+                            ("scenario-vi.yml", "правка файла в редакторе vi"),
+                            ("scenario-osm.yml", "вариант сценария на OpenStreetMap"),
                             ("prepare.sh", "подготовка стенда до начала записи"),
                             ("NOTES.md", "соответствие шагов методички и отличия от неё"),
                             ("NOTES-osm.md", "заметки к варианту OpenStreetMap")):
             if os.path.exists(os.path.join(lab_dir, extra)):
                 md.append("- [{}]({}): {}".format(extra, extra, desc))
-        prep = os.path.join(lab_dir, "prepare.sh")
-        if os.path.exists(prep) and "start-csr1kv.sh" in open(prep, encoding="utf-8").read():
-            md.append("- [lab-env/start-csr1kv.sh](../../lab-env/start-csr1kv.sh) и "
-                      "[tools/csr1kv_emulator](../../tools/csr1kv_emulator): маршрутизатор CSR1kv (эмулятор IOS XE)")
         for o in outs:
-            label = "протокол терминала" if o == "outputs" else "протокол ({})".format(o.split("-", 1)[1].upper())
+            if not os.path.exists(os.path.join(lab_dir, o, "transcript.txt")):
+                continue
             link = run_link(lab_dir, o)
             md.append("- [{}/transcript.txt]({}/transcript.txt): {}{}".format(
-                o, o, label, ", [прогоны в GitHub Actions]({})".format(link) if link else ""))
+                o, o, PROTOCOLS[o], ", [прогоны в GitHub Actions]({})".format(link) if link else ""))
         open(os.path.join(lab_dir, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
         print("{:8} materials: {} файлов".format(lab, sum(len(f) for _, _, f in os.walk(mat))))
 

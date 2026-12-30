@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import json
+import sys
+import urllib.request
+
+with urllib.request.urlopen("http://10.0.2.2:8098", json.dumps(sys.argv[1:]).encode(), timeout=900) as reply:
+    with open("/var/lib/shots/" + reply.headers["X-Name"] + ".png", "wb") as picture:
+        picture.write(reply.read())

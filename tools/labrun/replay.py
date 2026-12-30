@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Повторная обработка "сырого" потока pty (raw.log) без повторного запуска стенда.
-
-labrun сохраняет весь поток из псевдотерминала в raw.log. Этот скрипт прогоняет тот же
-сценарий по сохранённому потоку и заново формирует steps/*.txt и transcript.txt
-(например, после исправления разбора приглашений). Команды при этом не выполняются.
-
-  python tools/labrun/replay.py labs/<lab>/scenario.yml raw.log --out out/<lab>
-"""
 
 import argparse
 import os
@@ -14,7 +6,6 @@ import re
 import sys
 import types
 
-# заглушки для Windows: pwd и pexpect нужны labrun только при реальном запуске
 pwd_stub = types.ModuleType("pwd")
 pwd_stub.getpwnam = lambda name: types.SimpleNamespace(pw_dir="/home/" + name, pw_uid=1000, pw_gid=1000)
 sys.modules.setdefault("pwd", pwd_stub)
@@ -34,11 +25,10 @@ pexpect_stub.EOF = _EOF
 sys.modules["pexpect"] = pexpect_stub
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import labrun  # noqa: E402
+import labrun
 
 
 class FakeChild(object):
-    """Отдаёт сохранённый поток так же, как его отдавал бы pexpect."""
 
     def __init__(self, stream):
         self.s = stream
@@ -105,7 +95,6 @@ def main():
         runner.pending = prompt
 
     runner.start_shell = start_shell
-    # шаги host и write_file при повторе не выполняются
     sc["steps"] = [s if "cmd" in s else dict(s, _skip=True) for s in sc["steps"]]
     orig = runner.run_step
 

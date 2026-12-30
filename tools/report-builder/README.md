@@ -7,11 +7,14 @@ DOCX и PDF по ГОСТ 7.32-2017: формат A4, поля 30/15/20/20 мм,
 ## Команды
 
 ```
-python tools/report-builder/build.py labs/<папка>            # DOCX и PDF в каталоге reports/
-python tools/report-builder/build.py labs/<папка> --no-pdf   # только DOCX
-python tools/report-builder/build_all.py [--qa-dir DIR]      # все отчёты и проверка PDF
-python tools/report-builder/fit_layout.py labs/<папка>       # подгонка вёрстки, см. ниже
+python tools/report-builder/build.py labs/<папка>
+python tools/report-builder/build_all.py
+python tools/report-builder/fit_layout.py labs/<папка>
 ```
+
+- `build.py` собирает DOCX и PDF в каталоге `reports/`, с ключом `--no-pdf` только DOCX.
+- `build_all.py` собирает все отчёты и проверяет PDF, `--qa-dir DIR` задаёт папку для проверки.
+- `fit_layout.py` подгоняет вёрстку, см. ниже.
 
 Нужны Python 3 с пакетами Pillow, PyMuPDF и fontTools, Node.js с пакетом `docx` (`npm install`
 в этой папке) и Microsoft Word: PDF экспортируется через Word скриптом `docx2pdf.ps1`.

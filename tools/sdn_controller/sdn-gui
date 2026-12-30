@@ -1,0 +1,2 @@
+#!/bin/sh
+exec ip netns exec Admin sudo -u devasc -H env -u XDG_CONFIG_HOME DISPLAY=:99 python3 /opt/labnet/gui.py "$@"

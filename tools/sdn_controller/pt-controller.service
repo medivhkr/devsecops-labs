@@ -1,0 +1,5 @@
+[Unit]
+Description=PT-Controller0
+
+[Service]
+ExecStart=/usr/sbin/ip netns exec PT-Controller sh /opt/labnet/controller.sh

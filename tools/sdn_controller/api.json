@@ -1,0 +1,83 @@
+[
+  {
+    "group": "Ticket",
+    "name": "addTicket",
+    "verb": "POST",
+    "url": "/api/v1/ticket",
+    "about": "Creates a service ticket for a user of the controller. The ticket authorizes all other requests and is sent in the X-Auth-Token header.",
+    "header": {"Content-Type": "application/json"},
+    "body": {"username": "string", "password": "string"},
+    "answer": {"response": {"idleTimeout": 900, "serviceTicket": "string", "sessionTimeout": 3600}, "version": "1.0"},
+    "codes": {"201": "Created. The ticket is in the serviceTicket field.", "401": "Unauthorized. The username or the password is wrong."}
+  },
+  {
+    "group": "Ticket",
+    "name": "deleteTicket",
+    "verb": "DELETE",
+    "url": "/api/v1/ticket/{ticket}",
+    "about": "Deletes the service ticket. Requests with this ticket are no longer accepted.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": "Ticket deleted", "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid."}
+  },
+  {
+    "group": "Network Device",
+    "name": "getNetworkDevices",
+    "verb": "GET",
+    "url": "/api/v1/network-device",
+    "about": "Returns the list of network devices discovered by the controller.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": [{"hostname": "string", "managementIpAddress": "string", "platformId": "string", "softwareVersion": "string"}], "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid."}
+  },
+  {
+    "group": "Network Device",
+    "name": "getNetworkDeviceCount",
+    "verb": "GET",
+    "url": "/api/v1/network-device/count",
+    "about": "Returns the number of discovered network devices.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": 0, "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid."}
+  },
+  {
+    "group": "Network Device",
+    "name": "getNetworkDeviceById",
+    "verb": "GET",
+    "url": "/api/v1/network-device/{id}",
+    "about": "Returns one network device by its id.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": {"hostname": "string", "managementIpAddress": "string", "platformId": "string", "softwareVersion": "string"}, "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid.", "404": "Not found."}
+  },
+  {
+    "group": "Host",
+    "name": "getHosts",
+    "verb": "GET",
+    "url": "/api/v1/host",
+    "about": "Returns the list of end devices connected to the network.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": [{"hostName": "string", "hostIp": "string", "hostMac": "string", "connectedInterfaceName": "string"}], "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid."}
+  },
+  {
+    "group": "Host",
+    "name": "getHostCount",
+    "verb": "GET",
+    "url": "/api/v1/host/count",
+    "about": "Returns the number of end devices.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": 0, "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid."}
+  },
+  {
+    "group": "Host",
+    "name": "getHostById",
+    "verb": "GET",
+    "url": "/api/v1/host/{id}",
+    "about": "Returns one end device by its id.",
+    "header": {"X-Auth-Token": "string"},
+    "answer": {"response": {"hostName": "string", "hostIp": "string", "hostMac": "string", "connectedInterfaceName": "string"}, "version": "1.0"},
+    "codes": {"200": "OK.", "401": "Unauthorized. The ticket is empty or invalid.", "404": "Not found."}
+  }
+]
