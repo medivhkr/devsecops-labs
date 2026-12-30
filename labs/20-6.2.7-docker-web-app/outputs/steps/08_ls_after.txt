@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ ls -l user-input.sh
+-rwxrwxr-x+ 1 devasc devasc 85 Dec 29 19:04 user-input.sh

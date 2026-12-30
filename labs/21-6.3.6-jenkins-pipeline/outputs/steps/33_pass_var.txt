@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ PASS=$(docker exec jenkins_server cat /var/jenkin
+s_home/secrets/initialAdminPassword)

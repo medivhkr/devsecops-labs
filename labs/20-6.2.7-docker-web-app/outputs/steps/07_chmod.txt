@@ -1,0 +1,1 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ chmod a+x user-input.sh

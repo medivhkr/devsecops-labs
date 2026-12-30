@@ -1,0 +1,15 @@
+name: "Лаб. 6.3.6: Конвейер CI/CD в Jenkins"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 21-6.3.6-jenkins-pipeline
+      env: vm

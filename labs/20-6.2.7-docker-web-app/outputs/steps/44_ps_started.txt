@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ docker ps
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS                  PORTS
+                                       NAMES
+a4e0333aacd7   sampleapp   "/bin/sh -c 'python3…"   26 seconds ago   Up Less than a second   0.0.0.0
+:8080->8080/tcp, [::]:8080->8080/tcp   samplerunning

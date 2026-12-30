@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ docker ps
+CONTAINER ID   IMAGE                 COMMAND                  CREATED          STATUS          PORTS
+                                                    NAMES
+78141ea9e2d1   sampleapp             "/bin/sh -c 'python3…"   19 seconds ago   Up 18 seconds   0.0.0
+.0:5050->5050/tcp, [::]:5050->5050/tcp              samplerunning
+fe3a83cce57a   jenkins/jenkins:lts   "/usr/bin/tini -- /u…"   3 minutes ago    Up 3 minutes    0.0.0
+.0:8080->8080/tcp, [::]:8080->8080/tcp, 50000/tcp   jenkins_server

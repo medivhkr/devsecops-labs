@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ sed -i 's/8080/5050/' sample_app.py && grep -n 50
+50 sample_app.py
+12:    sample.run(host="0.0.0.0", port=5050)

@@ -1,0 +1,12 @@
+devasc@labvm:~/labs/devnet-src/sample-app$  * Serving Flask app 'sample_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WS
+GI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://10.0.137.129:8080
+Press CTRL+C to quit
+127.0.0.1 - - [29/Dec/2026 19:04:50] "GET / HTTP/1.1" 200 -
+curl http://0.0.0.0:8080
+127.0.0.1 - - [29/Dec/2026 19:04:50] "GET / HTTP/1.1" 200 -
+You are calling me from 127.0.0.1

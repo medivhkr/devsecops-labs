@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=dave' -F 'password=differentpa
+ssword' 'https://0.0.0.0:5000/signup/v2'
+signup success

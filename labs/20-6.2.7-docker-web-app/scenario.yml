@@ -1,0 +1,219 @@
+lab: "6.2.7"
+title: "Lab - Build a Sample Web App in a Docker Container"
+shell_init:
+  - "export PIP_BREAK_SYSTEM_PACKAGES=1 PATH=$HOME/.local/bin:$PATH"
+collect:
+  - ~/labs/devnet-src/sample-app
+  - /var/lib/shots
+steps:
+  - id: cd_app
+    title: "Part 2 Step 1: каталог sample-app и пустой файл user-input.sh"
+    cmd: "cd labs/devnet-src/sample-app/"
+  - id: touch
+    title: "Part 2 Step 1: создание файла"
+    cmd: "touch user-input.sh && ls -l"
+  - id: user_input
+    title: "Part 2 Step 3-5: текст скрипта user-input.sh"
+    write_file:
+      path: ~/labs/devnet-src/sample-app/user-input.sh
+      content: |
+        #!/bin/bash
+        echo -n "Enter Your Name: "
+        read userName
+        echo "Your name is $userName."
+  - id: shot_user_input
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/user-input.sh vscode_user_input --height 480"
+  - id: run_user_input
+    title: "Part 2 Step 6: запуск скрипта"
+    cmd: "bash user-input.sh"
+    interact:
+      - expect: "Enter Your Name: "
+        send: "Adis"
+  - id: ls_before
+    title: "Part 2 Step 7: права до chmod"
+    cmd: "ls -l user-input.sh"
+  - id: chmod
+    title: "Part 2 Step 7: chmod a+x"
+    cmd: "chmod a+x user-input.sh"
+  - id: ls_after
+    title: "Part 2 Step 7: права после chmod"
+    cmd: "ls -l user-input.sh"
+  - id: mv
+    title: "Part 2 Step 8: имя без расширения"
+    cmd: "mv user-input.sh user-input"
+  - id: run_direct
+    title: "Part 2 Step 9: запуск без bash"
+    cmd: "./user-input"
+    interact:
+      - expect: "Enter Your Name: "
+        send: "Adis"
+  - id: pip_flask
+    title: "Part 3 Step 1: установка Flask"
+    cmd: "pip3 install flask"
+  - id: app_v1
+    title: "Part 3 Step 2-6: sample_app.py, первая версия"
+    write_file:
+      path: ~/labs/devnet-src/sample-app/sample_app.py
+      content: |
+        from flask import Flask
+        from flask import request
+
+        sample = Flask(__name__)
+
+        @sample.route("/")
+        def main():
+            return "You are calling me from " + request.remote_addr + "\n"
+
+        if __name__ == "__main__":
+            sample.run(host="0.0.0.0", port=8080)
+  - id: shot_app_v1
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/sample_app.py vscode_app_v1 --height 480"
+  - id: run_app_v1
+    title: "Part 3 Step 7: запуск веб-приложения"
+    cmd: "python3 sample_app.py &"
+  - id: wait_v1
+    host: "timeout 30 bash -c 'until curl -s http://127.0.0.1:8080 >/dev/null; do sleep 1; done'"
+  - id: curl_v1
+    title: "Part 3 Step 8: проверка через curl"
+    cmd: "curl http://0.0.0.0:8080"
+  - id: shot_web_v1
+    host: "shot web http://0.0.0.0:8080/ web_v1 --height 260"
+  - id: stop_v1
+    title: "Part 3 Step 9: остановка сервера"
+    cmd: "fg"
+    interact:
+      - expect: "sample_app.py"
+        delay: 1
+        sendcontrol: "c"
+  - id: cat_html
+    title: "Part 4 Step 1: templates/index.html"
+    cmd: "cat templates/index.html"
+  - id: cat_css
+    title: "Part 4 Step 1: static/style.css"
+    cmd: "cat static/style.css"
+  - id: app_v2
+    title: "Part 4 Step 2: sample_app.py с шаблоном"
+    write_file:
+      path: ~/labs/devnet-src/sample-app/sample_app.py
+      content: |
+        from flask import Flask
+        from flask import request
+        from flask import render_template
+
+        sample = Flask(__name__)
+
+        @sample.route("/")
+        def main():
+            return render_template("index.html")
+
+        if __name__ == "__main__":
+            sample.run(host="0.0.0.0", port=8080)
+  - id: shot_app_v2
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/sample_app.py vscode_app_v2 --height 480"
+  - id: shot_index
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/templates/index.html vscode_index --height 480 --folder /home/devasc/labs/devnet-src/sample-app"
+  - id: run_app_v2
+    title: "Part 4 Step 3: запуск второй версии"
+    cmd: "python3 sample_app.py &"
+  - id: wait_v2
+    host: "timeout 30 bash -c 'until curl -s http://127.0.0.1:8080 >/dev/null; do sleep 1; done'"
+  - id: curl_v2
+    title: "Part 4 Step 4: проверка через curl"
+    cmd: "curl http://0.0.0.0:8080"
+  - id: shot_web_v2
+    host: "shot web http://0.0.0.0:8080/ web_v2 --height 260"
+  - id: stop_v2
+    title: "Part 4 Step 5: остановка сервера"
+    cmd: "fg"
+    interact:
+      - expect: "sample_app.py"
+        delay: 1
+        sendcontrol: "c"
+  - id: build_script
+    title: "Part 5: скрипт sample-app.sh"
+    write_file:
+      path: ~/labs/devnet-src/sample-app/sample-app.sh
+      content: |
+        #!/bin/bash
+
+        mkdir tempdir
+        mkdir tempdir/templates
+        mkdir tempdir/static
+
+        cp sample_app.py tempdir/.
+        cp -r templates/* tempdir/templates/.
+        cp -r static/* tempdir/static/.
+
+        echo "FROM python" > tempdir/Dockerfile
+        echo "RUN pip install flask" >> tempdir/Dockerfile
+        echo "COPY  ./static /home/myapp/static/" >> tempdir/Dockerfile
+        echo "COPY  ./templates /home/myapp/templates/" >> tempdir/Dockerfile
+        echo "COPY  sample_app.py /home/myapp/" >> tempdir/Dockerfile
+        echo "EXPOSE 8080" >> tempdir/Dockerfile
+        echo "CMD python3 /home/myapp/sample_app.py" >> tempdir/Dockerfile
+
+        cd tempdir
+        docker build -t sampleapp .
+
+        docker run -t -d -p 8080:8080 --name samplerunning sampleapp
+        docker ps -a
+  - id: shot_build_script
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/sample-app.sh vscode_build_script --height 640"
+  - id: run_build
+    title: "Part 6 Step 1: сборка и запуск контейнера"
+    cmd: "bash ./sample-app.sh"
+  - id: ls_tempdir
+    title: "Part 6 Step 2a: каталог tempdir"
+    cmd: "ls tempdir/"
+  - id: cat_dockerfile
+    title: "Part 6 Step 2b: готовый Dockerfile"
+    cmd: "cat tempdir/Dockerfile"
+  - id: shot_dockerfile
+    host: "shot code /home/devasc/labs/devnet-src/sample-app/tempdir/Dockerfile vscode_dockerfile --height 480 --folder /home/devasc/labs/devnet-src/sample-app"
+  - id: ps_file
+    title: "Part 6 Step 2c: вывод docker ps в файл"
+    cmd: "docker ps -a >> running.txt && cat running.txt"
+  - id: curl_docker
+    title: "Part 6 Step 2d: приложение в контейнере"
+    cmd: "curl http://172.17.0.1:8080"
+  - id: shot_web_docker
+    host: "shot web http://localhost:8080/ web_docker --height 260"
+  - id: ip_address
+    title: "Part 6 Step 2e: интерфейс docker0"
+    cmd: "ip address"
+  - id: exec
+    title: "Part 6 Step 3: оболочка внутри контейнера"
+    cmd: "docker exec -it samplerunning /bin/bash"
+    interact:
+      - expect: ":/# "
+        send: "ls"
+      - expect: ":/# "
+        send: "ls home/myapp/"
+      - expect: ":/# "
+        send: "exit"
+  - id: stop
+    title: "Part 6 Step 4a: остановка контейнера"
+    cmd: "docker stop samplerunning"
+  - id: ps_stopped
+    title: "Part 6 Step 4a: остановленный контейнер в списке"
+    cmd: "docker ps -a"
+  - id: shot_web_stopped
+    host: "shot web http://localhost:8080/ web_stopped"
+  - id: start
+    title: "Part 6 Step 4b: повторный запуск"
+    cmd: "docker start samplerunning"
+  - id: ps_started
+    title: "Part 6 Step 4b: контейнер снова работает"
+    cmd: "docker ps"
+  - id: stop_again
+    title: "Part 6 Step 4c: остановка"
+    cmd: "docker stop samplerunning"
+  - id: rm
+    title: "Part 6 Step 4c: удаление контейнера"
+    cmd: "docker rm samplerunning"
+  - id: ps_empty
+    title: "Part 6 Step 4c: список контейнеров пуст"
+    cmd: "docker ps -a"
+  - id: images
+    title: "Part 6: образы на стенде"
+    cmd: "docker images"

@@ -1,0 +1,22 @@
+name: "Лаб. 6.5.10: Хранение паролей"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/22-6.5.10-password-evolution/scenario.yml"
+      - "labs/22-6.5.10-password-evolution/prepare.sh"
+      - "labs/22-6.5.10-password-evolution/src/**"
+      - "tools/shots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 22-6.5.10-password-evolution
+      env: vm

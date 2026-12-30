@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git commit -m "Changed port from 8080 to 5050."
+[master 62931e0] Changed port from 8080 to 5050.
+ 6 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 tempdir/Dockerfile
+ create mode 100644 tempdir/sample_app.py
+ create mode 100644 tempdir/static/style.css
+ create mode 100644 tempdir/templates/index.html

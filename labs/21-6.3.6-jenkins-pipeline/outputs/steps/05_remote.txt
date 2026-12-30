@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git remote add origin git@github.com:medivhkr/sam
+ple-app.git

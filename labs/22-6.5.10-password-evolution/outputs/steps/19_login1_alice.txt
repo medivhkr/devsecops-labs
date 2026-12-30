@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=alice' -F 'password=myalicepas
+sword' 'https://0.0.0.0:5000/login/v1'
+login success

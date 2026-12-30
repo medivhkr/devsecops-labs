@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ cat static/style.css
+body {background: lightsteelblue;}

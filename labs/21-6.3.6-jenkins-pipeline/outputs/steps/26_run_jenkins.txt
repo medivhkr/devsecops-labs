@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ docker run --rm -u root -p 8080:8080 -v jenkins-d
+ata:/var/jenkins_home -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.soc
+k -v "$HOME":/home --name jenkins_server jenkins/jenkins:lts > ~/jenkins.log 2>&1 &
+[1] 11645

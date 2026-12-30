@@ -1,0 +1,77 @@
+devasc@labvm:~/labs/devnet-src/security$ bandit -q -ll password-evolution.py
+Run started:2026-12-29 19:05:07.634668+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:25:18
+24          try:
+25              c.execute("INSERT INTO USER_PLAIN (USERNAME,PASSWORD) "
+26                        "VALUES ('{0}', '{1}')".format(request.form['username'], request.form['pas
+sword']))
+27              conn.commit()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:37:12
+36          c = conn.cursor()
+37          query = "SELECT PASSWORD FROM USER_PLAIN WHERE USERNAME = '{0}'".format(username)
+38          c.execute(query)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:69:18
+68              hash_value = hashlib.sha256(request.form['password'].encode()).hexdigest()
+69              c.execute("INSERT INTO USER_HASH (USERNAME, HASH) "
+70                        "VALUES ('{0}', '{1}')".format(request.form['username'], hash_value))
+71              conn.commit()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:81:12
+80          c = conn.cursor()
+81          query = "SELECT HASH FROM USER_HASH WHERE USERNAME = '{0}'".format(username)
+82          c.execute(query)
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: ./password-evolution.py:104:17
+103     if __name__ == '__main__':
+104         app.run(host='0.0.0.0', port=5000, ssl_context='adhoc')
+
+--------------------------------------------------
+
+Code scanned:
+        Total lines of code: 87
+        Total lines skipped (#nosec): 0
+
+Run metrics:
+        Total issues (by severity):
+                Undefined: 0
+                Low: 0
+                Medium: 5
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 2
+                Medium: 3
+                High: 0
+Files skipped (0):

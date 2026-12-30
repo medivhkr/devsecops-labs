@@ -1,0 +1,10 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   sample-app.sh
+        modified:   sample_app.py
+        new file:   tempdir/Dockerfile
+        new file:   tempdir/sample_app.py
+        new file:   tempdir/static/style.css
+        new file:   tempdir/templates/index.html

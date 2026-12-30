@@ -1,0 +1,135 @@
+lab: "6.3.6"
+title: "Lab - Build a CI/CD Pipeline Using Jenkins"
+collect:
+  - ~/labs/devnet-src/jenkins/sample-app
+  - /var/lib/shots
+steps:
+  - id: git_name
+    title: "Part 2 Step 2: имя автора"
+    cmd: "git config --global user.name \"Adis Azamatov\""
+  - id: git_email
+    title: "Part 2 Step 2: адрес автора"
+    cmd: "git config --global user.email 147084862+medivhkr@users.noreply.github.com"
+  - id: cd
+    title: "Part 2 Step 3: каталог sample-app"
+    cmd: "cd labs/devnet-src/jenkins/sample-app/"
+  - id: init
+    title: "Part 2 Step 3: git init"
+    cmd: "git init"
+  - id: remote
+    title: "Part 2 Step 4: удалённый репозиторий"
+    cmd: "git remote add origin git@github.com:medivhkr/sample-app.git"
+  - id: add_1
+    title: "Part 2 Step 5a: индексирование файлов"
+    cmd: "git add *"
+  - id: status_1
+    title: "Part 2 Step 5b: git status"
+    cmd: "git status"
+  - id: commit_1
+    title: "Part 2 Step 5c: первая фиксация"
+    cmd: "git commit -m \"Committing sample-app files.\""
+  - id: push_1
+    title: "Part 2 Step 5d: отправка на GitHub"
+    cmd: "git push origin master"
+  - id: shot_github_1
+    host: "shot web https://github.com/medivhkr/sample-app/tree/master github_first --wait 5"
+  - id: port_py
+    title: "Part 3 Step 2a: порт 5050 в sample_app.py"
+    cmd: "sed -i 's/8080/5050/' sample_app.py && grep -n 5050 sample_app.py"
+  - id: port_sh
+    title: "Part 3 Step 2b: порт 5050 в sample-app.sh"
+    cmd: "sed -i 's/8080/5050/g' sample-app.sh && grep -n 5050 sample-app.sh"
+  - id: shot_py
+    host: "shot code /home/devasc/labs/devnet-src/jenkins/sample-app/sample_app.py vscode_sample_app --height 480"
+  - id: shot_sh
+    host: "shot code /home/devasc/labs/devnet-src/jenkins/sample-app/sample-app.sh vscode_sample_sh --height 640"
+  - id: build_local
+    title: "Part 3 Step 3a: сборка и запуск"
+    cmd: "bash ./sample-app.sh"
+  - id: wait_local
+    host: "timeout 30 bash -c 'until curl -s http://127.0.0.1:5050 >/dev/null; do sleep 1; done'"
+  - id: curl_local
+    title: "Part 3 Step 3b: приложение на порту 5050"
+    cmd: "curl http://localhost:5050"
+  - id: shot_app
+    host: "shot web http://localhost:5050/ web_app_5050 --height 260"
+  - id: stop_local
+    title: "Part 3 Step 3c: остановка и удаление контейнера"
+    cmd: "docker stop samplerunning && docker rm samplerunning"
+  - id: add_2
+    title: "Part 3 Step 4a: индексирование изменений"
+    cmd: "git add *"
+  - id: status_2
+    title: "Part 3 Step 4a: git status"
+    cmd: "git status"
+  - id: commit_2
+    title: "Part 3 Step 4a: вторая фиксация"
+    cmd: "git commit -m \"Changed port from 8080 to 5050.\""
+  - id: push_2
+    title: "Part 3 Step 4a: отправка на GitHub"
+    cmd: "git push origin master"
+  - id: shot_github_2
+    host: "shot web https://github.com/medivhkr/sample-app/commits/master github_commits --wait 5"
+  - id: pull
+    title: "Part 4 Step 1: образ Jenkins"
+    cmd: "docker pull jenkins/jenkins:lts"
+  - id: run_jenkins
+    title: "Part 4 Step 2: запуск сервера Jenkins"
+    cmd: "docker run --rm -u root -p 8080:8080 -v jenkins-data:/var/jenkins_home -v $(which docker):/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock -v \"$HOME\":/home --name jenkins_server jenkins/jenkins:lts > ~/jenkins.log 2>&1 &"
+  - id: wait_jenkins
+    host: "timeout 240 bash -c 'until grep -q \"fully up and running\" /home/devasc/jenkins.log; do sleep 2; done'"
+  - id: jenkins_log
+    title: "Part 4 Step 3: пароль администратора в журнале"
+    cmd: "grep -A 12 'initial setup is required' ~/jenkins.log; grep 'fully up' ~/jenkins.log"
+  - id: exec_password
+    title: "Part 4 Step 3: тот же пароль в контейнере"
+    cmd: "docker exec -it jenkins_server /bin/bash"
+    interact:
+      - expect: ":/# "
+        send: "cat /var/jenkins_home/secrets/initialAdminPassword"
+      - expect: ":/# "
+        send: "exit"
+  - id: ui_setup
+    host: "jenkins-ui setup"
+    timeout: 1200
+  - id: ui_build
+    host: "jenkins-ui build $(cat /run/github-token)"
+  - id: ui_run_build
+    host: "jenkins-ui run BuildAppJob jenkins_run_build BuildAppJob"
+  - id: pass_var
+    title: "Part 6 Step 5: пароль для запроса журнала"
+    cmd: "PASS=$(docker exec jenkins_server cat /var/jenkins_home/secrets/initialAdminPassword)"
+  - id: console_build
+    title: "Part 6 Step 5: журнал BuildAppJob"
+    cmd: "curl -s -u admin:$PASS http://localhost:8080/job/BuildAppJob/lastBuild/consoleText"
+  - id: ps_two
+    title: "Part 6 Step 5: два контейнера"
+    cmd: "docker ps"
+  - id: shot_app_jenkins
+    host: "shot web http://localhost:5050/ web_app_jenkins --height 260"
+  - id: stop_7
+    title: "Part 7: остановка контейнера перед новой сборкой"
+    cmd: "docker stop samplerunning"
+  - id: rm_7
+    title: "Part 7: удаление контейнера"
+    cmd: "docker rm samplerunning"
+  - id: ui_test
+    host: "jenkins-ui test"
+  - id: ui_run_test
+    host: "jenkins-ui run BuildAppJob jenkins_run_test TestAppJob"
+  - id: console_test
+    title: "Part 7 Step 5: журнал TestAppJob"
+    cmd: "curl -s -u admin:$PASS http://localhost:8080/job/TestAppJob/lastBuild/consoleText"
+  - id: ui_pipeline
+    host: "jenkins-ui pipeline"
+  - id: ui_run_pipeline
+    host: "jenkins-ui run SamplePipeline jenkins_run_pipeline SamplePipeline"
+  - id: console_pipeline
+    title: "Part 8 Step 4: журнал SamplePipeline"
+    cmd: "curl -s -u admin:$PASS http://localhost:8080/job/SamplePipeline/lastBuild/consoleText"
+  - id: ps_end
+    title: "Part 8: контейнер, запущенный конвейером"
+    cmd: "docker ps"
+  - id: git_log
+    title: "Фиксации в репозитории sample-app"
+    cmd: "git log --oneline"

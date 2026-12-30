@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ bash user-input.sh
+Enter Your Name: Adis
+Your name is Adis.

@@ -1,0 +1,17 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ docker pull jenkins/jenkins:lts
+lts: Pulling from jenkins/jenkins
+a6dd1c05fbba: Pull complete
+2118bec983ee: Pull complete
+ca840ec633ac: Pull complete
+45d5f38eebe7: Pull complete
+e4abba0072b0: Pull complete
+dd87087cb197: Pull complete
+071cbf5e24b4: Pull complete
+693ec166f2a9: Pull complete
+148574c5c1ad: Pull complete
+45aa6e0a51af: Pull complete
+910e8e656100: Pull complete
+79c032990002: Pull complete
+Digest: sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+Status: Downloaded newer image for jenkins/jenkins:lts
+docker.io/jenkins/jenkins:lts

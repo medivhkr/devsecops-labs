@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ docker stop samplerunning
+samplerunning

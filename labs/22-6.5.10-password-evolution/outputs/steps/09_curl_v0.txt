@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/security$ curl -k https://0.0.0.0:5000/
+Welcome to the hands-on lab for an evolution of password systems!

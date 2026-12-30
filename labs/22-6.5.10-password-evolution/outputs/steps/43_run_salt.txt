@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/security$ python3 salt.py
+rick bbfc0f222c2a4a7994f6b9f08f883955 44f3a5157c9e7fdeb22170fac6bc7e5931b496bed1d6a24549b764074d5835
+ef
+allan a520f06bc6784d3e81cac67b4264e7b8 e07c96f17536dc6e12fec724181a9adbe4ee3ad03b1dc366b94b2f82df97a
+35c

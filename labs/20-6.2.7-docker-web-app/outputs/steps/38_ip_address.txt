@@ -1,0 +1,24 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ ip address
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc mq state UP group default qlen 1000
+    link/ether 12:ff:f1:aa:3f:e5 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.137.129/20 metric 100 brd 10.0.143.255 scope global dynamic enp39s0
+       valid_lft 3420sec preferred_lft 3420sec
+    inet6 fe80::10ff:f1ff:feaa:3fe5/64 scope link
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 42:63:c7:5d:7a:14 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4063:c7ff:fe5d:7a14/64 scope link
+       valid_lft forever preferred_lft forever
+6: veth3387bcb@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP
+ group default
+    link/ether a2:72:61:67:0c:2a brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::8482:faff:fe4f:cd3/64 scope link
+       valid_lft forever preferred_lft forever

@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git commit -m "Committing sample-app files."
+[master (root-commit) 3a54e5b] Committing sample-app files.
+ 4 files changed, 45 insertions(+)
+ create mode 100644 sample-app.sh
+ create mode 100644 sample_app.py
+ create mode 100644 static/style.css
+ create mode 100644 templates/index.html

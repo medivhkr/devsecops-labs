@@ -1,0 +1,229 @@
+devasc@labvm:~$ cd labs/devnet-src/sample-app/
+devasc@labvm:~/labs/devnet-src/sample-app$ touch user-input.sh && ls -l
+total 8
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 sample-app.sh
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 sample_app.py
+drwxrwxr-x+ 2 devasc devasc 4096 Dec 29 19:04 static
+drwxrwxr-x+ 2 devasc devasc 4096 Dec 29 19:04 templates
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 user-input.sh
+devasc@labvm:~/labs/devnet-src/sample-app$ bash user-input.sh
+Enter Your Name: Adis
+Your name is Adis.
+devasc@labvm:~/labs/devnet-src/sample-app$ ls -l user-input.sh
+-rw-rw-r--+ 1 devasc devasc 85 Dec 29 19:04 user-input.sh
+devasc@labvm:~/labs/devnet-src/sample-app$ chmod a+x user-input.sh
+devasc@labvm:~/labs/devnet-src/sample-app$ ls -l user-input.sh
+-rwxrwxr-x+ 1 devasc devasc 85 Dec 29 19:04 user-input.sh
+devasc@labvm:~/labs/devnet-src/sample-app$ mv user-input.sh user-input
+devasc@labvm:~/labs/devnet-src/sample-app$ ./user-input
+Enter Your Name: Adis
+Your name is Adis.
+devasc@labvm:~/labs/devnet-src/sample-app$ pip3 install flask
+Defaulting to user installation because normal site-packages is not writeable
+Collecting flask
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting blinker>=1.9.0 (from flask)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: click>=8.1.3 in /usr/lib/python3/dist-packages (from flask) (8.1.6)
+Collecting itsdangerous>=2.2.0 (from flask)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: jinja2>=3.1.2 in /usr/lib/python3/dist-packages (from flask) (3.1.2)
+Requirement already satisfied: markupsafe>=2.1.1 in /usr/lib/python3/dist-packages (from flask) (2.1
+.5)
+Collecting werkzeug>=3.1.0 (from flask)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 14.5 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 63.4 MB/s eta 0:00:00
+Installing collected packages: werkzeug, itsdangerous, blinker, flask
+Successfully installed blinker-1.9.0 flask-3.1.3 itsdangerous-2.2.0 werkzeug-3.1.9
+devasc@labvm:~/labs/devnet-src/sample-app$ python3 sample_app.py &
+[1] 10443
+devasc@labvm:~/labs/devnet-src/sample-app$  * Serving Flask app 'sample_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WS
+GI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://10.0.137.129:8080
+Press CTRL+C to quit
+127.0.0.1 - - [29/Dec/2026 19:04:50] "GET / HTTP/1.1" 200 -
+curl http://0.0.0.0:8080
+127.0.0.1 - - [29/Dec/2026 19:04:50] "GET / HTTP/1.1" 200 -
+You are calling me from 127.0.0.1
+devasc@labvm:~/labs/devnet-src/sample-app$ 127.0.0.1 - - [29/Dec/2026 19:04:51] "GET / HTTP/1.1" 200
+ -
+127.0.0.1 - - [29/Dec/2026 19:04:51] "GET /favicon.ico HTTP/1.1" 404 -
+fg
+python3 sample_app.py
+^C
+devasc@labvm:~/labs/devnet-src/sample-app$ cat templates/index.html
+<html>
+<head>
+    <title>Sample app</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>You are calling me from {{request.remote_addr}}</h1>
+</body>
+</html>
+devasc@labvm:~/labs/devnet-src/sample-app$ cat static/style.css
+body {background: lightsteelblue;}
+devasc@labvm:~/labs/devnet-src/sample-app$ python3 sample_app.py &
+[1] 11081
+devasc@labvm:~/labs/devnet-src/sample-app$  * Serving Flask app 'sample_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WS
+GI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://10.0.137.129:8080
+Press CTRL+C to quit
+127.0.0.1 - - [29/Dec/2026 19:05:12] "GET / HTTP/1.1" 200 -
+curl http://0.0.0.0:8080
+127.0.0.1 - - [29/Dec/2026 19:05:12] "GET / HTTP/1.1" 200 -
+<html>
+<head>
+    <title>Sample app</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>You are calling me from 127.0.0.1</h1>
+</body>
+</html>
+devasc@labvm:~/labs/devnet-src/sample-app$ 127.0.0.1 - - [29/Dec/2026 19:05:13] "GET / HTTP/1.1" 200
+ -
+127.0.0.1 - - [29/Dec/2026 19:05:13] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Dec/2026 19:05:13] "GET /favicon.ico HTTP/1.1" 404 -
+fg
+python3 sample_app.py
+^C
+devasc@labvm:~/labs/devnet-src/sample-app$ bash ./sample-app.sh
+[+] Building 14.0s (10/10) FINISHED                                                  docker:default
+ => [internal] load build definition from Dockerfile                                           0.0s
+ => => transferring dockerfile: 305B                                                           0.0s
+ => [internal] load metadata for docker.io/library/python:latest                               0.3s
+ => [internal] load .dockerignore                                                              0.0s
+ => => transferring context: 2B                                                                0.0s
+ => [1/5] FROM docker.io/library/python:latest@sha256:df4a11766eb1fc814c2c6ee97f40f2b13447211  7.8s
+ => => resolve docker.io/library/python:latest@sha256:df4a11766eb1fc814c2c6ee97f40f2b13447211  0.0s
+ => => sha256:e3f7c7f9193f0b1e3787c2681642562301b79b3f7dc42cd4d69c38592ceb7ad 6.64kB / 6.64kB  0.0s
+ => => sha256:698d49b613c78a19f8c2d838a0048c4fc6942f43eb91b6a85d83ed5b1696a 25.62MB / 25.62MB  0.3s
+ => => sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c 10.95kB / 10.95kB  0.0s
+ => => sha256:0f36e2be713cc9740668084fb1313a5bf7020eb9d5af26006026c5234b4fe5b 2.32kB / 2.32kB  0.0s
+ => => sha256:b0a8c25fcc4a1bd6fb20746ceefa341604da76e8a8044eb166aa1ed4933a7 49.50MB / 49.50MB  0.5s
+ => => sha256:dd02494ead16a1ff24a4c73be11e5c9019b55a7e0ebf1eba25a4a363e9e48 68.01MB / 68.01MB  0.7s
+ => => sha256:b1f6b78086fc3a0080de98def43aec85e44468b25730b2fd33949256783 237.55MB / 237.55MB  2.8s
+ => => extracting sha256:b0a8c25fcc4a1bd6fb20746ceefa341604da76e8a8044eb166aa1ed4933a72c4      0.9s
+ => => sha256:d21258a10a47b1b5ce6cab6d2baba3f21ac2a26a6f80158108ef877b54e6024 6.09MB / 6.09MB  0.6s
+ => => sha256:889f335628b8297127a90f18ae965612272d7fd502222f98f1d328e1ffcbb 33.13MB / 33.13MB  1.0s
+ => => sha256:c83c23a395bfabfaecb817857bd36325133117bd3297404c9bf5a6ed5b464ec6 249B / 249B     0.8s
+ => => extracting sha256:698d49b613c78a19f8c2d838a0048c4fc6942f43eb91b6a85d83ed5b1696a360      0.4s
+ => => extracting sha256:dd02494ead16a1ff24a4c73be11e5c9019b55a7e0ebf1eba25a4a363e9e48cc2      1.3s
+ => => extracting sha256:b1f6b78086fc3a0080de98def43aec85e44468b25730b2fd3394925678353fec      3.6s
+ => => extracting sha256:d21258a10a47b1b5ce6cab6d2baba3f21ac2a26a6f80158108ef877b54e60242      0.1s
+ => => extracting sha256:889f335628b8297127a90f18ae965612272d7fd502222f98f1d328e1ffcbb3cd      0.5s
+ => => extracting sha256:c83c23a395bfabfaecb817857bd36325133117bd3297404c9bf5a6ed5b464ec6      0.0s
+ => [internal] load build context                                                              0.0s
+ => => transferring context: 1.19kB                                                            0.0s
+ => [2/5] RUN pip install flask                                                                5.8s
+ => [3/5] COPY  ./static /home/myapp/static/                                                   0.0s
+ => [4/5] COPY  ./templates /home/myapp/templates/                                             0.0s
+ => [5/5] COPY  sample_app.py /home/myapp/                                                     0.0s
+ => exporting to image                                                                         0.1s
+ => => exporting layers                                                                        0.1s
+ => => writing image sha256:5eb96f9de1a35fae5b6deb56be61546320f5d66f8309e42be4ca1f8e2980dde0   0.0s
+ => => naming to docker.io/library/sampleapp                                                   0.0s
+
+ 1 warning found (use docker --debug to expand):
+ - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to
+ OS signals (line 7)
+a4e0333aacd799d677694b0234775e06f1009720ea5ddd86791942237b14a784
+CONTAINER ID   IMAGE       COMMAND                  CREATED                  STATUS
+ PORTS                                         NAMES
+a4e0333aacd7   sampleapp   "/bin/sh -c 'python3…"   Less than a second ago   Up Less than a second
+ 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ ls tempdir/
+Dockerfile  sample_app.py  static  templates
+devasc@labvm:~/labs/devnet-src/sample-app$ cat tempdir/Dockerfile
+FROM python
+RUN pip install flask
+COPY  ./static /home/myapp/static/
+COPY  ./templates /home/myapp/templates/
+COPY  sample_app.py /home/myapp/
+EXPOSE 8080
+CMD python3 /home/myapp/sample_app.py
+devasc@labvm:~/labs/devnet-src/sample-app$ docker ps -a >> running.txt && cat running.txt
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS
+                             NAMES
+a4e0333aacd7   sampleapp   "/bin/sh -c 'python3…"   9 seconds ago   Up 8 seconds   0.0.0.0:8080->808
+0/tcp, [::]:8080->8080/tcp   samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ curl http://172.17.0.1:8080
+<html>
+<head>
+    <title>Sample app</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>You are calling me from 172.17.0.1</h1>
+</body>
+</html>
+devasc@labvm:~/labs/devnet-src/sample-app$ ip address
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc mq state UP group default qlen 1000
+    link/ether 12:ff:f1:aa:3f:e5 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.137.129/20 metric 100 brd 10.0.143.255 scope global dynamic enp39s0
+       valid_lft 3420sec preferred_lft 3420sec
+    inet6 fe80::10ff:f1ff:feaa:3fe5/64 scope link
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default
+    link/ether 42:63:c7:5d:7a:14 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4063:c7ff:fe5d:7a14/64 scope link
+       valid_lft forever preferred_lft forever
+6: veth3387bcb@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP
+ group default
+    link/ether a2:72:61:67:0c:2a brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet6 fe80::8482:faff:fe4f:cd3/64 scope link
+       valid_lft forever preferred_lft forever
+devasc@labvm:~/labs/devnet-src/sample-app$ docker exec -it samplerunning /bin/bash
+root@a4e0333aacd7:/# ls
+bin   dev  home  lib64  mnt  proc  run   srv  tmp  var
+boot  etc  lib   media  opt  root  sbin  sys  usr
+root@a4e0333aacd7:/# ls home/myapp/
+sample_app.py  static  templates
+root@a4e0333aacd7:/# exit
+exit
+devasc@labvm:~/labs/devnet-src/sample-app$ docker stop samplerunning
+samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker ps -a
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS
+       PORTS     NAMES
+a4e0333aacd7   sampleapp   "/bin/sh -c 'python3…"   22 seconds ago   Exited (137) Less than a second
+ ago             samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker start samplerunning
+samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker ps
+CONTAINER ID   IMAGE       COMMAND                  CREATED          STATUS                  PORTS
+                                       NAMES
+a4e0333aacd7   sampleapp   "/bin/sh -c 'python3…"   26 seconds ago   Up Less than a second   0.0.0.0
+:8080->8080/tcp, [::]:8080->8080/tcp   samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker stop samplerunning
+samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker rm samplerunning
+samplerunning
+devasc@labvm:~/labs/devnet-src/sample-app$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+devasc@labvm:~/labs/devnet-src/sample-app$ docker images
+REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
+sampleapp    latest    5eb96f9de1a3   36 seconds ago   1.15GB
+devasc@labvm:~/labs/devnet-src/sample-app$

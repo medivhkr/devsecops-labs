@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 -header -column test.db 'SELECT * FROM USER_PLAIN;'
+USERNAME  PASSWORD
+--------  ---------------
+alice     myalicepassword
+bob       passwordforbob
+[2]+  Terminated              nohup python3 password-evolution.py

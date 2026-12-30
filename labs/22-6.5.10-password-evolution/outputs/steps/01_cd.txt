@@ -1,0 +1,3 @@
+devasc@labvm:~$ cd ~/labs/devnet-src/security && ls -l
+total 0
+-rw-rw-r--+ 1 devasc devasc 0 Dec 29 19:03 password-evolution.py

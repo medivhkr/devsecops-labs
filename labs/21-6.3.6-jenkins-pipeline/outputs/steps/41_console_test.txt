@@ -1,0 +1,16 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ curl -s -u admin:$PASS http://localhost:8080/job/
+TestAppJob/lastBuild/consoleText
+Started by upstream project "BuildAppJob" build number 2
+originally caused by:
+ Started by user admin
+Running as SYSTEM
+Building in workspace /var/jenkins_home/workspace/TestAppJob
+[TestAppJob] $ /bin/sh -xe /tmp/jenkins2646537274478317300.sh
++ curl http://172.17.0.1:5050/
++ grep You are calling me from 172.17.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   177  100   177    0     0  43953      0 --:--:-- --:--:-- --:--:-- 44250
+    <h1>You are calling me from 172.17.0.1</h1>
++ exit 0
+Finished: SUCCESS

@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/security$ pip3 install -q bandit && bandit --version | head -1
+bandit 1.9.4

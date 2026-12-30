@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 test.db .schema
+CREATE TABLE USER_PLAIN
+           (USERNAME  TEXT    PRIMARY KEY NOT NULL,
+            PASSWORD  TEXT    NOT NULL);
+CREATE TABLE USER_HASH
+           (USERNAME  TEXT    PRIMARY KEY NOT NULL,
+            HASH      TEXT    NOT NULL);

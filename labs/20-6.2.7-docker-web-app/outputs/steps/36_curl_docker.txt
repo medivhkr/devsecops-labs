@@ -1,0 +1,10 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ curl http://172.17.0.1:8080
+<html>
+<head>
+    <title>Sample app</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>You are calling me from 172.17.0.1</h1>
+</body>
+</html>

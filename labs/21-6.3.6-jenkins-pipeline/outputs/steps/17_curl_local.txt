@@ -1,0 +1,10 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ curl http://localhost:5050
+<html>
+<head>
+    <title>Sample app</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h1>You are calling me from 172.17.0.1</h1>
+</body>
+</html>

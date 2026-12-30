@@ -1,0 +1,222 @@
+devasc@labvm:~$ cd ~/labs/devnet-src/security && ls -l
+total 0
+-rw-rw-r--+ 1 devasc devasc 0 Dec 29 19:03 password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ pip3 install pyotp
+Defaulting to user installation because normal site-packages is not writeable
+Collecting pyotp
+  Downloading pyotp-2.12.5-py3-none-any.whl.metadata (14 kB)
+Downloading pyotp-2.12.5-py3-none-any.whl (17 kB)
+Installing collected packages: pyotp
+Successfully installed pyotp-2.12.5
+devasc@labvm:~/labs/devnet-src/security$ pip3 install flask
+Defaulting to user installation because normal site-packages is not writeable
+Collecting flask
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting blinker>=1.9.0 (from flask)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: click>=8.1.3 in /usr/lib/python3/dist-packages (from flask) (8.1.6)
+Collecting itsdangerous>=2.2.0 (from flask)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: jinja2>=3.1.2 in /usr/lib/python3/dist-packages (from flask) (3.1.2)
+Requirement already satisfied: markupsafe>=2.1.1 in /usr/lib/python3/dist-packages (from flask) (2.1
+.5)
+Collecting werkzeug>=3.1.0 (from flask)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 22.0 MB/s eta 0:00:00
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 74.3 MB/s eta 0:00:00
+Installing collected packages: werkzeug, itsdangerous, blinker, flask
+Successfully installed blinker-1.9.0 flask-3.1.3 itsdangerous-2.2.0 werkzeug-3.1.9
+devasc@labvm:~/labs/devnet-src/security$ nohup python3 password-evolution.py &
+[1] 10554
+devasc@labvm:~/labs/devnet-src/security$ nohup: ignoring input and appending output to 'nohup.out'
+cat nohup.out
+ * Serving Flask app 'password-evolution'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WS
+GI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on https://127.0.0.1:5000
+ * Running on https://10.1.1.12:5000
+Press CTRL+C to quit
+127.0.0.1 - - [29/Dec/2026 19:04:09] "GET / HTTP/1.1" 200 -
+devasc@labvm:~/labs/devnet-src/security$ curl -k https://0.0.0.0:5000/
+Welcome to the hands-on lab for an evolution of password systems!
+devasc@labvm:~/labs/devnet-src/security$ curl https://0.0.0.0:5000/
+curl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+devasc@labvm:~/labs/devnet-src/security$ pkill -f password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ nohup python3 password-evolution.py &
+[2] 10948
+[1]   Terminated              nohup python3 password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ nohup: ignoring input and appending output to 'nohup.out'
+curl -k -X POST -F 'username=alice' -F 'password=myalicepassword' 'https://0.0.0.0:5000/signup/v1'
+signup success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=bob' -F 'password=passwordforb
+ob' 'https://0.0.0.0:5000/signup/v1'
+signup success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=alice' -F 'password=myalicepas
+sword' 'https://0.0.0.0:5000/login/v1'
+login success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=bob' -F 'password=passwordforb
+ob' 'https://0.0.0.0:5000/login/v1'
+login success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F "username=x' UNION SELECT 'hack" -F 'pas
+sword=hack' 'https://0.0.0.0:5000/login/v1'
+login success
+devasc@labvm:~/labs/devnet-src/security$ pkill -f password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 -header -column test.db 'SELECT * FROM USER_PLAIN;'
+USERNAME  PASSWORD
+--------  ---------------
+alice     myalicepassword
+bob       passwordforbob
+[2]+  Terminated              nohup python3 password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ strings test.db | grep -i password
+            PASSWORD  TEXT    NOT NULL)3
+)bobpasswordforbob
++alicemyalicepassword
+devasc@labvm:~/labs/devnet-src/security$ nohup python3 password-evolution.py &
+[1] 11220
+devasc@labvm:~/labs/devnet-src/security$ nohup: ignoring input and appending output to 'nohup.out'
+curl -k -X POST -F 'username=rick' -F 'password=samepassword' 'https://0.0.0.0:5000/signup/v2'
+signup success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=allan' -F 'password=samepasswo
+rd' 'https://0.0.0.0:5000/signup/v2'
+signup success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=dave' -F 'password=differentpa
+ssword' 'https://0.0.0.0:5000/signup/v2'
+signup success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=rick' -F 'password=samepasswor
+d' 'https://0.0.0.0:5000/login/v2'
+login success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=allan' -F 'password=wrongpassw
+ord' 'https://0.0.0.0:5000/login/v2'
+Invalid username/password
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=allan' -F 'password=samepasswo
+rd' 'https://0.0.0.0:5000/login/v2'
+login success
+devasc@labvm:~/labs/devnet-src/security$ curl -k -X POST -F 'username=dave' -F 'password=differentpa
+ssword' 'https://0.0.0.0:5000/login/v2'
+login success
+devasc@labvm:~/labs/devnet-src/security$ pkill -f password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ grep username nohup.out
+username:  alice  password:  myalicepassword
+username:  bob  password:  passwordforbob
+username:  rick  password:  samepassword  hash:  3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406b
+a6376ec8269fa
+username:  allan  password:  samepassword  hash:  3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406
+ba6376ec8269fa
+username:  dave  password:  differentpassword  hash:  0995c21777ec5f13ca3465710a2cad661b241530afb31c
+55bf3c271ac66d15a4
+[1]+  Terminated              nohup python3 password-evolution.py
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 test.db .schema
+CREATE TABLE USER_PLAIN
+           (USERNAME  TEXT    PRIMARY KEY NOT NULL,
+            PASSWORD  TEXT    NOT NULL);
+CREATE TABLE USER_HASH
+           (USERNAME  TEXT    PRIMARY KEY NOT NULL,
+            HASH      TEXT    NOT NULL);
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 -header -column test.db 'SELECT * FROM USER_HASH;'
+USERNAME  HASH
+--------  ----------------------------------------------------------------
+rick      3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406ba6376ec8269fa
+allan     3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406ba6376ec8269fa
+dave      0995c21777ec5f13ca3465710a2cad661b241530afb31c55bf3c271ac66d15a4
+devasc@labvm:~/labs/devnet-src/security$ python3 salt.py
+rick bbfc0f222c2a4a7994f6b9f08f883955 44f3a5157c9e7fdeb22170fac6bc7e5931b496bed1d6a24549b764074d5835
+ef
+allan a520f06bc6784d3e81cac67b4264e7b8 e07c96f17536dc6e12fec724181a9adbe4ee3ad03b1dc366b94b2f82df97a
+35c
+devasc@labvm:~/labs/devnet-src/security$ pip3 install -q bandit && bandit --version | head -1
+bandit 1.9.4
+devasc@labvm:~/labs/devnet-src/security$ bandit -q -ll password-evolution.py
+Run started:2026-12-29 19:05:07.634668+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:25:18
+24          try:
+25              c.execute("INSERT INTO USER_PLAIN (USERNAME,PASSWORD) "
+26                        "VALUES ('{0}', '{1}')".format(request.form['username'], request.form['pas
+sword']))
+27              conn.commit()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:37:12
+36          c = conn.cursor()
+37          query = "SELECT PASSWORD FROM USER_PLAIN WHERE USERNAME = '{0}'".format(username)
+38          c.execute(query)
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:69:18
+68              hash_value = hashlib.sha256(request.form['password'].encode()).hexdigest()
+69              c.execute("INSERT INTO USER_HASH (USERNAME, HASH) "
+70                        "VALUES ('{0}', '{1}')".format(request.form['username'], hash_value))
+71              conn.commit()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query
+construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: ./password-evolution.py:81:12
+80          c = conn.cursor()
+81          query = "SELECT HASH FROM USER_HASH WHERE USERNAME = '{0}'".format(username)
+82          c.execute(query)
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: ./password-evolution.py:104:17
+103     if __name__ == '__main__':
+104         app.run(host='0.0.0.0', port=5000, ssl_context='adhoc')
+
+--------------------------------------------------
+
+Code scanned:
+        Total lines of code: 87
+        Total lines skipped (#nosec): 0
+
+Run metrics:
+        Total issues (by severity):
+                Undefined: 0
+                Low: 0
+                Medium: 5
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 2
+                Medium: 3
+                High: 0
+Files skipped (0):
+devasc@labvm:~/labs/devnet-src/security$ ls -l
+total 32
+-rw-------+ 1 devasc devasc  2578 Dec 29 19:04 nohup.out
+-rw-rw-r--+ 1 devasc devasc  3184 Dec 29 19:04 password-evolution.py
+-rw-rw-r--+ 1 devasc devasc   206 Dec 29 19:04 salt.py
+-rw-r--r--+ 1 devasc devasc 20480 Dec 29 19:04 test.db
+devasc@labvm:~/labs/devnet-src/security$

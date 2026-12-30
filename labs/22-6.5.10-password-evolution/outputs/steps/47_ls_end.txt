@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/security$ ls -l
+total 32
+-rw-------+ 1 devasc devasc  2578 Dec 29 19:04 nohup.out
+-rw-rw-r--+ 1 devasc devasc  3184 Dec 29 19:04 password-evolution.py
+-rw-rw-r--+ 1 devasc devasc   206 Dec 29 19:04 salt.py
+-rw-r--r--+ 1 devasc devasc 20480 Dec 29 19:04 test.db

@@ -1,0 +1,10 @@
+devasc@labvm:~/labs/devnet-src/security$ grep username nohup.out
+username:  alice  password:  myalicepassword
+username:  bob  password:  passwordforbob
+username:  rick  password:  samepassword  hash:  3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406b
+a6376ec8269fa
+username:  allan  password:  samepassword  hash:  3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406
+ba6376ec8269fa
+username:  dave  password:  differentpassword  hash:  0995c21777ec5f13ca3465710a2cad661b241530afb31c
+55bf3c271ac66d15a4
+[1]+  Terminated              nohup python3 password-evolution.py

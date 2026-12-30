@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ docker start samplerunning
+samplerunning

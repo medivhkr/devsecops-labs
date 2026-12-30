@@ -1,0 +1,45 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ bash ./sample-app.sh
+[+] Building 19.5s (10/10) FINISHED                                                  docker:default
+ => [internal] load build definition from Dockerfile                                           0.0s
+ => => transferring dockerfile: 305B                                                           0.0s
+ => [internal] load metadata for docker.io/library/python:latest                               0.3s
+ => [internal] load .dockerignore                                                              0.0s
+ => => transferring context: 2B                                                                0.0s
+ => [1/5] FROM docker.io/library/python:latest@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721  14.3s
+ => => resolve docker.io/library/python:latest@sha256:df4a11766eb1fc814c2c6ee97f40f2b13447211  0.0s
+ => => sha256:b0a8c25fcc4a1bd6fb20746ceefa341604da76e8a8044eb166aa1ed4933a7 49.50MB / 49.50MB  0.2s
+ => => sha256:698d49b613c78a19f8c2d838a0048c4fc6942f43eb91b6a85d83ed5b1696a 25.62MB / 25.62MB  0.1s
+ => => sha256:dd02494ead16a1ff24a4c73be11e5c9019b55a7e0ebf1eba25a4a363e9e48 68.01MB / 68.01MB  0.3s
+ => => sha256:b1f6b78086fc3a0080de98def43aec85e44468b25730b2fd33949256783 237.55MB / 237.55MB  1.0s
+ => => sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c 10.95kB / 10.95kB  0.0s
+ => => sha256:0f36e2be713cc9740668084fb1313a5bf7020eb9d5af26006026c5234b4fe5b 2.32kB / 2.32kB  0.0s
+ => => sha256:e3f7c7f9193f0b1e3787c2681642562301b79b3f7dc42cd4d69c38592ceb7ad 6.64kB / 6.64kB  0.0s
+ => => extracting sha256:b0a8c25fcc4a1bd6fb20746ceefa341604da76e8a8044eb166aa1ed4933a72c4      1.5s
+ => => sha256:d21258a10a47b1b5ce6cab6d2baba3f21ac2a26a6f80158108ef877b54e6024 6.09MB / 6.09MB  0.2s
+ => => sha256:889f335628b8297127a90f18ae965612272d7fd502222f98f1d328e1ffcbb 33.13MB / 33.13MB  0.4s
+ => => sha256:c83c23a395bfabfaecb817857bd36325133117bd3297404c9bf5a6ed5b464ec6 249B / 249B     0.4s
+ => => extracting sha256:698d49b613c78a19f8c2d838a0048c4fc6942f43eb91b6a85d83ed5b1696a360      0.6s
+ => => extracting sha256:dd02494ead16a1ff24a4c73be11e5c9019b55a7e0ebf1eba25a4a363e9e48cc2      2.3s
+ => => extracting sha256:b1f6b78086fc3a0080de98def43aec85e44468b25730b2fd3394925678353fec      6.2s
+ => => extracting sha256:d21258a10a47b1b5ce6cab6d2baba3f21ac2a26a6f80158108ef877b54e60242      0.2s
+ => => extracting sha256:889f335628b8297127a90f18ae965612272d7fd502222f98f1d328e1ffcbb3cd      0.8s
+ => => extracting sha256:c83c23a395bfabfaecb817857bd36325133117bd3297404c9bf5a6ed5b464ec6      0.0s
+ => [internal] load build context                                                              0.0s
+ => => transferring context: 1.19kB                                                            0.0s
+ => [2/5] RUN pip install flask                                                                2.7s
+ => [3/5] COPY  ./static /home/myapp/static/                                                   0.0s
+ => [4/5] COPY  ./templates /home/myapp/templates/                                             0.0s
+ => [5/5] COPY  sample_app.py /home/myapp/                                                     0.0s
+ => exporting to image                                                                         2.1s
+ => => exporting layers                                                                        2.1s
+ => => writing image sha256:107c773f4652219e9f7ca4a340c04ac671787c223fc592ccad665132440f7f8d   0.0s
+ => => naming to docker.io/library/sampleapp                                                   0.0s
+
+ 1 warning found (use docker --debug to expand):
+ - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to
+ OS signals (line 7)
+2a65d128266998567a8c5156922e716d6d3b53238e5f608edf1676715036a93c
+CONTAINER ID   IMAGE       COMMAND                  CREATED                  STATUS
+ PORTS                                         NAMES
+2a65d1282669   sampleapp   "/bin/sh -c 'python3…"   Less than a second ago   Up Less than a second
+ 0.0.0.0:5050->5050/tcp, [::]:5050->5050/tcp   samplerunning

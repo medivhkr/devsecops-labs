@@ -1,0 +1,41 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ curl -s -u admin:$PASS http://localhost:8080/job/
+SamplePipeline/lastBuild/consoleText
+Started by user admin
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/SamplePipeline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Preparation)
+[Pipeline] catchError
+[Pipeline] {
+[Pipeline] sh
++ docker stop samplerunning
+samplerunning
+[Pipeline] sh
++ docker rm samplerunning
+samplerunning
+[Pipeline] }
+[Pipeline] // catchError
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] build
+Scheduling project: BuildAppJob
+Starting building: BuildAppJob #3
+Build BuildAppJob #3 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Results)
+[Pipeline] build
+Scheduling project: TestAppJob
+Starting building: TestAppJob #2
+Build TestAppJob #2 completed: SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

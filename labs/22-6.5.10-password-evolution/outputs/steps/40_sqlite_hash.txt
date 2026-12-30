@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/security$ sqlite3 -header -column test.db 'SELECT * FROM USER_HASH;'
+USERNAME  HASH
+--------  ----------------------------------------------------------------
+rick      3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406ba6376ec8269fa
+allan     3cb06ee4ccfd3bf41203f245efcfa67a9a3574647977fda406ba6376ec8269fa
+dave      0995c21777ec5f13ca3465710a2cad661b241530afb31c55bf3c271ac66d15a4

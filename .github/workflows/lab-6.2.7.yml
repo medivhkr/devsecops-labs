@@ -1,0 +1,22 @@
+name: "Лаб. 6.2.7: Веб-приложение в Docker"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/20-6.2.7-docker-web-app/scenario.yml"
+      - "labs/20-6.2.7-docker-web-app/prepare.sh"
+      - "labs/20-6.2.7-docker-web-app/src/**"
+      - "tools/shots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 20-6.2.7-docker-web-app
+      env: vm

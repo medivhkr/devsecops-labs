@@ -1,0 +1,1 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git add *

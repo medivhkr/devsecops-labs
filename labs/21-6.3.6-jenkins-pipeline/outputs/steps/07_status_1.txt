@@ -1,0 +1,11 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   sample-app.sh
+        new file:   sample_app.py
+        new file:   static/style.css
+        new file:   templates/index.html

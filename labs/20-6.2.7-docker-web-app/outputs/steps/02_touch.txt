@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ touch user-input.sh && ls -l
+total 8
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 sample-app.sh
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 sample_app.py
+drwxrwxr-x+ 2 devasc devasc 4096 Dec 29 19:04 static
+drwxrwxr-x+ 2 devasc devasc 4096 Dec 29 19:04 templates
+-rw-rw-r--+ 1 devasc devasc    0 Dec 29 19:04 user-input.sh

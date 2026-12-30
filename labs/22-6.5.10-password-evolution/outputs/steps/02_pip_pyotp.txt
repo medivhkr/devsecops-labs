@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/security$ pip3 install pyotp
+Defaulting to user installation because normal site-packages is not writeable
+Collecting pyotp
+  Downloading pyotp-2.12.5-py3-none-any.whl.metadata (14 kB)
+Downloading pyotp-2.12.5-py3-none-any.whl (17 kB)
+Installing collected packages: pyotp
+Successfully installed pyotp-2.12.5

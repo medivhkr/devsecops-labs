@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ docker exec -it samplerunning /bin/bash
+root@a4e0333aacd7:/# ls
+bin   dev  home  lib64  mnt  proc  run   srv  tmp  var
+boot  etc  lib   media  opt  root  sbin  sys  usr
+root@a4e0333aacd7:/# ls home/myapp/
+sample_app.py  static  templates
+root@a4e0333aacd7:/# exit
+exit

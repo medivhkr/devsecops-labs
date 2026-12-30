@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ git log --oneline
+62931e0 (HEAD -> master, origin/master) Changed port from 8080 to 5050.
+3a54e5b Committing sample-app files.

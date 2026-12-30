@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/security$ strings test.db | grep -i password
+            PASSWORD  TEXT    NOT NULL)3
+)bobpasswordforbob
++alicemyalicepassword

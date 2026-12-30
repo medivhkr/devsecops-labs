@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/sample-app$ ls tempdir/
+Dockerfile  sample_app.py  static  templates

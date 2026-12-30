@@ -1,0 +1,19 @@
+devasc@labvm:~/labs/devnet-src/jenkins/sample-app$ grep -A 12 'initial setup is required' ~/jenkins.
+log; grep 'fully up' ~/jenkins.log
+[LF]> Jenkins initial setup is required. An admin user has been created and a password generated.
+[LF]> Please use the following password to proceed to installation:
+[LF]>
+[LF]> 69fcf16485ca4bfab80db13b5399ca6d
+[LF]>
+[LF]> This may also be found at: /var/jenkins_home/secrets/initialAdminPassword
+[LF]>
+[LF]> *************************************************************
+[LF]> *************************************************************
+[LF]> *************************************************************
+
+2026-12-29 19:17:42.986+0000 [id=42]    INFO    jenkins.InitReactorRunner$1#onAttained: Completed in
+itialization
+2026-12-29 19:17:43.006+0000 [id=33]    INFO    hudson.lifecycle.Lifecycle#onReady: Jenkins is fully
+ up and running
+2026-12-29 19:17:43.006+0000 [id=33]    INFO    hudson.lifecycle.Lifecycle#onReady: Jenkins is fully
+ up and running

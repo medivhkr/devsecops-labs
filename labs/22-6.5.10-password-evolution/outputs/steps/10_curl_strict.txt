@@ -1,0 +1,7 @@
+devasc@labvm:~/labs/devnet-src/security$ curl https://0.0.0.0:5000/
+curl: (60) SSL certificate problem: self-signed certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
