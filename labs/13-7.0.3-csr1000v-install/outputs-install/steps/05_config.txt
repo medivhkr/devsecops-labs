@@ -1,0 +1,45 @@
+$ /c/Windows/System32/tar.exe -xOf ETW-CSR1000v-disk002.iso IOSXE_CONFIG.TXT
+hostname CSR1kv
+ip domain-name etw.netacad.com
+
+
+banner motd @
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+@
+
+
+
+username cisco priv 15 pass cisco123!
+
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ no shutdown
+ exit
+
+netconf-yang
+restconf
+
+ip http secure-server
+ip http authentication local
+
+line con 0
+ logging synchronous
+
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+

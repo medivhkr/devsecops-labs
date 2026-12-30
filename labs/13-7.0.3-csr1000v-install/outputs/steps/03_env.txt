@@ -1,0 +1,11 @@
+devasc@labvm:~$ cat /etc/os-release | head -4 && hostname && ip -brief address
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+labvm
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s2           UP             10.0.2.15/24 metric 100 fec0::a00:27ff:fe11:2233/64 fe80::a00:27ff:f
+e11:2233/64
+enp0s8           UP             192.168.56.102/24 fe80::a00:27ff:fee9:3de6/64
+docker0          DOWN           172.17.0.1/16

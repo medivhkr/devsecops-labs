@@ -9,7 +9,6 @@ collect:
   - /tmp/apache_80.png
   - /tmp/apache_8081.png
 steps:
-  # ---------- Part 2: Configure Ansible ----------
   - id: ssh_start
     title: "Part 2 Step 2: запуск SSH-сервера"
     cmd: "sudo systemctl start ssh"
@@ -45,7 +44,6 @@ steps:
     title: "Версия Ansible и используемый ansible.cfg"
     cmd: "ansible --version"
 
-  # ---------- Part 3: Verify communications ----------
   - id: ad_hoc_ping
     title: "Part 3 Step 1: модуль ping"
     cmd: "ansible webservers -m ping"
@@ -55,7 +53,6 @@ steps:
     cmd: "ansible webservers -m command -a \"/bin/echo hello world\""
     timeout: 300
 
-  # ---------- Part 4: Playbooks ----------
   - id: test_playbook
     title: "Part 4 Step 1: test_apache_playbook.yaml"
     write_file:
@@ -108,7 +105,6 @@ steps:
     host: "google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,900 --screenshot=/tmp/apache_80.png http://192.0.2.3/ || chromium --headless --no-sandbox --screenshot=/tmp/apache_80.png http://192.0.2.3/"
     timeout: 120
 
-  # ---------- Part 5: Options ----------
   - id: options_playbook
     title: "Part 5 Step 1: install_apache_options_playbook.yaml"
     write_file:

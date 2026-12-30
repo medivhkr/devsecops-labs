@@ -1,0 +1,36 @@
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show logging | include CVAC
+*Dec 30 04:02:32.125: %SYS-5-CONFIG_P: Configured programmatically by process CVAC Process from cons
+ole as console
+*Dec 30 04:02:32.319: %CVAC-4-CLI_FAILURE: Configuration command failure: 'ip domain-name etw.netaca
+d.com' was rejected
+*Dec 30 04:02:32.323: %CVAC-3-CONFIG_ERROR: 1 error(s) while applying configs generated from file cd
+rom1:/iosxe_config.txt. Please inspect bootflash:/cvac.log for details.
+*Dec 30 04:02:37.319: %CVAC-4-CONFIG_DONE: Configuration generated from file cdrom1:/iosxe_config.tx
+t was applied and saved to NVRAM. See bootflash:/cvac.log for more details.
+CSR1kv#show running-config | include hostname|domain|ip http|netconf|restconf
+hostname CSR1kv
+no ip http server
+ip http authentication local
+ip http secure-server
+netconf-yang
+restconf
+CSR1kv#exit
+Connection to 192.168.56.101 closed.

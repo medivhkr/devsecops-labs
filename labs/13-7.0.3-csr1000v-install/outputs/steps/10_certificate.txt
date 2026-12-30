@@ -1,0 +1,6 @@
+devasc@labvm:~$ openssl s_client -connect 192.168.56.101:443 </dev/null 2>/dev/null | openssl x509 -
+noout -subject -issuer -dates
+subject=CN = IOS-Self-Signed-Certificate-3454458666
+issuer=CN = IOS-Self-Signed-Certificate-3454458666
+notBefore=Dec 30 04:03:12 2026 GMT
+notAfter=Dec 29 04:03:12 2036 GMT

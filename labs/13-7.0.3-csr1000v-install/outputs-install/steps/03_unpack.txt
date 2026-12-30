@@ -1,0 +1,6 @@
+$ tar -xvf "VirtualBox ETW-CSR1000v.ova"
+ETW-CSR1000v.ovf
+csr1000v-universalk9-install.iso
+ETW-CSR1000v-disk002.iso
+ETW-CSR1000v-disk003.vmdk
+tar: A lone zero block at 1620

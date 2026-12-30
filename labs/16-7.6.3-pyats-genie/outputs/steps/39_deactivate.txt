@@ -1,1 +1,0 @@
-(csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ deactivate

@@ -1,0 +1,40 @@
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show version | include Version|uptime|image|memory|bootflash
+Cisco IOS XE Software, Version 17.03.08a
+Cisco IOS Software [Amsterdam], Virtual XE Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 17.3.
+8a, RELEASE SOFTWARE (fc3)
+licensed under the GNU General Public License ("GPL") Version 2.0.  The
+software code licensed under GPL Version 2.0 is free software that comes
+GPL code under the terms of GPL Version 2.0.  For more details, see the
+CSR1kv uptime is 15 minutes
+System image file is "bootflash:packages.conf"
+cisco CSR1000V (VXE) processor (revision VXE) with 2070552K/3075K bytes of memory.
+32768K bytes of non-volatile configuration memory.
+3977840K bytes of physical memory.
+6188032K bytes of virtual hard disk at bootflash:.
+CSR1kv#dir bootflash: | include pkg|conf|bytes
+21      -rw-               16  Dec 30 2026 04:02:26 +00:00  iosxe_config.txt.md5
+14      -rw-             1105  Dec 30 2026 03:56:46 +00:00  packages.conf
+13      -rw-         48460907  Dec 30 2026 03:56:46 +00:00  csr1000v-rpboot.17.03.08a.SPA.pkg
+12      -rw-        470246492  Dec 30 2026 03:56:45 +00:00  csr1000v-mono-universalk9.17.03.08a.SPA.
+pkg
+6286540800 bytes total (5436018688 bytes free)
+CSR1kv#exit
+Connection to 192.168.56.101 closed.

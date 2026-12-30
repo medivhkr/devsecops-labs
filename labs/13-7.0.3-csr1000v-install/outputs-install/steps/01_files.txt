@@ -1,0 +1,3 @@
+$ ls -gG csr1000v-universalk9.17.03.08a.iso "VirtualBox ETW-CSR1000v.ova"
+-rw-r--r-- 1    829440 Mar 11  2020 VirtualBox ETW-CSR1000v.ova
+-r--r--r-- 1 534685696 Feb 27  2025 csr1000v-universalk9.17.03.08a.iso

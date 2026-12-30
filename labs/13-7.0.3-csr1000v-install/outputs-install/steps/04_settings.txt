@@ -1,0 +1,11 @@
+$ grep -oE '<(vssd:VirtualSystemType|rasd:ElementName)>[^<]+' ETW-CSR1000v.ovf
+<vssd:VirtualSystemType>virtualbox-2.2
+<rasd:ElementName>1 virtual CPU
+<rasd:ElementName>4096 MB of memory
+<rasd:ElementName>ideController0
+<rasd:ElementName>ideController1
+<rasd:ElementName>usb
+<rasd:ElementName>cdrom1
+<rasd:ElementName>cdrom2
+<rasd:ElementName>disk3
+<rasd:ElementName>Ethernet adapter on 'HostOnly'

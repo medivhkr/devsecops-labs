@@ -1,0 +1,26 @@
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+
+CSR1kv#show logging | include WEBSERVER
+*Dec 30 04:17:57.788: %WEBSERVER-5-LOGIN_PASSED: R0/0: : Login Successful from host 192.168.56.102 b
+y user 'cisco' using crypto cipher 'ECDHE-RSA-AES128-GCM-SHA256'
+*Dec 30 04:20:08.655: %WEBSERVER-5-LOGIN_PASSED: R0/0: : Login Successful from host 192.168.56.1 by
+user 'cisco' using crypto cipher 'ECDHE-RSA-AES128-GCM-SHA256'
+CSR1kv#exit
+Connection to 192.168.56.101 closed.

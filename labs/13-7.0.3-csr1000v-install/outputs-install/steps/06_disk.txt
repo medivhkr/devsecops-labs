@@ -1,0 +1,2 @@
+$ qemu-img create -f qcow2 csr.qcow2 8G
+Formatting 'csr.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 lazy_refcounts=off refcount_bits=16

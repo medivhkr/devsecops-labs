@@ -7,8 +7,8 @@
         "prefix_length": "64",
         "status": "valid"
       },
-      "FE80::A00:27FF:FE73:D79F": {
-        "ip": "FE80::A00:27FF:FE73:D79F",
+      "FE80::A00:27FF:FE73:D6A2": {
+        "ip": "FE80::A00:27FF:FE73:D6A2",
         "origin": "link_layer",
         "status": "valid"
       },
@@ -30,7 +30,7 @@
     "joined_group_addresses": [
       "FF02::1",
       "FF02::1:FF00:101",
-      "FF02::1:FF73:D79F"
+      "FF02::1:FF73:D6A2"
     ],
     "mtu": 1500,
     "oper_status": "up"

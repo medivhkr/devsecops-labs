@@ -4,9 +4,8 @@ shell_init:
   - "export ANSIBLE_FORCE_COLOR=0 ANSIBLE_NOCOLOR=1"
 collect:
   - ~/labs/devnet-src/ansible/ansible-csr1000v
-  - /tmp/csr1kv.log
+  - /var/lib/shots
 steps:
-  # ---------- Part 2: Configure Ansible ----------
   - id: cd_lab
     title: "Переход в каталог ansible-csr1000v"
     cmd: "cd labs/devnet-src/ansible/ansible-csr1000v"
@@ -17,6 +16,8 @@ steps:
       content: |
         # Enter the hosts or devices for Ansible playbooks
         CSR1kv ansible_user=cisco ansible_password=cisco123! ansible_host=192.168.56.101
+  - id: shot_hosts
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/hosts vscode_hosts --folder /home/devasc/labs/devnet-src/ansible --height 620'
   - id: cd_up
     title: "Part 2 Step 3a: на уровень выше"
     cmd: "cd .."
@@ -57,8 +58,9 @@ steps:
   - id: cat_cfg
     title: "Part 2 Step 7: итоговые файлы конфигурации"
     cmd: "cat ansible.cfg hosts"
+  - id: shot_cfg
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/ansible.cfg vscode_cfg --folder /home/devasc/labs/devnet-src/ansible --run "cd ansible-csr1000v" --run "ansible --version"'
 
-  # ---------- Part 3: Back up a configuration ----------
   - id: backup_playbook
     title: "Part 3 Step 1: плейбук резервного копирования"
     write_file:
@@ -93,14 +95,17 @@ steps:
     title: "Part 3 Step 3c: запуск плейбука резервного копирования"
     cmd: "ansible-playbook backup_cisco_router_playbook.yaml"
     timeout: 300
+  - id: shot_backup
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/backup_cisco_router_playbook.yaml vscode_backup --run "ansible-playbook backup_cisco_router_playbook.yaml"'
   - id: ls_backups
     title: "Part 3 Step 4: проверка файла резервной копии"
     cmd: "ls -l backups"
   - id: cat_backup
     title: "Part 3 Step 4: содержимое резервной копии"
     cmd: "cat backups/show_run_CSR1kv.txt"
+  - id: shot_show_run
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/backups/show_run_CSR1kv.txt vscode_show_run --folder /home/devasc/labs/devnet-src/ansible/ansible-csr1000v'
 
-  # ---------- Part 4: Configure a device ----------
   - id: cat_hosts
     title: "Part 4 Step 1: inventory"
     cmd: "cat hosts"
@@ -145,19 +150,24 @@ steps:
     title: "Part 4 Step 4c: запуск плейбука настройки IPv6"
     cmd: "ansible-playbook -v cisco_router_ipv6_config_playbook.yaml"
     timeout: 300
+  - id: shot_router
+    host: 'shot console router_ipv6 "" enable "show ipv6 interface brief" "show run interface GigabitEthernet1"'
   - id: cat_ipv6_output
     title: "Part 4 Step 5: результат show ipv6 interface brief"
     cmd: "cat ios_configurations/IPv6_output_CSR1kv.txt"
+  - id: shot_ipv6_output
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/ios_configurations/IPv6_output_CSR1kv.txt vscode_ipv6_output --folder /home/devasc/labs/devnet-src/ansible/ansible-csr1000v --height 620'
   - id: run_ipv6_again
     title: "Повторный запуск: идемпотентность ios_config"
     cmd: "ansible-playbook cisco_router_ipv6_config_playbook.yaml"
     timeout: 300
+  - id: shot_ipv6
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/cisco_router_ipv6_config_playbook.yaml vscode_ipv6 --run "ansible-playbook cisco_router_ipv6_config_playbook.yaml"'
   - id: backup_after
     title: "Резервная копия после изменения конфигурации"
     cmd: "ansible-playbook backup_cisco_router_playbook.yaml && grep -n -A8 '^interface GigabitEthernet1' backups/show_run_CSR1kv.txt"
     timeout: 300
 
-  # ---------- Дополнительно: пароль в Ansible Vault ----------
   - id: vault_pass_file
     title: "Vault: файл с паролем хранилища"
     cmd: "openssl rand -base64 24 > ~/.vault_pass && chmod 600 ~/.vault_pass && ls -l ~/.vault_pass"
@@ -170,7 +180,6 @@ steps:
       path: ~/labs/devnet-src/ansible/ansible-csr1000v/hosts
       content: |
         # Enter the hosts or devices for Ansible playbooks
-        # Пароль перенесён в host_vars/CSR1kv.yml (зашифрован Ansible Vault)
         CSR1kv ansible_user=cisco ansible_host=192.168.56.101
   - id: vault_show
     title: "Vault: содержимое hosts и host_vars/CSR1kv.yml"
@@ -183,3 +192,5 @@ steps:
     title: "Vault: запуск с паролем хранилища"
     cmd: "ansible-playbook --vault-password-file ~/.vault_pass backup_cisco_router_playbook.yaml"
     timeout: 300
+  - id: shot_vault
+    host: 'shot code /home/devasc/labs/devnet-src/ansible/ansible-csr1000v/host_vars/CSR1kv.yml vscode_vault --folder /home/devasc/labs/devnet-src/ansible/ansible-csr1000v --run "ansible-playbook --vault-password-file ~/.vault_pass backup_cisco_router_playbook.yaml"'

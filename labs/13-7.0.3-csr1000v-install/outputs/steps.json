@@ -1,62 +1,146 @@
 {
   "lab": "7.0.3",
   "title": "Install the CSR1000v VM",
-  "finished": "2026-11-14T10:00:46.619412Z",
+  "finished": "2026-12-30T04:22:52.040625Z",
   "steps": [
     {
       "n": 1,
-      "id": "env",
-      "title": "Стенд: ОС, имя хоста и сетевые адреса ВМ DEVASC",
-      "start": "2026-11-14T10:00:27.389418Z",
-      "type": "cmd",
-      "cmd": "cat /etc/os-release | head -4 && hostname && ip -brief address",
+      "id": "shot_prompt",
+      "title": "",
+      "start": "2026-12-30T04:17:41.906264Z",
+      "type": "host",
+      "cmd": "shot console router_prompt \"\" enable",
       "exit": 0,
-      "seconds": 3.07,
-      "file": "steps/01_env.txt"
+      "output": ""
     },
     {
       "n": 2,
-      "id": "console_show_ip",
-      "title": "Part 2 Step 1: вход на маршрутизатор и show ip interface brief",
-      "start": "2026-11-14T10:00:30.462470Z",
-      "type": "cmd",
-      "cmd": "ssh cisco@192.168.56.101",
+      "id": "shot_show_ip",
+      "title": "",
+      "start": "2026-12-30T04:18:02.971137Z",
+      "type": "host",
+      "cmd": "shot console router_show_ip \"show ip interface brief\"",
       "exit": 0,
-      "seconds": 3.4,
-      "file": "steps/02_console_show_ip.txt"
+      "output": ""
     },
     {
       "n": 3,
-      "id": "ping",
-      "title": "Part 2 Step 3: ping 192.168.56.101 с ВМ DEVASC",
-      "start": "2026-11-14T10:00:33.867539Z",
+      "id": "env",
+      "title": "Part 2 Step 2: ВМ DEVASC",
+      "start": "2026-12-30T04:18:17.708712Z",
       "type": "cmd",
-      "cmd": "ping 192.168.56.101",
+      "cmd": "cat /etc/os-release | head -4 && hostname && ip -brief address",
       "exit": 0,
-      "seconds": 6.43,
-      "file": "steps/03_ping.txt"
+      "seconds": 1.21,
+      "file": "steps/03_env.txt"
     },
     {
       "n": 4,
-      "id": "ssh",
-      "title": "Part 2 Step 4: SSH-сессия с CSR1kv",
-      "start": "2026-11-14T10:00:40.302349Z",
+      "id": "ping",
+      "title": "Part 2 Step 3: ping 192.168.56.101 с ВМ DEVASC",
+      "start": "2026-12-30T04:18:18.921419Z",
       "type": "cmd",
-      "cmd": "ssh cisco@192.168.56.101",
+      "cmd": "ping 192.168.56.101",
       "exit": 0,
-      "seconds": 3.21,
-      "file": "steps/04_ssh.txt"
+      "seconds": 3.55,
+      "file": "steps/04_ping.txt"
     },
     {
       "n": 5,
+      "id": "ssh",
+      "title": "Part 2 Step 4: SSH-сессия с CSR1kv",
+      "start": "2026-12-30T04:18:22.478984Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 1.61,
+      "file": "steps/05_ssh.txt"
+    },
+    {
+      "n": 6,
       "id": "ssh_fingerprint",
-      "title": "Отпечаток ключа SSH маршрутизатора в known_hosts",
-      "start": "2026-11-14T10:00:43.508829Z",
+      "title": "Part 2 Step 4: отпечаток ключа маршрутизатора в known_hosts",
+      "start": "2026-12-30T04:18:24.089032Z",
       "type": "cmd",
       "cmd": "ssh-keygen -l -F 192.168.56.101",
       "exit": 0,
-      "seconds": 3.06,
-      "file": "steps/05_ssh_fingerprint.txt"
+      "seconds": 0.29,
+      "file": "steps/06_ssh_fingerprint.txt"
+    },
+    {
+      "n": 7,
+      "id": "version",
+      "title": "Part 1 Step 7: установленная версия и файлы образа на диске",
+      "start": "2026-12-30T04:18:24.380155Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 2.97,
+      "file": "steps/07_version.txt"
+    },
+    {
+      "n": 8,
+      "id": "config_log",
+      "title": "Part 1 Step 7: начальная конфигурация со второго CD-ROM",
+      "start": "2026-12-30T04:18:27.350990Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 4.2,
+      "file": "steps/08_config_log.txt"
+    },
+    {
+      "n": 9,
+      "id": "http_headers",
+      "title": "Part 2 Step 5: ответ веб-сервера маршрутизатора",
+      "start": "2026-12-30T04:18:31.552454Z",
+      "type": "cmd",
+      "cmd": "curl -skI https://192.168.56.101/webui/",
+      "exit": 0,
+      "seconds": 1.57,
+      "file": "steps/09_http_headers.txt"
+    },
+    {
+      "n": 10,
+      "id": "certificate",
+      "title": "Part 2 Step 5: сертификат веб-сервера",
+      "start": "2026-12-30T04:18:33.125605Z",
+      "type": "cmd",
+      "cmd": "openssl s_client -connect 192.168.56.101:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates",
+      "exit": 0,
+      "seconds": 0.83,
+      "file": "steps/10_certificate.txt"
+    },
+    {
+      "n": 11,
+      "id": "webui_devasc",
+      "title": "",
+      "start": "2026-12-30T04:18:33.960106Z",
+      "type": "host",
+      "cmd": "shot webui webui_devasc && shot saved webui_devasc_warning && shot saved webui_devasc_login",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 12,
+      "id": "webui_computer",
+      "title": "",
+      "start": "2026-12-30T04:20:43.586164Z",
+      "type": "host",
+      "cmd": "shot webui webui_computer && shot saved webui_computer_warning && shot saved webui_computer_login",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 13,
+      "id": "webui_log",
+      "title": "Part 2 Step 5-6: входы в WebUI в журнале маршрутизатора",
+      "start": "2026-12-30T04:22:50.468123Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 1.42,
+      "file": "steps/13_webui_log.txt"
     }
   ]
 }

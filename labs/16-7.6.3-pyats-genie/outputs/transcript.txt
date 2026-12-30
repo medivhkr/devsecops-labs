@@ -3,12 +3,12 @@ devasc@labvm:~/labs/devnet-src/pyats$ python3 -m venv csr1kv
 devasc@labvm:~/labs/devnet-src/pyats$ cd csr1kv
 devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l
 total 20
-drwxr-xr-x 2 devasc devasc 4096 Nov 14 10:00 bin
-drwxr-xr-x 2 devasc devasc 4096 Nov 14 10:00 include
-drwxr-xr-x 3 devasc devasc 4096 Nov 14 10:00 lib
-lrwxrwxrwx 1 devasc devasc    3 Nov 14 10:00 lib64 -> lib
--rw-r--r-- 1 devasc devasc   70 Nov 14 10:00 pyvenv.cfg
-drwxr-xr-x 3 devasc devasc 4096 Nov 14 10:00 share
+drwxr-xr-x 2 devasc devasc 4096 Dec 30 03:15 bin
+drwxr-xr-x 2 devasc devasc 4096 Dec 30 03:14 include
+drwxr-xr-x 3 devasc devasc 4096 Dec 30 03:14 lib
+lrwxrwxrwx 1 devasc devasc    3 Dec 30 03:14 lib64 -> lib
+-rw-r--r-- 1 devasc devasc   70 Dec 30 03:14 pyvenv.cfg
+drwxr-xr-x 3 devasc devasc 4096 Dec 30 03:14 share
 devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ cat pyvenv.cfg
 home = /usr/bin
 include-system-site-packages = false
@@ -22,22 +22,22 @@ devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -1 /usr/bin/python*
 /usr/bin/python3.8-config
 devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l bin
 total 44
--rw-r--r-- 1 devasc devasc 8834 Nov 14 10:00 Activate.ps1
--rw-r--r-- 1 devasc devasc 2206 Nov 14 10:00 activate
--rw-r--r-- 1 devasc devasc 1252 Nov 14 10:00 activate.csh
--rw-r--r-- 1 devasc devasc 2406 Nov 14 10:00 activate.fish
--rwxr-xr-x 1 devasc devasc  267 Nov 14 10:00 easy_install
--rwxr-xr-x 1 devasc devasc  267 Nov 14 10:00 easy_install-3.8
--rwxr-xr-x 1 devasc devasc  258 Nov 14 10:00 pip
--rwxr-xr-x 1 devasc devasc  258 Nov 14 10:00 pip3
--rwxr-xr-x 1 devasc devasc  258 Nov 14 10:00 pip3.8
-lrwxrwxrwx 1 devasc devasc    7 Nov 14 10:00 python -> python3
-lrwxrwxrwx 1 devasc devasc   16 Nov 14 10:00 python3 -> /usr/bin/python3
+-rw-r--r-- 1 devasc devasc 8834 Dec 30 03:15 Activate.ps1
+-rw-r--r-- 1 devasc devasc 2206 Dec 30 03:15 activate
+-rw-r--r-- 1 devasc devasc 1252 Dec 30 03:15 activate.csh
+-rw-r--r-- 1 devasc devasc 2406 Dec 30 03:15 activate.fish
+-rwxr-xr-x 1 devasc devasc  267 Dec 30 03:15 easy_install
+-rwxr-xr-x 1 devasc devasc  267 Dec 30 03:15 easy_install-3.8
+-rwxr-xr-x 1 devasc devasc  258 Dec 30 03:15 pip
+-rwxr-xr-x 1 devasc devasc  258 Dec 30 03:15 pip3
+-rwxr-xr-x 1 devasc devasc  258 Dec 30 03:15 pip3.8
+lrwxrwxrwx 1 devasc devasc    7 Dec 30 03:14 python -> python3
+lrwxrwxrwx 1 devasc devasc   16 Dec 30 03:14 python3 -> /usr/bin/python3
 devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ source bin/activate
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ pip3 install --upgrade pip
 Collecting pip
   Downloading pip-25.0.1-py3-none-any.whl (1.8 MB)
-     |████████████████████████████████| 1.8 MB 12.6 MB/s
+     |████████████████████████████████| 1.8 MB 719 kB/s
 Installing collected packages: pip
   Attempting uninstall: pip
     Found existing installation: pip 20.0.2
@@ -120,7 +120,7 @@ Collecting unicon (from genie.trafficgen<24.10.0,>=24.9.0->pyats[full])
 Collecting IxNetwork (from genie.trafficgen<24.10.0,>=24.9.0->pyats[full])
   Downloading IxNetwork-9.30.2212.8-py2.py3-none-any.whl.metadata (4.6 kB)
 Collecting ixnetwork-restpy (from genie.trafficgen<24.10.0,>=24.9.0->pyats[full])
-  Downloading ixnetwork_restpy-1.12.2-py3-none-any.whl.metadata (5.9 kB)
+  Downloading ixnetwork_restpy-1.13.0-py3-none-any.whl.metadata (5.9 kB)
 Requirement already satisfied: setuptools in ./lib/python3.8/site-packages (from genie.trafficgen<24
 .10.0,>=24.9.0->pyats[full]) (44.0.0)
 Collecting wheel (from genie.trafficgen<24.10.0,>=24.9.0->pyats[full])
@@ -144,7 +144,7 @@ Collecting xlrd==1.2 (from pyats.contrib<24.10.0,>=24.9.0->pyats[full])
 Collecting xlwt (from pyats.contrib<24.10.0,>=24.9.0->pyats[full])
   Downloading xlwt-1.3.0-py2.py3-none-any.whl.metadata (3.5 kB)
 Collecting xlsxwriter (from pyats.contrib<24.10.0,>=24.9.0->pyats[full])
-  Downloading xlsxwriter-3.3.1-py3-none-any.whl.metadata (2.9 kB)
+  Downloading xlsxwriter-3.3.7-py3-none-any.whl.metadata (3.2 kB)
 Collecting distro (from pyats.easypy<24.10.0,>=24.9.0->pyats[full])
   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
 Collecting chardet<5.0.0,>=3.0.4 (from pyats.log<24.10.0,>=24.9.0->pyats[full])
@@ -235,14 +235,14 @@ Collecting six>=1.9.0 (from python-engineio<4.0.0,>=3.13.0->pyats.log<24.10.0,>=
 Collecting text-unidecode>=1.3 (from python-slugify>=4.0.0->cookiecutter->pyats[full])
   Downloading text_unidecode-1.3-py2.py3-none-any.whl.metadata (2.4 kB)
 Collecting charset_normalizer<4,>=2 (from requests->pyats.contrib<24.10.0,>=24.9.0->pyats[full])
-  Downloading charset_normalizer-3.5.2-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2
-_5_x86_64.whl.metadata (46 kB)
+  Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2
+_5_x86_64.whl.metadata (43 kB)
 Collecting idna<4,>=2.5 (from requests->pyats.contrib<24.10.0,>=24.9.0->pyats[full])
   Downloading idna-3.15-py3-none-any.whl.metadata (7.7 kB)
 Collecting urllib3<3,>=1.21.1 (from requests->pyats.contrib<24.10.0,>=24.9.0->pyats[full])
   Downloading urllib3-2.2.3-py3-none-any.whl.metadata (6.5 kB)
 Collecting certifi>=2017.4.17 (from requests->pyats.contrib<24.10.0,>=24.9.0->pyats[full])
-  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
 Collecting unicon.plugins<24.10.0,>=24.9.0 (from unicon->genie.trafficgen<24.10.0,>=24.9.0->pyats[fu
 ll])
   Downloading unicon.plugins-24.9-py3-none-any.whl.metadata (4.0 kB)
@@ -303,7 +303,7 @@ Collecting lxml<5.0.0,>=3.3.0 (from yang.connector<24.10.0,>=24.9.0->genie.libs.
   Downloading lxml-4.9.4-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (3.7 kB)
 Collecting ncclient>=0.6.6 (from yang.connector<24.10.0,>=24.9.0->genie.libs.sdk<24.10.0,>=24.9.0->g
 enie<24.10.0,>=24.9.0->pyats[full])
-  Downloading ncclient-0.7.1-py3-none-any.whl.metadata (12 kB)
+  Downloading ncclient-0.8.0-py3-none-any.whl.metadata (12 kB)
 Collecting grpcio (from yang.connector<24.10.0,>=24.9.0->genie.libs.sdk<24.10.0,>=24.9.0->genie<24.1
 0.0,>=24.9.0->pyats[full])
   Downloading grpcio-1.70.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.9 k
@@ -330,85 +330,85 @@ Collecting ply<4.0,>=3.11 (from pysmi-lextudio<2.0.0,>=1.3.0->pysnmp-lextudio==6
 <24.10.0,>=24.9.0->genie<24.10.0,>=24.9.0->pyats[full])
   Downloading ply-3.11-py2.py3-none-any.whl.metadata (844 bytes)
 Downloading genie-24.9-cp38-cp38-manylinux2014_x86_64.whl (32.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 32.4/32.4 MB 80.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 32.4/32.4 MB 7.9 MB/s eta 0:00:00
 Downloading genie.libs.robot-24.9-py3-none-any.whl (11 kB)
 Downloading genie.telemetry-24.9-py3-none-any.whl (70 kB)
 Downloading genie.trafficgen-24.9-py3-none-any.whl (111 kB)
 Downloading packaging-26.2-py3-none-any.whl (100 kB)
 Downloading pyats.aereport-24.9-cp38-cp38-manylinux2014_x86_64.whl (11.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 91.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 6.0 MB/s eta 0:00:00
 Downloading pyats.aetest-24.9-cp38-cp38-manylinux2014_x86_64.whl (8.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 105.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 6.9 MB/s eta 0:00:00
 Downloading pyats.async-24.9-cp38-cp38-manylinux2014_x86_64.whl (801 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.7/801.7 kB 145.5 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.7/801.7 kB 3.9 MB/s eta 0:00:00
 Downloading pyats.connections-24.9-cp38-cp38-manylinux2014_x86_64.whl (1.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 43.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 7.4 MB/s eta 0:00:00
 Downloading pyats.contrib-24.9-py3-none-any.whl (73 kB)
 Downloading xlrd-1.2.0-py2.py3-none-any.whl (103 kB)
 Downloading pyats.datastructures-24.9-cp38-cp38-manylinux2014_x86_64.whl (1.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 239.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 6.4 MB/s eta 0:00:00
 Downloading pyats.easypy-24.9-cp38-cp38-manylinux2014_x86_64.whl (8.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 94.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 8.1 MB/s eta 0:00:00
 Downloading pyats.kleenex-24.9-cp38-cp38-manylinux2014_x86_64.whl (7.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 117.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 7.0 MB/s eta 0:00:00
 Downloading pyats.log-24.9-cp38-cp38-manylinux2014_x86_64.whl (14.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.7/14.7 MB 84.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.7/14.7 MB 5.6 MB/s eta 0:00:00
 Downloading pyats.reporter-24.9-cp38-cp38-manylinux2014_x86_64.whl (4.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 116.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 9.0 MB/s eta 0:00:00
 Downloading pyats.results-24.9-cp38-cp38-manylinux2014_x86_64.whl (681 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 681.5/681.5 kB 139.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 681.5/681.5 kB 9.4 MB/s eta 0:00:00
 Downloading pyats.robot-24.9-py3-none-any.whl (11 kB)
 Downloading pyats.tcl-24.9-cp38-cp38-manylinux2014_x86_64.whl (3.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 106.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 9.7 MB/s eta 0:00:00
 Downloading pyats.topology-24.9-cp38-cp38-manylinux2014_x86_64.whl (3.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 109.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 8.1 MB/s eta 0:00:00
 Downloading pyats.utils-24.9-cp38-cp38-manylinux2014_x86_64.whl (9.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 101.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 7.7 MB/s eta 0:00:00
 Downloading cookiecutter-2.6.0-py3-none-any.whl (39 kB)
 Downloading pyats-24.9-cp38-cp38-manylinux2014_x86_64.whl (5.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 86.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 6.6 MB/s eta 0:00:00
 Downloading aiofiles-24.1.0-py3-none-any.whl (15 kB)
 Downloading aiohttp-3.10.11-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 285.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 8.1 MB/s eta 0:00:00
 Downloading async_lru-2.0.4-py3-none-any.whl (6.1 kB)
 Downloading binaryornot-0.4.4-py2.py3-none-any.whl (9.0 kB)
 Downloading chardet-4.0.0-py2.py3-none-any.whl (178 kB)
 Downloading click-8.1.8-py3-none-any.whl (98 kB)
 Downloading genie.libs.clean-24.9-py3-none-any.whl (436 kB)
 Downloading genie.libs.conf-24.9-py3-none-any.whl (1.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 199.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 8.5 MB/s eta 0:00:00
 Downloading genie.libs.filetransferutils-24.9-py3-none-any.whl (64 kB)
 Downloading genie.libs.health-24.9-py3-none-any.whl (20 kB)
 Downloading genie.libs.ops-24.9-py3-none-any.whl (1.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 181.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 9.0 MB/s eta 0:00:00
 Downloading genie.libs.parser-24.9-py3-none-any.whl (10.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 74.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 6.4 MB/s eta 0:00:00
 Downloading genie.libs.sdk-24.9-py3-none-any.whl (5.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 49.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 3.6 MB/s eta 0:00:00
 Downloading pyasn1-0.4.8-py2.py3-none-any.whl (77 kB)
 Downloading pysnmp_lextudio-6.1.2-py3-none-any.whl (280 kB)
 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
 Downloading netaddr-0.10.1-py2.py3-none-any.whl (2.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 129.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 8.2 MB/s eta 0:00:00
 Downloading python_engineio-3.14.2-py2.py3-none-any.whl (51 kB)
 Downloading python_slugify-8.0.4-py2.py3-none-any.whl (10 kB)
 Downloading python_socketio-4.6.1-py2.py3-none-any.whl (51 kB)
 Downloading PyYAML-6.0.3-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.
 whl (806 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.0/806.0 kB 91.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.0/806.0 kB 6.8 MB/s eta 0:00:00
 Downloading requests-2.32.4-py3-none-any.whl (64 kB)
 Downloading unicon-24.9-cp38-cp38-manylinux2014_x86_64.whl (15.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 88.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 6.8 MB/s eta 0:00:00
 Downloading arrow-1.4.0-py3-none-any.whl (68 kB)
 Downloading backports.zoneinfo-0.2.1-cp38-cp38-manylinux1_x86_64.whl (74 kB)
 Downloading cryptography-47.0.0-cp38-abi3-manylinux_2_28_x86_64.whl (4.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 141.9 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 9.0 MB/s eta 0:00:00
 Downloading dill-0.4.0-py3-none-any.whl (119 kB)
 Downloading distro-1.9.0-py3-none-any.whl (20 kB)
 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
 Downloading IxNetwork-9.30.2212.8-py2.py3-none-any.whl (23 kB)
-Downloading ixnetwork_restpy-1.12.2-py3-none-any.whl (19.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.6/19.6 MB 98.6 MB/s eta 0:00:00
+Downloading ixnetwork_restpy-1.13.0-py3-none-any.whl (17.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 11.7 MB/s eta 0:00:00
 Downloading jsonpickle-4.1.4-py3-none-any.whl (47 kB)
 Downloading junit_xml-1.9-py2.py3-none-any.whl (7.1 kB)
 Downloading prettytable-3.11.0-py3-none-any.whl (28 kB)
@@ -417,20 +417,20 @@ whl (155 kB)
 Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
 Downloading rich-14.3.4-py3-none-any.whl (310 kB)
 Downloading robotframework-7.5.1-py3-none-any.whl (844 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 844.5/844.5 kB 202.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 844.5/844.5 kB 7.1 MB/s eta 0:00:00
 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
 Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
-Downloading xlsxwriter-3.3.1-py3-none-any.whl (180 kB)
+Downloading xlsxwriter-3.3.7-py3-none-any.whl (194 kB)
 Downloading xlwt-1.3.0-py2.py3-none-any.whl (99 kB)
 Downloading yamllint-1.35.1-py3-none-any.whl (66 kB)
 Downloading aiohappyeyeballs-2.4.4-py3-none-any.whl (14 kB)
 Downloading aiosignal-1.3.1-py3-none-any.whl (7.6 kB)
 Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
 Downloading attrs-25.3.0-py3-none-any.whl (63 kB)
-Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
 Downloading cffi-1.17.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (446 kB)
-Downloading charset_normalizer-3.5.2-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5
-_x86_64.whl (253 kB)
+Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5
+_x86_64.whl (234 kB)
 Downloading frozenlist-1.5.0-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.
 manylinux2014_x86_64.whl (243 kB)
 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
@@ -440,7 +440,7 @@ Downloading MarkupSafe-2.1.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_6
 Downloading multidict-6.1.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (129 kB)
 Downloading pathspec-0.12.1-py3-none-any.whl (31 kB)
 Downloading pygments-2.19.2-py3-none-any.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 87.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 9.2 MB/s eta 0:00:00
 Downloading pyopenssl-26.2.0-py3-none-any.whl (55 kB)
 Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
 Downloading rest.connector-24.9-py3-none-any.whl (79 kB)
@@ -448,7 +448,7 @@ Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
 Downloading text_unidecode-1.3-py2.py3-none-any.whl (78 kB)
 Downloading typing_extensions-4.13.2-py3-none-any.whl (45 kB)
 Downloading unicon.plugins-24.9-py3-none-any.whl (855 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 855.2/855.2 kB 187.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 855.2/855.2 kB 6.3 MB/s eta 0:00:00
 Downloading urllib3-2.2.3-py3-none-any.whl (126 kB)
 Downloading websocket_client-1.8.0-py3-none-any.whl (58 kB)
 Downloading yang.connector-24.9-py3-none-any.whl (39 kB)
@@ -457,51 +457,51 @@ Downloading ruamel.yaml-0.18.16-py3-none-any.whl (119 kB)
 Downloading wcwidth-0.8.5-py3-none-any.whl (299 kB)
 Downloading xmltodict-0.15.0-py2.py3-none-any.whl (10 kB)
 Downloading lxml-4.9.4-cp38-cp38-manylinux_2_28_x86_64.whl (8.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 93.4 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 8.4 MB/s eta 0:00:00
 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
-Downloading ncclient-0.7.1-py3-none-any.whl (94 kB)
+Downloading ncclient-0.8.0-py3-none-any.whl (98 kB)
 Downloading paramiko-3.5.1-py3-none-any.whl (227 kB)
 Downloading propcache-0.2.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (213 kB)
 Downloading pysmi_lextudio-1.4.3-py3-none-any.whl (83 kB)
 Downloading pysnmpcrypto-0.0.4-py2.py3-none-any.whl (6.5 kB)
 Downloading ruamel.yaml.clib-0.2.8-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (596 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 596.0/596.0 kB 133.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 596.0/596.0 kB 4.7 MB/s eta 0:00:00
 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
 Downloading dict2xml-1.7.8-py3-none-any.whl (9.5 kB)
 Downloading grpcio-1.70.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 160.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 9.0 MB/s eta 0:00:00
 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
 Downloading pycparser-2.23-py3-none-any.whl (118 kB)
 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
 Downloading bcrypt-5.0.0-cp38-abi3-manylinux_2_28_x86_64.whl (278 kB)
 Downloading ply-3.11-py2.py3-none-any.whl (49 kB)
 Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 295.5 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 8.6 MB/s eta 0:00:00
 Building wheels for collected packages: backports.ssl, backports.ssl-match-hostname, tftpy, pyftpdli
 b, f5-icontrol-rest
   Building wheel for backports.ssl (pyproject.toml) ... done
-  Created wheel for backports.ssl: filename=backports_ssl-0.0.9-py3-none-any.whl size=12415 sha256=b
-b18180fd8677da8389dcef65d8aeac599c68d4d6cb289e1e0aa6e95156afabf
+  Created wheel for backports.ssl: filename=backports_ssl-0.0.9-py3-none-any.whl size=12415 sha256=1
+bec69321b9d4847548a8fa71e195db07eba2f7ad84eb39fc980019b08ffc7d9
   Stored in directory: /home/devasc/.cache/pip/wheels/74/42/d4/a07be37ad82be72bd2a95f1092ed39ee5c407
 b57bd976e210e
   Building wheel for backports.ssl-match-hostname (pyproject.toml) ... done
   Created wheel for backports.ssl-match-hostname: filename=backports_ssl_match_hostname-3.7.0.1-py2.
-py3-none-any.whl size=6735 sha256=306ed27ae8db54992e756078682a98c3ef515d70e6010cbaa3e7838ad63b38c1
+py3-none-any.whl size=6735 sha256=fb160c6a391414892d8d0493146319dc6f00ef613b812a52320d5939097be833
   Stored in directory: /home/devasc/.cache/pip/wheels/20/46/1e/7f787654ba5b7900e9a3be46a6fd89a99da05
 f4cefb655d3d6
   Building wheel for tftpy (pyproject.toml) ... done
-  Created wheel for tftpy: filename=tftpy-0.8.0-py3-none-any.whl size=28672 sha256=038061edddfb26071
-b9fb015af1e05ba3896b7a2fdf24c1cc8463f93b4ad495c
+  Created wheel for tftpy: filename=tftpy-0.8.0-py3-none-any.whl size=28672 sha256=ab42c52846048cefe
+d90314fa99046410f4440b137741239f75527cd425f83a4
   Stored in directory: /home/devasc/.cache/pip/wheels/a0/11/ac/80b6ce4334f6725b562146a95de6ac7f622f7
 33389790ec277
   Building wheel for pyftpdlib (pyproject.toml) ... done
-  Created wheel for pyftpdlib: filename=pyftpdlib-2.2.0-py3-none-any.whl size=89419 sha256=f9d698519
-517b5b0ef295cea185a0bd4bfd01667adc42e05e263fcb0a304440f
+  Created wheel for pyftpdlib: filename=pyftpdlib-2.2.0-py3-none-any.whl size=89419 sha256=605c1775d
+30c87d9fc4688540338b04e39626ee820a73c4ca00b32fd61701de3
   Stored in directory: /home/devasc/.cache/pip/wheels/e7/15/d9/e6f16c5284103ec9dab2f109bb20743b9e5e8
 b7d7bc57c6e63
   Building wheel for f5-icontrol-rest (pyproject.toml) ... done
   Created wheel for f5-icontrol-rest: filename=f5_icontrol_rest-1.3.13-py3-none-any.whl size=13337 s
-ha256=d6e6ab265d95cc4430bd024cebd26b83391d99711ba46700a34525e637c4372c
+ha256=62278f07c5e84f08d5d6409961a5b23b2d86df31476224b2b07f1156d3746231
   Stored in directory: /home/devasc/.cache/pip/wheels/dd/45/ec/60b89072fa609d47bac5887c704dca415879a
 591840966afd9
 Successfully built backports.ssl backports.ssl-match-hostname tftpy pyftpdlib f5-icontrol-rest
@@ -523,13 +523,13 @@ eporter, pyats.easypy, genie, pyats.robot, pyats, genie.trafficgen, genie.teleme
 Successfully installed IxNetwork-9.30.2212.8 MarkupSafe-2.1.5 PrettyTable-3.11.0 aiofiles-24.1.0 aio
 happyeyeballs-2.4.4 aiohttp-3.10.11 aiosignal-1.3.1 arrow-1.4.0 async-lru-2.0.4 async-timeout-5.0.1
 attrs-25.3.0 backports.ssl-0.0.9 backports.ssl-match-hostname-3.7.0.1 backports.zoneinfo-0.2.1 bcryp
-t-5.0.0 binaryornot-0.4.4 certifi-2026.10.23 cffi-1.17.1 chardet-4.0.0 charset_normalizer-3.5.2 clic
+t-5.0.0 binaryornot-0.4.4 certifi-2026.11.20 cffi-1.17.1 chardet-4.0.0 charset_normalizer-3.5.3 clic
 k-8.1.8 cookiecutter-2.6.0 cryptography-47.0.0 dict2xml-1.7.8 dill-0.4.0 distro-1.9.0 f5-icontrol-re
 st-1.3.13 frozenlist-1.5.0 genie-24.9 genie.libs.clean-24.9 genie.libs.conf-24.9 genie.libs.filetran
 sferutils-24.9 genie.libs.health-24.9 genie.libs.ops-24.9 genie.libs.parser-24.9 genie.libs.robot-24
 .9 genie.libs.sdk-24.9 genie.telemetry-24.9 genie.trafficgen-24.9 gitdb-4.0.12 gitpython-3.2.1 grpci
-o-1.70.0 idna-3.15 ixnetwork-restpy-1.12.2 jinja2-3.1.6 jsonpickle-4.1.4 junit-xml-1.9 lxml-4.9.4 ma
-rkdown-it-py-3.0.0 mdurl-0.1.2 multidict-6.1.0 ncclient-0.7.1 netaddr-0.10.1 packaging-26.2 paramiko
+o-1.70.0 idna-3.15 ixnetwork-restpy-1.13.0 jinja2-3.1.6 jsonpickle-4.1.4 junit-xml-1.9 lxml-4.9.4 ma
+rkdown-it-py-3.0.0 mdurl-0.1.2 multidict-6.1.0 ncclient-0.8.0 netaddr-0.10.1 packaging-26.2 paramiko
 -3.5.1 pathspec-0.12.1 ply-3.11 propcache-0.2.0 protobuf-5.29.6 psutil-7.2.2 pyasn1-0.4.8 pyats-24.9
  pyats.aereport-24.9 pyats.aetest-24.9 pyats.async-24.9 pyats.connections-24.9 pyats.contrib-24.9 py
 ats.datastructures-24.9 pyats.easypy-24.9 pyats.kleenex-24.9 pyats.log-24.9 pyats.reporter-24.9 pyat
@@ -539,7 +539,7 @@ yftpdlib-2.2.0 pygments-2.19.2 pynacl-1.6.2 pyopenssl-26.2.0 pysmi-lextudio-1.4.
 etio-4.6.1 pyyaml-6.0.3 requests-2.32.4 requests-toolbelt-1.0.0 rest.connector-24.9 rich-14.3.4 robo
 tframework-7.5.1 ruamel.yaml-0.18.16 ruamel.yaml.clib-0.2.8 six-1.17.0 smmap-5.0.3 text-unidecode-1.
 3 tftpy-0.8.0 tqdm-4.70.1 typing-extensions-4.13.2 tzdata-2026.6 unicon-24.9 unicon.plugins-24.9 url
-lib3-2.2.3 wcwidth-0.8.5 websocket-client-1.8.0 wheel-0.45.1 xlrd-1.2.0 xlsxwriter-3.3.1 xlwt-1.3.0
+lib3-2.2.3 wcwidth-0.8.5 websocket-client-1.8.0 wheel-0.45.1 xlrd-1.2.0 xlsxwriter-3.3.7 xlwt-1.3.0
 xmltodict-0.15.0 yamllint-1.35.1 yang.connector-24.9 yarl-1.15.2
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ pyats version check
 /home/devasc/labs/devnet-src/pyats/csr1kv/lib/python3.8/site-packages/pyats/topology/__init__.py:54:
@@ -616,51 +616,53 @@ Run 'pyats <command> --help' for more information on a command.
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ git clone https://github.com/CiscoTestAutomati
 on/examples
 Cloning into 'examples'...
-remote: Enumerating objects: 1519, done.
-remote: Counting objects: 100% (367/367), done.
-remote: Compressing objects: 100% (192/192), done.
-remote: Total 1519 (delta 175), reused 264 (delta 143), pack-reused 1152 (from 1)
-Receiving objects: 100% (1519/1519), 1.20 MiB | 22.02 MiB/s, done.
-Resolving deltas: 100% (747/747), done.
+remote: Enumerating objects: 1529, done.
+remote: Counting objects: 100% (377/377), done.
+remote: Compressing objects: 100% (201/201), done.
+remote: Total 1529 (delta 177), reused 271 (delta 144), pack-reused 1152 (from 1)
+Receiving objects: 100% (1529/1529), 1.21 MiB | 1.24 MiB/s, done.
+Resolving deltas: 100% (749/749), done.
+Updating files: 100% (317/317), done.
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l
 total 24
-drwxr-xr-x  3 devasc devasc 4096 Nov 14 10:01 bin
-drwxr-xr-x 25 devasc devasc 4096 Nov 14 10:01 examples
-drwxr-xr-x  2 devasc devasc 4096 Nov 14 10:00 include
-drwxr-xr-x  3 devasc devasc 4096 Nov 14 10:00 lib
-lrwxrwxrwx  1 devasc devasc    3 Nov 14 10:00 lib64 -> lib
--rw-r--r--  1 devasc devasc   70 Nov 14 10:00 pyvenv.cfg
-drwxr-xr-x  3 devasc devasc 4096 Nov 14 10:00 share
+drwxr-xr-x  3 devasc devasc 4096 Dec 30 03:34 bin
+drwxr-xr-x 26 devasc devasc 4096 Dec 30 03:37 examples
+drwxr-xr-x  2 devasc devasc 4096 Dec 30 03:14 include
+drwxr-xr-x  3 devasc devasc 4096 Dec 30 03:14 lib
+lrwxrwxrwx  1 devasc devasc    3 Dec 30 03:14 lib64 -> lib
+-rw-r--r--  1 devasc devasc   70 Dec 30 03:14 pyvenv.cfg
+drwxr-xr-x  3 devasc devasc 4096 Dec 30 03:14 share
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l examples
-total 100
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 GenieHarnessHelloWorld
--rw-r--r--  1 devasc devasc 11357 Nov 14 10:01 LICENSE
--rw-r--r--  1 devasc devasc   916 Nov 14 10:01 README.md
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 abstraction_example
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 basic
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 blitz
-drwxr-xr-x 31 devasc devasc  4096 Nov 14 10:01 clean
-drwxr-xr-x  7 devasc devasc  4096 Nov 14 10:01 comprehensive
-drwxr-xr-x  4 devasc devasc  4096 Nov 14 10:01 connection
-drwxr-xr-x  5 devasc devasc  4096 Nov 14 10:01 datafiles
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 feature
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 groups
-drwxr-xr-x  4 devasc devasc  4096 Nov 14 10:01 health
-drwxr-xr-x 15 devasc devasc  4096 Nov 14 10:01 libraries
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 loop
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 metadata
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 metaparser
-drwxr-xr-x  5 devasc devasc  4096 Nov 14 10:01 parsergen
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 retry
-drwxr-xr-x  4 devasc devasc  4096 Nov 14 10:01 script_parameters
-drwxr-xr-x  4 devasc devasc  4096 Nov 14 10:01 steps
-drwxr-xr-x  3 devasc devasc  4096 Nov 14 10:01 tasks
-drwxr-xr-x  2 devasc devasc  4096 Nov 14 10:01 uids
+total 104
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 GenieHarnessHelloWorld
+-rw-r--r--  1 devasc devasc 11357 Dec 30 03:37 LICENSE
+-rw-r--r--  1 devasc devasc   916 Dec 30 03:37 README.md
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 abstraction_example
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 basic
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 blitz
+drwxr-xr-x 31 devasc devasc  4096 Dec 30 03:37 clean
+drwxr-xr-x  7 devasc devasc  4096 Dec 30 03:37 comprehensive
+drwxr-xr-x  4 devasc devasc  4096 Dec 30 03:37 connection
+drwxr-xr-x  5 devasc devasc  4096 Dec 30 03:37 datafiles
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 feature
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 groups
+drwxr-xr-x  4 devasc devasc  4096 Dec 30 03:37 health
+drwxr-xr-x 15 devasc devasc  4096 Dec 30 03:37 libraries
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 loop
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 loop_retry
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 metadata
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 metaparser
+drwxr-xr-x  5 devasc devasc  4096 Dec 30 03:37 parsergen
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 retry
+drwxr-xr-x  4 devasc devasc  4096 Dec 30 03:37 script_parameters
+drwxr-xr-x  4 devasc devasc  4096 Dec 30 03:37 steps
+drwxr-xr-x  3 devasc devasc  4096 Dec 30 03:37 tasks
+drwxr-xr-x  2 devasc devasc  4096 Dec 30 03:37 uids
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l examples/basic
 total 16
--rw-r--r-- 1 devasc devasc  534 Nov 14 10:01 basic_example_job.py
--rwxr-xr-x 1 devasc devasc 4510 Nov 14 10:01 basic_example_script.py
-drwxr-xr-x 2 devasc devasc 4096 Nov 14 10:01 results
+-rw-r--r-- 1 devasc devasc  534 Dec 30 03:37 basic_example_job.py
+-rwxr-xr-x 1 devasc devasc 4510 Dec 30 03:37 basic_example_script.py
+drwxr-xr-x 2 devasc devasc 4096 Dec 30 03:37 results
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ cat examples/basic/basic_example_script.py
 #!/usr/bin/env python
 ###################################################################
@@ -831,262 +833,262 @@ def main():
 rt for it is deprecated in cryptography. The next release of cryptography will remove support for Py
 thon 3.8.
   from .device import Device, DeviceBase
-2026-11-14T10:02:17: %EASYPY-INFO: Starting job run: basic_example_job
-2026-11-14T10:02:17: %EASYPY-INFO: Runinfo directory: /home/devasc/.pyats/runinfo/basic_example_job.
-2026Nov14_10:02:16.118591
-2026-11-14T10:02:17: %EASYPY-INFO: -----------------------------------------------------------------
+2026-12-30T03:41:31: %EASYPY-INFO: Starting job run: basic_example_job
+2026-12-30T03:41:31: %EASYPY-INFO: Runinfo directory: /home/devasc/.pyats/runinfo/basic_example_job.
+2026Dec30_03:41:30.057662
+2026-12-30T03:41:31: %EASYPY-INFO: -----------------------------------------------------------------
 ---------------
-2026-11-14T10:02:19: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:26: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %EASYPY-INFO: |                          Bringup/Clean Information
+2026-12-30T03:42:26: %EASYPY-INFO: |                          Bringup/Clean Information
               |
-2026-11-14T10:02:19: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:26: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %EASYPY-INFO: {'bringup': {}, 'cleaners': {}, 'devices': {}}
+2026-12-30T03:42:26: %EASYPY-INFO: {'bringup': {}, 'cleaners': {}, 'devices': {}}
 
-2026-11-14T10:02:19: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:26: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %EASYPY-INFO: |           Bringup/Clean Information after applying clean templa
+2026-12-30T03:42:26: %EASYPY-INFO: |           Bringup/Clean Information after applying clean templa
 tes           |
-2026-11-14T10:02:19: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:26: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %EASYPY-INFO: {'bringup': {}, 'cleaners': {}, 'devices': {}}
+2026-12-30T03:42:26: %EASYPY-INFO: {'bringup': {}, 'cleaners': {}, 'devices': {}}
 
-2026-11-14T10:02:19: %ATS-INFO: Checking all devices are up and ready is disabled, '--check-all-devi
+2026-12-30T03:42:26: %ATS-INFO: Checking all devices are up and ready is disabled, '--check-all-devi
 ces-up' must be set to True in case of pyats runs or '-check_all_devices_up' set to True in case of
 legacy easypy runs
 <module 'pyats.easypy.jobs.basic_example_job' from '/home/devasc/labs/devnet-src/pyats/csr1kv/exampl
 es/basic/basic_example_job.py'>
-2026-11-14T10:02:19: %EASYPY-INFO: Starting task execution: Task-1
-2026-11-14T10:02:19: %EASYPY-INFO:     test harness = pyats.aetest
-2026-11-14T10:02:19: %EASYPY-INFO:     testscript   = /home/devasc/labs/devnet-src/pyats/csr1kv/exam
+2026-12-30T03:42:27: %EASYPY-INFO: Starting task execution: Task-1
+2026-12-30T03:42:27: %EASYPY-INFO:     test harness = pyats.aetest
+2026-12-30T03:42:27: %EASYPY-INFO:     testscript   = /home/devasc/labs/devnet-src/pyats/csr1kv/exam
 ples/basic/basic_example_script.py
 <module 'pyats.aetest.testscript.basic_example_script' from '/home/devasc/labs/devnet-src/pyats/csr1
 kv/examples/basic/basic_example_script.py'>
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                            Starting common setup
+2026-12-30T03:42:28: %AETEST-INFO: |                            Starting common setup
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                   Starting subsection sample_subsection_1
+2026-12-30T03:42:28: %AETEST-INFO: |                   Starting subsection sample_subsection_1
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: Aetest Common Setup
-2026-11-14T10:02:19: %AETEST-INFO: The result of subsection sample_subsection_1 is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %SCRIPT-INFO: Aetest Common Setup
+2026-12-30T03:42:28: %AETEST-INFO: The result of subsection sample_subsection_1 is => PASSED
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                   Starting subsection sample_subsection_2
+2026-12-30T03:42:28: %AETEST-INFO: |                   Starting subsection sample_subsection_2
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: Inside subsection sample_subsection_2
-2026-11-14T10:02:19: %SCRIPT-INFO: Inside class common_setup
-2026-11-14T10:02:19: %AETEST-INFO: The result of subsection sample_subsection_2 is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: The result of common setup is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:28: %SCRIPT-INFO: Inside subsection sample_subsection_2
+2026-12-30T03:42:28: %SCRIPT-INFO: Inside class common_setup
+2026-12-30T03:42:28: %AETEST-INFO: The result of subsection sample_subsection_2 is => PASSED
+2026-12-30T03:42:28: %AETEST-INFO: The result of common setup is => PASSED
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                           Starting testcase tc_one
+2026-12-30T03:42:29: %AETEST-INFO: |                           Starting testcase tc_one
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                      Starting section prepare_testcase
+2026-12-30T03:42:29: %AETEST-INFO: |                      Starting section prepare_testcase
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: Preparing the test
-2026-11-14T10:02:19: %SCRIPT-INFO: section prepare_testcase
-2026-11-14T10:02:19: %AETEST-INFO: The result of section prepare_testcase is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %SCRIPT-INFO: Preparing the test
+2026-12-30T03:42:29: %SCRIPT-INFO: section prepare_testcase
+2026-12-30T03:42:29: %AETEST-INFO: The result of section prepare_testcase is => PASSED
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                        Starting section simple_test_1
+2026-12-30T03:42:29: %AETEST-INFO: |                        Starting section simple_test_1
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: First test section
-2026-11-14T10:02:19: %AETEST-INFO: The result of section simple_test_1 is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:29: %SCRIPT-INFO: First test section
+2026-12-30T03:42:29: %AETEST-INFO: The result of section simple_test_1 is => PASSED
+2026-12-30T03:42:30: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                        Starting section simple_test_2
+2026-12-30T03:42:30: %AETEST-INFO: |                        Starting section simple_test_2
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:30: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: Second test section
-2026-11-14T10:02:19: %AETEST-INFO: The result of section simple_test_2 is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:30: %SCRIPT-INFO: Second test section
+2026-12-30T03:42:30: %AETEST-INFO: The result of section simple_test_2 is => PASSED
+2026-12-30T03:42:30: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %AETEST-INFO: |                       Starting section clean_testcase
+2026-12-30T03:42:30: %AETEST-INFO: |                       Starting section clean_testcase
               |
-2026-11-14T10:02:19: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:30: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:19: %SCRIPT-INFO: Pass testcase cleanup
-2026-11-14T10:02:19: %AETEST-INFO: The result of section clean_testcase is => PASSED
-2026-11-14T10:02:19: %AETEST-INFO: The result of testcase tc_one is => PASSED
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:30: %SCRIPT-INFO: Pass testcase cleanup
+2026-12-30T03:42:30: %AETEST-INFO: The result of section clean_testcase is => PASSED
+2026-12-30T03:42:30: %AETEST-INFO: The result of testcase tc_one is => PASSED
+2026-12-30T03:42:31: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                           Starting testcase tc_two
+2026-12-30T03:42:31: %AETEST-INFO: |                           Starting testcase tc_two
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:31: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                        Starting section simple_test_1
+2026-12-30T03:42:32: %AETEST-INFO: |                        Starting section simple_test_1
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %SCRIPT-INFO: First test section
-2026-11-14T10:02:20: %AETEST-ERROR: Failed reason: This is an intentional failure
-2026-11-14T10:02:20: %AETEST-INFO: The result of section simple_test_1 is => FAILED
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %SCRIPT-INFO: First test section
+2026-12-30T03:42:32: %AETEST-ERROR: Failed reason: This is an intentional failure
+2026-12-30T03:42:32: %AETEST-INFO: The result of section simple_test_1 is => FAILED
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                        Starting section simple_test_2
+2026-12-30T03:42:32: %AETEST-INFO: |                        Starting section simple_test_2
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %SCRIPT-INFO: Second test section
-2026-11-14T10:02:20: %AETEST-INFO: The result of section simple_test_2 is => PASSED
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %SCRIPT-INFO: Second test section
+2026-12-30T03:42:32: %AETEST-INFO: The result of section simple_test_2 is => PASSED
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                       Starting section clean_testcase
+2026-12-30T03:42:32: %AETEST-INFO: |                       Starting section clean_testcase
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %SCRIPT-INFO: Pass testcase cleanup
-2026-11-14T10:02:20: %AETEST-INFO: The result of section clean_testcase is => PASSED
-2026-11-14T10:02:20: %AETEST-INFO: The result of testcase tc_two is => FAILED
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %SCRIPT-INFO: Pass testcase cleanup
+2026-12-30T03:42:32: %AETEST-INFO: The result of section clean_testcase is => PASSED
+2026-12-30T03:42:32: %AETEST-INFO: The result of testcase tc_two is => FAILED
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                           Starting common cleanup
+2026-12-30T03:42:32: %AETEST-INFO: |                           Starting common cleanup
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %AETEST-INFO: |                     Starting subsection clean_everything
+2026-12-30T03:42:32: %AETEST-INFO: |                     Starting subsection clean_everything
               |
-2026-11-14T10:02:20: %AETEST-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:32: %AETEST-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:20: %SCRIPT-INFO: Aetest Common Cleanup
-2026-11-14T10:02:20: %AETEST-INFO: The result of subsection clean_everything is => PASSED
-2026-11-14T10:02:20: %AETEST-INFO: The result of common cleanup is => PASSED
-2026-11-14T10:02:20: %GENIE-INFO: Saving Abstract Tree...
-2026-11-14T10:02:20: %GENIE-INFO: Abstract Tree saved
-2026-11-14T10:02:20: %CONTRIB-INFO: WebEx Token not given as argument or in config. No WebEx notific
+2026-12-30T03:42:32: %SCRIPT-INFO: Aetest Common Cleanup
+2026-12-30T03:42:33: %AETEST-INFO: The result of subsection clean_everything is => PASSED
+2026-12-30T03:42:33: %AETEST-INFO: The result of common cleanup is => PASSED
+2026-12-30T03:42:33: %GENIE-INFO: Saving Abstract Tree...
+2026-12-30T03:42:33: %GENIE-INFO: Abstract Tree saved
+2026-12-30T03:42:33: %CONTRIB-INFO: WebEx Token not given as argument or in config. No WebEx notific
 ation will be sent
-2026-11-14T10:02:20: %EASYPY-INFO: -----------------------------------------------------------------
+2026-12-30T03:42:33: %EASYPY-INFO: -----------------------------------------------------------------
 ---------------
-2026-11-14T10:02:20: %EASYPY-INFO: Job finished. Wrapping up...
-2026-11-14T10:02:21: %EASYPY-INFO: Creating archive file: /home/devasc/.pyats/archive/26-11/basic_ex
-ample_job.2026Nov14_10:02:16.118591.zip
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:33: %EASYPY-INFO: Job finished. Wrapping up...
+2026-12-30T03:42:35: %EASYPY-INFO: Creating archive file: /home/devasc/.pyats/archive/26-12/basic_ex
+ample_job.2026Dec30_03:41:30.057662.zip
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: |                                Easypy Report
+2026-12-30T03:42:35: %EASYPY-INFO: |                                Easypy Report
               |
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: pyATS Instance   : /home/devasc/labs/devnet-src/pyats/csr1kv
-2026-11-14T10:02:21: %EASYPY-INFO: Python Version   : cpython-3.8.10 (64bit)
-2026-11-14T10:02:21: %EASYPY-INFO: CLI Arguments    : /home/devasc/labs/devnet-src/pyats/csr1kv/bin/
+2026-12-30T03:42:35: %EASYPY-INFO: pyATS Instance   : /home/devasc/labs/devnet-src/pyats/csr1kv
+2026-12-30T03:42:35: %EASYPY-INFO: Python Version   : cpython-3.8.10 (64bit)
+2026-12-30T03:42:35: %EASYPY-INFO: CLI Arguments    : /home/devasc/labs/devnet-src/pyats/csr1kv/bin/
 pyats run job examples/basic/basic_example_job.py
-2026-11-14T10:02:21: %EASYPY-INFO: User             : devasc
-2026-11-14T10:02:21: %EASYPY-INFO: Host Server      : labvm
-2026-11-14T10:02:21: %EASYPY-INFO: Host OS Version  : Ubuntu 20.04 focal (x86_64)
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Job Information
-2026-11-14T10:02:21: %EASYPY-INFO:     Name         : basic_example_job
-2026-11-14T10:02:21: %EASYPY-INFO:     Start time   : 2026-11-14 10:02:19.171868+00:00
-2026-11-14T10:02:21: %EASYPY-INFO:     Stop time    : 2026-11-14 10:02:20.375604+00:00
-2026-11-14T10:02:21: %EASYPY-INFO:     Elapsed time : 0:00:02
-2026-11-14T10:02:21: %EASYPY-INFO:     Archive      : /home/devasc/.pyats/archive/26-11/basic_exampl
-e_job.2026Nov14_10:02:16.118591.zip
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Total Tasks    : 1
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Overall Stats
-2026-11-14T10:02:21: %EASYPY-INFO:     Passed     : 3
-2026-11-14T10:02:21: %EASYPY-INFO:     Passx      : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Failed     : 1
-2026-11-14T10:02:21: %EASYPY-INFO:     Aborted    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Blocked    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Skipped    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Errored    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO:     TOTAL      : 4
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Success Rate   : 75.00 %
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Section Stats
-2026-11-14T10:02:21: %EASYPY-INFO:     Passed     : 9
-2026-11-14T10:02:21: %EASYPY-INFO:     Passx      : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Failed     : 1
-2026-11-14T10:02:21: %EASYPY-INFO:     Aborted    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Blocked    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Skipped    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:     Errored    : 0
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO:     TOTAL      : 10
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: Section Success Rate   : 90.00 %
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:35: %EASYPY-INFO: User             : devasc
+2026-12-30T03:42:35: %EASYPY-INFO: Host Server      : labvm
+2026-12-30T03:42:35: %EASYPY-INFO: Host OS Version  : Ubuntu 20.04 focal (x86_64)
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Job Information
+2026-12-30T03:42:35: %EASYPY-INFO:     Name         : basic_example_job
+2026-12-30T03:42:35: %EASYPY-INFO:     Start time   : 2026-12-30 03:42:26.735915+00:00
+2026-12-30T03:42:35: %EASYPY-INFO:     Stop time    : 2026-12-30 03:42:33.664461+00:00
+2026-12-30T03:42:35: %EASYPY-INFO:     Elapsed time : 0:00:07
+2026-12-30T03:42:35: %EASYPY-INFO:     Archive      : /home/devasc/.pyats/archive/26-12/basic_exampl
+e_job.2026Dec30_03:41:30.057662.zip
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Total Tasks    : 1
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Overall Stats
+2026-12-30T03:42:35: %EASYPY-INFO:     Passed     : 3
+2026-12-30T03:42:35: %EASYPY-INFO:     Passx      : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Failed     : 1
+2026-12-30T03:42:35: %EASYPY-INFO:     Aborted    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Blocked    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Skipped    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Errored    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO:     TOTAL      : 4
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Success Rate   : 75.00 %
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Section Stats
+2026-12-30T03:42:35: %EASYPY-INFO:     Passed     : 9
+2026-12-30T03:42:35: %EASYPY-INFO:     Passx      : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Failed     : 1
+2026-12-30T03:42:35: %EASYPY-INFO:     Aborted    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Blocked    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Skipped    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:     Errored    : 0
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO:     TOTAL      : 10
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: Section Success Rate   : 90.00 %
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: |                             Task Result Summary
+2026-12-30T03:42:35: %EASYPY-INFO: |                             Task Result Summary
               |
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: Task-1: basic_example_script.common_setup
+2026-12-30T03:42:35: %EASYPY-INFO: Task-1: basic_example_script.common_setup
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: Task-1: basic_example_script.tc_one
+2026-12-30T03:42:35: %EASYPY-INFO: Task-1: basic_example_script.tc_one
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: Task-1: basic_example_script.tc_two
+2026-12-30T03:42:35: %EASYPY-INFO: Task-1: basic_example_script.tc_two
          FAILED
-2026-11-14T10:02:21: %EASYPY-INFO: Task-1: basic_example_script.common_cleanup
+2026-12-30T03:42:35: %EASYPY-INFO: Task-1: basic_example_script.common_cleanup
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO:
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:35: %EASYPY-INFO:
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: |                             Task Result Details
+2026-12-30T03:42:35: %EASYPY-INFO: |                             Task Result Details
               |
-2026-11-14T10:02:21: %EASYPY-INFO: +----------------------------------------------------------------
+2026-12-30T03:42:35: %EASYPY-INFO: +----------------------------------------------------------------
 --------------+
-2026-11-14T10:02:21: %EASYPY-INFO: Task-1: basic_example_script
-2026-11-14T10:02:21: %EASYPY-INFO: |-- common_setup
+2026-12-30T03:42:35: %EASYPY-INFO: Task-1: basic_example_script
+2026-12-30T03:42:35: %EASYPY-INFO: |-- common_setup
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- sample_subsection_1
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- sample_subsection_1
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   `-- sample_subsection_2
+2026-12-30T03:42:35: %EASYPY-INFO: |   `-- sample_subsection_2
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |-- tc_one
+2026-12-30T03:42:35: %EASYPY-INFO: |-- tc_one
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- prepare_testcase
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- prepare_testcase
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- simple_test_1
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- simple_test_1
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- simple_test_2
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- simple_test_2
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   `-- clean_testcase
+2026-12-30T03:42:35: %EASYPY-INFO: |   `-- clean_testcase
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |-- tc_two
+2026-12-30T03:42:35: %EASYPY-INFO: |-- tc_two
          FAILED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- simple_test_1
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- simple_test_1
          FAILED
-2026-11-14T10:02:21: %EASYPY-INFO: |   |-- simple_test_2
+2026-12-30T03:42:35: %EASYPY-INFO: |   |-- simple_test_2
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: |   `-- clean_testcase
+2026-12-30T03:42:35: %EASYPY-INFO: |   `-- clean_testcase
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: `-- common_cleanup
+2026-12-30T03:42:35: %EASYPY-INFO: `-- common_cleanup
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO:     `-- clean_everything
+2026-12-30T03:42:35: %EASYPY-INFO:     `-- clean_everything
          PASSED
-2026-11-14T10:02:21: %EASYPY-INFO: Sending report email...
-2026-11-14T10:02:21: %EASYPY-INFO: Missing SMTP server configuration, or failed to reach/authenticat
+2026-12-30T03:42:35: %EASYPY-INFO: Sending report email...
+2026-12-30T03:42:35: %EASYPY-INFO: Missing SMTP server configuration, or failed to reach/authenticat
 e/send mail. Result notification email failed to send.
-2026-11-14T10:02:21: %EASYPY-INFO: Done!
+2026-12-30T03:42:35: %EASYPY-INFO: Done!
 
 Pro Tip
 -------
@@ -1176,7 +1178,7 @@ devices:
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ssh -o KexAlgorithms=diffie-hellman-group14-sh
 a1 cisco@192.168.56.101
 The authenticity of host '192.168.56.101 (192.168.56.101)' can't be established.
-RSA key fingerprint is SHA256:KKbeoW+y9ARF66FXkO+RIReeNBA2DrgTdeDXWtfVGuo.
+RSA key fingerprint is SHA256:2rI0hMl8eS4FM1OJh6LCegGA/1VPaDcPk8MTgbdYM7Y.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added '192.168.56.101' (RSA) to the list of known hosts.
 Password:
@@ -1185,6 +1187,8 @@ Password:
 **                                         **
 ***                                       ***
 ***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
 ***                                       ***
 ***  This software is provided for        ***
 ***   Educational Purposes                ***
@@ -1194,10 +1198,12 @@ Password:
 *                                           *
 
 
+
 CSR1kv#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol
 GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
 CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
 Connection to 192.168.56.101 closed.
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ genie parse "show ip interface brief" --testbe
 d-file yaml/testbed.yml --devices CSR1kv
@@ -1210,7 +1216,7 @@ Using the default YAML encoding key since no key was specified in configuration.
 THIS IS A SHARED KEY AND IS NOT SECURE, PLEASE RUN `pyats secret keygen` AND ADD TO YOUR pyats.conf
 FILE BEFORE ENCODING ANY VALUES.
 Enter enable password for device CSR1kv:
-2026-11-14T10:02:44: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
+2026-12-30T03:45:22: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
 specified, ignoring
 Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignoring
   0%|                                                                        | 0/1 [00:00<?, ?it/s]{
@@ -1224,7 +1230,7 @@ Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignorin
     }
   }
 }
-100%|████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  1.79it/s]
+100%|████████████████████████████████████████████████████████████████| 1/1 [00:05<00:00,  5.57s/it]
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ genie parse "show version" --testbed-file yaml
 /testbed.yml --devices CSR1kv
 /home/devasc/labs/devnet-src/pyats/csr1kv/lib/python3.8/site-packages/pyats/utils/yaml/__init__.py:1
@@ -1236,39 +1242,35 @@ Using the default YAML encoding key since no key was specified in configuration.
 THIS IS A SHARED KEY AND IS NOT SECURE, PLEASE RUN `pyats secret keygen` AND ADD TO YOUR pyats.conf
 FILE BEFORE ENCODING ANY VALUES.
 Enter enable password for device CSR1kv:
-2026-11-14T10:02:51: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
+2026-12-30T03:46:00: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
 specified, ignoring
 Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignoring
   0%|                                                                        | 0/1 [00:00<?, ?it/s]{
   "version": {
     "chassis": "CSR1000V",
-    "chassis_sn": "9K8P1OFYE3D",
+    "chassis_sn": "9220GZBQDPT",
     "compiled_by": "mcpre",
-    "compiled_date": "Thu 30-Jan-20 18:48",
-    "copyright_years": "1986-2020",
+    "compiled_date": "Fri 20-Oct-23 15:48",
+    "copyright_years": "1986-2023",
     "curr_config_register": "0x2102",
     "disks": {
       "bootflash:.": {
-        "disk_size": "7774207",
+        "disk_size": "6188032",
         "type_of_disk": "virtual hard disk"
-      },
-      "webui:.": {
-        "disk_size": "0",
-        "type_of_disk": "WebUI ODM Files"
       }
     },
     "hostname": "CSR1kv",
     "image_id": "X86_64_LINUX_IOSD-UNIVERSALK9-M",
     "image_type": "production image",
-    "label": "RELEASE SOFTWARE (fc1)",
+    "label": "RELEASE SOFTWARE (fc3)",
     "last_reload_reason": "reload",
     "license_level": "ax",
-    "license_type": "Default. No valid license found.",
-    "location": "Fuji",
-    "main_mem": "2182252",
+    "license_type": "N/A(Smart License Enabled)",
+    "location": "Amsterdam",
+    "main_mem": "2070552",
     "mem_size": {
       "non-volatile configuration": "32768",
-      "physical": "3985032"
+      "physical": "3977840"
     },
     "next_reload_license_level": "ax",
     "number_of_intfs": {
@@ -1279,16 +1281,17 @@ Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignorin
     "processor_type": "VXE",
     "returned_to_rom_by": "reload",
     "rom": "IOS-XE ROMMON",
+    "router_operating_mode": "Autonomous",
     "rtr_type": "CSR1000V",
     "system_image": "bootflash:packages.conf",
-    "uptime": "2 minutes",
-    "uptime_this_cp": "3 minutes",
-    "version": "16.9.5",
-    "version_short": "16.9",
-    "xe_version": "16.09.05"
+    "uptime": "59 minutes",
+    "uptime_this_cp": "1 hour, 2 minutes",
+    "version": "17.3.8a",
+    "version_short": "17.3",
+    "xe_version": "17.03.08a"
   }
 }
-100%|████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  1.74it/s]
+100%|████████████████████████████████████████████████████████████████| 1/1 [00:04<00:00,  4.79s/it]
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ssh -o KexAlgorithms=diffie-hellman-group14-sh
 a1 cisco@192.168.56.101
 Password:
@@ -1297,6 +1300,8 @@ Password:
 **                                         **
 ***                                       ***
 ***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
 ***                                       ***
 ***  This software is provided for        ***
 ***   Educational Purposes                ***
@@ -1306,12 +1311,14 @@ Password:
 *                                           *
 
 
+
 CSR1kv#configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 CSR1kv(config)#interface gig 1
 CSR1kv(config-if)#ipv6 address 2001:db8:acad:56::101/64
 CSR1kv(config-if)#end
 CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
 Connection to 192.168.56.101 closed.
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ genie parse "show ipv6 interface gig 1" --test
 bed-file yaml/testbed.yml --devices CSR1kv --output verify-ipv6-1
@@ -1324,10 +1331,10 @@ Using the default YAML encoding key since no key was specified in configuration.
 THIS IS A SHARED KEY AND IS NOT SECURE, PLEASE RUN `pyats secret keygen` AND ADD TO YOUR pyats.conf
 FILE BEFORE ENCODING ANY VALUES.
 Enter enable password for device CSR1kv:
-2026-11-14T10:03:01: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
+2026-12-30T03:49:16: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
 specified, ignoring
 Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignoring
-100%|████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  1.69it/s]
+100%|████████████████████████████████████████████████████████████████| 1/1 [00:05<00:00,  5.65s/it]
 +==============================================================================+
 | Genie Parse Summary for CSR1kv                                               |
 +==============================================================================+
@@ -1342,15 +1349,15 @@ Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignorin
 |------------------------------------------------------------------------------|
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l verify-ipv6-1
 total 16
--rw-r--r-- 1 devasc devasc  758 Nov 14 10:03 CSR1kv_show-ipv6-interface-gig-1_console.txt
--rw-r--r-- 1 devasc devasc  877 Nov 14 10:03 CSR1kv_show-ipv6-interface-gig-1_parsed.txt
--rw-rw-rw- 1 devasc devasc 4824 Nov 14 10:03 connection_CSR1kv.txt
+-rw-r--r-- 1 devasc devasc  760 Dec 30 03:49 CSR1kv_show-ipv6-interface-gig-1_console.txt
+-rw-r--r-- 1 devasc devasc  877 Dec 30 03:49 CSR1kv_show-ipv6-interface-gig-1_parsed.txt
+-rw-rw-rw- 1 devasc devasc 5017 Dec 30 03:49 connection_CSR1kv.txt
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ cat verify-ipv6-1/CSR1kv_show-ipv6-interface-g
 ig-1_console.txt
 +++ CSR1kv with via 'cli': executing command 'show ipv6 interface gig 1' +++
 show ipv6 interface gig 1
 GigabitEthernet1 is up, line protocol is up
-  IPv6 is enabled, link-local address is FE80::A00:27FF:FE73:D79F
+  IPv6 is enabled, link-local address is FE80::A00:27FF:FE73:D6A2
   No Virtual link-local address(es):
   Description: VBox
   Global unicast address(es):
@@ -1358,7 +1365,7 @@ GigabitEthernet1 is up, line protocol is up
   Joined group address(es):
     FF02::1
     FF02::1:FF00:101
-    FF02::1:FF73:D79F
+    FF02::1:FF73:D6A2
   MTU is 1500 bytes
   ICMP error messages limited to one every 100 milliseconds
   ICMP redirects are enabled
@@ -1378,8 +1385,8 @@ ig-1_parsed.txt
         "prefix_length": "64",
         "status": "valid"
       },
-      "FE80::A00:27FF:FE73:D79F": {
-        "ip": "FE80::A00:27FF:FE73:D79F",
+      "FE80::A00:27FF:FE73:D6A2": {
+        "ip": "FE80::A00:27FF:FE73:D6A2",
         "origin": "link_layer",
         "status": "valid"
       },
@@ -1401,7 +1408,7 @@ ig-1_parsed.txt
     "joined_group_addresses": [
       "FF02::1",
       "FF02::1:FF00:101",
-      "FF02::1:FF73:D79F"
+      "FF02::1:FF73:D6A2"
     ],
     "mtu": 1500,
     "oper_status": "up"
@@ -1416,6 +1423,8 @@ Password:
 **                                         **
 ***                                       ***
 ***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
 ***                                       ***
 ***  This software is provided for        ***
 ***   Educational Purposes                ***
@@ -1425,12 +1434,14 @@ Password:
 *                                           *
 
 
+
 CSR1kv#configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
 CSR1kv(config)#interface gig 1
 CSR1kv(config-if)#ipv6 address fe80::56:1 link-local
 CSR1kv(config-if)#end
 CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
 Connection to 192.168.56.101 closed.
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ genie parse "show ipv6 interface gig 1" --test
 bed-file yaml/testbed.yml --devices CSR1kv --output verify-ipv6-2
@@ -1443,10 +1454,10 @@ Using the default YAML encoding key since no key was specified in configuration.
 THIS IS A SHARED KEY AND IS NOT SECURE, PLEASE RUN `pyats secret keygen` AND ADD TO YOUR pyats.conf
 FILE BEFORE ENCODING ANY VALUES.
 Enter enable password for device CSR1kv:
-2026-11-14T10:03:19: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
+2026-12-30T03:50:18: %UNICON-WARNING: Device 'CSR1kv' connection 'cli' does not have IP and/or port
 specified, ignoring
 Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignoring
-100%|████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00,  1.67it/s]
+100%|████████████████████████████████████████████████████████████████| 1/1 [00:06<00:00,  6.70s/it]
 +==============================================================================+
 | Genie Parse Summary for CSR1kv                                               |
 +==============================================================================+
@@ -1461,9 +1472,9 @@ Device 'CSR1kv' connection 'cli' does not have IP and/or port specified, ignorin
 |------------------------------------------------------------------------------|
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ ls -l verify-ipv6-2
 total 16
--rw-r--r-- 1 devasc devasc  741 Nov 14 10:03 CSR1kv_show-ipv6-interface-gig-1_console.txt
--rw-r--r-- 1 devasc devasc  846 Nov 14 10:03 CSR1kv_show-ipv6-interface-gig-1_parsed.txt
--rw-rw-rw- 1 devasc devasc 4807 Nov 14 10:03 connection_CSR1kv.txt
+-rw-r--r-- 1 devasc devasc  743 Dec 30 03:50 CSR1kv_show-ipv6-interface-gig-1_console.txt
+-rw-r--r-- 1 devasc devasc  846 Dec 30 03:50 CSR1kv_show-ipv6-interface-gig-1_parsed.txt
+-rw-rw-rw- 1 devasc devasc 5000 Dec 30 03:50 connection_CSR1kv.txt
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ cat verify-ipv6-2/CSR1kv_show-ipv6-interface-g
 ig-1_console.txt
 +++ CSR1kv with via 'cli': executing command 'show ipv6 interface gig 1' +++
@@ -1533,7 +1544,7 @@ ig-1_parsed.txt
 ort for it is deprecated in cryptography. The next release of cryptography will remove support for P
 ython 3.8.
   from .loader import Loader
-1it [00:00, 1691.25it/s]
+1it [00:00, 17.42it/s]
 +==============================================================================+
 | Genie Diff Summary between directories verify-ipv6-1/ and verify-ipv6-2/     |
 +==============================================================================+
@@ -1550,12 +1561,12 @@ rsed.txt
 +   ip: FE80::56:1
 +   origin: link_layer
 +   status: valid
--  FE80::A00:27FF:FE73:D79F:
--   ip: FE80::A00:27FF:FE73:D79F
+-  FE80::A00:27FF:FE73:D6A2:
+-   ip: FE80::A00:27FF:FE73:D6A2
 -   origin: link_layer
 -   status: valid
   joined_group_addresses:
--  index[2]: FF02::1:FF73:D79F
+-  index[2]: FF02::1:FF73:D6A2
 +  index[2]: FF02::1:FF56:1
 (csr1kv) devasc@labvm:~/labs/devnet-src/pyats/csr1kv$ deactivate
 devasc@labvm:~/labs/devnet-src/pyats/csr1kv$

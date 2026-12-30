@@ -1,18 +1,20 @@
 
-2026-11-14 10:03:01,182: %UNICON-INFO: +++ CSR1kv logfile verify-ipv6-1/connection_CSR1kv.txt +++
+2026-12-30 03:49:16,104: %UNICON-INFO: +++ CSR1kv logfile verify-ipv6-1/connection_CSR1kv.txt +++
 
-2026-11-14 10:03:01,183: %UNICON-INFO: +++ Unicon plugin iosxe (unicon.plugins.iosxe) +++
+2026-12-30 03:49:16,116: %UNICON-INFO: +++ Unicon plugin iosxe (unicon.plugins.iosxe) +++
 Password: 
 
-2026-11-14 10:03:01,219: %UNICON-INFO: +++ connection to spawn: ssh -l cisco -o KexAlgorithms=diffie-hellman-group14-sha1 192.168.56.101, id: 139744339867488 +++
+2026-12-30 03:49:17,108: %UNICON-INFO: +++ connection to spawn: ssh -l cisco -o KexAlgorithms=diffie-hellman-group14-sha1 192.168.56.101, id: 128249483865488 +++
 
-2026-11-14 10:03:01,219: %UNICON-INFO: connection to CSR1kv
+2026-12-30 03:49:17,116: %UNICON-INFO: connection to CSR1kv
 
 
 *                                           *
 **                                         **
 ***                                       ***
 ***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
 ***                                       ***
 ***  This software is provided for        ***
 ***   Educational Purposes                ***
@@ -26,30 +28,31 @@ CSR1kv#
 
 CSR1kv#
 
-2026-11-14 10:03:01,476: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show version | include operating mode' +++
+2026-12-30 03:49:17,788: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show version | include operating mode' +++
 show version | include operating mode
+Router operating mode: Autonomous
 CSR1kv#
 
-2026-11-14 10:03:01,599: %UNICON-INFO: +++ initializing handle +++
+2026-12-30 03:49:18,241: %UNICON-INFO: +++ initializing handle +++
 
-2026-11-14 10:03:01,722: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'term length 0' +++
+2026-12-30 03:49:18,408: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'term length 0' +++
 term length 0
 CSR1kv#
 
-2026-11-14 10:03:01,966: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'term width 0' +++
+2026-12-30 03:49:18,774: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'term width 0' +++
 term width 0
 CSR1kv#
 
-2026-11-14 10:03:02,211: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show version' +++
+2026-12-30 03:49:19,140: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show version' +++
 show version
-Cisco IOS XE Software, Version 16.09.05
-Cisco IOS Software [Fuji], Virtual XE Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.5, RELEASE SOFTWARE (fc1)
+Cisco IOS XE Software, Version 17.03.08a
+Cisco IOS Software [Amsterdam], Virtual XE Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 17.3.8a, RELEASE SOFTWARE (fc3)
 Technical Support: http://www.cisco.com/techsupport
-Copyright (c) 1986-2020 by Cisco Systems, Inc.
-Compiled Thu 30-Jan-20 18:48 by mcpre
+Copyright (c) 1986-2023 by Cisco Systems, Inc.
+Compiled Fri 20-Oct-23 15:48 by mcpre
 
 
-Cisco IOS-XE software, Copyright (c) 2005-2020 by cisco Systems, Inc.
+Cisco IOS-XE software, Copyright (c) 2005-2023 by cisco Systems, Inc.
 All rights reserved.  Certain components of Cisco IOS-XE software are
 licensed under the GNU General Public License ("GPL") Version 2.0.  The
 software code licensed under GPL Version 2.0 is free software that comes
@@ -62,8 +65,8 @@ software.
 
 ROM: IOS-XE ROMMON
 
-CSR1kv uptime is 2 minutes
-Uptime for this control processor is 3 minutes
+CSR1kv uptime is 1 hour, 2 minutes
+Uptime for this control processor is 1 hour, 6 minutes
 System returned to ROM by reload
 System image file is "bootflash:packages.conf"
 Last reload reason: reload
@@ -86,36 +89,38 @@ If you require further assistance please contact us by sending email to
 export@cisco.com.
 
 License Level: ax
-License Type: Default. No valid license found.
+License Type: N/A(Smart License Enabled)
 Next reload license Level: ax
 
+The current throughput level is 1000 kbps 
 
-Smart Licensing Status: Smart Licensing is DISABLED
 
-cisco CSR1000V (VXE) processor (revision VXE) with 2182252K/3075K bytes of memory.
-Processor board ID 9K8P1OFYE3D
+Smart Licensing Status: UNREGISTERED/No Licenses in Use
+
+cisco CSR1000V (VXE) processor (revision VXE) with 2070552K/3075K bytes of memory.
+Processor board ID 9220GZBQDPT
+Router operating mode: Autonomous
 1 Gigabit Ethernet interface
 32768K bytes of non-volatile configuration memory.
-3985032K bytes of physical memory.
-7774207K bytes of virtual hard disk at bootflash:.
-0K bytes of WebUI ODM Files at webui:.
+3977840K bytes of physical memory.
+6188032K bytes of virtual hard disk at bootflash:.
 
 Configuration register is 0x2102
 
 CSR1kv#
 
-2026-11-14 10:03:02,915: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show ipv6 interface gig 1' +++
+2026-12-30 03:49:24,457: %UNICON-INFO: +++ CSR1kv with via 'cli': executing command 'show ipv6 interface gig 1' +++
 show ipv6 interface gig 1
 GigabitEthernet1 is up, line protocol is up
-  IPv6 is enabled, link-local address is FE80::A00:27FF:FE73:D79F
+  IPv6 is enabled, link-local address is FE80::A00:27FF:FE73:D6A2 
   No Virtual link-local address(es):
   Description: VBox
   Global unicast address(es):
-    2001:DB8:ACAD:56::101, subnet is 2001:DB8:ACAD:56::/64
+    2001:DB8:ACAD:56::101, subnet is 2001:DB8:ACAD:56::/64 
   Joined group address(es):
     FF02::1
     FF02::1:FF00:101
-    FF02::1:FF73:D79F
+    FF02::1:FF73:D6A2
   MTU is 1500 bytes
   ICMP error messages limited to one every 100 milliseconds
   ICMP redirects are enabled

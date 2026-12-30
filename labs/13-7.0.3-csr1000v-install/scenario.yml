@@ -1,27 +1,15 @@
 lab: "7.0.3"
 title: "Install the CSR1000v VM"
 collect:
-  - /tmp/csr1kv.log
+  - /var/lib/shots
 steps:
+  - id: shot_prompt
+    host: 'shot console router_prompt "" enable'
+  - id: shot_show_ip
+    host: 'shot console router_show_ip "show ip interface brief"'
   - id: env
-    title: "Стенд: ОС, имя хоста и сетевые адреса ВМ DEVASC"
+    title: "Part 2 Step 2: ВМ DEVASC"
     cmd: "cat /etc/os-release | head -4 && hostname && ip -brief address"
-  - id: console_show_ip
-    title: "Part 2 Step 1: вход на маршрутизатор и show ip interface brief"
-    cmd: "ssh cisco@192.168.56.101"
-    interact:
-      - expect: "continue connecting \\(yes/no[^)]*\\)\\?"
-        send: "yes"
-        optional: true
-        timeout: 20
-      - expect: "[Pp]assword:"
-        send: "cisco123!"
-      - expect: "CSR1kv#"
-        send: "show ip interface brief"
-      - expect: "CSR1kv#"
-        send: "show version | include Version|uptime|processor"
-      - expect: "CSR1kv#"
-        send: "exit"
   - id: ping
     title: "Part 2 Step 3: ping 192.168.56.101 с ВМ DEVASC"
     cmd: "ping 192.168.56.101"
@@ -32,11 +20,63 @@ steps:
   - id: ssh
     title: "Part 2 Step 4: SSH-сессия с CSR1kv"
     cmd: "ssh cisco@192.168.56.101"
+    timeout: 300
     interact:
-      - expect: "[Pp]assword:"
+      - expect: "yes/no"
+        send: "yes"
+      - expect: "assword: "
         send: "cisco123!"
       - expect: "CSR1kv#"
         send: "exit"
   - id: ssh_fingerprint
-    title: "Отпечаток ключа SSH маршрутизатора в known_hosts"
+    title: "Part 2 Step 4: отпечаток ключа маршрутизатора в known_hosts"
     cmd: "ssh-keygen -l -F 192.168.56.101"
+  - id: version
+    title: "Part 1 Step 7: установленная версия и файлы образа на диске"
+    cmd: "ssh cisco@192.168.56.101"
+    timeout: 300
+    interact:
+      - expect: "assword: "
+        send: "cisco123!"
+      - expect: "CSR1kv#"
+        send: "show version | include Version|uptime|image|memory|bootflash"
+      - expect: "CSR1kv#"
+        send: "dir bootflash: | include pkg|conf|bytes"
+      - expect: "CSR1kv#"
+        send: "exit"
+  - id: config_log
+    title: "Part 1 Step 7: начальная конфигурация со второго CD-ROM"
+    cmd: "ssh cisco@192.168.56.101"
+    timeout: 300
+    interact:
+      - expect: "assword: "
+        send: "cisco123!"
+      - expect: "CSR1kv#"
+        send: "show logging | include CVAC"
+      - expect: "CSR1kv#"
+        send: "show running-config | include hostname|domain|ip http|netconf|restconf"
+      - expect: "CSR1kv#"
+        send: "exit"
+  - id: http_headers
+    title: "Part 2 Step 5: ответ веб-сервера маршрутизатора"
+    cmd: "curl -skI https://192.168.56.101/webui/"
+    timeout: 300
+  - id: certificate
+    title: "Part 2 Step 5: сертификат веб-сервера"
+    cmd: "openssl s_client -connect 192.168.56.101:443 </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates"
+    timeout: 300
+  - id: webui_devasc
+    host: 'shot webui webui_devasc && shot saved webui_devasc_warning && shot saved webui_devasc_login'
+  - id: webui_computer
+    host: 'shot webui webui_computer && shot saved webui_computer_warning && shot saved webui_computer_login'
+  - id: webui_log
+    title: "Part 2 Step 5-6: входы в WebUI в журнале маршрутизатора"
+    cmd: "ssh cisco@192.168.56.101"
+    timeout: 300
+    interact:
+      - expect: "assword: "
+        send: "cisco123!"
+      - expect: "CSR1kv#"
+        send: "show logging | include WEBSERVER"
+      - expect: "CSR1kv#"
+        send: "exit"

@@ -1,0 +1,2 @@
+$ sha256sum csr1000v-universalk9.17.03.08a.iso
+43c8da363ff9a51a2a062029e18eebd337ce0e47ee74d5e962562a847cc92c27 *csr1000v-universalk9.17.03.08a.iso

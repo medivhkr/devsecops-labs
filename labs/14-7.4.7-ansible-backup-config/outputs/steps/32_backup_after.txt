@@ -1,0 +1,24 @@
+devasc@labvm:~/labs/devnet-src/ansible/ansible-csr1000v$ ansible-playbook backup_cisco_router_playbo
+ok.yaml && grep -n -A8 '^interface GigabitEthernet1' backups/show_run_CSR1kv.txt
+
+PLAY [AUTOMATIC BACKUP OF RUNNING-CONFIG] **********************************************************
+
+TASK [DISPLAYING THE RUNNING-CONFIG] ***************************************************************
+ok: [CSR1kv]
+
+TASK [SAVE OUTPUT TO ./backups/] *******************************************************************
+changed: [CSR1kv]
+
+PLAY RECAP *****************************************************************************************
+CSR1kv                     : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=
+0    ignored=0
+
+169:interface GigabitEthernet1
+170- description IPv6 ADDRESS
+171- ip address dhcp
+172- negotiation auto
+173- ipv6 address FE80::1:1 link-local
+174- ipv6 address 2001:DB8:ACAD:1::1/64
+175- no mop enabled
+176- no mop sysid
+177-!

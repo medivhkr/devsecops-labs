@@ -6,10 +6,10 @@
 +   ip: FE80::56:1
 +   origin: link_layer
 +   status: valid
--  FE80::A00:27FF:FE73:D79F:
--   ip: FE80::A00:27FF:FE73:D79F
+-  FE80::A00:27FF:FE73:D6A2:
+-   ip: FE80::A00:27FF:FE73:D6A2
 -   origin: link_layer
 -   status: valid
   joined_group_addresses:
--  index[2]: FF02::1:FF73:D79F
+-  index[2]: FF02::1:FF73:D6A2
 +  index[2]: FF02::1:FF56:1

@@ -1,0 +1,69 @@
+$ ls -gG csr1000v-universalk9.17.03.08a.iso "VirtualBox ETW-CSR1000v.ova"
+-rw-r--r-- 1    829440 Mar 11  2020 VirtualBox ETW-CSR1000v.ova
+-r--r--r-- 1 534685696 Feb 27  2025 csr1000v-universalk9.17.03.08a.iso
+$ sha256sum csr1000v-universalk9.17.03.08a.iso
+43c8da363ff9a51a2a062029e18eebd337ce0e47ee74d5e962562a847cc92c27 *csr1000v-universalk9.17.03.08a.iso
+$ tar -xvf "VirtualBox ETW-CSR1000v.ova"
+ETW-CSR1000v.ovf
+csr1000v-universalk9-install.iso
+ETW-CSR1000v-disk002.iso
+ETW-CSR1000v-disk003.vmdk
+tar: A lone zero block at 1620
+$ grep -oE '<(vssd:VirtualSystemType|rasd:ElementName)>[^<]+' ETW-CSR1000v.ovf
+<vssd:VirtualSystemType>virtualbox-2.2
+<rasd:ElementName>1 virtual CPU
+<rasd:ElementName>4096 MB of memory
+<rasd:ElementName>ideController0
+<rasd:ElementName>ideController1
+<rasd:ElementName>usb
+<rasd:ElementName>cdrom1
+<rasd:ElementName>cdrom2
+<rasd:ElementName>disk3
+<rasd:ElementName>Ethernet adapter on 'HostOnly'
+$ /c/Windows/System32/tar.exe -xOf ETW-CSR1000v-disk002.iso IOSXE_CONFIG.TXT
+hostname CSR1kv
+ip domain-name etw.netacad.com
+
+
+banner motd @
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+@
+
+
+
+username cisco priv 15 pass cisco123!
+
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ no shutdown
+ exit
+
+netconf-yang
+restconf
+
+ip http secure-server
+ip http authentication local
+
+line con 0
+ logging synchronous
+
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+
+$ qemu-img create -f qcow2 csr.qcow2 8G
+Formatting 'csr.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=8589934592 lazy_refcounts=off refcount_bits=16
