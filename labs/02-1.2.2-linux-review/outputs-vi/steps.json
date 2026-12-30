@@ -1,0 +1,81 @@
+{
+  "lab": "1.2.2",
+  "title": "Linux Review: Use the vi text editor",
+  "finished": "2026-12-29T21:14:01.405044Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-29T21:13:13.319906Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh && apt-get install -y -qq vim xterm >/dev/null",
+      "exit": 0,
+      "output": "\nServices to be restarted:\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1036]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n##O#-#                                                                         \n\n                                                                           0.1%\n###                                                                        4.8%\n#######                                                                   10.3%\n###########                                                               16.4%\n################                                                          23.0%\n###################                                                       27.8%\n#########################                                                 35.6%\n#############################                                             41.4%\n###################################                                       50.0%\n#######################################                                   55.2%\n##############################################                            64.4%\n####################################################                      72.5%\n########################################################                  78.2%\n############################################################              83.5%\n################################################################          89.9%\n#####################################################################     96.6%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}\nServices to be restarted:\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1036]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n"
+    },
+    {
+      "n": 2,
+      "id": "linux2",
+      "title": "Part 3 Step 6: файл linux2.txt",
+      "start": "2026-12-29T21:13:49.093388Z",
+      "type": "cmd",
+      "cmd": "echo \"Linux is AWESOME!\" > linux2.txt && echo \"I LOVE Linux!\" >> linux2.txt && cat linux2.txt",
+      "exit": 0,
+      "seconds": 0.07,
+      "file": "steps/02_linux2.txt"
+    },
+    {
+      "n": 3,
+      "id": "shot_open",
+      "title": "",
+      "start": "2026-12-29T21:13:49.167392Z",
+      "type": "host",
+      "cmd": "shot app \"xterm -tn xterm-256color -fa 'DejaVu Sans Mono' -fs 20 -geometry 80x12 -bg #300a24 -fg #eeeeec -e vi -n /home/devasc/linux2.txt\" vi_open --wait 3",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_write",
+      "title": "",
+      "start": "2026-12-29T21:13:52.370439Z",
+      "type": "host",
+      "cmd": "shot app \"xterm -tn xterm-256color -fa 'DejaVu Sans Mono' -fs 20 -geometry 80x12 -bg #300a24 -fg #eeeeec -e vi -n /home/devasc/linux2.txt\" vi_write --wait 3 --pointer \"mousemove 300 200 key g key g key d key shift+g key i type --args 1 'Linux is Linux' key Return type --args 1 'I am AWESOME!' key Escape type --args 1 ':w linux3.txt'\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "vi",
+      "title": "Part 3 Step 7a-c: правка в vi, :w linux3.txt и :q",
+      "start": "2026-12-29T21:13:56.946363Z",
+      "type": "cmd",
+      "cmd": "vi linux2.txt",
+      "exit": 0,
+      "seconds": 4.3,
+      "file": "steps/05_vi.txt"
+    },
+    {
+      "n": 6,
+      "id": "cat_linux3",
+      "title": "Part 3 Step 7d: содержимое linux3.txt",
+      "start": "2026-12-29T21:14:01.246642Z",
+      "type": "cmd",
+      "cmd": "cat linux3.txt",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/06_cat_linux3.txt"
+    },
+    {
+      "n": 7,
+      "id": "cat_linux2",
+      "title": "Part 3 Step 7: исходный файл не изменился",
+      "start": "2026-12-29T21:14:01.300130Z",
+      "type": "cmd",
+      "cmd": "cat linux2.txt",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/07_cat_linux2.txt"
+    }
+  ]
+}

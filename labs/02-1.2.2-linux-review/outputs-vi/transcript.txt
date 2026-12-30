@@ -1,0 +1,12 @@
+devasc@labvm:~$ echo "Linux is AWESOME!" > linux2.txt && echo "I LOVE Linux!" >> linux2.txt && cat l
+inux2.txt
+Linux is AWESOME!
+I LOVE Linux!
+devasc@labvm:~$ vi linux2.txt
+devasc@labvm:~$ cat linux3.txt
+Linux is Linux
+I am AWESOME!
+devasc@labvm:~$ cat linux2.txt
+Linux is AWESOME!
+I LOVE Linux!
+devasc@labvm:~$

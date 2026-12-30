@@ -1,0 +1,58 @@
+{
+  "lab": "1.1.2",
+  "title": "Install the Virtual Machine Lab Environment: applications",
+  "finished": "2026-12-29T21:04:39.970349Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-29T21:02:50.813174Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh && curl -fsSL https://dl.pstmn.io/download/latest/linux_64 | tar xz -C /opt",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n systemctl restart walinuxagent.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[964]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n                                                                           1.3%\n###################                                                       27.6%\n###################################                                       49.5%\n#################################################                         68.2%\n##################################################################        92.7%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "versions",
+      "title": "Part 2 Step d: версии VS Code и браузера",
+      "start": "2026-12-29T21:03:32.525751Z",
+      "type": "cmd",
+      "cmd": "code-server --version && google-chrome --version",
+      "exit": 0,
+      "seconds": 0.23,
+      "file": "steps/02_versions.txt"
+    },
+    {
+      "n": 3,
+      "id": "shot_vscode",
+      "title": "",
+      "start": "2026-12-29T21:03:32.751674Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/lab-env/setup-labvm.sh app_vscode --folder /home/devasc/lab-env --run \"python3 --version\" --run \"git --version\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_browser",
+      "title": "",
+      "start": "2026-12-29T21:03:48.614013Z",
+      "type": "host",
+      "cmd": "shot web https://developer.cisco.com/ app_browser --wait 8 --hide '#onetrust-consent-sdk'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_postman",
+      "title": "",
+      "start": "2026-12-29T21:03:59.412329Z",
+      "type": "host",
+      "cmd": "shot app '/opt/Postman/app/postman --no-sandbox --force-device-scale-factor=1.5' app_postman --wait 40",
+      "exit": 0,
+      "output": " main info \"partitionMigrationService~runV8PartitionsIntegrity: Two way migration~ removing the following partitions from v8\",[]\n1798578240083 main info \"userPartitionService~_rectifyTheActivePartitionOfApplication: Setting the active partition to \",null\n1798578240085 main info \"Main~window-all-closed: fired\",{\"platform\":\"linux\",\"isFirstRequesterBooted\":false,\"isRelaunchingRequesterWindows\":false,\"shouldQuit\":false}\n1798578240085 main info \"Main~window-all-closed: skipping quit (first requester not booted)\"\n1798578240090 main info \"Main: autoInstall.cli.existing-user finished\",{\"outcome\":\"skipped-fresh-download\",\"platform\":\"linux\",\"exposed\":false}\n1798578240090 main info \"Main: autoInstall.plugin.existing-user finished\",{\"outcome\":\"skipped-fresh-download\",\"platform\":\"linux\",\"exposed\":false}\n1798578240092 main info \"newAccountRegionPreferenceService~getPreferenceWithFallback - Preference not found in storage.\"\n1798578240092 main info \"newAccountRegionPreferenceService~getToggleMenuTemplate - Using preference:\",\"useUSRegion\"\n1798578240096 main info \"userPartitionService~init: Success\"\n1798578240100 main info \"installDate~computeInstallDate - Created install date 2026-12-29T21:04:00.090Z\"\n1798578240103 main info \"WindowManager~newRequesterWindow: called\",{\"source\":\"openFirstRequesterWindow\",\"isFirstRequester\":true,\"hasAuthResponse\":false,\"hasWindowId\":false,\"isFirstRequesterBooted\":false,\"isRelaunchingRequesterWindows\":false,\"openWindowCount\":0}\n1798578240103 main info \"userPartitionService: State of v8 partition system:\"\n1798578240103 main info \"shell~init~getPartitionToLoad: loading scratchpad partition\"\n1798578240103 main info \"userPartitionService: List of partitions:\",[]\n1798578240103 main info \"userPartitionService: users global meta:\",{}\n1798578240107 main info \"Main:windowManager~newRequesterWindow: Fetch and update runtime config: undefined\"\n[10146:1229/210400.112052:ERROR:src/dbus/bus.cc:408] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n1798578240979 main info \"Main~firstWindowLifecycle - First requester window reached DOM-ready\"\nMain: Starting cleanup of stale files (deferred) { context: { api: 'Main', domain: 'PerformanceTestV2' } }\n1798578240989 main info \"UpdateHandler~init - Success\"\n1798578240992 main info \"main.js: Agent started\"\n1798578240993 main info \"main.js: Payment view IPC handlers initialized\"\n1798578240995 main info \"main.js: Browser tab Playwright IPC handlers initialized\"\nMain: Error deleting lock file - /home/devasc/.config/Postman/storage/requester.json.lock [Error: ENOENT: no such file or directory, lstat '/home/devasc/.config/Postman/storage/requester.json.lock'] {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'lstat',\n  path: '/home/devasc/.config/Postman/storage/requester.json.lock'\n} { context: { api: 'Main', domain: 'PerformanceTestV2' } }\nMain: Error deleting lock file - /home/devasc/.config/Postman/storage/settings.json.lock [Error: ENOENT: no such file or directory, lstat '/home/devasc/.config/Postman/storage/settings.json.lock'] {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'lstat',\n  path: '/home/devasc/.config/Postman/storage/settings.json.lock'\n} { context: { api: 'Main', domain: 'PerformanceTestV2' } }\nMain: Error deleting lock file - /home/devasc/.config/Postman/storage/userPartitionData.json.lock [Error: ENOENT: no such file or directory, lstat '/home/devasc/.config/Postman/storage/userPartitionData.json.lock'] {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'lstat',\n  path: '/home/devasc/.config/Postman/storage/userPartitionData.json.lock'\n} { context: { api: 'Main', domain: 'PerformanceTestV2' } }\nMain: Error deleting lock file - /home/devasc/.config/Postman/storage/newAccountRegionSettings.json.lock [Error: ENOENT: no such file or directory, lstat '/home/devasc/.config/Postman/storage/newAccountRegionSettings.json.lock'] {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'lstat',\n  path: '/home/devasc/.config/Postman/storage/newAccountRegionSettings.json.lock'\n} { context: { api: 'Main', domain: 'PerformanceTestV2' } }\nMain: Cleanup of stale files completed (deferred) { context: { api: 'Main', domain: 'PerformanceTestV2' } }\n1798578240998 main info \"LinuxAutoUpdater~Cleanup - Initial cleanup successful\"\n1798578243465 main info \"RuntimeIPCAgent~started: Success\"\n(node:10146) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `postman --trace-deprecation ...` to show where the warning was created)\n1798578243483 main info \"Main~scratchpadThemeAction:: action: set, value: light\"\n1798578243485 main info \"Main~scratchpadThemeAction:: action: set, value: light\"\n1798578243491 main info \"Main~scratchpadThemeAction:: action: set, value: light\"\n1798578243496 main info \"UpdateHandler~app-update-events - Received event\",{\"name\":\"checkForElectronVersionUpdated\",\"namespace\":\"appUpdate\"}\n1798578243500 main info \"windowManager: First requester booted successfully.\"\n1798578243500 main info \"windowManager~restoreWindows: Restoring requester windows\"\n1798578243500 main info \"WebVersionService: Initialized successfully with version: undefined\"\n1798578243500 main info \"Main~AppEvents - Received booted event for process requester.Version undefined UI Version: undefined Desktop Platform Version: 12.42.3\"\n1798578243726 main info \"Main: autoInstall.cli.fresh-download finished\",{\"outcome\":\"skipped-flag-off\",\"platform\":\"linux\",\"exposed\":false,\"flagTimedOut\":false}\n1798578243726 main info \"Main: autoInstall.plugin.fresh-download finished\",{\"outcome\":\"skipped-flag-off\",\"platform\":\"linux\",\"exposed\":false,\"flagTimedOut\":false}\n1798578270079 main info \"installSource~reportInstallSource: resolved direct_download in 1ms\"\n1798578279640 main info \"Quitting app\"\n1798578279640 main info \"Mock servers cleanup completed\"\n1798578279640 main info \"Toolset MCP servers cleanup completed\"\n1798578279641 main info \"Local MCP servers cleanup completed\"\n"
+    }
+  ]
+}

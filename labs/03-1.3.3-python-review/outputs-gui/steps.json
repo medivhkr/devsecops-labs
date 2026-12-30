@@ -1,0 +1,107 @@
+{
+  "lab": "1.3.3",
+  "title": "Python Programming Review: scripts in VS Code",
+  "finished": "2026-12-30T04:46:29.956950Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "stand",
+      "title": "",
+      "start": "2026-12-30T04:43:58.097633Z",
+      "type": "host",
+      "cmd": "bash tools/shots/setup.sh",
+      "exit": 0,
+      "output": "\nRunning kernel seems to be up-to-date.\n\nRestarting services...\n\nService restarts being deferred:\n /etc/needrestart/restart.d/dbus.service\n systemctl restart docker.service\n systemctl restart getty@tty1.service\n systemctl restart hosted-compute-agent.service\n systemctl restart networkd-dispatcher.service\n systemctl restart serial-getty@ttyS0.service\n systemctl restart systemd-logind.service\n\nNo containers need to be restarted.\n\nUser sessions running outdated binaries:\n runner @ user manager service: systemd[1124]\n\nNo VM guests are running outdated hypervisor (qemu) binaries on this host.\n#=#=#                                                                          \n\n###                                                                        4.6%\n##########                                                                14.8%\n###################                                                       27.6%\n#############################                                             40.6%\n#####################################                                     51.6%\n############################################                              62.1%\n###################################################                       71.3%\n#############################################################             86.0%\n#######################################################################   99.9%\n######################################################################## 100.0%\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n{\"status\":\"expired\",\"lastHeartbeat\":0}"
+    },
+    {
+      "n": 2,
+      "id": "scripts",
+      "title": "",
+      "start": "2026-12-30T04:44:30.062746Z",
+      "type": "host",
+      "cmd": "install -o devasc -g devasc -m 0644 labs/03-1.3.3-python-review/materials/python/*.py /home/devasc/labs/devnet-src/python",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "shot_personal_info",
+      "title": "",
+      "start": "2026-12-30T04:44:30.064548Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/personal-info.py vscode_personal_info --run \"python3 personal-info.py\" --answer Bob --answer Smith --answer London --answer 36",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "shot_if_vlan",
+      "title": "",
+      "start": "2026-12-30T04:44:48.269202Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/if-vlan.py vscode_if_vlan --run \"python3 if-vlan.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "shot_if_acl",
+      "title": "",
+      "start": "2026-12-30T04:45:00.006453Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/if-acl.py vscode_if_acl --run \"python3 if-acl.py\" --answer 110",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 6,
+      "id": "shot_while_loop",
+      "title": "",
+      "start": "2026-12-30T04:45:13.215933Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/while-loop.py vscode_while_loop --run \"python3 while-loop.py\" --answer 3 --answer 5 --answer quit",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 7,
+      "id": "shot_file_access",
+      "title": "",
+      "start": "2026-12-30T04:45:29.166819Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/file-access.py vscode_file_access --run \"python3 file-access.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 8,
+      "id": "shot_file_access_input",
+      "title": "",
+      "start": "2026-12-30T04:45:40.982471Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/file-access-input.py vscode_file_access_input --run \"python3 file-access-input.py\" --answer \"Cisco 1941 Router\" --answer \"Cisco 2950 Catalyst Switch\" --answer exit",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 9,
+      "id": "extension",
+      "title": "",
+      "start": "2026-12-30T04:45:58.182600Z",
+      "type": "host",
+      "cmd": "sudo -u devasc -H env -u XDG_CONFIG_HOME code-server --install-extension ms-python.python",
+      "exit": 0,
+      "output": "Installing extensions...\n(node:12189) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nInstalling extension 'ms-python.python'...\nExtension 'ms-python.vscode-python-envs' v1.46.0 was successfully installed.\nExtension 'ms-python.debugpy' v2026.6.0 was successfully installed.\nExtension 'ms-python.python' v2026.14.0 was successfully installed.\n"
+    },
+    {
+      "n": 10,
+      "id": "shot_hello_world",
+      "title": "",
+      "start": "2026-12-30T04:45:59.603953Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/python/hello-world.py vscode_hello_world --start --run \"python3 hello-world.py\"",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

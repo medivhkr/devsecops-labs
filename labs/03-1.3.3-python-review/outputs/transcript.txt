@@ -174,8 +174,7 @@ firstName = input("What is your first name? ")
 lastName = input("What is your last name? ")
 location = input("What is your location? ")
 age = input("What is your age? ")
-print("Hi " + firstName, lastName + "! Your location is " + location + " and you are " + age + " yea
-rs old.")
+print(f"Hi {firstName} {lastName}! Your location is {location} and you are {age} years old.")
 devasc@labvm:~/labs/devnet-src/python$ python3 personal-info.py
 What is your first name? Bob
 What is your last name? Smith
@@ -312,12 +311,12 @@ Enter a number to count to: 5
 Enter a number to count to: quit
 devasc@labvm:~/labs/devnet-src/python$ ls -l
 total 24
--rw-r--r-- 1 devasc devasc 373 Nov 14 10:18 devices.txt
--rw-r--r-- 1 devasc devasc  22 Nov 14 10:18 hello-world.py
--rw-r--r-- 1 devasc devasc 272 Nov 14 10:18 if-acl.py
--rw-r--r-- 1 devasc devasc 184 Nov 14 10:18 if-vlan.py
--rw-r--r-- 1 devasc devasc 280 Nov 14 10:18 personal-info.py
--rw-r--r-- 1 devasc devasc 205 Nov 14 10:18 while-loop.py
+-rw-r--r-- 1 devasc devasc 373 Dec 29 20:57 devices.txt
+-rw-r--r-- 1 devasc devasc  22 Dec 29 20:57 hello-world.py
+-rw-r--r-- 1 devasc devasc 272 Dec 29 20:57 if-acl.py
+-rw-r--r-- 1 devasc devasc 184 Dec 29 20:57 if-vlan.py
+-rw-r--r-- 1 devasc devasc 264 Dec 29 20:57 personal-info.py
+-rw-r--r-- 1 devasc devasc 205 Dec 29 20:57 while-loop.py
 devasc@labvm:~/labs/devnet-src/python$ cat file-access.py
 file=open("devices.txt","r")
 for item in file:

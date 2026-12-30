@@ -1,0 +1,52 @@
+lab: "1.2.2"
+title: "Linux Review: Use the vi text editor"
+collect:
+  - ~/linux2.txt
+  - ~/linux3.txt
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh && apt-get install -y -qq vim xterm >/dev/null"
+  - id: linux2
+    title: "Part 3 Step 6: файл linux2.txt"
+    cmd: 'echo "Linux is AWESOME!" > linux2.txt && echo "I LOVE Linux!" >> linux2.txt && cat linux2.txt'
+  - id: shot_open
+    host: >-
+      shot app "xterm -tn xterm-256color -fa 'DejaVu Sans Mono' -fs 20 -geometry 80x12 -bg #300a24 -fg #eeeeec
+      -e vi -n /home/devasc/linux2.txt" vi_open --wait 3
+  - id: shot_write
+    host: >-
+      shot app "xterm -tn xterm-256color -fa 'DejaVu Sans Mono' -fs 20 -geometry 80x12 -bg #300a24 -fg #eeeeec
+      -e vi -n /home/devasc/linux2.txt" vi_write --wait 3
+      --pointer "mousemove 300 200 key g key g key d key shift+g key i type --args 1 'Linux is Linux' key Return
+      type --args 1 'I am AWESOME!' key Escape type --args 1 ':w linux3.txt'"
+  - id: vi
+    title: "Part 3 Step 7a-c: правка в vi, :w linux3.txt и :q"
+    cmd: "vi linux2.txt"
+    timeout: 60
+    fullscreen: true
+    interact:
+      - expect: "I LOVE Linux!"
+        delay: 1
+        raw: true
+        send: "ggdGiLinux is Linux\rI am AWESOME!\e"
+      - expect: "I am AWESOME!"
+        delay: 1
+        raw: true
+        send: ":w linux3.txt\r"
+      - expect: "written"
+        delay: 1
+        raw: true
+        send: ":q\r"
+      - expect: "E37"
+        delay: 1
+        raw: true
+        send: ":q!\r"
+        timeout: 10
+        optional: true
+  - id: cat_linux3
+    title: "Part 3 Step 7d: содержимое linux3.txt"
+    cmd: "cat linux3.txt"
+  - id: cat_linux2
+    title: "Part 3 Step 7: исходный файл не изменился"
+    cmd: "cat linux2.txt"

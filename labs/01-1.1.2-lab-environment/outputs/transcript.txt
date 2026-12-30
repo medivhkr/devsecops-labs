@@ -1,19 +1,15 @@
 devasc@labvm:~$ uname -a && ls -l /.dockerenv
-Linux labvm 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026 x86_64 x86_
+Linux labvm 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_
 64 x86_64 GNU/Linux
--rwxr-xr-x 1 root root 0 Nov 14 10:10 /.dockerenv
+-rwxr-xr-x 1 root root 0 Dec 29 21:01 /.dockerenv
 devasc@labvm:~$ free -h && df -h /
               total        used        free      shared  buff/cache   available
-Mem:           15Gi       668Mi        13Gi        43Mi       1.9Gi        14Gi
+Mem:           15Gi       611Mi        13Gi        47Mi       1.8Gi        14Gi
 Swap:         3.0Gi          0B       3.0Gi
 Filesystem      Size  Used Avail Use% Mounted on
-overlay         145G   60G   85G  42% /
+overlay         145G   61G   84G  42% /
 devasc@labvm:~$ cat ~/lab-env/setup-labvm.sh
 #!/usr/bin/env bash
-# Подготовка лабораторной среды, аналогичной ВМ DEVASC (Ubuntu 20.04, пользователь devasc,
-# имя хоста labvm, каталог ~/labs/devnet-src). Выполняется от root.
-#   Контейнер ubuntu:20.04 (основные лабораторные): bash lab-env/setup-labvm.sh
-#   ВМ раннера ubuntu-24.04 (лабораторные с systemd): sudo bash lab-env/setup-labvm.sh --vm
 set -euo pipefail
 
 MODE="${1:-container}"
@@ -31,7 +27,6 @@ else
   apt-get install -y -qq $BASE_PKGS ansible >/dev/null
 fi
 
-# эмулятор терминала для записи протоколов (одна версия на обеих платформах)
 python3 -m pip install -q pyte==0.8.2 2>/dev/null || python3 -m pip install -q --break-system-packag
 es pyte==0.8.2
 

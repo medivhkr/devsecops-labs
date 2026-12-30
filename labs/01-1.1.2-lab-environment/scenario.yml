@@ -1,6 +1,3 @@
-# VirtualBox, импорт DEVASC_VM.ova, GUI MATE, Packet Tracer, браузер и Webex в CI не выполняются
-# и не имитируются. Сценарий проверяет лабораторную ВМ, собранную lab-env/setup-labvm.sh
-# (контейнер ubuntu:20.04, пользователь devasc, имя хоста labvm). Соответствие частей: NOTES.md.
 lab: "1.1.2"
 title: "Install the Virtual Machine Lab Environment"
 collect:
@@ -9,7 +6,6 @@ collect:
   - /etc/sudoers.d/devasc
   - /tmp/venv-check/pyvenv.cfg
 steps:
-  # ---------- Part 1: Prepare a Computer for Virtualization ----------
   - id: host_platform
     title: "Part 1 Step 1: вместо VirtualBox контейнер на раннере GitHub Actions (ядро хоста, /.dockerenv)"
     cmd: "uname -a && ls -l /.dockerenv"
@@ -21,12 +17,11 @@ steps:
     timeout: 60
     expect_exit: 0
   - id: setup_script
-    title: "Part 1 Step 2: вместо импорта DEVASC_VM.ova сценарий сборки ВМ lab-env/setup-labvm.sh"
+    title: "Part 1 Step 2: вместо импорта образа DEVASC сценарий сборки ВМ lab-env/setup-labvm.sh"
     cmd: "cat ~/lab-env/setup-labvm.sh"
     timeout: 60
     expect_exit: 0
 
-  # ---------- Part 2: Explore the DEVASC VM GUI (только терминал, пункты a, d, e) ----------
   - id: os_release
     title: "Part 2 Step a: ВМ запущена, версия ОС"
     cmd: "cat /etc/os-release"
@@ -68,7 +63,6 @@ steps:
     timeout: 60
     expect_exit: 0
 
-  # ---------- Part 3: Create Lab Environment Accounts (Step 1 и Step 3 в CI не выполняются) ----------
   - id: github_site
     title: "Part 3 Step 2a: доступ в интернет, github.com отвечает"
     cmd: "curl -sI https://github.com | head -1"

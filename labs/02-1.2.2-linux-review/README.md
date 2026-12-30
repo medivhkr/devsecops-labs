@@ -30,10 +30,20 @@
 - [stand/Desktop/exo-terminal-emulator.desktop](materials/stand/Desktop/exo-terminal-emulator.desktop) (255 Б)
 - [stand/Desktop/labs.desktop](materials/stand/Desktop/labs.desktop) (89 Б)
 - [stand/Desktop/postman_postman.desktop](materials/stand/Desktop/postman_postman.desktop) (322 Б)
+- [vi/linux2.txt](materials/vi/linux2.txt) (32 Б)
+- [vi/linux3.txt](materials/vi/linux3.txt) (29 Б)
+
+## Снимки экрана
+
+<table>
+<tr><td width="50%"><a href="outputs-vi/files/shots/vi_open.png"><img src="outputs-vi/files/shots/vi_open.png"></a><br>Файл linux2.txt, открытый в редакторе vi</td><td width="50%"><a href="outputs-vi/files/shots/vi_write.png"><img src="outputs-vi/files/shots/vi_write.png"></a><br>Новый текст в vi и команда записи в linux3.txt</td></tr>
+</table>
 
 ## Как выполнялась работа
 
 - [scenario.yml](scenario.yml): команды работы в порядке методички
+- [scenario-vi.yml](scenario-vi.yml): правка файла в редакторе vi
 - [prepare.sh](prepare.sh): подготовка стенда до начала записи
 - [NOTES.md](NOTES.md): соответствие шагов методички и отличия от неё
 - [outputs/transcript.txt](outputs/transcript.txt): протокол терминала, [прогоны в GitHub Actions](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-1.2.2.yml)
+- [outputs-vi/transcript.txt](outputs-vi/transcript.txt): протокол работы в vi, [прогоны в GitHub Actions](https://github.com/medivhkr/devsecops-labs/actions/workflows/lab-1.2.2.yml)

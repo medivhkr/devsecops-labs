@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# Подготовка ВМ раннера (Ubuntu 24.04, env: vm) к лабораторной 1.2.2 «Linux Review».
-# Выполняется от root до записи, в протокол не попадает. Воссоздаёт то, что в ВМ DEVASC
-# есть «из коробки» (домашний каталог с ярлыками, учётная запись devasc, dummy0, man),
-# и делает apt предсказуемым для записи: настоящие запросы [Y/n], но без диалогов.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export DEBIAN_FRONTEND=noninteractive
@@ -24,8 +20,8 @@ fi
 locale -a 2>/dev/null | grep -ix 'en_US.utf8' || echo "WARNING: en_US.UTF-8 locale is missing" >&2
 
 echo "== Справочные страницы man (ls, passwd)"
-rm -f /etc/dpkg/dpkg.cfg.d/excludes      # есть только в «минимизированных» образах
-rm -f /var/lib/man-db/auto-update        # не пересобирать индекс mandb: для man он не нужен
+rm -f /etc/dpkg/dpkg.cfg.d/excludes
+rm -f /var/lib/man-db/auto-update
 apt-get install -y -qq man-db >/dev/null || echo "WARNING: man-db was not installed" >&2
 if [ "$(dpkg-divert --truename /usr/bin/man)" = "/usr/bin/man.REAL" ]; then
   rm -f /usr/bin/man
@@ -41,7 +37,6 @@ for d in Desktop Documents Downloads Music Pictures Public Templates Videos snap
   install -d -o "$U" -g "$U" -m 0755 "$H/$d"
 done
 install -m 0755 -o "$U" -g "$U" -t "$H/Desktop" "$HERE"/src/Desktop/*.desktop
-# следы предыдущего прогона (идемпотентность)
 rm -f "$H/Desktop/myfile.sh" "$H"/Documents/myfile*.sh "$H/linux.txt" "$H/linux2.txt" "$H/linux3.txt"
 
 echo "== Интерфейс dummy0 с адресами 192.0.2.1-5/32, как в ВМ DEVASC"
@@ -68,13 +63,11 @@ setup_lan || echo "WARNING: netns lan-router was not set up" >&2
 ping -c 1 -W 2 192.168.1.1 >/dev/null && echo "192.168.1.1 answers" || echo "WARNING: 192.168.1.1 does not answer" >&2
 
 echo "== apt: запросы [Y/n] как в обычной ВМ, без диалогов debconf, needrestart и conffile"
-# В образе раннера GitHub включён APT::Get::Assume-Yes; убираем, чтобы запросы были настоящими.
 for f in /etc/apt/apt.conf /etc/apt/apt.conf.d/*; do
   [ -f "$f" ] || continue
   if grep -qi 'Assume-Yes' "$f"; then sed -i '/[Aa]ssume-[Yy]es/d' "$f"; fi
 done
 cat > /etc/apt/apt.conf.d/90labrun <<'EOF'
-// lab 1.2.2: dpkg keeps existing conffiles without asking; plain (non-fancy) progress output
 Dpkg::Options { "--force-confdef"; "--force-confold"; };
 Dpkg::Progress-Fancy "0";
 EOF
@@ -82,7 +75,6 @@ echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections |
 if [ -d /etc/needrestart ]; then
   mkdir -p /etc/needrestart/conf.d
   cat > /etc/needrestart/conf.d/90-labrun.conf <<'EOF'
-# lab 1.2.2: only list outdated services, never restart them, no kernel/microcode dialogs
 $nrconf{restart} = 'l';
 $nrconf{kernelhints} = 0;
 $nrconf{ucodehints} = 0;

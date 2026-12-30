@@ -1,12 +1,8 @@
-# Среда: env vm (Ubuntu 24.04 с systemd): нужна для shutdown +1 / shutdown -c и полного списка
-# процессов в ps -e. Причины и все отличия от методички — в NOTES.md.
 lab: "1.2.2"
 title: "Linux Review"
 shell_init:
-  # umask и локаль пользователя devasc в ВМ DEVASC (файлы -rw-rw-r--, порядок ls, формат date)
   - "umask 0002"
   - "if locale -a 2>/dev/null | grep -qix 'en_US.utf8'; then export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; fi"
-  # man показывает страницу через more: less рисует экран позиционированием курсора
   - "export MANPAGER=more"
 collect:
   - ~/Documents
@@ -15,12 +11,10 @@ collect:
   - ~/linux2.txt
   - ~/linux3.txt
 steps:
-  # ---------- Part 1: Launch the DEVASC VM / Part 2 Step 1: Open a terminal ----------
   - id: env
     title: "Part 2 Step 1: терминал стенда (ОС, имя хоста, пользователь)"
     cmd: "head -n 4 /etc/os-release && hostname && whoami"
 
-  # ---------- Part 2: Review Command Syntax Navigation ----------
   - id: ls
     title: "Part 2 Step 2a: содержимое домашнего каталога"
     cmd: "ls"
@@ -81,7 +75,6 @@ steps:
     cmd: "sudo apt-get update"
     timeout: 600
 
-  # ---------- Part 3: Review File Management ----------
   - id: ls_desktop
     title: "Part 3 Step 1a: права доступа файлов рабочего стола"
     cmd: "ls Desktop -l"
@@ -175,7 +168,6 @@ steps:
     title: "Part 3 Step 7d: содержимое linux3.txt"
     cmd: "cat linux3.txt"
 
-  # ---------- Part 4: Review Regular Expressions ----------
   - id: grep_devasc
     title: "Part 4 Step a: строка пользователя devasc"
     cmd: "grep devasc /etc/passwd"
@@ -201,8 +193,6 @@ steps:
     title: "Part 4 Step h: повторение предыдущего символа (*)"
     cmd: "grep 'new*' /etc/passwd"
 
-  # ---------- Part 5: Review System Administration ----------
-  # Part 5 Step 1a (shutdown now) не выполняется: методичка разрешает пропустить, а раннер выключился бы.
   - id: date
     title: "Part 5 Step 1b: дата и время в ОС"
     cmd: "date"
@@ -251,8 +241,6 @@ steps:
         delay: 0.5
         send: " "
         raw: true
-      # Выход клавишей q: more из util-linux 2.39 (Ubuntu 24.04) не реагирует на Ctrl+C
-      # в режиме приглашения --More-- при записи через псевдотерминал (проверено в CI).
       - expect: "--More--"
         timeout: 15
         optional: true

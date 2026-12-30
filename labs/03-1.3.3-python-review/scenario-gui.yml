@@ -1,0 +1,25 @@
+lab: "1.3.3"
+title: "Python Programming Review: scripts in VS Code"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh"
+  - id: scripts
+    host: "install -o devasc -g devasc -m 0644 labs/03-1.3.3-python-review/materials/python/*.py /home/devasc/labs/devnet-src/python"
+  - id: shot_personal_info
+    host: 'shot code /home/devasc/labs/devnet-src/python/personal-info.py vscode_personal_info --run "python3 personal-info.py" --answer Bob --answer Smith --answer London --answer 36'
+  - id: shot_if_vlan
+    host: 'shot code /home/devasc/labs/devnet-src/python/if-vlan.py vscode_if_vlan --run "python3 if-vlan.py"'
+  - id: shot_if_acl
+    host: 'shot code /home/devasc/labs/devnet-src/python/if-acl.py vscode_if_acl --run "python3 if-acl.py" --answer 110'
+  - id: shot_while_loop
+    host: 'shot code /home/devasc/labs/devnet-src/python/while-loop.py vscode_while_loop --run "python3 while-loop.py" --answer 3 --answer 5 --answer quit'
+  - id: shot_file_access
+    host: 'shot code /home/devasc/labs/devnet-src/python/file-access.py vscode_file_access --run "python3 file-access.py"'
+  - id: shot_file_access_input
+    host: 'shot code /home/devasc/labs/devnet-src/python/file-access-input.py vscode_file_access_input --run "python3 file-access-input.py" --answer "Cisco 1941 Router" --answer "Cisco 2950 Catalyst Switch" --answer exit'
+  - id: extension
+    host: "sudo -u devasc -H env -u XDG_CONFIG_HOME code-server --install-extension ms-python.python"
+  - id: shot_hello_world
+    host: 'shot code /home/devasc/labs/devnet-src/python/hello-world.py vscode_hello_world --start --run "python3 hello-world.py"'

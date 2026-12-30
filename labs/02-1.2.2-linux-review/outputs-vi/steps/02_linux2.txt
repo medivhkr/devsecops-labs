@@ -1,0 +1,4 @@
+devasc@labvm:~$ echo "Linux is AWESOME!" > linux2.txt && echo "I LOVE Linux!" >> linux2.txt && cat l
+inux2.txt
+Linux is AWESOME!
+I LOVE Linux!

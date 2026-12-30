@@ -1,0 +1,4 @@
+devasc@labvm:~$ code-server --version && google-chrome --version
+4.151.0 65ea9ef6762a592e3cf1bf0d5ca810d8d86b86f4 with Code 1.151.0
+Google Chrome 158.0.8127.88
+devasc@labvm:~$

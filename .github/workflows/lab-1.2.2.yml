@@ -4,11 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "labs/02-1.2.2-linux-review/scenario.yml"
+      - "labs/02-1.2.2-linux-review/scenario*.yml"
       - "labs/02-1.2.2-linux-review/prepare.sh"
       - "labs/02-1.2.2-linux-review/src/**"
       - "tools/labrun/**"
-      - "tools/csr1kv_emulator/**"
       - "lab-env/**"
   workflow_dispatch:
 
@@ -22,3 +21,11 @@ jobs:
     with:
       lab: 02-1.2.2-linux-review
       env: vm
+  vi:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 02-1.2.2-linux-review
+      env: vm
+      scenario: scenario-vi.yml
+      artifact: 02-1.2.2-linux-review-vi

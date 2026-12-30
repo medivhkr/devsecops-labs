@@ -17,6 +17,8 @@
 - в `ip address` и `/etc/passwd` есть интерфейсы и пользователи раннера.
 
 Запуск в CI: workflow `.github/workflows/lab-1.2.2.yml` (`lab: 02-1.2.2-linux-review`, `env: vm`).
+Задание `vi` того же workflow запускает в такой же среде `scenario-vi.yml` (правка в vi, Part 3 Step 7), его
+результат лежит в `outputs-vi/`. Основной протокол записан 14.11.2026, сеанс с vi 29.12.2026.
 
 ## Что воссоздаёт prepare.sh (как в ВМ DEVASC «из коробки»)
 
@@ -42,7 +44,7 @@
 | Part 2 Step 3a | `apt_update` |
 | Part 3 Steps 1–5 | `ls_desktop` … `ls_removed` |
 | Part 3 Step 6 | `cd_home` (добавлен), затем `echo_linux` … `cat_linux` |
-| Part 3 Step 7 | `vi_linux3` (write_file), `cat_linux3` |
+| Part 3 Step 7 | в `scenario-vi.yml`: `linux2` (файл создаётся заново), `shot_open`, `shot_write`, `vi`, `cat_linux3`, `cat_linux2`; в `scenario.yml`: `vi_linux3` (write_file), `cat_linux3` |
 | Part 4 a–h | `grep_devasc` … `grep_star` |
 | Part 5 Step 1b–c | `date`, `shutdown_schedule`, `shutdown_cancel` и служебный host-шаг `shutdown_guard` |
 | Part 5 Step 2 | `ip_address`, `ping_lan`, `ping_cisco` |
@@ -59,8 +61,12 @@
    `man passwd | grep -B 1 -A 6 'Display account status'`, который выводит описание ключа `-S`.
 3. **Part 3 Step 6: добавлен `cd ~`.** Step 5 заканчивается в `~/Documents`, а в методичке приглашение
    уже `~`.
-4. **Part 3 Step 7: vi не запускается.** Файл `linux3.txt` с текстом из методички создаёт шаг
-   write_file, затем выполняется `cat`. Файл `linux2.txt` не меняется, как и в vi после `:w linux3.txt`.
+4. **Part 3 Step 7: vi запущен отдельным сеансом** (`scenario-vi.yml`). Нажатия: `gg` и `dG` удаляют текст,
+   `i` включает режим вставки, набираются две строки, затем Esc, `:w linux3.txt`, `:q`. После записи под другим
+   именем vi считает linux2.txt изменённым и на `:q` отвечает отказом E37, поэтому в сценарии предусмотрен `:q!`.
+   Экран vi в текстовый протокол не записывается, его показывают снимки `vi_open.png` и `vi_write.png`, сделанные
+   отдельными запусками редактора в xterm. В основном сценарии готовый `linux3.txt` создаёт шаг write_file,
+   в отчёте этот вывод не показан.
 5. **Part 5 Step 1a: `shutdown now` не выполняется.** Методичка разрешает этот шаг пропустить, а
    раннер бы выключился.
 6. **Part 5 Step 1c выполняется через `sudo shutdown ...`.** Оболочка записи не является локальным
@@ -90,6 +96,7 @@
   `-rw-rw-r--`.
 - **`ping_lan`:** получены 4 ответа.
 - **`passwd`:** «password updated successfully».
+- **`vi`** (`outputs-vi/`): код 0, `cat_linux3` выводит новый текст, `cat_linux2` прежние две строки.
 - **`apt_upgrade`:** в прогоне обновлено 14 пакетов за 84 с, кроме запроса `[Y/n]` диалогов не было.
 
 - Part 5 Step 3c: выход из `more` выполнен клавишей q, а не Ctrl+C: в прогоне CI `more` из util-linux 2.39 не завершался по Ctrl+C на приглашении --More--.

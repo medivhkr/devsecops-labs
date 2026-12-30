@@ -1,0 +1,16 @@
+lab: "1.1.2"
+title: "Install the Virtual Machine Lab Environment: applications"
+collect:
+  - /var/lib/shots
+steps:
+  - id: stand
+    host: "bash tools/shots/setup.sh && curl -fsSL https://dl.pstmn.io/download/latest/linux_64 | tar xz -C /opt"
+  - id: versions
+    title: "Part 2 Step d: версии VS Code и браузера"
+    cmd: "code-server --version && google-chrome --version"
+  - id: shot_vscode
+    host: 'shot code /home/devasc/lab-env/setup-labvm.sh app_vscode --folder /home/devasc/lab-env --run "python3 --version" --run "git --version"'
+  - id: shot_browser
+    host: "shot web https://developer.cisco.com/ app_browser --wait 8 --hide '#onetrust-consent-sdk'"
+  - id: shot_postman
+    host: "shot app '/opt/Postman/app/postman --no-sandbox --force-device-scale-factor=1.5' app_postman --wait 40"
