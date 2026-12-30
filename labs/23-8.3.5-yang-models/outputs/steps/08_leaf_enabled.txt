@@ -1,0 +1,20 @@
+devasc@labvm:~/labs/devnet-src/pyang$ grep -n -A 18 'leaf enabled' ietf-interfaces.yang
+221:      leaf enabled {
+222-        type boolean;
+223-        default "true";
+224-        description
+225-          "This leaf contains the configured, desired state of the
+226-           interface.
+227-
+228-           Systems that implement the IF-MIB use the value of this
+229-           leaf in the 'running' datastore to set
+230-           IF-MIB.ifAdminStatus to 'up' or 'down' after an ifEntry
+231-           has been initialized, as described in RFC 2863.
+232-
+233-
+234-
+235-           Changes in this leaf in the 'running' datastore are
+236-           reflected in ifAdminStatus, but if ifAdminStatus is
+237-           changed over SNMP, this leaf is not affected.";
+238-        reference
+239-          "RFC 2863: The Interfaces Group MIB - ifAdminStatus";

@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -h | grep -A 4 -e '--format'
+  -f FORMAT, --format=FORMAT
+                        Convert to FORMAT.  Supported formats are: yang, yin, dsdl, capability,
+                        jtox, omni, name, tree, jstree, sample-xml-skeleton, identifiers, flatten,
+                        jsonxsl, depend, uml
+  -o OUTFILE, --output=OUTFILE

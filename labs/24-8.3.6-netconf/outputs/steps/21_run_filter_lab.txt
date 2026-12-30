@@ -1,0 +1,19 @@
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+Traceback (most recent call last):
+  File "/home/devasc/labs/devnet-src/netconf/ncclient-netconf.py", line 18, in <module>
+    netconf_reply = m.get_config(source="running", filter=netconf_filter)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/manager.py", line 334, in execute
+    return cls(self._session,
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/retrieve.py", line 166,
+ in request
+    return self._request(node)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/rpc.py", line 376, in _
+request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: {'type': 'protocol', 'tag': 'unknown-element', 'app_tag': None, 's
+everity': 'error', 'info': '<?xml version="1.0" encoding="UTF-8"?><error-info xmlns="urn:ietf:params
+:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0"><bad-element>filter</ba
+d-element>\n</error-info>\n', 'path': '\n    /rpc/get-config\n  ', 'message': None}

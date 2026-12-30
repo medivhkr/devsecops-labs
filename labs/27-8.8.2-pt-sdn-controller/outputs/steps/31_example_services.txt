@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Example-Server ss -lnup
+State  Recv-Q Send-Q     Local Address:Port   Peer Address:Port Process
+UNCONN 0      0        192.168.101.100:53          0.0.0.0:*     users:(("dnsmasq",pid=11316,fd=4))
+UNCONN 0      0        192.168.101.100:123         0.0.0.0:*     users:(("chronyd",pid=11319,fd=6))
+UNCONN 0      0              127.0.0.1:323         0.0.0.0:*     users:(("chronyd",pid=11319,fd=5))
+UNCONN 0      0        192.168.101.100:514         0.0.0.0:*     users:(("rsyslogd",pid=11321,fd=3))

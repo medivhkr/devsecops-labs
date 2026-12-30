@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo journalctl -u pt-controller -o cat --no-pager | grep 'name
+-server'
+2026-12-29 20:47:19,307 R1: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100
+2026-12-29 20:47:19,307 R3: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100
+2026-12-29 20:47:19,347 R2: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100

@@ -1,0 +1,6 @@
+devasc@labvm:~$ pip3 list --format=columns | grep -E "Package|^---|ncclient|lxml|paramiko"
+Package               Version
+--------------------- ---------------
+lxml                  6.2.1
+ncclient              0.8.0
+paramiko              5.1.0

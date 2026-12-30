@@ -1,0 +1,225 @@
+lab: "8.8.2"
+title: "Packet Tracer - Compare CLI and SDN Controller Network Management"
+shell_init:
+  - "mkdir -p ~/labs/devnet-src/ptna && cd ~/labs/devnet-src/ptna"
+collect:
+  - /var/lib/shots
+  - /var/log/labnet
+  - ~/labs/devnet-src/ptna
+steps:
+  - id: addresses
+    title: "Part 1 Step 1: устройства и адреса"
+    cmd: "for d in R1 R2 R3 SWL1 SWL2 SWR{1..4} Admin PC{1..4} Example-Server; do echo \"== $d\"; sudo ip -n $d -4 -br address | grep -v '^lo'; done"
+  - id: r3_ospf
+    title: "Part 1 Step 1: OSPF на маршрутизаторе R3"
+    cmd: "sudo pt-console R3"
+    interact:
+      - {expect: "Press RETURN to get started", send: ""}
+      - {expect: "R3>", send: "enable"}
+      - {expect: "R3#", send: "show ip ospf neighbor"}
+      - {expect: "R3#", send: "show ip route"}
+      - {expect: "R3#", send: "show cdp neighbors"}
+      - {expect: "R3#", send: "exit"}
+  - id: shot_r3
+    host: "sdn-cli cli_r3 'sudo pt-console R3' '' enable 'show ip ospf neighbor' 'show ip route' 'show cdp neighbors'"
+  - id: dhcp_leases
+    title: "Part 1 Step 1: аренды DHCP на R3 для LAN1 и LAN2"
+    cmd: "sudo cat /var/lib/labnet/R3-Gi0-0-0.leases /var/lib/labnet/R3-Gi0-0-1.leases"
+  - id: shot_code_stand
+    host: "shot code /opt/labnet/stand.sh code_stand --line $(grep -n '^cable R1' /opt/labnet/stand.sh | cut -d: -f1) --height 1000"
+  - id: ping_script
+    title: "Part 1 Step 2: скрипт проверки связи всех устройств со всеми"
+    write_file:
+      path: "~/labs/devnet-src/ptna/ping-all.sh"
+      content: |
+        #!/bin/bash
+        targets="192.168.101.1 192.168.102.1 10.0.1.1 192.168.101.2 192.168.102.2
+                 10.0.1.2 10.0.1.3 10.0.1.4 10.0.1.5
+                 10.0.1.129 10.0.1.130 10.0.2.129 10.0.2.130 192.168.102.3 192.168.101.100"
+
+        for device in R1 R2 R3 SWL1 SWL2 SWR1 SWR2 SWR3 SWR4 Admin PC1 PC2 PC3 PC4 Example-Server; do
+            answers=$(for target in $targets; do
+                ip netns exec $device ping -q -c 1 -W 2 $target > /dev/null && echo ok &
+            done; wait)
+            echo "$device: $(echo "$answers" | grep -c ok) of $(echo $targets | wc -w)"
+        done
+  - id: ping_all
+    title: "Part 1 Step 2: каждое устройство видит все 15 адресов"
+    cmd: "sudo bash ping-all.sh"
+  - id: shot_ping
+    host: "shot code /home/devasc/labs/devnet-src/ptna/ping-all.sh vscode_ping_all --run \"sudo bash ping-all.sh | paste - - -\" --wait 8"
+  - id: ssh_devices
+    title: "Part 2: вход с Admin на SWR3 и с него на остальные восемь устройств"
+    cmd: "sudo ip netns exec Admin ssh -l cisco 10.0.1.4 | tee session.txt"
+    timeout: 120
+    interact:
+      - {expect: "continue connecting", send: "yes"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWR3#", send: "show version | include RELEASE"}
+      - {expect: "SWR3#", send: "ssh -l cisco 10.0.1.5"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWR4#", send: "show version | include RELEASE"}
+      - {expect: "SWR4#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 10.0.1.2"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWR1#", send: "show version | include RELEASE"}
+      - {expect: "SWR1#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 10.0.1.3"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWR2#", send: "show version | include RELEASE"}
+      - {expect: "SWR2#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 192.168.101.2"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWL1#", send: "show version | include RELEASE"}
+      - {expect: "SWL1#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 192.168.102.2"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "SWL2#", send: "show version | include RELEASE"}
+      - {expect: "SWL2#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 192.168.101.1"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "R1#", send: "show version | include RELEASE"}
+      - {expect: "R1#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 192.168.102.1"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "R2#", send: "show version | include RELEASE"}
+      - {expect: "R2#", send: "exit"}
+      - {expect: "SWR3#", send: "ssh -l cisco 10.0.1.1"}
+      - {expect: "Password: ", send: "cisco123!"}
+      - {expect: "R3#", send: "show version | include RELEASE"}
+      - {expect: "R3#", send: "exit"}
+      - {expect: "SWR3#", send: "exit"}
+  - id: software_versions
+    title: "Part 2 Step 3b: версии ПО всех девяти устройств в software-versions.txt"
+    cmd: "grep RELEASE session.txt | tr -d '\\r' > software-versions.txt; cat software-versions.txt"
+  - id: shot_ssh
+    host: "sdn-cli cli_ssh 'sudo ip netns exec Admin ssh -l cisco 10.0.1.4' 'cisco123!' 'show version | include RELEASE' 'ssh -l cisco 192.168.101.1' 'cisco123!' 'show version | include RELEASE' exit 'ssh -l cisco 192.168.102.2' 'cisco123!' 'show version | include RELEASE' exit exit"
+  - id: shot_versions
+    host: "sdn-cli cli_versions 'cat software-versions.txt'"
+  - id: swl1_ports
+    title: "Part 3 Step 1d: первый свободный порт SWL1"
+    cmd: "sudo pt-console SWL1"
+    interact:
+      - {expect: "Press RETURN to get started", send: ""}
+      - {expect: "SWL1>", send: "enable"}
+      - {expect: "SWL1#", send: "show ip interface brief | include 1/0/[1-5][^0-9]"}
+      - {expect: "SWL1#", send: "exit"}
+  - id: controller_add
+    title: "Part 3 Step 1a-b: сетевой контроллер PT-Controller0"
+    cmd: "sudo ip netns add PT-Controller"
+  - id: controller_cable
+    title: "Part 3 Step 1c-d: кабель от GigabitEthernet0 к порту GigabitEthernet1/0/2 SWL1"
+    cmd: "sudo ip link add Gi0 netns PT-Controller type veth peer name Gi1-0-2 netns SWL1"
+  - id: controller_port_switch
+    title: "Part 3 Step 1d: порт коммутатора включён"
+    cmd: "sudo ip -n SWL1 link set Gi1-0-2 alias GigabitEthernet1/0/2 master vlan1 up"
+  - id: controller_port
+    title: "Part 3 Step 2c: порт контроллера включён"
+    cmd: "sudo ip -n PT-Controller link set Gi0 alias GigabitEthernet0 up"
+  - id: controller_address
+    title: "Part 3 Step 2b-d: адрес, маска и шлюз"
+    cmd: "sudo ip -n PT-Controller address add 192.168.101.254/24 dev Gi0 && sudo ip -n PT-Controller route add default via 192.168.101.1"
+  - id: controller_start
+    title: "Part 3 Step 2e-f: запуск контроллера и внешний доступ через порт 58000"
+    cmd: "sudo systemctl start pt-controller pt-controller-access"
+  - id: controller_status
+    title: "Part 3 Step 2f: адрес контроллера и порт 58000"
+    pause: 6
+    cmd: "sudo ip -n PT-Controller -4 -br address show Gi0; sudo ip -n PT-Controller route; sudo ss -lntp 'sport = :58000'"
+  - id: controller_ping
+    title: "Part 3 Step 3: ping контроллера с Admin"
+    cmd: "sudo ip netns exec Admin ping -c 4 192.168.101.254"
+  - id: shot_controller
+    host: "sdn-cli cli_controller 'sudo ip -n PT-Controller -4 -br address show Gi0' 'sudo ip -n PT-Controller route' \"sudo ss -lntp 'sport = :58000'\" 'sudo ip netns exec Admin ping -c 4 192.168.101.254'"
+  - id: gui_setup
+    host: "sdn-gui setup login first_dashboard"
+  - id: cdp_frame
+    title: "Part 4 Step 2: объявление CDP, которое SWL1 получает от R1"
+    cmd: "sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 ether dst 01:00:0c:cc:cc:cc"
+  - id: shot_cdp
+    host: "sdn-cli cli_cdp 'sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 ether dst 01:00:0c:cc:cc:cc' '@dropped by kernel'"
+  - id: gui_discovery
+    host: "sdn-gui credentials discovery"
+  - id: controller_log
+    title: "Part 4 Step 2d: команды, которые контроллер выполнил при обнаружении"
+    cmd: "sudo journalctl -u pt-controller -o cat --no-pager | grep '^20' | sed '/Completed/q'"
+  - id: shot_discovery_log
+    host: "sdn-cli cli_discovery \"sudo journalctl -u pt-controller -o cat --no-pager | grep '^20' | sed '/Completed/q'\""
+  - id: gui_information
+    host: "sdn-gui devices hosts topology path"
+  - id: traceroute
+    title: "Part 5 Step 4: путь PC1 - PC4 обычной трассировкой"
+    cmd: "sudo ip netns exec PC1 traceroute -n -q 1 192.168.102.3"
+  - id: example_services
+    title: "Part 6 Step 1: службы DNS, SYSLOG и NTP на Example Server"
+    cmd: "sudo ip netns exec Example-Server ss -lnup"
+  - id: example_config
+    title: "Part 6 Step 1: запись www.example.com и настройки служб"
+    cmd: "cat /etc/labnet/dns.conf; echo; cat /etc/chrony/Example-Server.conf; echo; cat /etc/labnet/syslog.conf"
+  - id: shot_example
+    host: "shot code /etc/labnet/dns.conf example_server --run \"sudo ip netns exec Example-Server ss -lnup\""
+  - id: r1_before
+    title: "Part 6: R1 до применения настроек"
+    cmd: "sudo pt-console R1"
+    interact:
+      - {expect: "Press RETURN to get started", send: ""}
+      - {expect: "R1>", send: "enable"}
+      - {expect: "R1#", send: "show run | include domain|name-server|ntp|logging"}
+      - {expect: "R1#", send: "show clock"}
+      - {expect: "R1#", send: "exit"}
+  - id: gui_policy
+    host: "sdn-gui policy push"
+  - id: push_log
+    title: "Part 6 Step 2p: команды, отправленные контроллером на маршрутизаторы"
+    cmd: "sudo journalctl -u pt-controller -o cat --no-pager | grep 'name-server'"
+  - id: shot_push_log
+    host: "sdn-cli cli_push \"sudo journalctl -u pt-controller -o cat --no-pager | grep 'name-server'\""
+  - id: r1_console
+    title: "Part 6 Step 3: проверка DNS, NTP и Syslog на R1"
+    pause: 20
+    cmd: "sudo pt-console R1"
+    timeout: 180
+    interact:
+      - {expect: "Press RETURN to get started", send: ""}
+      - {expect: "R1>", send: "enable"}
+      - {expect: "R1#", send: "show run | begin ip domain"}
+      - {expect: "end\\r\\nR1#", send: "ping www.example.com"}
+      - {expect: "Success.*R1#", send: "show ntp associations"}
+      - {expect: "R1#", send: "show clock"}
+      - {expect: "R1#", send: "show run | include logging"}
+      - {expect: "R1#", send: "configure terminal"}
+      - {expect: "R1\\(config\\)#", send: "interface s0/1/0"}
+      - {expect: "R1\\(config-if\\)#", send: "shutdown"}
+      - {expect: "from FULL to DOWN", timeout: 60, optional: true}
+      - {expect: "R1\\(config-if\\)#", delay: 3, send: "no shutdown"}
+      - {expect: "to FULL", timeout: 90, optional: true}
+      - {expect: "R1\\(config-if\\)#", delay: 1, send: "end"}
+      - {expect: "CONFIG_I.*R1#", send: "exit"}
+  - id: clock
+    title: "Part 6 Step 3e: время в системе для сравнения с R1"
+    cmd: "date -u"
+  - id: syslog
+    title: "Part 6 Step 3h: сообщения R1 на сервере Syslog"
+    cmd: "sudo cat /var/log/labnet/syslog.log"
+  - id: swl1_after
+    title: "Part 6 Step 3: на коммутаторы настройки не отправлялись"
+    cmd: "sudo pt-console SWL1"
+    interact:
+      - {expect: "Press RETURN to get started", send: ""}
+      - {expect: "SWL1>", send: "enable"}
+      - {expect: "SWL1#", send: "show run | include domain|name-server|ntp|logging"}
+      - {expect: "SWL1#", send: "exit"}
+  - id: shot_r1_settings
+    host: "sdn-cli r1_settings 'sudo pt-console R1' '' enable 'show run | include ip domain|ip name' 'ping www.example.com' 'show ntp associations' 'show clock' 'show run | include logging'"
+  - id: shot_r1_shutdown
+    host: "sdn-cli r1_shutdown 'sudo pt-console R1' '' enable 'configure terminal' 'interface s0/1/0' shutdown '@from FULL to DOWN' 'no shutdown' '@to FULL' end 'show ip ospf neighbor'"
+  - id: shot_syslog
+    host: "sdn-cli syslog_server 'sudo cat /var/log/labnet/syslog.log'"
+  - id: shot_code_discover
+    host: "shot code /opt/labnet/controller.py code_discovery --line $(grep -n 'def discover(' /opt/labnet/controller.py | cut -d: -f1) --height 1000"
+  - id: shot_code_trace
+    host: "shot code /opt/labnet/controller.py code_path_trace --line $(grep -n 'def trace' /opt/labnet/controller.py | cut -d: -f1) --height 1000"
+  - id: shot_code_push
+    host: "shot code /opt/labnet/controller.py code_push --line $(grep -n 'def push(' /opt/labnet/controller.py | cut -d: -f1) --height 1000"
+  - id: shot_code_events
+    host: "shot code /opt/labnet/device.py code_events --line $(grep -n 'def watch_links' /opt/labnet/device.py | cut -d: -f1) --height 1000"

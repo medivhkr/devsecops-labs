@@ -1,0 +1,50 @@
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -h | more
+Usage: pyang [options] [<filename>...]
+
+Validates the YANG module in <filename> (or stdin), and all its dependencies.
+
+Options:
+  -h, --help            Show this help message and exit
+  -v, --version         Show version number and exit
+  -V, --verbose
+  -e, --list-errors     Print a listing of all error and warning codes and exit.
+  --print-error-code    On errors, print the error code instead of the error message.
+  --print-error-basename
+                        On errors, print the basename of files of the error message.
+  --msg-template=MSG_TEMPLATE
+                        Template used to display error messages. This is a python new-style format
+                        string used to format the message information with keys file, line, code,
+                        type and msg. Example: --msg-template='{file} || {line} || {code} ||
+                        {type} || {level} || {msg}'
+  -W WARNING            If WARNING is 'error', treat all warnings as errors, except any listed
+                        WARNING. If WARNING is 'none', do not report any warnings.
+  -E WARNING            Treat each WARNING as an error.  For a list of warnings, use --list-
+                        errors.
+  --ignore-error=ERROR  Ignore ERROR.  Use with care.  For a list of errors, use --list-errors.
+  --ignore-errors       Ignore all errors.  Use with care.
+  --canonical           Validate the module(s) according to the canonical YANG order.
+  --verify-revision-history
+                        Ensure that all old revisions in the revision history can be found in the
+                        module search path.
+  --max-line-length=MAX_LINE_LEN
+  --max-identifier-length=MAX_IDENTIFIER_LEN
+  -t TRANSFORMS, --transform=TRANSFORMS
+                        Apply transform TRANSFORM.  Supported transforms are: edit
+  -f FORMAT, --format=FORMAT
+                        Convert to FORMAT.  Supported formats are: yang, yin, dsdl, capability,
+                        jtox, omni, name, tree, jstree, sample-xml-skeleton, identifiers, flatten,
+                        jsonxsl, depend, uml
+  -o OUTFILE, --output=OUTFILE
+                        Write the output to OUTFILE instead of stdout.
+  -O, --overwrite       Overwrite the output file, if it already exists.
+  -F FEATURES, --features=FEATURES
+                        Features to support, default all. <modname>:[<feature>,]*
+  -X EXCLUDE_FEATURES, --exclude-features=EXCLUDE_FEATURES
+                        Features not to support, default none. <modname>:[<feature>,]*
+  --max-status=MAXSTATUS
+                        Max status to support, one of: current, deprecated, obsolete
+  --deviation-module=DEVIATION
+                        Deviation module
+  -p PATH, --path=PATH  :-separated search path for yin and yang modules
+  --plugindir=PLUGINDIR
+                        Load pyang plugins from PLUGINDIR

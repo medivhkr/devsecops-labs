@@ -1,0 +1,22 @@
+name: "Лаб. 8.8.3: REST API контроллера SDN"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/28-8.8.3-pt-sdn-rest-api/scenario.yml"
+      - "labs/28-8.8.3-pt-sdn-rest-api/prepare.sh"
+      - "labs/28-8.8.3-pt-sdn-rest-api/src/**"
+      - "tools/sdn_controller/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 28-8.8.3-pt-sdn-rest-api
+      env: vm

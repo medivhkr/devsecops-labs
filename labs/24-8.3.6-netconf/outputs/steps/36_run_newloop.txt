@@ -1,0 +1,16 @@
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+Traceback (most recent call last):
+  File "/home/devasc/labs/devnet-src/netconf/ncclient-netconf.py", line 33, in <module>
+    netconf_reply = m.edit_config(target="running", config=netconf_newloop)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/manager.py", line 334, in execute
+    return cls(self._session,
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/edit.py", line 76, in r
+equest
+    return self._request(node)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/rpc.py", line 376, in _
+request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: inconsistent value: Device refused one or more commands

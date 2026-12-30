@@ -1,0 +1,1 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller link set Gi0 alias GigabitEthernet0 up

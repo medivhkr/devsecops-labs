@@ -1,0 +1,688 @@
+{
+ "lab_id": "8.8.3",
+ "title_ru_lines": [
+  "Использование REST API",
+  "контроллера SDN"
+ ],
+ "blocks": [
+  {
+   "t": "label",
+   "label": "Цель работы:",
+   "text": "изучить REST API контроллера SDN, получить у него билет аутентификации и запросить с этим билетом списки сетевых устройств и узлов из Postman, из программ на Python и с узла внутри сети."
+  },
+  {
+   "t": "h1",
+   "text": "Задание"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "Запустить ВМ DEVASC.",
+    "Проверить внешний доступ к Packet Tracer.",
+    "Запросить билет аутентификации с помощью Postman.",
+    "Отправить запросы REST с помощью Postman.",
+    "Отправить запросы REST с помощью VS Code.",
+    "Отправить запросы REST изнутри Packet Tracer."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Шестая часть в методичке необязательная, она тоже выполнена. Сверх методички командой `ss` проверено, какая программа и на каком адресе слушает порт 58000, и разобран код контроллера, который выдаёт и проверяет билеты. Контрольных вопросов в методичке нет, поэтому раздела с ответами в отчёте нет."
+  },
+  {
+   "t": "h1",
+   "text": "Оборудование и программное обеспечение"
+  },
+  {
+   "t": "p",
+   "text": "Состав стенда приведён в таблице {tab:env}."
+  },
+  {
+   "t": "table",
+   "id": "env",
+   "caption": "Состав лабораторного стенда",
+   "header": [
+    "Компонент",
+    "Версия / параметры",
+    "Назначение"
+   ],
+   "widths": [
+    3,
+    5,
+    4
+   ],
+   "rows": [
+    [
+     "Лабораторная ВМ (аналог DEVASC)",
+     "ВМ GitHub Actions с меткой раннера ubuntu-24.04, пользователь devasc, имя хоста labvm",
+     "запуск Postman, VS Code и программ, здесь же собрана сеть"
+    ],
+    [
+     "Маршрутизаторы и коммутаторы",
+     "9 сетевых пространств имён Linux: R1–R3, SWL1, SWL2, SWR1–SWR4; командная строка IOS через SSH в `device.py`",
+     "сетевые устройства, о которых контроллер собирает сведения"
+    ],
+    [
+     "Узлы",
+     "6 пространств имён: Admin, PC1–PC4, Example-Server",
+     "компьютеры и сервер из таблицы адресации; на Admin работают браузер и `main.py`"
+    ],
+    [
+     "Контроллер SDN",
+     "пространство имён PT-Controller, 192.168.101.254, порт 80; `controller.py` на Flask, служба `pt-controller`",
+     "REST API, веб-интерфейс и документация вместо PT-Controller0"
+    ],
+    [
+     "Внешний доступ к API",
+     "socat на 127.0.0.1:58000, служба `pt-controller-access`",
+     "замена параметра Access Enabled"
+    ],
+    [
+     "Учётная запись контроллера",
+     "cisco / cisco123!",
+     "вход в веб-интерфейс и запрос билета, как в методичке"
+    ],
+    [
+     "Postman",
+     "приложение для Linux без учётной записи, заголовок `User-Agent: PostmanRuntime/7.57.0`",
+     "запросы к API в частях 3 и 4"
+    ],
+    [
+     "VS Code",
+     "code-server",
+     "просмотр и запуск программ, снимки кода"
+    ],
+    [
+     "Python 3",
+     "библиотека requests, версии в протоколе не выводились",
+     "`01_get-ticket.py`, `02_get-network-device.py`, `03_get-host.py`, `main.py`"
+    ],
+    [
+     "Браузер",
+     "Google Chrome",
+     "ответ API без билета, веб-интерфейс контроллера"
+    ],
+    [
+     "Среда выполнения",
+     "GitHub Actions, 29.12.2026, шаги сценария с 21:06:06 до 21:08:25 UTC",
+     "запуск сценария и запись протокола"
+    ]
+   ],
+   "split_at": [
+    3
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Методичка [1] рассчитана на файл упражнения Packet Tracer, в котором уже собрана сеть с контроллером PT-Controller0. В GitHub Actions Packet Tracer недоступен, поэтому файл .pka не открывался. Сеть собрана на ВМ Ubuntu 24.04 средствами Linux, как в работах 5.4.6, 5.5.7 и 5.6.6. Каждому устройству отведено сетевое пространство имён с отдельными интерфейсами и маршрутами [2]. Кабели заменены парами veth, коммутаторы мостами Linux, а маршруты между R1, R2 и R3 рассчитывают службы FRR по протоколу OSPF. IP-адреса взяты из таблицы адресации методички, а MAC-адреса узлов и номера их портов на коммутаторах из примеров вывода."
+  },
+  {
+   "t": "p",
+   "text": "Контроллер SDN написан для работы 8.8.2 на Python и Flask (`tools/sdn_controller/controller.py`), в отчёте по ней стенд описан подробнее. Сведения о сети контроллер собирает сам. Он входит на устройства по SSH, читает вывод `show version` и `show interfaces` и списки соседей CDP и LLDP. Командную строку IOS на маршрутизаторах и коммутаторах воспроизводит программа `device.py`. Адреса и имена полей REST API такие же, как в методичке, описание методов встроено в веб-интерфейс контроллера."
+  },
+  {
+   "t": "p",
+   "text": "Упражнение начинается с готовой сети. На стенде до записи протокола её собрал скрипт `prepare.sh` (приложение А, листинг {lst:prepare}). Он подключил контроллер к порту `GigabitEthernet1/0/2` коммутатора SWL1, создал на контроллере пользователя cisco и запустил обнаружение сети с адреса 192.168.101.2. Соединения устройств показаны в листинге {lst:topo}. Схемы сети в методичке нет. Связи между SWR1–SWR4 и места подключения компьютеров восстановлены по номерам портов и порядку устройств в её примерах вывода и могут отличаться от файла .pka."
+  },
+  {
+   "t": "listing",
+   "id": "topo",
+   "caption": "Схема соединений стенда (файл NOTES.md)",
+   "font_size": 8,
+   "code": " Example Server       PT-Controller                    PC4\n 192.168.101.100      192.168.101.254                  192.168.102.3\n        |                    |                                |\n     Gi1/0/3              Gi1/0/2                          Gi1/0/24\n        +---- SWL1 192.168.101.2 ----+                SWL2 192.168.102.2\n                    Gi1/0/1                                Gi1/0/1\n                       |                                      |\n            R1 Gi0/0/0 192.168.101.1              R2 Gi0/0/0 192.168.102.1\n               S0/1/0  192.168.1.2                   S0/1/1  192.168.2.2\n                       |                                      |\n          +------------------------------ R3 ------------------------------+\n          |    S0/1/0  192.168.1.1                   S0/1/1  192.168.2.1   |\n          |    Gi0/0/0 10.0.1.1                      Gi0/0/1 10.0.2.1      |\n          +----------------------------------------------------------------+\n                       |                                      |\n                    Gi1/0/1                                Gi1/0/1\n               SWR1 10.0.1.2                          SWR2 10.0.1.3\n               Gi1/0/3    Gi1/0/4                     Gi1/0/3    Gi1/0/4\n                  |          |                           |          |\n                SWR3       SWR4                        SWR3       SWR4\n\n SWR3 10.0.1.4   Gi1/0/1 к SWR1, Gi1/0/2 к SWR2, Gi1/0/21 к Admin, Gi1/0/22 к PC1\n SWR4 10.0.1.5   Gi1/0/1 к SWR1, Gi1/0/2 к SWR2, Gi1/0/23 к PC2, Gi1/0/24 к PC3\n Admin 10.0.1.129, PC1 10.0.1.130, PC2 10.0.2.129, PC3 10.0.2.130"
+  },
+  {
+   "t": "p",
+   "text": "Postman на стенде настоящий. Монитора у ВМ в GitHub Actions нет, поэтому приложение открыто на виртуальном экране Xvfb, а кнопки нажимал, текст вводил и снимки окна делал сценарий `src/postman.py` (приложение А, листинг {lst:postman}). Страницы контроллера открывал похожий сценарий `gui.py`. VS Code запущен в варианте code-server, его окно открывается в браузере. Версия Postman в протоколе этой работы не выводилась. В работе 1.1.2, записанной в тот же день, Postman скачан по той же ссылке, что и в листинге {lst:prepare}, и в журнале его запуска указана версия 12.42.3."
+  },
+  {
+   "t": "h1",
+   "text": "Краткие теоретические сведения"
+  },
+  {
+   "t": "p",
+   "text": "Программно-конфигурируемой (SDN) называют сеть, поведением которой управляют программы через открытые интерфейсы [3]. Управление в ней отделено от пересылки пакетов и собрано в контроллере. Приложения обращаются к контроллеру через северный интерфейс (northbound), на стенде это REST API. С устройствами контроллер связан южным интерфейсом (southbound), здесь это сеансы SSH. Маршрутизаторы стенда по-прежнему сами рассчитывают маршруты, а контроллер собирает сведения об устройствах и хранит общую картину сети. В терминах RFC 7426 такая работа относится к плоскости администрирования (management plane)."
+  },
+  {
+   "t": "p",
+   "text": "REST описывает, как клиент и сервер обмениваются данными. У каждого ресурса есть свой идентификатор, набор операций для всех ресурсов общий, а запрос содержит всё, что нужно серверу для его обработки [4]. Ресурсами контроллера служат билет `/api/v1/ticket`, список сетевых устройств `/api/v1/network-device` и список узлов `/api/v1/host`. Операцию задаёт метод HTTP. GET запрашивает текущее представление ресурса, POST передаёт серверу данные на обработку. Результат виден по коду ответа. На выполненный запрос приходит код 200, при создании ресурса 201, а код 401 означает, что в запросе нет действительных данных аутентификации [5]."
+  },
+  {
+   "t": "p",
+   "text": "Данные передаются в формате JSON. Объект в нём записывается как неупорядоченный набор пар из имени и значения, массив как упорядоченный список значений [6]. Ответы на запросы этой работы построены одинаково. В поле `response` лежит объект или массив с данными, поле `version` содержит версию API 1.0. Python превращает такой ответ в словарь, а массив из `response` в список, который можно перебрать циклом `for`."
+  },
+  {
+   "t": "p",
+   "text": "Имя и пароль клиент отправляет один раз и получает в ответ билет (service ticket). Дальше он передаёт билет в заголовке `X-Auth-Token` каждого запроса, и контроллер по нему узнаёт клиента. По назначению билет совпадает с идентификатором сеанса. OWASP требует от такого идентификатора не меньше 64 бит энтропии и передачи только по TLS, а срок его действия советует ограничивать двумя тайм-аутами [7]. Первый отсчитывается от последнего запроса (idle timeout), второй от создания сеанса (absolute timeout). В ответе контроллера им соответствуют поля `idleTimeout` и `sessionTimeout`."
+  },
+  {
+   "t": "p",
+   "text": "Запросы билета и списков отправлялись из Postman и из программ на Python. В Postman запрос составляют в окне, там же видны код, время и тело ответа. Без учётной записи доступен облегчённый клиент Lightweight API Client, запросы и их история хранятся в нём только на локальном компьютере [8]. В Python запросы выполняет библиотека requests. Параметр `json` кодирует словарь и добавляет заголовок `Content-Type`, параметр `headers` передаёт собственные заголовки, метод `json()` разбирает тело ответа [9]."
+  },
+  {
+   "t": "h1",
+   "text": "Ход работы"
+  },
+  {
+   "t": "h2",
+   "text": "Запуск ВМ DEVASC"
+  },
+  {
+   "t": "p",
+   "text": "Вместо ВМ DEVASC использовалась ВМ GitHub Actions, которую скрипт `lab-env/setup-labvm.sh` с ключом `--vm` настроил по её образцу. На ней есть пользователь devasc и каталог `~/labs/devnet-src`, имя хоста labvm. Команды протокола выполнялись из каталога `~/labs/devnet-src/ptna`, все они завершились с кодом 0."
+  },
+  {
+   "t": "h2",
+   "text": "Проверка внешнего доступа к контроллеру"
+  },
+  {
+   "t": "p",
+   "text": "Доступ к контроллеру с ВМ в Packet Tracer включают в двух местах. В настройках программы отмечают параметр Enable External Access for Network Controller REST API, а на вкладке Config контроллера параметр Access Enabled, рядом с которым указан порт 58000. На стенде оба параметра заменяет служба `pt-controller-access` (листинг {lst:access})."
+  },
+  {
+   "t": "listing",
+   "id": "access",
+   "caption": "Служба внешнего доступа (файл pt-controller-access.service)",
+   "font_size": 9,
+   "code": "[Unit]\nDescription=PT-Controller0 external access, port 58000\n\n[Service]\nExecStart=/usr/bin/socat TCP-LISTEN:58000,bind=127.0.0.1,fork,reuseaddr \"EXEC:/usr/sbin/ip netns exec PT-Controller socat STDIO TCP\\\\:192.168.101.254\\\\:80\""
+  },
+  {
+   "t": "p",
+   "text": "Программа socat принимает соединения на адресе 127.0.0.1, порт 58000, и для каждого создаёт отдельный процесс (параметр `fork`). Второй socat работает в пространстве имён PT-Controller и передаёт запрос на порт 80 контроллера 192.168.101.254."
+  },
+  {
+   "t": "p",
+   "text": "Службы контроллера и внешнего доступа находятся в состоянии `active` (рисунок {fig:external}). По выводу `ss` порт 58000 слушает процесс socat с номером 11846, причём только на петлевом адресе, поэтому с других компьютеров к нему не подключиться. Последняя команда на снимке запрашивает список узлов без билета."
+  },
+  {
+   "t": "figure",
+   "id": "external",
+   "image": "../outputs/files/shots/cli_external_access.png",
+   "caption": "Состояние служб, порт 58000 и запрос списка узлов без билета",
+   "width_mm": 155
+  },
+  {
+   "t": "p",
+   "text": "Затем адрес `http://localhost:58000/api/v1/host` открыт в браузере, как требует методичка (рисунок {fig:empty}). Вместо Chromium использован Google Chrome. Ответ совпал с примером из методички. Поле `detail` сообщает об ошибке аутентификации, а `message` уточняет, что билет пуст. Эту ошибку сформировал сам контроллер. Значит, запросы с ВМ до него доходят, но список узлов без билета он не отдаёт."
+  },
+  {
+   "t": "figure",
+   "id": "empty",
+   "image": "../outputs/files/shots/empty_ticket.png",
+   "caption": "Ответ контроллера на запрос без билета в браузере"
+  },
+  {
+   "t": "h2",
+   "text": "Запрос билета в Postman"
+  },
+  {
+   "t": "p",
+   "text": "Перед запросом билета изучена документация API. По методичке её открывают веб-браузером на компьютере Admin, поэтому Google Chrome запущен в пространстве имён Admin. Контроллер по адресу 192.168.101.254 показал страницу входа, на ней введены имя cisco и пароль cisco123! (рисунок {fig:login}). В адресной строке стоит пометка Not secure, потому что страница открыта по HTTP без шифрования."
+  },
+  {
+   "t": "figure",
+   "id": "login",
+   "image": "../outputs/files/shots/user_login.png",
+   "caption": "Вход в веб-интерфейс контроллера"
+  },
+  {
+   "t": "p",
+   "text": "После входа контроллер показал панель Dashboard. Под его управлением находятся все девять найденных сетевых устройств, шесть узлов из шести отвечают на ping. В меню рядом с логотипом выбран пункт API Docs (рисунок {fig:menu})."
+  },
+  {
+   "t": "figure",
+   "id": "menu",
+   "image": "../outputs/files/shots/docs_menu.png",
+   "caption": "Меню контроллера с пунктом API Docs"
+  },
+  {
+   "t": "p",
+   "text": "На странице API Docs перечислены восемь методов, разделённых на группы Host, Network Device и Ticket (рисунок {fig:methods}). Для каждого указаны запрос и назначение. Методичка предлагает ещё открыть эту документацию через меню Help > Contents. Это встроенная справка Packet Tracer, на стенде её нет."
+  },
+  {
+   "t": "figure",
+   "id": "methods",
+   "image": "../outputs/files/shots/docs_methods.png",
+   "caption": "Методы REST API в документации контроллера",
+   "width_mm": 155
+  },
+  {
+   "t": "p",
+   "text": "В описании метода addTicket есть всё, что нужно для следующего шага (рисунок {fig:addticket}). Запрос отправляется методом POST на адрес `/api/v1/ticket` с заголовком `Content-Type: application/json`, в теле передаются поля `username` и `password`. Код 201 означает, что билет создан и лежит в поле `serviceTicket`, код 401 сообщает о неверном имени или пароле."
+  },
+  {
+   "t": "figure",
+   "id": "addticket",
+   "image": "../outputs/files/shots/docs_add_ticket.png",
+   "caption": "Описание метода addTicket",
+   "width_mm": 145
+  },
+  {
+   "t": "p",
+   "text": "При первом запуске Postman предложил создать учётную запись или войти (рисунок {fig:start}). Выбрана ссылка Continue without an account."
+  },
+  {
+   "t": "figure",
+   "id": "start",
+   "image": "../outputs/files/shots/postman_start.png",
+   "caption": "Стартовое окно Postman",
+   "width_mm": 115
+  },
+  {
+   "t": "p",
+   "text": "Открылся облегчённый клиент с вкладкой Untitled Request (рисунок {fig:newreq}). Создавать её кнопкой с плюсом, как в методичке, не пришлось. По умолчанию в ней стоит метод GET, на вкладке Headers насчитано 6 заголовков. Внизу окна указано, что приложение не связано с учётной записью, история запросов пуста."
+  },
+  {
+   "t": "figure",
+   "id": "newreq",
+   "image": "../outputs/files/shots/postman_new_request.png",
+   "caption": "Новый запрос в Postman без учётной записи",
+   "width_mm": 155
+  },
+  {
+   "t": "p",
+   "text": "В новом запросе выбран метод POST, в строке адреса указан `http://localhost:58000/api/v1/ticket`. На вкладке Body выбран тип raw, в списке форматов вместо Text выбран JSON, в поле вставлен объект с именем и паролем (рисунок {fig:body})."
+  },
+  {
+   "t": "p",
+   "text": "Число заголовков выросло с 6 до 8, добавились `Content-Length` и `Content-Type`. На вкладке Headers раскрыт список заголовков, которые Postman создаёт сам (рисунок {fig:ctype}). Значение `application/json` для `Content-Type` он выбрал по формату тела [10], вручную этот заголовок не добавлялся."
+  },
+  {
+   "t": "figure",
+   "id": "body",
+   "image": "../outputs/files/shots/postman_body.png",
+   "caption": "Тело запроса с именем и паролем в формате JSON",
+   "width_mm": 150
+  },
+  {
+   "t": "figure",
+   "id": "ctype",
+   "image": "../outputs/files/shots/postman_content_type.png",
+   "caption": "Заголовки, созданные Postman для запроса POST",
+   "width_mm": 140
+  },
+  {
+   "t": "p",
+   "text": "После нажатия Send контроллер ответил кодом 201 через 113 мс (рисунок {fig:ticket}). В ответе пришёл билет `77529961007732193620`, срок бездействия 900 с и полный срок 3600 с. Номер билета без кавычек сохранён в файл `ticket.txt` в каталоге `ptna`. На стенде его записал из окна ответа сценарий `src/postman.py`."
+  },
+  {
+   "t": "figure",
+   "id": "ticket",
+   "image": "../outputs/files/shots/postman_ticket.png",
+   "caption": "Ответ контроллера с кодом 201 и билетом",
+   "width_mm": 155
+  },
+  {
+   "t": "h2",
+   "text": "Запросы REST в Postman"
+  },
+  {
+   "t": "p",
+   "text": "Методичка обещает в этой части три запроса REST, но описывает только запросы списка сетевых устройств и списка узлов. Оба выполнены. Для первого кнопкой с плюсом открыта новая вкладка, в ней оставлен метод GET и введён адрес `http://localhost:58000/api/v1/network-device`. На вкладке Headers добавлена строка с именем `X-Auth-Token` и номером билета (рисунок {fig:token})."
+  },
+  {
+   "t": "p",
+   "text": "Контроллер вернул код 200 за 8 мс, размер ответа 11,5 КБ. В нижней панели помещались только первые строки, поэтому панель ответа перенесена вправо (рисунок {fig:netdev}). Первым описан коммутатор SWL1, с которого контроллер начинал обнаружение сети."
+  },
+  {
+   "t": "figure",
+   "id": "token",
+   "image": "../outputs/files/shots/postman_token.png",
+   "caption": "Билет в заголовке X-Auth-Token запроса GET",
+   "width_mm": 140
+  },
+  {
+   "t": "figure",
+   "id": "netdev",
+   "image": "../outputs/files/shots/postman_network_device_full.png",
+   "caption": "Описание коммутатора SWL1 в ответе контроллера",
+   "width_mm": 160
+  },
+  {
+   "t": "p",
+   "text": "Показанные поля совпали с примером методички, кроме `globalCredentialId`. Это номер учётной записи, под которой контроллер входит на устройство, при каждой настройке стенда он создаётся заново. Соседи SWL1 записаны в трёх массивах, элементы с одинаковым номером относятся к одному соседу. Первыми в них стоят `GigabitEthernet0/0/0`, 192.168.101.1 и R1. Поле `connectedInterfaceName` содержит порт соседа, а не самого SWL1."
+  },
+  {
+   "t": "p",
+   "text": "Запрос списка узлов получен копированием первого. В контекстном меню вкладки выбран пункт Duplicate Tab (рисунок {fig:dup}). Методичка называет исходную вкладку запросом узлов, хотя в ней запрос сетевых устройств."
+  },
+  {
+   "t": "figure",
+   "id": "dup",
+   "image": "../outputs/files/shots/postman_duplicate.png",
+   "caption": "Копирование запроса командой Duplicate Tab",
+   "width_mm": 155
+  },
+  {
+   "t": "p",
+   "text": "В копии сохранились метод и заголовок с билетом, изменён только конец адреса, `network-device` на `host`. Ответ пришёл с кодом 200 за 7 мс, его размер 3,36 КБ (рисунок {fig:host})."
+  },
+  {
+   "t": "figure",
+   "id": "host",
+   "image": "../outputs/files/shots/postman_host.png",
+   "caption": "Ответ 200 на запрос списка узлов"
+  },
+  {
+   "t": "p",
+   "text": "Первым в списке стоит Example Server, подключённый к порту `GigabitEthernet1/0/3` коммутатора SWL1. В описании узла поле `connectedInterfaceName` означает уже порт коммутатора. Значение `SUCCESS` в поле `pingStatus` получено при последнем опросе, в 21:06:43 UTC. В примере методички список начинается с PC4, а на стенде узлы идут в том порядке, в каком контроллер обнаруживал коммутаторы."
+  },
+  {
+   "t": "p",
+   "text": "Коды, время и размер трёх ответов собраны в таблице {tab:requests}. Билет создаётся заметно дольше, чем читаются списки. То же видно по программам на Python: `01_get-ticket.py` выполнялась 0,27 с, две другие по 0,17 с. Вероятная причина в проверке пароля. Контроллер сверяет его с хешем, а такой расчёт намеренно делают медленным, чтобы затруднить подбор. Списки он отдаёт из памяти. После третьего запроса Postman закрыт."
+  },
+  {
+   "t": "table",
+   "id": "requests",
+   "caption": "Запросы, отправленные из Postman",
+   "header": [
+    "Запрос",
+    "Код ответа",
+    "Время",
+    "Размер",
+    "Содержимое"
+   ],
+   "widths": [
+    5,
+    3,
+    2,
+    2,
+    4
+   ],
+   "rows": [
+    [
+     "`POST /api/v1/ticket`",
+     "201 CREATED",
+     "113 мс",
+     "329 Б",
+     "билет и два срока его действия"
+    ],
+    [
+     "`GET /api/v1/network-device`",
+     "200 OK",
+     "8 мс",
+     "11,5 КБ",
+     "список сетевых устройств"
+    ],
+    [
+     "`GET /api/v1/host`",
+     "200 OK",
+     "7 мс",
+     "3,36 КБ",
+     "список узлов"
+    ]
+   ],
+   "split_at": [
+    1
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Запросы REST в VS Code"
+  },
+  {
+   "t": "p",
+   "text": "В VS Code открыт каталог `~/labs/devnet-src/ptna`. На ВМ DEVASC в нём уже лежат программы `01_get-ticket.py`, `02_get-network-device.py` и `03_get-host.py`, но их текста в методичке нет, есть только описание и примеры вывода. По ним программы для стенда написаны заново."
+  },
+  {
+   "t": "p",
+   "text": "Первая программа отправляет тот же запрос POST, что и Postman, и печатает код ответа и билет (рисунок {fig:code01}). Заголовок `Content-Type` в коде не указан, его добавляет параметр `json` функции `requests.post`. При запуске в VS Code контроллер ответил кодом 201 и выдал билет `40328961277303764771`."
+  },
+  {
+   "t": "figure",
+   "id": "code01",
+   "image": "../outputs/files/shots/vscode_get_ticket.png",
+   "caption": "Программа 01_get-ticket.py и её запуск в VS Code",
+   "width_mm": 145
+  },
+  {
+   "t": "p",
+   "text": "Каждый запуск создаёт новый билет, поэтому номера на рисунках разные. При записи протокола эта же программа получила `17502337778302086372`, а в файле `ticket.txt` хранится билет из Postman (рисунок {fig:replace}). Выдача новых билетов его не отменила, и во вторую и третью программы вместо `your_serviceTicket` подставлен именно он. Замена сделана командой `sed`, а не вручную в редакторе."
+  },
+  {
+   "t": "terminal",
+   "id": "replace",
+   "src": [
+    "steps/07_ticket_file.txt",
+    "steps/11_get_ticket.txt",
+    "steps/13_replace_ticket.txt"
+   ],
+   "caption": "Билет из Postman, новый билет и подстановка билета в программы"
+  },
+  {
+   "t": "p",
+   "text": "Программа `02_get-network-device.py` передаёт билет в заголовке и перебирает массив `response` циклом `for` (рисунок {fig:code02}). Описание каждого устройства состоит из 22 полей, печатаются только `hostname`, `platformId` и `managementIpAddress`."
+  },
+  {
+   "t": "p",
+   "text": "Получены код 200 и девять устройств. Модели и адреса совпали с примером методички, отличается только конец списка. На стенде там стоят SWR3, SWR4 и SWL2, в примере SWL2, SWR4 и SWR3. Контроллер обходит сеть в ширину от SWL1 и перебирает соседей каждого устройства по номерам портов, поэтому коммутаторы за SWR1 попали в список раньше, чем SWL2 за R2. Адресом управления он считает адрес последнего по порядку интерфейса, на котором адрес задан. У R1 это 192.168.1.2 на последовательном порту S0/1/0, а не 192.168.101.1 в сети SWL1."
+  },
+  {
+   "t": "p",
+   "text": "Программа `03_get-host.py` устроена так же, но обращается к `/api/v1/host` и печатает имя узла, его IP- и MAC-адрес и порт коммутатора (рисунок {fig:code03})."
+  },
+  {
+   "t": "figure",
+   "id": "code02",
+   "image": "../outputs/files/shots/vscode_get_network_device.png",
+   "caption": "Программа 02_get-network-device.py и список сетевых устройств",
+   "width_mm": 150
+  },
+  {
+   "t": "figure",
+   "id": "code03",
+   "image": "../outputs/files/shots/vscode_get_host.png",
+   "caption": "Программа 03_get-host.py и список узлов"
+  },
+  {
+   "t": "p",
+   "text": "В ответе шесть узлов. MAC-адреса и порты совпали с примером методички, а IP-адреса четырёх компьютеров отличаются (таблица {tab:hosts}). В примере Admin и PC1 обменялись адресами по сравнению с таблицей адресации самой методички, PC2 и PC3 тоже. На стенде DHCP-сервер на R3 выдаёт им адреса из таблицы адресации."
+  },
+  {
+   "t": "table",
+   "id": "hosts",
+   "caption": "Адреса узлов на стенде и в примере методички",
+   "font_size": 11,
+   "header": [
+    "Узел",
+    "Адрес на стенде и в таблице адресации",
+    "Адрес в примере вывода",
+    "MAC-адрес",
+    "Порт коммутатора"
+   ],
+   "widths": [
+    3,
+    4,
+    4,
+    4,
+    5
+   ],
+   "rows": [
+    [
+     "Example Server",
+     "192.168.101.100",
+     "192.168.101.100",
+     "000A.413D.D793",
+     "SWL1, GigabitEthernet1/0/3"
+    ],
+    [
+     "Admin",
+     "10.0.1.129",
+     "10.0.1.130",
+     "0050.0FCE.B095",
+     "SWR3, GigabitEthernet1/0/21"
+    ],
+    [
+     "PC1",
+     "10.0.1.130",
+     "10.0.1.129",
+     "00E0.A330.3359",
+     "SWR3, GigabitEthernet1/0/22"
+    ],
+    [
+     "PC2",
+     "10.0.2.129",
+     "10.0.2.130",
+     "0060.47C1.A4DB",
+     "SWR4, GigabitEthernet1/0/23"
+    ],
+    [
+     "PC3",
+     "10.0.2.130",
+     "10.0.2.129",
+     "0004.9A42.C245",
+     "SWR4, GigabitEthernet1/0/24"
+    ],
+    [
+     "PC4",
+     "192.168.102.3",
+     "192.168.102.3",
+     "00E0.F96C.155B",
+     "SWL2, GigabitEthernet1/0/24"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Имена коммутаторов в последнем столбце взяты из схемы стенда, программа их не печатает. Из-за этого PC3 и PC4 в её выводе стоят на одинаковых портах `GigabitEthernet1/0/24`, хотя подключены к разным коммутаторам. Чтобы различить их, нужно выводить и поле `connectedNetworkDeviceName`."
+  },
+  {
+   "t": "h2",
+   "text": "Запросы REST изнутри сети"
+  },
+  {
+   "t": "p",
+   "text": "В Packet Tracer для этой части на вкладке Programming компьютера Admin создают проект REST APIs с пустым файлом `main.py`. На стенде вместо проекта сделан каталог `REST-APIs`, а `main.py` запускается обычным Python 3 в пространстве имён Admin."
+  },
+  {
+   "t": "p",
+   "text": "В `main.py` скопирована программа `03_get-host.py`, в которой `localhost:58000` заменён на `192.168.101.254` (рисунок {fig:main}). Порт в адресе не нужен, потому что внутри сети контроллер отвечает на стандартном порту HTTP 80. Служба с socat в этом обмене не участвует. По схеме соединений запрос проходит через SWR3, SWR1, R3, R1 и SWL1."
+  },
+  {
+   "t": "terminal",
+   "id": "main",
+   "src": [
+    "steps/18_main_host.txt",
+    "steps/21_main_network_device.txt"
+   ],
+   "caption": "Перенос программ в main.py с адресом контроллера внутри сети"
+  },
+  {
+   "t": "p",
+   "text": "Запуск на Admin вернул код 200 и те же шесть узлов (рисунок {fig:mainhost}). Билет остался прежним, `77529961007732193620`. Он выдан клиенту на ВМ, а теперь предъявлен с адреса 10.0.1.129, и контроллер его принял. К адресу клиента билет не привязан."
+  },
+  {
+   "t": "figure",
+   "id": "mainhost",
+   "image": "../outputs/files/shots/admin_main_host.png",
+   "caption": "Список узлов, полученный программой main.py на Admin"
+  },
+  {
+   "t": "p",
+   "text": "Затем в `main.py` так же перенесена `02_get-network-device.py`. Она вывела код 200 и девять устройств в том же порядке, что и в VS Code (рисунок {fig:maindev})."
+  },
+  {
+   "t": "figure",
+   "id": "maindev",
+   "image": "../outputs/files/shots/admin_main_network_device.png",
+   "caption": "Список сетевых устройств, полученный программой main.py на Admin"
+  },
+  {
+   "t": "p",
+   "text": "Оформление вывода отличается от примера методички. Packet Tracer печатает каждую строку как кортеж, например `('Request status: ', 200)`. Так ведёт себя Python 2, где `print` был оператором, а скобки после него создавали кортеж. В Python 3 `print` стал функцией и выводит значения через пробел [11]. Строк `Starting REST APIs (Python)...` и `REST APIs (Python) finished running.` на стенде тоже нет, их добавляет Packet Tracer."
+  },
+  {
+   "t": "h2",
+   "text": "Проверка билетов в коде контроллера"
+  },
+  {
+   "t": "p",
+   "text": "Поведение API сопоставлено с кодом контроллера. Функция `guard` объявлена с декоратором `before_request` (рисунок {fig:guard}), поэтому Flask вызывает её перед каждым запросом. Если она возвращает ответ, обработка на этом заканчивается [12]. Для адресов, начинающихся с `/api/`, функция ищет билет по заголовку `X-Auth-Token`. Без проверки пропускается только запрос нового билета. Остальные запросы без заголовка получают сообщение `empty ticket`, оно встретилось при проверке внешнего доступа. На неизвестный или просроченный билет контроллер отвечает `invalid ticket`. Код ответа 401 задан в функции `refuse`."
+  },
+  {
+   "t": "figure",
+   "id": "guard",
+   "image": "../outputs/files/shots/code_tickets.png",
+   "caption": "Проверка билета в функции guard"
+  },
+  {
+   "t": "p",
+   "text": "Срок действия проверяет строка 262. Константы `LIFETIME` и `IDLE` в начале файла равны 3600 и 900, эти же числа пришли в ответе с билетом. После каждого принятого запроса время последнего использования обновляется. Без запросов билет действует 15 минут, при постоянной работе не больше часа. Истечение срока на стенде не проверялось, последний запрос с билетом из Postman отправлен меньше чем через две минуты после его создания."
+  },
+  {
+   "t": "p",
+   "text": "Билет создаёт функция `add_ticket` (рисунок {fig:addcode}). Она проверяет пароль по хешу и с помощью модуля `secrets` [13] получает случайное число из двадцати десятичных цифр. Это около 66 бит, немного больше порога OWASP. Если в заголовке `Content-Type` указан не JSON, `get_json(silent=True)` вернёт `None` [12], и клиент получит отказ 401 с сообщением о неверном имени или пароле. В словарь `tickets` записывается только время создания и последнего использования билета. Адреса клиента там нет, поэтому билет и сработал на Admin."
+  },
+  {
+   "t": "figure",
+   "id": "addcode",
+   "image": "../outputs/files/shots/code_api.png",
+   "caption": "Создание билета в функции add_ticket"
+  },
+  {
+   "t": "p",
+   "text": "По RFC 9110 ответ 401 должен содержать заголовок `WWW-Authenticate` с описанием способа аутентификации [5]. Функция `refuse` его не добавляет, в этом API стенда отступает от стандарта."
+  },
+  {
+   "t": "h1",
+   "text": "Выводы",
+   "num": false
+  },
+  {
+   "t": "p",
+   "text": "Все шесть частей методички выполнены. Списки сетевых устройств и узлов запрошены из Postman, из программ на Python и с узла Admin. Программы на ВМ и на Admin вывели одни и те же девять устройств и шесть узлов. Создание билета контроллер подтвердил кодом 201, чтение списков кодом 200, а запрос без билета отклонил. Вместо Packet Tracer использован контроллер, написанный для стенда, поэтому проверены порядок обращения к API и формат ответов, но не сам PT-Controller."
+  },
+  {
+   "t": "p",
+   "text": "Для обслуживания сети удобно, что сведения обо всех девяти устройствах приходят одним запросом, без входа на каждое из них по SSH. Программа берёт нужные поля по именам и не разбирает текст команд `show`. Порядок записей зависит от обхода сети, поэтому устройство в ответе ищут по `hostname` или `id`, а не по номеру в массиве. Написанным программам не хватает проверки кода ответа. С просроченным билетом вторая и третья напечатают 401 и остановятся с ошибкой `TypeError`. Вместо массива в `response` придёт объект с описанием ошибки, и цикл `for` станет перебирать имена его полей, а не устройства или узлы."
+  },
+  {
+   "t": "p",
+   "text": "Слабое место стенда, как и самого упражнения, в том, что API работает по HTTP. Пароль и билет передаются открытым текстом, а перехваченный билет действует с любого адреса. Тайм-аут бездействия от этого почти не защищает, потому что чужие запросы его продлевают [7], остаётся предел в 3600 с. OWASP требует, чтобы REST API работал только по HTTPS [14]. Порт 58000 открыт лишь на 127.0.0.1, но запросы к контроллеру внутри сети от этого не шифруются. За время работы создано три билета, и ни один не отозван, хотя в API есть метод deleteTicket."
+  },
+  {
+   "t": "p",
+   "text": "Пароль записан в `01_get-ticket.py`, билет в двух других программах, и вместе с кодом они попадают в репозиторий. Для учебной записи cisco это допустимо. В рабочих программах такие значения берут из переменных окружения, чтобы код можно было опубликовать, не раскрывая учётных данных [15]. Полностью секрет это не скрывает. Переменные окружения передаются дочерним процессам, их значения могут попасть в дампы памяти и журналы, поэтому OWASP советует по возможности получать секреты по защищённому каналу из отдельного хранилища [16]."
+  },
+  {
+   "t": "sources",
+   "items": [
+    "Packet Tracer - Implement REST APIs with an SDN Controller : практическое задание Packet Tracer 8.8.3 // DevNet Associate v1.0 / Cisco Networking Academy. – 2020. – 8 с.",
+    "ip-netns(8) : process network namespace management // Linux manual pages : [сайт]. – URL: https://man7.org/linux/man-pages/man8/ip-netns.8.html (дата обращения: 30.12.2026).",
+    "Software-Defined Networking (SDN): Layers and Architecture Terminology : RFC 7426 / ed. E. Haleplidis, K. Pentikousis. – 2015. – URL: https://www.rfc-editor.org/rfc/rfc7426.html (дата обращения: 30.12.2026).",
+    "Fielding R. T. Representational State Transfer (REST) : chapter 5 of Architectural Styles and the Design of Network-based Software Architectures : doctoral dissertation / R. T. Fielding. – Irvine : University of California, 2000. – URL: https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm (дата обращения: 30.12.2026).",
+    "Fielding R. HTTP Semantics : RFC 9110 / R. Fielding, M. Nottingham, J. Reschke. – 2022. – URL: https://www.rfc-editor.org/rfc/rfc9110.html (дата обращения: 30.12.2026).",
+    "Bray T. The JavaScript Object Notation (JSON) Data Interchange Format : RFC 8259 / T. Bray. – 2017. – URL: https://www.rfc-editor.org/rfc/rfc8259.html (дата обращения: 30.12.2026).",
+    "Session Management Cheat Sheet // OWASP Cheat Sheet Series : [сайт]. – URL: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html (дата обращения: 30.12.2026).",
+    "Build and send requests offline using the lightweight Postman API Client // Postman Docs : [сайт]. – URL: https://learning.postman.com/docs/getting-started/basics/using-api-client (дата обращения: 30.12.2026).",
+    "Quickstart // Requests : [сайт]. – URL: https://requests.readthedocs.io/en/latest/user/quickstart/ (дата обращения: 30.12.2026).",
+    "Send parameters and body data with API requests in Postman // Postman Docs : [сайт]. – URL: https://learning.postman.com/docs/use/send-requests/create-requests/parameters (дата обращения: 30.12.2026).",
+    "Van Rossum G. What’s New In Python 3.0 / G. van Rossum // Python 3 documentation : [сайт]. – URL: https://docs.python.org/3/whatsnew/3.0.html (дата обращения: 30.12.2026).",
+    "API // Flask Documentation : [сайт]. – URL: https://flask.palletsprojects.com/en/stable/api/ (дата обращения: 30.12.2026).",
+    "secrets : Generate secure random numbers for managing secrets // Python 3 documentation : [сайт]. – URL: https://docs.python.org/3/library/secrets.html (дата обращения: 30.12.2026).",
+    "REST Security Cheat Sheet // OWASP Cheat Sheet Series : [сайт]. – URL: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html (дата обращения: 30.12.2026).",
+    "Wiggins A. Config // The Twelve-Factor App : [сайт]. – 2017. – URL: https://12factor.net/config (дата обращения: 30.12.2026).",
+    "Secrets Management Cheat Sheet // OWASP Cheat Sheet Series : [сайт]. – URL: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html (дата обращения: 30.12.2026)."
+   ]
+  },
+  {
+   "t": "appendix",
+   "letter": "А",
+   "title": "Скрипты стенда"
+  },
+  {
+   "t": "listing",
+   "id": "prepare",
+   "caption": "Подготовка стенда до начала протокола (файл prepare.sh)",
+   "font_size": 8,
+   "code": "#!/usr/bin/env bash\nset -euo pipefail\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nbash \"$HERE/../../tools/sdn_controller/stand.sh\"\n\nip netns add PT-Controller\nip link add Gi0 netns PT-Controller type veth peer name Gi1-0-2 netns SWL1\nip -n SWL1 link set Gi1-0-2 alias GigabitEthernet1/0/2 master vlan1 up\nip -n PT-Controller link set Gi0 alias GigabitEthernet0 up\nip -n PT-Controller address add 192.168.101.254/24 dev Gi0\nip -n PT-Controller route add default via 192.168.101.1\nsystemctl start pt-controller pt-controller-access\nip netns exec Admin curl -s -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://192.168.101.254/setup\nsdn-gui setup login credentials discovery\nrm -f /var/lib/shots/*.png\n\ncurl -fsSL https://dl.pstmn.io/download/latest/linux_64 | tar xz -C /opt\ninstall -m 0755 \"$HERE/src/postman.py\" /opt/labnet/postman.py"
+  },
+  {
+   "t": "listing",
+   "id": "postman",
+   "caption": "Работа в окне Postman (файл src/postman.py)",
+   "font_size": 7,
+   "code": "#!/usr/bin/env python3\nimport pathlib\nimport re\nimport subprocess\nimport time\n\nimport shot\nfrom playwright.sync_api import sync_playwright\n\nAPI = \"http://localhost:58000/api/v1/\"\nACCOUNT = '{\\n\"username\": \"cisco\",\\n\"password\": \"cisco123!\"'\nPORT = pathlib.Path.home() / \".config/Postman/DevToolsActivePort\"\nTICKET = pathlib.Path.home() / \"labs/devnet-src/ptna/ticket.txt\"\n\n\ndef snap(page, name):\n    page.wait_for_timeout(1000)\n    shot.capture(\"postman_\" + name)\n\n\ndef opened(page, number):\n    request = page.locator(\".requester-tab-content-container\").nth(number)\n    request.wait_for()\n    return request\n\n\ndef tab(request, name):\n    request.get_by_test_id(\"request-editor-tab--\" + name).click()\n\n\ndef address(request, path):\n    request.get_by_test_id(\"http-request-url-bar\").click()\n    request.page.keyboard.press(\"Control+A\")\n    request.page.keyboard.insert_text(API + path)\n    tab(request, \"params\")\n\n\ndef send(request, code):\n    request.get_by_test_id(\"send-request-button\").get_by_text(\"Send\").click()\n    request.get_by_test_id(\"response-code\").filter(has_text=code).wait_for()\n\n\ndef header(request, column, text):\n    cell = request.locator(f\".headers-editor .reference__0-{column}\")\n    cell.click()\n    cell.locator(\"[contenteditable]\").press_sequentially(text, delay=50)\n\n\ndef switch_layout(page):\n    page.locator(\".plugin__layout .sb__item__icon\").click()\n    page.mouse.move(640, 700)\n\n\ndef request_ticket(page):\n    request = opened(page, 0)\n    request.locator(\".request-method-editor\").click()\n    snap(page, \"method\")\n    page.locator(\".request-methods-editor-dropdown-menu\").get_by_text(\"POST\", exact=True).click()\n    address(request, \"ticket\")\n    tab(request, \"body\")\n    request.locator(\"label\").filter(has_text=re.compile(\"^raw$\")).click()\n    request.locator(\".request-body-raw-language-selector-dropdown .dropdown-button\").click()\n    snap(page, \"body_type\")\n    page.locator(\".request-body-raw-language-selector-dropdown\").get_by_text(\"JSON\", exact=True).click()\n    request.locator(\".request-body-raw-editor .monaco-editor\").click()\n    page.keyboard.insert_text(ACCOUNT)\n    snap(page, \"body\")\n    tab(request, \"headers\")\n    request.locator(\".headers-editor__preview-toggle\").click()\n    page.wait_for_timeout(1000)\n    page.mouse.wheel(0, -1000)\n    page.mouse.move(640, 700)\n    snap(page, \"content_type\")\n    request.locator(\".headers-editor__preview-toggle\").click()\n    tab(request, \"body\")\n    send(request, \"201\")\n    snap(page, \"ticket\")\n    return re.search(r'\"serviceTicket\":\\s*\"(\\d+)\"', request.locator(\".response-viewer\").inner_text())[1]\n\n\ndef request_devices(page, ticket):\n    page.locator(\".requester-tab-create\").click()\n    request = opened(page, 1)\n    address(request, \"network-device\")\n    tab(request, \"headers\")\n    header(request, 0, \"X-Auth-Token\")\n    header(request, 1, ticket)\n    request.locator(\".headers-editor__title\").click()\n    snap(page, \"token\")\n    send(request, \"200\")\n    snap(page, \"network_device\")\n    switch_layout(page)\n    snap(page, \"network_device_full\")\n    switch_layout(page)\n\n\ndef request_hosts(page):\n    box = page.locator(\".requester-tab.is-active\").bounding_box()\n    menu_bar = page.evaluate(\"outerHeight - innerHeight\")\n    shot.pointer(\"mousemove\", int((box[\"x\"] + 60) * 1.5), int((box[\"y\"] + 20 + menu_bar) * 1.5), \"click\", 3)\n    page.wait_for_timeout(1000)\n    shot.pointer(\"key\", \"Down\", \"Down\")\n    snap(page, \"duplicate\")\n    shot.pointer(\"key\", \"Return\")\n    request = opened(page, 2)\n    address(request, \"host\")\n    tab(request, \"headers\")\n    send(request, \"200\")\n    switch_layout(page)\n    snap(page, \"host\")\n\n\npostman = subprocess.Popen([\"/opt/Postman/app/postman\", \"--no-sandbox\", \"--force-device-scale-factor=1.5\"],\n                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\nwhile not (PORT.exists() and PORT.read_text()):\n    time.sleep(1)\nwith sync_playwright() as play:\n    context = play.chromium.connect_over_cdp(\"http://127.0.0.1:\" + PORT.read_text().split()[0]).contexts[0]\n    window = context.pages[0] if context.pages else context.wait_for_event(\"page\")\n    window.set_default_timeout(20000)\n    try:\n        window.get_by_test_id(\"continue-with-lac\").wait_for(timeout=60000)\n        snap(window, \"start\")\n        window.get_by_test_id(\"continue-with-lac\").click()\n        window.get_by_test_id(\"open-lac\").click()\n        window.locator(\"[class*=LightweightAPIClientBanner] button\").click()\n        snap(window, \"new_request\")\n        number = request_ticket(window)\n        TICKET.write_text(number + \"\\n\")\n        request_devices(window, number)\n        request_hosts(window)\n    except Exception:\n        snap(window, \"error\")\n        raise\npostman.terminate()"
+  }
+ ]
+}

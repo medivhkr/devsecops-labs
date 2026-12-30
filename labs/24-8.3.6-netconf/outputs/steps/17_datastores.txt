@@ -1,0 +1,24 @@
+devasc@labvm:~/labs/devnet-src/netconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show netconf-yang datastores
+Datastore Name             : running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.

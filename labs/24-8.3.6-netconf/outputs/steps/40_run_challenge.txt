@@ -1,0 +1,11 @@
+devasc@labvm:~/labs/devnet-src/netconf$ python3 interfaces.py
+Interface         Status  MAC                   Received      Sent
+GigabitEthernet1  up      08:00:27:73:d6:a2       294646   1646874
+Loopback1         up      00:1e:e6:f6:0d:00            0         0
+
+Loopback2: ok
+
+Interface         Status  MAC                   Received      Sent
+GigabitEthernet1  up      08:00:27:73:d6:a2       300292   1727759
+Loopback1         up      00:1e:e6:f6:0d:00            0         0
+Loopback2         up      00:1e:e6:f6:0d:00            0         0

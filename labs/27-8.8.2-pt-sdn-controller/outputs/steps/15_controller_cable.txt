@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip link add Gi0 netns PT-Controller type veth peer name Gi
+1-0-2 netns SWL1

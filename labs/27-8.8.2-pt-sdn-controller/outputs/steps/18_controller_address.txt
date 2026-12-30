@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller address add 192.168.101.254/24 dev Gi0
+ && sudo ip -n PT-Controller route add default via 192.168.101.1

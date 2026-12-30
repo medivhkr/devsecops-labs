@@ -1,0 +1,512 @@
+{
+  "lab": "8.8.2",
+  "title": "Packet Tracer - Compare CLI and SDN Controller Network Management",
+  "finished": "2026-12-29T20:49:36.811559Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "addresses",
+      "title": "Part 1 Step 1: устройства и адреса",
+      "start": "2026-12-29T20:44:14.785100Z",
+      "type": "cmd",
+      "cmd": "for d in R1 R2 R3 SWL1 SWL2 SWR{1..4} Admin PC{1..4} Example-Server; do echo \"== $d\"; sudo ip -n $d -4 -br address | grep -v '^lo'; done",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/01_addresses.txt"
+    },
+    {
+      "n": 2,
+      "id": "r3_ospf",
+      "title": "Part 1 Step 1: OSPF на маршрутизаторе R3",
+      "start": "2026-12-29T20:44:14.957336Z",
+      "type": "cmd",
+      "cmd": "sudo pt-console R3",
+      "exit": 0,
+      "seconds": 0.43,
+      "file": "steps/02_r3_ospf.txt"
+    },
+    {
+      "n": 3,
+      "id": "shot_r3",
+      "title": "",
+      "start": "2026-12-29T20:44:15.385741Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_r3 'sudo pt-console R3' '' enable 'show ip ospf neighbor' 'show ip route' 'show cdp neighbors'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "dhcp_leases",
+      "title": "Part 1 Step 1: аренды DHCP на R3 для LAN1 и LAN2",
+      "start": "2026-12-29T20:44:33.663611Z",
+      "type": "cmd",
+      "cmd": "sudo cat /var/lib/labnet/R3-Gi0-0-0.leases /var/lib/labnet/R3-Gi0-0-1.leases",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/04_dhcp_leases.txt"
+    },
+    {
+      "n": 5,
+      "id": "shot_code_stand",
+      "title": "",
+      "start": "2026-12-29T20:44:33.723510Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/stand.sh code_stand --line $(grep -n '^cable R1' /opt/labnet/stand.sh | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 6,
+      "id": "ping_script",
+      "title": "Part 1 Step 2: скрипт проверки связи всех устройств со всеми",
+      "start": "2026-12-29T20:44:42.293813Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/ptna/ping-all.sh",
+      "content": "#!/bin/bash\ntargets=\"192.168.101.1 192.168.102.1 10.0.1.1 192.168.101.2 192.168.102.2\n         10.0.1.2 10.0.1.3 10.0.1.4 10.0.1.5\n         10.0.1.129 10.0.1.130 10.0.2.129 10.0.2.130 192.168.102.3 192.168.101.100\"\n\nfor device in R1 R2 R3 SWL1 SWL2 SWR1 SWR2 SWR3 SWR4 Admin PC1 PC2 PC3 PC4 Example-Server; do\n    answers=$(for target in $targets; do\n        ip netns exec $device ping -q -c 1 -W 2 $target > /dev/null && echo ok &\n    done; wait)\n    echo \"$device: $(echo \"$answers\" | grep -c ok) of $(echo $targets | wc -w)\"\ndone\n"
+    },
+    {
+      "n": 7,
+      "id": "ping_all",
+      "title": "Part 1 Step 2: каждое устройство видит все 15 адресов",
+      "start": "2026-12-29T20:44:42.297365Z",
+      "type": "cmd",
+      "cmd": "sudo bash ping-all.sh",
+      "exit": 0,
+      "seconds": 0.3,
+      "file": "steps/07_ping_all.txt"
+    },
+    {
+      "n": 8,
+      "id": "shot_ping",
+      "title": "",
+      "start": "2026-12-29T20:44:42.595329Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/ping-all.sh vscode_ping_all --run \"sudo bash ping-all.sh | paste - - -\" --wait 8",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 9,
+      "id": "ssh_devices",
+      "title": "Part 2: вход с Admin на SWR3 и с него на остальные восемь устройств",
+      "start": "2026-12-29T20:44:58.999320Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec Admin ssh -l cisco 10.0.1.4 | tee session.txt",
+      "exit": 0,
+      "seconds": 2.53,
+      "file": "steps/09_ssh_devices.txt"
+    },
+    {
+      "n": 10,
+      "id": "software_versions",
+      "title": "Part 2 Step 3b: версии ПО всех девяти устройств в software-versions.txt",
+      "start": "2026-12-29T20:45:01.533158Z",
+      "type": "cmd",
+      "cmd": "grep RELEASE session.txt | tr -d '\\r' > software-versions.txt; cat software-versions.txt",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/10_software_versions.txt"
+    },
+    {
+      "n": 11,
+      "id": "shot_ssh",
+      "title": "",
+      "start": "2026-12-29T20:45:01.591298Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_ssh 'sudo ip netns exec Admin ssh -l cisco 10.0.1.4' 'cisco123!' 'show version | include RELEASE' 'ssh -l cisco 192.168.101.1' 'cisco123!' 'show version | include RELEASE' exit 'ssh -l cisco 192.168.102.2' 'cisco123!' 'show version | include RELEASE' exit exit",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 12,
+      "id": "shot_versions",
+      "title": "",
+      "start": "2026-12-29T20:45:29.586914Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_versions 'cat software-versions.txt'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 13,
+      "id": "swl1_ports",
+      "title": "Part 3 Step 1d: первый свободный порт SWL1",
+      "start": "2026-12-29T20:45:38.815216Z",
+      "type": "cmd",
+      "cmd": "sudo pt-console SWL1",
+      "exit": 0,
+      "seconds": 0.28,
+      "file": "steps/13_swl1_ports.txt"
+    },
+    {
+      "n": 14,
+      "id": "controller_add",
+      "title": "Part 3 Step 1a-b: сетевой контроллер PT-Controller0",
+      "start": "2026-12-29T20:45:39.099184Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns add PT-Controller",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/14_controller_add.txt"
+    },
+    {
+      "n": 15,
+      "id": "controller_cable",
+      "title": "Part 3 Step 1c-d: кабель от GigabitEthernet0 к порту GigabitEthernet1/0/2 SWL1",
+      "start": "2026-12-29T20:45:39.160570Z",
+      "type": "cmd",
+      "cmd": "sudo ip link add Gi0 netns PT-Controller type veth peer name Gi1-0-2 netns SWL1",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/15_controller_cable.txt"
+    },
+    {
+      "n": 16,
+      "id": "controller_port_switch",
+      "title": "Part 3 Step 1d: порт коммутатора включён",
+      "start": "2026-12-29T20:45:39.219852Z",
+      "type": "cmd",
+      "cmd": "sudo ip -n SWL1 link set Gi1-0-2 alias GigabitEthernet1/0/2 master vlan1 up",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/16_controller_port_switch.txt"
+    },
+    {
+      "n": 17,
+      "id": "controller_port",
+      "title": "Part 3 Step 2c: порт контроллера включён",
+      "start": "2026-12-29T20:45:39.279351Z",
+      "type": "cmd",
+      "cmd": "sudo ip -n PT-Controller link set Gi0 alias GigabitEthernet0 up",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/17_controller_port.txt"
+    },
+    {
+      "n": 18,
+      "id": "controller_address",
+      "title": "Part 3 Step 2b-d: адрес, маска и шлюз",
+      "start": "2026-12-29T20:45:39.339944Z",
+      "type": "cmd",
+      "cmd": "sudo ip -n PT-Controller address add 192.168.101.254/24 dev Gi0 && sudo ip -n PT-Controller route add default via 192.168.101.1",
+      "exit": 0,
+      "seconds": 0.07,
+      "file": "steps/18_controller_address.txt"
+    },
+    {
+      "n": 19,
+      "id": "controller_start",
+      "title": "Part 3 Step 2e-f: запуск контроллера и внешний доступ через порт 58000",
+      "start": "2026-12-29T20:45:39.405526Z",
+      "type": "cmd",
+      "cmd": "sudo systemctl start pt-controller pt-controller-access",
+      "exit": 0,
+      "seconds": 0.08,
+      "file": "steps/19_controller_start.txt"
+    },
+    {
+      "n": 20,
+      "id": "controller_status",
+      "title": "Part 3 Step 2f: адрес контроллера и порт 58000",
+      "start": "2026-12-29T20:45:39.481834Z",
+      "type": "cmd",
+      "cmd": "sudo ip -n PT-Controller -4 -br address show Gi0; sudo ip -n PT-Controller route; sudo ss -lntp 'sport = :58000'",
+      "exit": 0,
+      "seconds": 6.1,
+      "file": "steps/20_controller_status.txt"
+    },
+    {
+      "n": 21,
+      "id": "controller_ping",
+      "title": "Part 3 Step 3: ping контроллера с Admin",
+      "start": "2026-12-29T20:45:45.578524Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec Admin ping -c 4 192.168.101.254",
+      "exit": 0,
+      "seconds": 3.13,
+      "file": "steps/21_controller_ping.txt"
+    },
+    {
+      "n": 22,
+      "id": "shot_controller",
+      "title": "",
+      "start": "2026-12-29T20:45:48.705297Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_controller 'sudo ip -n PT-Controller -4 -br address show Gi0' 'sudo ip -n PT-Controller route' \"sudo ss -lntp 'sport = :58000'\" 'sudo ip netns exec Admin ping -c 4 192.168.101.254'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 23,
+      "id": "gui_setup",
+      "title": "",
+      "start": "2026-12-29T20:46:05.570929Z",
+      "type": "host",
+      "cmd": "sdn-gui setup login first_dashboard",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 24,
+      "id": "cdp_frame",
+      "title": "Part 4 Step 2: объявление CDP, которое SWL1 получает от R1",
+      "start": "2026-12-29T20:46:10.154592Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 ether dst 01:00:0c:cc:cc:cc",
+      "exit": 0,
+      "seconds": 2.42,
+      "file": "steps/24_cdp_frame.txt"
+    },
+    {
+      "n": 25,
+      "id": "shot_cdp",
+      "title": "",
+      "start": "2026-12-29T20:46:12.570817Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_cdp 'sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 ether dst 01:00:0c:cc:cc:cc' '@dropped by kernel'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 26,
+      "id": "gui_discovery",
+      "title": "",
+      "start": "2026-12-29T20:46:22.717628Z",
+      "type": "host",
+      "cmd": "sdn-gui credentials discovery",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 27,
+      "id": "controller_log",
+      "title": "Part 4 Step 2d: команды, которые контроллер выполнил при обнаружении",
+      "start": "2026-12-29T20:46:36.512414Z",
+      "type": "cmd",
+      "cmd": "sudo journalctl -u pt-controller -o cat --no-pager | grep '^20' | sed '/Completed/q'",
+      "exit": 0,
+      "seconds": 0.07,
+      "file": "steps/27_controller_log.txt"
+    },
+    {
+      "n": 28,
+      "id": "shot_discovery_log",
+      "title": "",
+      "start": "2026-12-29T20:46:36.579029Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_discovery \"sudo journalctl -u pt-controller -o cat --no-pager | grep '^20' | sed '/Completed/q'\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 29,
+      "id": "gui_information",
+      "title": "",
+      "start": "2026-12-29T20:46:46.484146Z",
+      "type": "host",
+      "cmd": "sdn-gui devices hosts topology path",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 30,
+      "id": "traceroute",
+      "title": "Part 5 Step 4: путь PC1 - PC4 обычной трассировкой",
+      "start": "2026-12-29T20:47:01.430559Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec PC1 traceroute -n -q 1 192.168.102.3",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/30_traceroute.txt"
+    },
+    {
+      "n": 31,
+      "id": "example_services",
+      "title": "Part 6 Step 1: службы DNS, SYSLOG и NTP на Example Server",
+      "start": "2026-12-29T20:47:01.491784Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec Example-Server ss -lnup",
+      "exit": 0,
+      "seconds": 0.08,
+      "file": "steps/31_example_services.txt"
+    },
+    {
+      "n": 32,
+      "id": "example_config",
+      "title": "Part 6 Step 1: запись www.example.com и настройки служб",
+      "start": "2026-12-29T20:47:01.573654Z",
+      "type": "cmd",
+      "cmd": "cat /etc/labnet/dns.conf; echo; cat /etc/chrony/Example-Server.conf; echo; cat /etc/labnet/syslog.conf",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/32_example_config.txt"
+    },
+    {
+      "n": 33,
+      "id": "shot_example",
+      "title": "",
+      "start": "2026-12-29T20:47:01.629785Z",
+      "type": "host",
+      "cmd": "shot code /etc/labnet/dns.conf example_server --run \"sudo ip netns exec Example-Server ss -lnup\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 34,
+      "id": "r1_before",
+      "title": "Part 6: R1 до применения настроек",
+      "start": "2026-12-29T20:47:13.034896Z",
+      "type": "cmd",
+      "cmd": "sudo pt-console R1",
+      "exit": 0,
+      "seconds": 0.33,
+      "file": "steps/34_r1_before.txt"
+    },
+    {
+      "n": 35,
+      "id": "gui_policy",
+      "title": "",
+      "start": "2026-12-29T20:47:13.368873Z",
+      "type": "host",
+      "cmd": "sdn-gui policy push",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 36,
+      "id": "push_log",
+      "title": "Part 6 Step 2p: команды, отправленные контроллером на маршрутизаторы",
+      "start": "2026-12-29T20:47:20.831133Z",
+      "type": "cmd",
+      "cmd": "sudo journalctl -u pt-controller -o cat --no-pager | grep 'name-server'",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/36_push_log.txt"
+    },
+    {
+      "n": 37,
+      "id": "shot_push_log",
+      "title": "",
+      "start": "2026-12-29T20:47:20.894671Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_push \"sudo journalctl -u pt-controller -o cat --no-pager | grep 'name-server'\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 38,
+      "id": "r1_console",
+      "title": "Part 6 Step 3: проверка DNS, NTP и Syslog на R1",
+      "start": "2026-12-29T20:47:30.793733Z",
+      "type": "cmd",
+      "cmd": "sudo pt-console R1",
+      "exit": 0,
+      "seconds": 36.09,
+      "file": "steps/38_r1_console.txt"
+    },
+    {
+      "n": 39,
+      "id": "clock",
+      "title": "Part 6 Step 3e: время в системе для сравнения с R1",
+      "start": "2026-12-29T20:48:06.884257Z",
+      "type": "cmd",
+      "cmd": "date -u",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/39_clock.txt"
+    },
+    {
+      "n": 40,
+      "id": "syslog",
+      "title": "Part 6 Step 3h: сообщения R1 на сервере Syslog",
+      "start": "2026-12-29T20:48:06.938047Z",
+      "type": "cmd",
+      "cmd": "sudo cat /var/log/labnet/syslog.log",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/40_syslog.txt"
+    },
+    {
+      "n": 41,
+      "id": "swl1_after",
+      "title": "Part 6 Step 3: на коммутаторы настройки не отправлялись",
+      "start": "2026-12-29T20:48:06.999969Z",
+      "type": "cmd",
+      "cmd": "sudo pt-console SWL1",
+      "exit": 0,
+      "seconds": 0.28,
+      "file": "steps/41_swl1_after.txt"
+    },
+    {
+      "n": 42,
+      "id": "shot_r1_settings",
+      "title": "",
+      "start": "2026-12-29T20:48:07.284469Z",
+      "type": "host",
+      "cmd": "sdn-cli r1_settings 'sudo pt-console R1' '' enable 'show run | include ip domain|ip name' 'ping www.example.com' 'show ntp associations' 'show clock' 'show run | include logging'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 43,
+      "id": "shot_r1_shutdown",
+      "title": "",
+      "start": "2026-12-29T20:48:28.440974Z",
+      "type": "host",
+      "cmd": "sdn-cli r1_shutdown 'sudo pt-console R1' '' enable 'configure terminal' 'interface s0/1/0' shutdown '@from FULL to DOWN' 'no shutdown' '@to FULL' end 'show ip ospf neighbor'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 44,
+      "id": "shot_syslog",
+      "title": "",
+      "start": "2026-12-29T20:48:50.754107Z",
+      "type": "host",
+      "cmd": "sdn-cli syslog_server 'sudo cat /var/log/labnet/syslog.log'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 45,
+      "id": "shot_code_discover",
+      "title": "",
+      "start": "2026-12-29T20:49:00.354211Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/controller.py code_discovery --line $(grep -n 'def discover(' /opt/labnet/controller.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 46,
+      "id": "shot_code_trace",
+      "title": "",
+      "start": "2026-12-29T20:49:09.733349Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/controller.py code_path_trace --line $(grep -n 'def trace' /opt/labnet/controller.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 47,
+      "id": "shot_code_push",
+      "title": "",
+      "start": "2026-12-29T20:49:18.460070Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/controller.py code_push --line $(grep -n 'def push(' /opt/labnet/controller.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 48,
+      "id": "shot_code_events",
+      "title": "",
+      "start": "2026-12-29T20:49:27.578835Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/device.py code_events --line $(grep -n 'def watch_links' /opt/labnet/device.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

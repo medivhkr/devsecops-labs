@@ -1,0 +1,16 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 eth
+er dst 01:00:0c:cc:cc:cc
+libibverbs: Warning: couldn't open config directory '/etc/libibverbs.d'.
+tcpdump: listening on Gi1-0-1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+20:46:12.478940 CDPv2, ttl: 180s, checksum: 0x78f8 (unverified), length 201
+        Device-ID (0x01), value length: 2 bytes: 'R1'
+        Address (0x02), value length: 22 bytes: IPv4 (2) 192.168.101.1 IPv4 (1) 192.168.1.2
+        Port-ID (0x03), value length: 20 bytes: 'GigabitEthernet0/0/0'
+        Capability (0x04), value length: 4 bytes: (0x00000011): Router, L3 capable
+        Version String (0x05), value length: 109 bytes:
+          Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, REL
+EASE SOFTWARE (fc2)
+        Platform (0x06), value length: 16 bytes: 'cisco ISR4331/K9'
+1 packet captured
+2 packets received by filter
+0 packets dropped by kernel

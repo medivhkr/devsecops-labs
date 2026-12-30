@@ -1,0 +1,11 @@
+devasc@labvm:~$ ping -c 5 192.168.56.101
+PING 192.168.56.101 (192.168.56.101) 56(84) bytes of data.
+64 bytes from 192.168.56.101: icmp_seq=1 ttl=255 time=1.68 ms
+64 bytes from 192.168.56.101: icmp_seq=2 ttl=255 time=1.03 ms
+64 bytes from 192.168.56.101: icmp_seq=3 ttl=255 time=1.83 ms
+64 bytes from 192.168.56.101: icmp_seq=4 ttl=255 time=1.05 ms
+64 bytes from 192.168.56.101: icmp_seq=5 ttl=255 time=1.43 ms
+
+--- 192.168.56.101 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4009ms
+rtt min/avg/max/mdev = 1.032/1.403/1.832/0.324 ms

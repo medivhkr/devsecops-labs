@@ -1,0 +1,22 @@
+devasc@labvm:~/labs/devnet-src/ptna$ cat /etc/labnet/dns.conf; echo; cat /etc/chrony/Example-Server.
+conf; echo; cat /etc/labnet/syslog.conf
+port=53
+listen-address=192.168.101.100
+bind-interfaces
+no-resolv
+no-hosts
+host-record=www.example.com,192.168.101.100
+pid-file=/run/labnet/dns.pid
+
+local stratum 1
+allow
+bindaddress 192.168.101.100
+bindcmdaddress /run/chrony/Example-Server.sock
+pidfile /run/chrony/Example-Server.pid
+
+module(load="imudp")
+input(type="imudp" address="192.168.101.100" port="514")
+global(net.enableDNS="off")
+template(name="line" type="string"
+  string="%timegenerated:::date-rfc3339% %fromhost-ip% %rawmsg-after-pri%\n")
+*.* action(type="omfile" file="/var/log/labnet/syslog.log" template="line")

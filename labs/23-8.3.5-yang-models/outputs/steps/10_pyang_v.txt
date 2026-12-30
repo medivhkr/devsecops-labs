@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -v
+pyang 2.7.1

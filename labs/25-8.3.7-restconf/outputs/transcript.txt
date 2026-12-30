@@ -1,0 +1,575 @@
+devasc@labvm:~$ ping -c 5 192.168.56.101
+PING 192.168.56.101 (192.168.56.101) 56(84) bytes of data.
+64 bytes from 192.168.56.101: icmp_seq=1 ttl=255 time=1.68 ms
+64 bytes from 192.168.56.101: icmp_seq=2 ttl=255 time=1.03 ms
+64 bytes from 192.168.56.101: icmp_seq=3 ttl=255 time=1.83 ms
+64 bytes from 192.168.56.101: icmp_seq=4 ttl=255 time=1.05 ms
+64 bytes from 192.168.56.101: icmp_seq=5 ttl=255 time=1.43 ms
+
+--- 192.168.56.101 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4009ms
+rtt min/avg/max/mdev = 1.032/1.403/1.832/0.324 ms
+devasc@labvm:~$ ssh cisco@192.168.56.101
+The authenticity of host '192.168.56.101 (192.168.56.101)' can't be established.
+RSA key fingerprint is SHA256:2rI0hMl8eS4FM1OJh6LCegGA/1VPaDcPk8MTgbdYM7Y.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.56.101' (RSA) to the list of known hosts.
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show platform software yang-management process
+confd            : Running
+nesd             : Running
+syncfd           : Running
+ncsshd           : Running
+dmiauthd         : Running
+nginx            : Not Running
+ndbmand          : Running
+pubd             : Running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+CSR1kv(config)#restconf
+CSR1kv(config)#exit
+CSR1kv#show platform software yang-management process
+confd            : Running
+nesd             : Running
+syncfd           : Running
+ncsshd           : Running
+dmiauthd         : Running
+nginx            : Not Running
+ndbmand          : Running
+pubd             : Running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+CSR1kv(config)#ip http secure-server
+CSR1kv(config)#ip http authentication local
+CSR1kv(config)#exit
+CSR1kv#show platform software yang-management process
+confd            : Running
+nesd             : Running
+syncfd           : Running
+ncsshd           : Running
+dmiauthd         : Running
+nginx            : Running
+ndbmand          : Running
+pubd             : Running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ newman --version && ls -l restconf.postman_collection.json
+6.2.3
+-rw-r--r-- 1 devasc devasc 4594 Dec 29 20:04 restconf.postman_collection.json
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET restconf" --ver
+bose
+newman
+
+CSR1kv RESTCONF
+
+→ GET restconf
+  GET https://192.168.56.101/restconf/
+  200 OK ★ 1596ms time ★ 343B↑ 369B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 90B
+  │ {"ietf-restconf:restconf":{"data":{},"operations":{},"yang-library-version":"2016-06-21"}}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  259ms     588ms   (cache)      44ms            391ms           444ms            126ms      7ms
+   1861ms
+
+
+┌─────────────────────────┬──────────────────────┬────────────────────┐
+│                         │             executed │             failed │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              iterations │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│                requests │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│            test-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│      prerequest-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              assertions │                    0 │                  0 │
+├─────────────────────────┴──────────────────────┴────────────────────┤
+│ total run duration: 2.8s                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 90B (approx)                                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 1596ms [min: 1596ms, max: 1596ms, s.d.: 0µs] │
+├─────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 444ms [min: 444ms, max: 444ms, s.d.: 0µs]  │
+└─────────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET interfaces" --v
+erbose
+newman
+
+CSR1kv RESTCONF
+
+→ GET interfaces
+  GET https://192.168.56.101/restconf/data/ietf-interfaces:interfaces
+  200 OK ★ 2.7s time ★ 374B↑ 551B↓ size ★ 9↑ 7↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 295B
+  │ {
+  │   "ietf-interfaces:interfaces": {
+  │     "interface": [
+  │       {
+  │         "name": "GigabitEthernet1",
+  │         "description": "VBox",
+  │         "type": "iana-if-type:ethernetCsmacd",
+  │         "enabled": true,
+  │         "ietf-ip:ipv4": {
+  │         },
+  │         "ietf-ip:ipv6": {
+  │         }
+  │       }
+  │     ]
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  182ms     764ms   (cache)      55ms            92ms            1705ms           143ms      8ms
+   2.9s
+
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│                         │             executed │               failed │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              iterations │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│                requests │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│            test-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│      prerequest-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              assertions │                    0 │                    0 │
+├─────────────────────────┴──────────────────────┴──────────────────────┤
+│ total run duration: 3.9s                                              │
+├───────────────────────────────────────────────────────────────────────┤
+│ total data received: 295B (approx)                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│ average response time: 2.7s [min: 2.7s, max: 2.7s, s.d.: 0µs]         │
+├───────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 1705ms [min: 1705ms, max: 1705ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET GigabitEthernet
+1" --verbose
+newman
+
+CSR1kv RESTCONF
+
+→ GET GigabitEthernet1
+  GET https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+  200 OK ★ 1937ms time ★ 401B↑ 477B↓ size ★ 9↑ 7↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 221B
+  │ {
+  │   "ietf-interfaces:interface": {
+  │     "name": "GigabitEthernet1",
+  │     "description": "VBox",
+  │     "type": "iana-if-type:ethernetCsmacd",
+  │     "enabled": true,
+  │     "ietf-ip:ipv4": {
+  │     },
+  │     "ietf-ip:ipv6": {
+  │     }
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  168ms     510ms   (cache)      29ms            63ms            1129ms           204ms      16ms
+   2.1s
+
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│                         │             executed │               failed │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              iterations │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│                requests │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│            test-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│      prerequest-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              assertions │                    0 │                    0 │
+├─────────────────────────┴──────────────────────┴──────────────────────┤
+│ total run duration: 3.3s                                              │
+├───────────────────────────────────────────────────────────────────────┤
+│ total data received: 221B (approx)                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│ average response time: 1937ms [min: 1937ms, max: 1937ms, s.d.: 0µs]   │
+├───────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 1129ms [min: 1129ms, max: 1129ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
+CSR1kv#show running-config interface GigabitEthernet1
+Building configuration...
+
+Current configuration : 117 bytes
+!
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ negotiation auto
+ no mop enabled
+ no mop sysid
+end
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET GigabitEthernet
+1" --verbose
+newman
+
+CSR1kv RESTCONF
+
+→ GET GigabitEthernet1
+  GET https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1
+  200 OK ★ 1810ms time ★ 401B↑ 595B↓ size ★ 9↑ 7↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 339B
+  │ {
+  │   "ietf-interfaces:interface": {
+  │     "name": "GigabitEthernet1",
+  │     "description": "VBox",
+  │     "type": "iana-if-type:ethernetCsmacd",
+  │     "enabled": true,
+  │     "ietf-ip:ipv4": {
+  │       "address": [
+  │         {
+  │           "ip": "192.168.56.101",
+  │           "netmask": "255.255.255.0"
+  │         }
+  │       ]
+  │     },
+  │     "ietf-ip:ipv6": {
+  │     }
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  360ms     733ms   (cache)      47ms            120ms           709ms            198ms      12ms
+   2.1s
+
+
+┌─────────────────────────┬──────────────────────┬────────────────────┐
+│                         │             executed │             failed │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              iterations │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│                requests │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│            test-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│      prerequest-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              assertions │                    0 │                  0 │
+├─────────────────────────┴──────────────────────┴────────────────────┤
+│ total run duration: 3.4s                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 339B (approx)                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 1810ms [min: 1810ms, max: 1810ms, s.d.: 0µs] │
+├─────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 709ms [min: 709ms, max: 709ms, s.d.: 0µs]  │
+└─────────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "PUT Loopback1 witho
+ut body" --verbose
+newman
+
+CSR1kv RESTCONF
+
+→ PUT Loopback1 without body
+  PUT https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
+  400 Bad Request ★ 2.8s time ★ 413B↑ 541B↓ size ★ 10↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 253B
+  │ {
+  │   "errors": {
+  │     "error": [
+  │       {
+  │         "error-message": "0: end of file",
+  │         "error-path": "/ietf-interfaces:interfaces/interface=Loopback1",
+  │         "error-tag": "malformed-message",
+  │         "error-type": "application"
+  │       }
+  │     ]
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  235ms     796ms   (cache)      46ms            64ms            1814ms           149ms      10ms
+   3.1s
+
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│                         │             executed │               failed │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              iterations │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│                requests │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│            test-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│      prerequest-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              assertions │                    0 │                    0 │
+├─────────────────────────┴──────────────────────┴──────────────────────┤
+│ total run duration: 4.1s                                              │
+├───────────────────────────────────────────────────────────────────────┤
+│ total data received: 253B (approx)                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│ average response time: 2.8s [min: 2.8s, max: 2.8s, s.d.: 0µs]         │
+├───────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 1814ms [min: 1814ms, max: 1814ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "PUT Loopback1" --ve
+rbose
+newman
+
+CSR1kv RESTCONF
+
+→ PUT Loopback1
+  PUT https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
+  201 Created ★ 7.4s time ★ 759B↑ 404B↓ size ★ 10↑ 10↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 344B
+  │ {
+  │   "ietf-interfaces:interface": {
+  │     "name": "Loopback1",
+  │     "description": "My first RESTCONF loopback",
+  │     "type": "iana-if-type:softwareLoopback",
+  │     "enabled": true,
+  │     "ietf-ip:ipv4": {
+  │       "address": [
+  │         {
+  │           "ip": "10.1.1.1",
+  │           "netmask": "255.255.255.0"
+  │         }
+  │       ]
+  │     },
+  │     "ietf-ip:ipv6": {}
+  │   }
+  │ }
+  └
+  ↓ text/html ★ text ★ html ★ utf8
+
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  150ms     466ms   (cache)      21ms            52ms            6.8s             113ms      6ms
+   7.6s
+
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 0 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 8.4s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 0B (approx)                                │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 7.4s [min: 7.4s, max: 7.4s, s.d.: 0µs]   │
+├─────────────────────────────────────────────────────────────────┤
+│ average first byte time: 6.8s [min: 6.8s, max: 6.8s, s.d.: 0µs] │
+└─────────────────────────────────────────────────────────────────┘
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES manual up                    up
+Loopback1              10.1.1.1        YES other  up                    up
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ cd ~/labs/devnet-src && mkdir restconf && cd restconf
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-get.py
+<Response [200]>
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-get.py
+<Response [200]>
+{'ietf-interfaces:interfaces': {'interface': [{'name': 'GigabitEthernet1', 'description': 'VBox', 't
+ype': 'iana-if-type:ethernetCsmacd', 'enabled': True, 'ietf-ip:ipv4': {'address': [{'ip': '192.168.5
+6.101', 'netmask': '255.255.255.0'}]}, 'ietf-ip:ipv6': {}}, {'name': 'Loopback1', 'description': 'My
+ first RESTCONF loopback', 'type': 'iana-if-type:softwareLoopback', 'enabled': True, 'ietf-ip:ipv4':
+ {'address': [{'ip': '10.1.1.1', 'netmask': '255.255.255.0'}]}, 'ietf-ip:ipv6': {}}]}}
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-get.py
+<Response [200]>
+{
+    "ietf-interfaces:interfaces": {
+        "interface": [
+            {
+                "name": "GigabitEthernet1",
+                "description": "VBox",
+                "type": "iana-if-type:ethernetCsmacd",
+                "enabled": true,
+                "ietf-ip:ipv4": {
+                    "address": [
+                        {
+                            "ip": "192.168.56.101",
+                            "netmask": "255.255.255.0"
+                        }
+                    ]
+                },
+                "ietf-ip:ipv6": {}
+            },
+            {
+                "name": "Loopback1",
+                "description": "My first RESTCONF loopback",
+                "type": "iana-if-type:softwareLoopback",
+                "enabled": true,
+                "ietf-ip:ipv4": {
+                    "address": [
+                        {
+                            "ip": "10.1.1.1",
+                            "netmask": "255.255.255.0"
+                        }
+                    ]
+                },
+                "ietf-ip:ipv6": {}
+            }
+        ]
+    }
+}
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-put.py
+STATUS OK: 201
+devasc@labvm:~/labs/devnet-src/restconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES manual up                    up
+Loopback1              10.1.1.1        YES other  up                    up
+Loopback2              10.2.1.1        YES other  up                    up
+CSR1kv#show run | section interface
+interface Loopback1
+ description My first RESTCONF loopback
+ ip address 10.1.1.1 255.255.255.0
+interface Loopback2
+ description My second RESTCONF loopback
+ ip address 10.2.1.1 255.255.255.0
+interface GigabitEthernet1
+ description VBox
+ ip address 192.168.56.101 255.255.255.0
+ negotiation auto
+ no mop enabled
+ no mop sysid
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~/labs/devnet-src/restconf$

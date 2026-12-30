@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/ptna$ python3 01_get-ticket.py
+Ticket request status:  201
+The service ticket number is:  17502337778302086372

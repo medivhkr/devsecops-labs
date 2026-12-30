@@ -1,0 +1,437 @@
+{
+  "lab": "8.3.6",
+  "title": "Lab - Use NETCONF to Access an IOS XE Device",
+  "finished": "2026-12-30T02:58:15.139147Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "ping",
+      "title": "Part 1 Step 2: связь с маршрутизатором",
+      "start": "2026-12-30T02:44:34.311388Z",
+      "type": "cmd",
+      "cmd": "ping -c 5 192.168.56.101",
+      "exit": 0,
+      "seconds": 5.14,
+      "file": "steps/01_ping.txt"
+    },
+    {
+      "n": 2,
+      "id": "ssh_processes",
+      "title": "Part 1 Step 3, Part 2 Step 1: SSH и процессы NETCONF",
+      "start": "2026-12-30T02:44:39.459557Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 5.36,
+      "file": "steps/02_ssh_processes.txt"
+    },
+    {
+      "n": 3,
+      "id": "watch_session",
+      "title": "",
+      "start": "2026-12-30T02:44:44.817358Z",
+      "type": "host",
+      "cmd": "setsid -f sh -c 'until ss -tnH state established dst 192.168.56.101:830 | grep -q .; do sleep 1; done; sleep 40; shot console router_session \"\" enable \"show netconf-yang sessions\"' >/tmp/session.log 2>&1",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 4,
+      "id": "netconf_ssh",
+      "title": "Part 2 Step 2-5: сеанс NETCONF по SSH",
+      "start": "2026-12-30T02:44:44.868837Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101 -p 830 -s netconf | tee session.txt",
+      "exit": 0,
+      "seconds": 115.08,
+      "file": "steps/04_netconf_ssh.txt"
+    },
+    {
+      "n": 5,
+      "id": "shot_closed",
+      "title": "",
+      "start": "2026-12-30T02:46:39.950084Z",
+      "type": "host",
+      "cmd": "shot console router_closed \"show netconf-yang sessions\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 6,
+      "id": "pretty",
+      "title": "Part 2 Step 4: форматирование ответа",
+      "start": "2026-12-30T02:46:55.211483Z",
+      "type": "cmd",
+      "cmd": "grep -o '<rpc-reply.*</interfaces></data></rpc-reply>' session.txt | xmllint --format -",
+      "exit": 0,
+      "seconds": 0.32,
+      "file": "steps/06_pretty.txt"
+    },
+    {
+      "n": 7,
+      "id": "pip",
+      "title": "Part 3 Step 1: модуль ncclient",
+      "start": "2026-12-30T02:46:55.534626Z",
+      "type": "cmd",
+      "cmd": "pip3 list --format=columns | grep -E \"Package|^---|ncclient|lxml|paramiko\"",
+      "exit": 0,
+      "seconds": 13.19,
+      "file": "steps/07_pip.txt"
+    },
+    {
+      "n": 8,
+      "id": "cd",
+      "title": "Part 3 Step 2: каталог netconf",
+      "start": "2026-12-30T02:47:08.726065Z",
+      "type": "cmd",
+      "cmd": "cd ~/labs/devnet-src && mkdir netconf && cd netconf",
+      "exit": 0,
+      "seconds": 0.2,
+      "file": "steps/08_cd.txt"
+    },
+    {
+      "n": 9,
+      "id": "code_connect",
+      "title": "Part 3 Step 2: подключение",
+      "start": "2026-12-30T02:47:08.930943Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\n"
+    },
+    {
+      "n": 10,
+      "id": "run_connect",
+      "title": "Part 3 Step 2: запуск без вывода",
+      "start": "2026-12-30T02:47:09.023172Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 17.24,
+      "file": "steps/10_run_connect.txt"
+    },
+    {
+      "n": 11,
+      "id": "shot_auth",
+      "title": "",
+      "start": "2026-12-30T02:47:26.268906Z",
+      "type": "host",
+      "cmd": "shot console router_auth \"\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 12,
+      "id": "code_capabilities",
+      "title": "Part 3 Step 3: возможности устройства",
+      "start": "2026-12-30T02:47:38.385919Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\n\nprint(\"#Supported Capabilities (YANG models):\")\nfor capability in m.server_capabilities:\n    print(capability)\n"
+    },
+    {
+      "n": 13,
+      "id": "run_capabilities",
+      "title": "Part 3 Step 3: список моделей YANG",
+      "start": "2026-12-30T02:47:38.460349Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 13.46,
+      "file": "steps/13_run_capabilities.txt"
+    },
+    {
+      "n": 14,
+      "id": "shot_capabilities",
+      "title": "",
+      "start": "2026-12-30T02:47:51.920478Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_capabilities --run \"python3 ncclient-netconf.py | sed -n 1,11p\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 15,
+      "id": "code_config",
+      "title": "Part 4 Step 1: конфигурация без форматирования",
+      "start": "2026-12-30T02:49:49.798428Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_reply = m.get_config(source=\"running\")\nprint(netconf_reply)\n"
+    },
+    {
+      "n": 16,
+      "id": "run_config",
+      "title": "Part 4 Step 1: конфигурация одной строкой",
+      "start": "2026-12-30T02:49:50.044771Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 21.29,
+      "file": "steps/16_run_config.txt"
+    },
+    {
+      "n": 17,
+      "id": "datastores",
+      "title": "Part 4 Step 1: хранилища NETCONF",
+      "start": "2026-12-30T02:50:11.336637Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 1.95,
+      "file": "steps/17_datastores.txt"
+    },
+    {
+      "n": 18,
+      "id": "code_pretty",
+      "title": "Part 4 Step 2: форматирование XML",
+      "start": "2026-12-30T02:50:13.292391Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_reply = m.get_config(source=\"running\")\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 19,
+      "id": "run_pretty",
+      "title": "Part 4 Step 2: форматированная конфигурация",
+      "start": "2026-12-30T02:50:13.388375Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 20.35,
+      "file": "steps/19_run_pretty.txt"
+    },
+    {
+      "n": 20,
+      "id": "code_filter_lab",
+      "title": "Part 4 Step 3: фильтр по модели native из методички",
+      "start": "2026-12-30T02:50:33.738849Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_filter = \"\"\"\n<filter>\n    <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\" />\n</filter>\n\"\"\"\nnetconf_reply = m.get_config(source=\"running\", filter=netconf_filter)\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 21,
+      "id": "run_filter_lab",
+      "title": "Part 4 Step 3: фильтр без пространства имён отклонён",
+      "start": "2026-12-30T02:50:33.828961Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 1,
+      "seconds": 13.64,
+      "file": "steps/21_run_filter_lab.txt"
+    },
+    {
+      "n": 22,
+      "id": "code_filter",
+      "title": "Part 4 Step 3: фильтр с пространством имён NETCONF",
+      "start": "2026-12-30T02:50:47.474453Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_filter = \"\"\"\n<filter xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n    <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\" />\n</filter>\n\"\"\"\nnetconf_reply = m.get_config(source=\"running\", filter=netconf_filter)\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 23,
+      "id": "run_filter",
+      "title": "Part 4 Step 3: только модель native",
+      "start": "2026-12-30T02:50:47.581887Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 17.29,
+      "file": "steps/23_run_filter.txt"
+    },
+    {
+      "n": 24,
+      "id": "shot_filter",
+      "title": "",
+      "start": "2026-12-30T02:51:04.875652Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_filter --run \"python3 ncclient-netconf.py | grep -A 10 \\\"<GigabitEthernet>\\\"\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 25,
+      "id": "code_hostname",
+      "title": "Part 5 Step 1: новое имя маршрутизатора",
+      "start": "2026-12-30T02:52:52.713820Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_hostname = \"\"\"\n<config xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\">\n     <hostname>NEWHOSTNAME</hostname>\n  </native>\n</config>\n\"\"\"\nnetconf_reply = m.edit_config(target=\"running\", config=netconf_hostname)\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 26,
+      "id": "shot_code_hostname",
+      "title": "",
+      "start": "2026-12-30T02:52:52.823150Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_hostname --height 620",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 27,
+      "id": "run_hostname",
+      "title": "Part 5 Step 1: изменение имени",
+      "start": "2026-12-30T02:53:29.963337Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 12.24,
+      "file": "steps/27_run_hostname.txt"
+    },
+    {
+      "n": 28,
+      "id": "shot_hostname",
+      "title": "",
+      "start": "2026-12-30T02:53:42.242923Z",
+      "type": "host",
+      "cmd": "shot console router_hostname \"\" \"show run | include hostname\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 29,
+      "id": "code_hostname_back",
+      "title": "Part 5 Step 1: прежнее имя",
+      "start": "2026-12-30T02:54:06.197300Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_hostname = \"\"\"\n<config xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n  <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\">\n     <hostname>CSR1kv</hostname>\n  </native>\n</config>\n\"\"\"\nnetconf_reply = m.edit_config(target=\"running\", config=netconf_hostname)\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 30,
+      "id": "run_hostname_back",
+      "title": "Part 5 Step 1: возврат имени",
+      "start": "2026-12-30T02:54:06.313907Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 10.29,
+      "file": "steps/30_run_hostname_back.txt"
+    },
+    {
+      "n": 31,
+      "id": "code_loopback",
+      "title": "Part 5 Step 2: интерфейс Loopback1",
+      "start": "2026-12-30T02:54:16.607904Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_loopback = \"\"\"\n<config xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\">\n  <interface>\n   <Loopback>\n    <name>1</name>\n    <description>My first NETCONF loopback</description>\n    <ip>\n     <address>\n      <primary>\n       <address>10.1.1.1</address>\n       <mask>255.255.255.0</mask>\n      </primary>\n     </address>\n    </ip>\n   </Loopback>\n  </interface>\n </native>\n</config>\n\"\"\"\nnetconf_reply = m.edit_config(target=\"running\", config=netconf_loopback)\nprint(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())\n"
+    },
+    {
+      "n": 32,
+      "id": "run_loopback",
+      "title": "Part 5 Step 2: создание Loopback1",
+      "start": "2026-12-30T02:54:16.692985Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 0,
+      "seconds": 13.25,
+      "file": "steps/32_run_loopback.txt"
+    },
+    {
+      "n": 33,
+      "id": "shot_loopback",
+      "title": "",
+      "start": "2026-12-30T02:54:29.941043Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_loopback --line 15 --run \"python3 ncclient-netconf.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 34,
+      "id": "check_loopback",
+      "title": "Part 5 Step 2: проверка на маршрутизаторе",
+      "start": "2026-12-30T02:55:13.732936Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 2.66,
+      "file": "steps/34_check_loopback.txt"
+    },
+    {
+      "n": 35,
+      "id": "code_newloop",
+      "title": "Part 5 Step 3: второй интерфейс с тем же адресом",
+      "start": "2026-12-30T02:55:16.393883Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/ncclient-netconf.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nm = manager.connect(\n    host=\"192.168.56.101\",\n    port=830,\n    username=\"cisco\",\n    password=\"cisco123!\",\n    hostkey_verify=False\n    )\nm.timeout = 300\n\nnetconf_newloop = \"\"\"\n<config xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\">\n  <interface>\n   <Loopback>\n    <name>2</name>\n    <description>My second NETCONF loopback</description>\n    <ip>\n     <address>\n      <primary>\n       <address>10.1.1.1</address>\n       <mask>255.255.255.0</mask>\n      </primary>\n     </address>\n    </ip>\n   </Loopback>\n  </interface>\n </native>\n</config>\n\"\"\"\nnetconf_reply = m.edit_config(target=\"running\", config=netconf_newloop)\n"
+    },
+    {
+      "n": 36,
+      "id": "run_newloop",
+      "title": "Part 5 Step 3: отказ маршрутизатора",
+      "start": "2026-12-30T02:55:16.476959Z",
+      "type": "cmd",
+      "cmd": "python3 ncclient-netconf.py",
+      "exit": 1,
+      "seconds": 40.55,
+      "file": "steps/36_run_newloop.txt"
+    },
+    {
+      "n": 37,
+      "id": "shot_newloop",
+      "title": "",
+      "start": "2026-12-30T02:55:57.029568Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_newloop --line 23 --run \"python3 ncclient-netconf.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 38,
+      "id": "check_newloop",
+      "title": "Part 5 Step 3: интерфейс не создан",
+      "start": "2026-12-30T02:57:00.076329Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 1.43,
+      "file": "steps/38_check_newloop.txt"
+    },
+    {
+      "n": 39,
+      "id": "code_challenge",
+      "title": "Part 6: своя программа",
+      "start": "2026-12-30T02:57:01.518146Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/netconf/interfaces.py",
+      "content": "from ncclient import manager\nimport xml.dom.minidom\n\nSTATE = \"\"\"\n<filter xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n    <interfaces-state xmlns=\"urn:ietf:params:xml:ns:yang:ietf-interfaces\" />\n</filter>\n\"\"\"\n\nLOOPBACK = \"\"\"\n<config xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">\n <native xmlns=\"http://cisco.com/ns/yang/Cisco-IOS-XE-native\">\n  <interface>\n   <Loopback>\n    <name>2</name>\n    <description>Created by interfaces.py</description>\n    <ip>\n     <address>\n      <primary>\n       <address>10.2.1.1</address>\n       <mask>255.255.255.0</mask>\n      </primary>\n     </address>\n    </ip>\n   </Loopback>\n  </interface>\n </native>\n</config>\n\"\"\"\n\n\ndef show_interfaces(m):\n    reply = xml.dom.minidom.parseString(m.get(filter=STATE).xml)\n    print(\"{:<18}{:<8}{:<20}{:>10}{:>10}\".format(\"Interface\", \"Status\", \"MAC\", \"Received\", \"Sent\"))\n    for interface in reply.getElementsByTagName(\"interface\"):\n        values = [interface.getElementsByTagName(tag)[0].firstChild.data\n                  for tag in (\"name\", \"oper-status\", \"phys-address\", \"in-octets\", \"out-octets\")]\n        print(\"{:<18}{:<8}{:<20}{:>10}{:>10}\".format(*values))\n\n\nwith manager.connect(host=\"192.168.56.101\", port=830, username=\"cisco\", password=\"cisco123!\",\n                     hostkey_verify=False) as m:\n    m.timeout = 300\n    show_interfaces(m)\n    reply = m.edit_config(target=\"running\", config=LOOPBACK)\n    print(\"\\nLoopback2:\", \"ok\" if reply.ok else reply.error, end=\"\\n\\n\")\n    show_interfaces(m)\n"
+    },
+    {
+      "n": 40,
+      "id": "run_challenge",
+      "title": "Part 6: запуск своей программы",
+      "start": "2026-12-30T02:57:01.624349Z",
+      "type": "cmd",
+      "cmd": "python3 interfaces.py",
+      "exit": 0,
+      "seconds": 17.57,
+      "file": "steps/40_run_challenge.txt"
+    },
+    {
+      "n": 41,
+      "id": "shot_challenge",
+      "title": "",
+      "start": "2026-12-30T02:57:19.204208Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/netconf/interfaces.py vscode_challenge --run \"python3 interfaces.py\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 42,
+      "id": "check_challenge",
+      "title": "Part 6: проверка на маршрутизаторе",
+      "start": "2026-12-30T02:58:11.751907Z",
+      "type": "cmd",
+      "cmd": "ssh cisco@192.168.56.101",
+      "exit": 0,
+      "seconds": 3.14,
+      "file": "steps/42_check_challenge.txt"
+    }
+  ]
+}

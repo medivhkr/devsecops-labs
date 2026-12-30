@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-put.py
+STATUS OK: 201

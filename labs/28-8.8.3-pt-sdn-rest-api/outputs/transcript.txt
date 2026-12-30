@@ -1,0 +1,72 @@
+devasc@labvm:~/labs/devnet-src/ptna$ systemctl is-active pt-controller pt-controller-access; sudo ss
+ -lntp 'sport = :58000'
+active
+active
+State      Recv-Q     Send-Q         Local Address:Port           Peer Address:Port     Process
+LISTEN     0          5                  127.0.0.1:58000               0.0.0.0:*         users:(("so
+cat",pid=11846,fd=5))
+devasc@labvm:~/labs/devnet-src/ptna$ curl http://localhost:58000/api/v1/host
+{
+    "response": {
+        "detail": "Security Authentication Failure",
+        "errorCode": "REST_API_EXTERNAL_ACCESS",
+        "message": "Ticket-based authorization: empty ticket."
+    },
+    "version": "1.0"
+}
+devasc@labvm:~/labs/devnet-src/ptna$ cat ticket.txt
+77529961007732193620
+devasc@labvm:~/labs/devnet-src/ptna$ python3 01_get-ticket.py
+Ticket request status:  201
+The service ticket number is:  17502337778302086372
+devasc@labvm:~/labs/devnet-src/ptna$ sed -i "s/your_serviceTicket/$(cat ticket.txt)/" 02_get-network
+-device.py 03_get-host.py && grep X-Auth-Token 0*.py
+02_get-network-device.py:headers = {"X-Auth-Token": "77529961007732193620"}
+03_get-host.py:headers = {"X-Auth-Token": "77529961007732193620"}
+devasc@labvm:~/labs/devnet-src/ptna$ python3 02_get-network-device.py
+Request status:  200
+SWL1     3650    192.168.101.2
+R1       ISR4300         192.168.1.2
+R3       ISR4300         192.168.2.1
+SWR1     3650    10.0.1.2
+SWR2     3650    10.0.1.3
+R2       ISR4300         192.168.2.2
+SWR3     3650    10.0.1.4
+SWR4     3650    10.0.1.5
+SWL2     3650    192.168.102.2
+devasc@labvm:~/labs/devnet-src/ptna$ python3 03_get-host.py
+Request status:  200
+Example Server   192.168.101.100         000A.413D.D793          GigabitEthernet1/0/3
+Admin    10.0.1.129      0050.0FCE.B095          GigabitEthernet1/0/21
+PC1      10.0.1.130      00E0.A330.3359          GigabitEthernet1/0/22
+PC2      10.0.2.129      0060.47C1.A4DB          GigabitEthernet1/0/23
+PC3      10.0.2.130      0004.9A42.C245          GigabitEthernet1/0/24
+PC4      192.168.102.3   00E0.F96C.155B          GigabitEthernet1/0/24
+devasc@labvm:~/labs/devnet-src/ptna$ sed 's/localhost:58000/192.168.101.254/' 03_get-host.py > REST-
+APIs/main.py; grep api_url REST-APIs/main.py
+api_url = "http://192.168.101.254/api/v1/host"
+resp = requests.get(api_url, headers=headers)
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Admin python3 REST-APIs/main.py
+Request status:  200
+Example Server   192.168.101.100         000A.413D.D793          GigabitEthernet1/0/3
+Admin    10.0.1.129      0050.0FCE.B095          GigabitEthernet1/0/21
+PC1      10.0.1.130      00E0.A330.3359          GigabitEthernet1/0/22
+PC2      10.0.2.129      0060.47C1.A4DB          GigabitEthernet1/0/23
+PC3      10.0.2.130      0004.9A42.C245          GigabitEthernet1/0/24
+PC4      192.168.102.3   00E0.F96C.155B          GigabitEthernet1/0/24
+devasc@labvm:~/labs/devnet-src/ptna$ sed 's/localhost:58000/192.168.101.254/' 02_get-network-device.
+py > REST-APIs/main.py; grep api_url REST-APIs/main.py
+api_url = "http://192.168.101.254/api/v1/network-device"
+resp = requests.get(api_url, headers=headers)
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Admin python3 REST-APIs/main.py
+Request status:  200
+SWL1     3650    192.168.101.2
+R1       ISR4300         192.168.1.2
+R3       ISR4300         192.168.2.1
+SWR1     3650    10.0.1.2
+SWR2     3650    10.0.1.3
+R2       ISR4300         192.168.2.2
+SWR3     3650    10.0.1.4
+SWR4     3650    10.0.1.5
+SWL2     3650    192.168.102.2
+devasc@labvm:~/labs/devnet-src/ptna$

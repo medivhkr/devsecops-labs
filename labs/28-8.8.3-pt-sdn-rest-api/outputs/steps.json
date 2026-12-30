@@ -1,0 +1,265 @@
+{
+  "lab": "8.8.3",
+  "title": "Packet Tracer - Implement REST APIs with an SDN Controller",
+  "finished": "2026-12-29T21:08:25.402918Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "external_access",
+      "title": "Part 2 Step 2: внешний доступ к контроллеру включён, порт 58000",
+      "start": "2026-12-29T21:06:06.528710Z",
+      "type": "cmd",
+      "cmd": "systemctl is-active pt-controller pt-controller-access; sudo ss -lntp 'sport = :58000'",
+      "exit": 0,
+      "seconds": 0.13,
+      "file": "steps/01_external_access.txt"
+    },
+    {
+      "n": 2,
+      "id": "shot_external_access",
+      "title": "",
+      "start": "2026-12-29T21:06:06.663224Z",
+      "type": "host",
+      "cmd": "sdn-cli cli_external_access 'systemctl is-active pt-controller pt-controller-access' \"sudo ss -lntp 'sport = :58000'\" 'curl http://localhost:58000/api/v1/host'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "empty_ticket",
+      "title": "Part 2 Step 3: запрос списка узлов без билета",
+      "start": "2026-12-29T21:06:21.933427Z",
+      "type": "cmd",
+      "cmd": "curl http://localhost:58000/api/v1/host",
+      "exit": 0,
+      "seconds": 0.07,
+      "file": "steps/03_empty_ticket.txt"
+    },
+    {
+      "n": 4,
+      "id": "shot_empty_ticket",
+      "title": "",
+      "start": "2026-12-29T21:06:22.001079Z",
+      "type": "host",
+      "cmd": "shot web http://localhost:58000/api/v1/host empty_ticket --height 320",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 5,
+      "id": "gui_docs",
+      "title": "",
+      "start": "2026-12-29T21:06:25.594803Z",
+      "type": "host",
+      "cmd": "sdn-gui login docs",
+      "exit": 0,
+      "output": "sudo: unable to resolve host labvm: Temporary failure in name resolution\n"
+    },
+    {
+      "n": 6,
+      "id": "postman",
+      "title": "",
+      "start": "2026-12-29T21:06:30.669786Z",
+      "type": "host",
+      "cmd": "sudo -u devasc -H env -u XDG_CONFIG_HOME DISPLAY=:99 python3 /opt/labnet/postman.py",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 7,
+      "id": "ticket_file",
+      "title": "Part 3 Step 3b: билет из ответа Postman сохранён в файл",
+      "start": "2026-12-29T21:06:56.808327Z",
+      "type": "cmd",
+      "cmd": "cat ticket.txt",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/07_ticket_file.txt"
+    },
+    {
+      "n": 8,
+      "id": "script_ticket",
+      "title": "Part 5 Step 1c: 01_get-ticket.py",
+      "start": "2026-12-29T21:06:56.866354Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/ptna/01_get-ticket.py",
+      "content": "import requests\n\napi_url = \"http://localhost:58000/api/v1/ticket\"\nbody = {\"username\": \"cisco\", \"password\": \"cisco123!\"}\n\nresp = requests.post(api_url, json=body)\nprint(\"Ticket request status: \", resp.status_code)\nprint(\"The service ticket number is: \", resp.json()[\"response\"][\"serviceTicket\"])\n"
+    },
+    {
+      "n": 9,
+      "id": "script_network_device",
+      "title": "Part 5 Step 1c: 02_get-network-device.py",
+      "start": "2026-12-29T21:06:56.870797Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/ptna/02_get-network-device.py",
+      "content": "import requests\n\napi_url = \"http://localhost:58000/api/v1/network-device\"\nheaders = {\"X-Auth-Token\": \"your_serviceTicket\"}\n\nresp = requests.get(api_url, headers=headers)\nprint(\"Request status: \", resp.status_code)\n\nfor device in resp.json()[\"response\"]:\n    print(device[\"hostname\"], \"\\t\", device[\"platformId\"], \"\\t\", device[\"managementIpAddress\"])\n"
+    },
+    {
+      "n": 10,
+      "id": "script_host",
+      "title": "Part 5 Step 1c: 03_get-host.py",
+      "start": "2026-12-29T21:06:56.875003Z",
+      "type": "file",
+      "path": "~/labs/devnet-src/ptna/03_get-host.py",
+      "content": "import requests\n\napi_url = \"http://localhost:58000/api/v1/host\"\nheaders = {\"X-Auth-Token\": \"your_serviceTicket\"}\n\nresp = requests.get(api_url, headers=headers)\nprint(\"Request status: \", resp.status_code)\n\nfor host in resp.json()[\"response\"]:\n    print(host[\"hostName\"], \"\\t\", host[\"hostIp\"], \"\\t\", host[\"hostMac\"], \"\\t\",\n          host[\"connectedInterfaceName\"])\n"
+    },
+    {
+      "n": 11,
+      "id": "get_ticket",
+      "title": "Part 5 Step 1e: запрос билета",
+      "start": "2026-12-29T21:06:56.879235Z",
+      "type": "cmd",
+      "cmd": "python3 01_get-ticket.py",
+      "exit": 0,
+      "seconds": 0.27,
+      "file": "steps/11_get_ticket.txt"
+    },
+    {
+      "n": 12,
+      "id": "shot_get_ticket",
+      "title": "",
+      "start": "2026-12-29T21:06:57.150940Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/01_get-ticket.py vscode_get_ticket --run 'python3 01_get-ticket.py'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 13,
+      "id": "replace_ticket",
+      "title": "Part 5 Step 1f: билет из ticket.txt подставлен в 02_get-network-device.py и 03_get-host.py",
+      "start": "2026-12-29T21:07:10.392415Z",
+      "type": "cmd",
+      "cmd": "sed -i \"s/your_serviceTicket/$(cat ticket.txt)/\" 02_get-network-device.py 03_get-host.py && grep X-Auth-Token 0*.py",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/13_replace_ticket.txt"
+    },
+    {
+      "n": 14,
+      "id": "get_network_device",
+      "title": "Part 5 Step 2: список сетевых устройств",
+      "start": "2026-12-29T21:07:10.451059Z",
+      "type": "cmd",
+      "cmd": "python3 02_get-network-device.py",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/14_get_network_device.txt"
+    },
+    {
+      "n": 15,
+      "id": "shot_network_device",
+      "title": "",
+      "start": "2026-12-29T21:07:10.623664Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/02_get-network-device.py vscode_get_network_device --run 'python3 02_get-network-device.py'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 16,
+      "id": "get_host",
+      "title": "Part 5 Step 3: список узлов",
+      "start": "2026-12-29T21:07:24.285040Z",
+      "type": "cmd",
+      "cmd": "python3 03_get-host.py",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/16_get_host.txt"
+    },
+    {
+      "n": 17,
+      "id": "shot_host",
+      "title": "",
+      "start": "2026-12-29T21:07:24.454865Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/03_get-host.py vscode_get_host --run 'python3 03_get-host.py'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 18,
+      "id": "main_host",
+      "title": "Part 6 Step 2a-d: 03_get-host.py перенесён в main.py, адрес изменён",
+      "start": "2026-12-29T21:07:37.502979Z",
+      "type": "cmd",
+      "cmd": "sed 's/localhost:58000/192.168.101.254/' 03_get-host.py > REST-APIs/main.py; grep api_url REST-APIs/main.py",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/18_main_host.txt"
+    },
+    {
+      "n": 19,
+      "id": "run_main_host",
+      "title": "Part 6 Step 2e: запуск main.py на узле Admin внутри сети",
+      "start": "2026-12-29T21:07:37.563067Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec Admin python3 REST-APIs/main.py",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/19_run_main_host.txt"
+    },
+    {
+      "n": 20,
+      "id": "shot_main_host",
+      "title": "",
+      "start": "2026-12-29T21:07:37.738169Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/REST-APIs/main.py admin_main_host --run 'sudo ip netns exec Admin python3 main.py'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 21,
+      "id": "main_network_device",
+      "title": "Part 6 Step 2f: 02_get-network-device.py в main.py",
+      "start": "2026-12-29T21:07:51.143640Z",
+      "type": "cmd",
+      "cmd": "sed 's/localhost:58000/192.168.101.254/' 02_get-network-device.py > REST-APIs/main.py; grep api_url REST-APIs/main.py",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/21_main_network_device.txt"
+    },
+    {
+      "n": 22,
+      "id": "run_main_network_device",
+      "title": "Part 6 Step 2f: запуск main.py на узле Admin внутри сети",
+      "start": "2026-12-29T21:07:51.202125Z",
+      "type": "cmd",
+      "cmd": "sudo ip netns exec Admin python3 REST-APIs/main.py",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/22_run_main_network_device.txt"
+    },
+    {
+      "n": 23,
+      "id": "shot_main_network_device",
+      "title": "",
+      "start": "2026-12-29T21:07:51.376209Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/ptna/REST-APIs/main.py admin_main_network_device --run 'sudo ip netns exec Admin python3 main.py'",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 24,
+      "id": "shot_code_tickets",
+      "title": "",
+      "start": "2026-12-29T21:08:04.506889Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/controller.py code_tickets --line $(grep -n 'def guard' /opt/labnet/controller.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 25,
+      "id": "shot_code_api",
+      "title": "",
+      "start": "2026-12-29T21:08:14.898498Z",
+      "type": "host",
+      "cmd": "shot code /opt/labnet/controller.py code_api --line $(grep -n 'def add_ticket' /opt/labnet/controller.py | cut -d: -f1) --height 1000",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

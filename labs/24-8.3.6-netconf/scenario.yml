@@ -1,0 +1,478 @@
+lab: 8.3.6
+title: Lab - Use NETCONF to Access an IOS XE Device
+shell_init:
+  - 'export PATH=$HOME/.local/bin:$PATH'
+collect:
+  - ~/labs/devnet-src/netconf
+  - ~/session.txt
+  - /var/lib/shots
+steps:
+  - id: ping
+    title: 'Part 1 Step 2: связь с маршрутизатором'
+    cmd: ping -c 5 192.168.56.101
+  - id: ssh_processes
+    title: 'Part 1 Step 3, Part 2 Step 1: SSH и процессы NETCONF'
+    cmd: 'ssh cisco@192.168.56.101'
+    interact:
+      - expect: yes/no
+        send: 'yes'
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: show platform software yang-management process
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: exit
+    timeout: 300
+  - id: watch_session
+    host: 'setsid -f sh -c ''until ss -tnH state established dst 192.168.56.101:830 | grep -q .; do sleep 1; done; sleep 40; shot console router_session "" enable "show netconf-yang sessions"'' >/tmp/session.log 2>&1'
+  - id: netconf_ssh
+    title: 'Part 2 Step 2-5: сеанс NETCONF по SSH'
+    cmd: 'ssh cisco@192.168.56.101 -p 830 -s netconf | tee session.txt'
+    timeout: 600
+    interact:
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '</hello>\]\]>\]\]>'
+        send: |-
+          <hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+           <capabilities>
+             <capability>urn:ietf:params:netconf:base:1.0</capability>
+           </capabilities>
+          </hello>
+          ]]>]]>
+      - expect: '</hello>\s+\]\]>\]\]>'
+        delay: 100
+        send: |-
+          <rpc message-id="103" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+           <get>
+            <filter>
+              <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces"/>
+             </filter>
+           </get>
+          </rpc>
+          ]]>]]>
+      - expect: '</rpc-reply>\]\]>\]\]>'
+        delay: 2
+        send: |-
+          <rpc message-id="9999999" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+           <close-session />
+          </rpc>
+          ]]>]]>
+  - id: shot_closed
+    host: 'shot console router_closed "show netconf-yang sessions"'
+  - id: pretty
+    title: 'Part 2 Step 4: форматирование ответа'
+    cmd: 'grep -o ''<rpc-reply.*</interfaces></data></rpc-reply>'' session.txt | xmllint --format -'
+  - id: pip
+    title: 'Part 3 Step 1: модуль ncclient'
+    cmd: 'pip3 list --format=columns | grep -E "Package|^---|ncclient|lxml|paramiko"'
+  - id: cd
+    title: 'Part 3 Step 2: каталог netconf'
+    cmd: 'cd ~/labs/devnet-src && mkdir netconf && cd netconf'
+  - id: code_connect
+    title: 'Part 3 Step 2: подключение'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+  - id: run_connect
+    title: 'Part 3 Step 2: запуск без вывода'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: shot_auth
+    host: 'shot console router_auth ""'
+  - id: code_capabilities
+    title: 'Part 3 Step 3: возможности устройства'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+
+        print("#Supported Capabilities (YANG models):")
+        for capability in m.server_capabilities:
+            print(capability)
+  - id: run_capabilities
+    title: 'Part 3 Step 3: список моделей YANG'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: shot_capabilities
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_capabilities --run "python3 ncclient-netconf.py | sed -n 1,11p"'
+  - id: code_config
+    title: 'Part 4 Step 1: конфигурация без форматирования'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_reply = m.get_config(source="running")
+        print(netconf_reply)
+  - id: run_config
+    title: 'Part 4 Step 1: конфигурация одной строкой'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: datastores
+    title: 'Part 4 Step 1: хранилища NETCONF'
+    cmd: 'ssh cisco@192.168.56.101'
+    interact:
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: show netconf-yang datastores
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: exit
+    timeout: 300
+  - id: code_pretty
+    title: 'Part 4 Step 2: форматирование XML'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_reply = m.get_config(source="running")
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: run_pretty
+    title: 'Part 4 Step 2: форматированная конфигурация'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: code_filter_lab
+    title: 'Part 4 Step 3: фильтр по модели native из методички'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_filter = """
+        <filter>
+            <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native" />
+        </filter>
+        """
+        netconf_reply = m.get_config(source="running", filter=netconf_filter)
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: run_filter_lab
+    title: 'Part 4 Step 3: фильтр без пространства имён отклонён'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: code_filter
+    title: 'Part 4 Step 3: фильтр с пространством имён NETCONF'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_filter = """
+        <filter xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+            <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native" />
+        </filter>
+        """
+        netconf_reply = m.get_config(source="running", filter=netconf_filter)
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: run_filter
+    title: 'Part 4 Step 3: только модель native'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: shot_filter
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_filter --run "python3 ncclient-netconf.py | grep -A 10 \"<GigabitEthernet>\""'
+  - id: code_hostname
+    title: 'Part 5 Step 1: новое имя маршрутизатора'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_hostname = """
+        <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+          <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+             <hostname>NEWHOSTNAME</hostname>
+          </native>
+        </config>
+        """
+        netconf_reply = m.edit_config(target="running", config=netconf_hostname)
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: shot_code_hostname
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_hostname --height 620'
+  - id: run_hostname
+    title: 'Part 5 Step 1: изменение имени'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: shot_hostname
+    host: 'shot console router_hostname "" "show run | include hostname"'
+  - id: code_hostname_back
+    title: 'Part 5 Step 1: прежнее имя'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_hostname = """
+        <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+          <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+             <hostname>CSR1kv</hostname>
+          </native>
+        </config>
+        """
+        netconf_reply = m.edit_config(target="running", config=netconf_hostname)
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: run_hostname_back
+    title: 'Part 5 Step 1: возврат имени'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: code_loopback
+    title: 'Part 5 Step 2: интерфейс Loopback1'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_loopback = """
+        <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+         <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+          <interface>
+           <Loopback>
+            <name>1</name>
+            <description>My first NETCONF loopback</description>
+            <ip>
+             <address>
+              <primary>
+               <address>10.1.1.1</address>
+               <mask>255.255.255.0</mask>
+              </primary>
+             </address>
+            </ip>
+           </Loopback>
+          </interface>
+         </native>
+        </config>
+        """
+        netconf_reply = m.edit_config(target="running", config=netconf_loopback)
+        print(xml.dom.minidom.parseString(netconf_reply.xml).toprettyxml())
+  - id: run_loopback
+    title: 'Part 5 Step 2: создание Loopback1'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+  - id: shot_loopback
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_loopback --line 15 --run "python3 ncclient-netconf.py"'
+  - id: check_loopback
+    title: 'Part 5 Step 2: проверка на маршрутизаторе'
+    cmd: 'ssh cisco@192.168.56.101'
+    interact:
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: show ip interface brief
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: 'show run | section interface Loopback1'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: exit
+    timeout: 300
+  - id: code_newloop
+    title: 'Part 5 Step 3: второй интерфейс с тем же адресом'
+    write_file:
+      path: ~/labs/devnet-src/netconf/ncclient-netconf.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        m = manager.connect(
+            host="192.168.56.101",
+            port=830,
+            username="cisco",
+            password="cisco123!",
+            hostkey_verify=False
+            )
+        m.timeout = 300
+
+        netconf_newloop = """
+        <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+         <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+          <interface>
+           <Loopback>
+            <name>2</name>
+            <description>My second NETCONF loopback</description>
+            <ip>
+             <address>
+              <primary>
+               <address>10.1.1.1</address>
+               <mask>255.255.255.0</mask>
+              </primary>
+             </address>
+            </ip>
+           </Loopback>
+          </interface>
+         </native>
+        </config>
+        """
+        netconf_reply = m.edit_config(target="running", config=netconf_newloop)
+  - id: run_newloop
+    title: 'Part 5 Step 3: отказ маршрутизатора'
+    cmd: python3 ncclient-netconf.py
+    timeout: 600
+    pause: 15
+  - id: shot_newloop
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/ncclient-netconf.py vscode_newloop --line 23 --run "python3 ncclient-netconf.py"'
+  - id: check_newloop
+    title: 'Part 5 Step 3: интерфейс не создан'
+    cmd: 'ssh cisco@192.168.56.101'
+    interact:
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: show ip interface brief
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: exit
+    timeout: 300
+  - id: code_challenge
+    title: 'Part 6: своя программа'
+    write_file:
+      path: ~/labs/devnet-src/netconf/interfaces.py
+      content: |
+        from ncclient import manager
+        import xml.dom.minidom
+
+        STATE = """
+        <filter xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+            <interfaces-state xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces" />
+        </filter>
+        """
+
+        LOOPBACK = """
+        <config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+         <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+          <interface>
+           <Loopback>
+            <name>2</name>
+            <description>Created by interfaces.py</description>
+            <ip>
+             <address>
+              <primary>
+               <address>10.2.1.1</address>
+               <mask>255.255.255.0</mask>
+              </primary>
+             </address>
+            </ip>
+           </Loopback>
+          </interface>
+         </native>
+        </config>
+        """
+
+
+        def show_interfaces(m):
+            reply = xml.dom.minidom.parseString(m.get(filter=STATE).xml)
+            print("{:<18}{:<8}{:<20}{:>10}{:>10}".format("Interface", "Status", "MAC", "Received", "Sent"))
+            for interface in reply.getElementsByTagName("interface"):
+                values = [interface.getElementsByTagName(tag)[0].firstChild.data
+                          for tag in ("name", "oper-status", "phys-address", "in-octets", "out-octets")]
+                print("{:<18}{:<8}{:<20}{:>10}{:>10}".format(*values))
+
+
+        with manager.connect(host="192.168.56.101", port=830, username="cisco", password="cisco123!",
+                             hostkey_verify=False) as m:
+            m.timeout = 300
+            show_interfaces(m)
+            reply = m.edit_config(target="running", config=LOOPBACK)
+            print("\nLoopback2:", "ok" if reply.ok else reply.error, end="\n\n")
+            show_interfaces(m)
+  - id: run_challenge
+    title: 'Part 6: запуск своей программы'
+    cmd: python3 interfaces.py
+    timeout: 600
+  - id: shot_challenge
+    host: 'shot code /home/devasc/labs/devnet-src/netconf/interfaces.py vscode_challenge --run "python3 interfaces.py"'
+  - id: check_challenge
+    title: 'Part 6: проверка на маршрутизаторе'
+    cmd: 'ssh cisco@192.168.56.101'
+    interact:
+      - expect: 'assword: '
+        send: 'cisco123!'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: show ip interface brief
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: 'show run | section interface'
+      - expect: '\n[\w-]+(\([\w-]+\))?#'
+        send: exit
+    timeout: 300

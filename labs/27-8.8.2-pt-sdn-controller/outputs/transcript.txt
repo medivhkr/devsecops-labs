@@ -1,0 +1,570 @@
+devasc@labvm:~/labs/devnet-src/ptna$ for d in R1 R2 R3 SWL1 SWL2 SWR{1..4} Admin PC{1..4} Example-Se
+rver; do echo "== $d"; sudo ip -n $d -4 -br address | grep -v '^lo'; done
+== R1
+Gi0-0-0@if3      UP             192.168.101.1/24
+Se0-1-0@if4      UP             192.168.1.2/24
+== R2
+Gi0-0-0@if3      UP             192.168.102.1/24
+Se0-1-1@if5      UP             192.168.2.2/24
+== R3
+Gi0-0-0@if3      UP             10.0.1.1/24
+Gi0-0-1@if3      UP             10.0.2.1/24
+Se0-1-0@if3      UP             192.168.1.1/24
+Se0-1-1@if3      UP             192.168.2.1/24
+== SWL1
+vlan1            UP             192.168.101.2/24
+== SWL2
+vlan1            UP             192.168.102.2/24
+== SWR1
+vlan1            UP             10.0.1.2/24
+== SWR2
+vlan1            UP             10.0.1.3/24
+== SWR3
+vlan1            UP             10.0.1.4/24
+== SWR4
+vlan1            UP             10.0.1.5/24
+== Admin
+Fa0@if4          UP             10.0.1.129/24
+== PC1
+Fa0@if5          UP             10.0.1.130/24
+== PC2
+Fa0@if4          UP             10.0.2.129/24
+== PC3
+Fa0@if5          UP             10.0.2.130/24
+== PC4
+Fa0@if4          UP             192.168.102.3/24
+== Example-Server
+Fa0@if4          UP             192.168.101.100/24
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R3
+
+R3 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R3>enable
+R3#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+192.168.101.1     1   FULL/  -        00:00:37    192.168.1.2     Serial0/1/0
+192.168.102.1     1   FULL/  -        00:00:37    192.168.2.2     Serial0/1/1
+R3#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C        10.0.1.0/24 is directly connected, GigabitEthernet0/0/0
+L        10.0.1.1/32 is directly connected, GigabitEthernet0/0/0
+C        10.0.2.0/24 is directly connected, GigabitEthernet0/0/1
+L        10.0.2.1/32 is directly connected, GigabitEthernet0/0/1
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, Serial0/1/0
+L        192.168.1.1/32 is directly connected, Serial0/1/0
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, Serial0/1/1
+L        192.168.2.1/32 is directly connected, Serial0/1/1
+O     192.168.101.0/24 [110/65] via 192.168.1.2, 00:00:08, Serial0/1/0
+O     192.168.102.0/24 [110/65] via 192.168.2.2, 00:00:02, Serial0/1/1
+R3#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform    Port ID
+SWR1             Gi0/0/0           180              S     WS-C3650-2  Gi1/0/1
+SWR2             Gi0/0/1           180              S     WS-C3650-2  Gi1/0/1
+R1               Se0/1/0           180              R     ISR4331/K9  Se0/1/0
+R2               Se0/1/1           180              R     ISR4331/K9  Se0/1/1
+R3#exit
+
+R3 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R3 console disconnected]
+devasc@labvm:~/labs/devnet-src/ptna$ sudo cat /var/lib/labnet/R3-Gi0-0-0.leases /var/lib/labnet/R3-G
+i0-0-1.leases
+1798663435 00:e0:a3:30:33:59 10.0.1.130 PC1 01:00:e0:a3:30:33:59
+1798663435 00:50:0f:ce:b0:95 10.0.1.129 Admin 01:00:50:0f:ce:b0:95
+1798663439 00:04:9a:42:c2:45 10.0.2.130 PC3 01:00:04:9a:42:c2:45
+1798663439 00:60:47:c1:a4:db 10.0.2.129 PC2 01:00:60:47:c1:a4:db
+devasc@labvm:~/labs/devnet-src/ptna$ sudo bash ping-all.sh
+R1: 15 of 15
+R2: 15 of 15
+R3: 15 of 15
+SWL1: 15 of 15
+SWL2: 15 of 15
+SWR1: 15 of 15
+SWR2: 15 of 15
+SWR3: 15 of 15
+SWR4: 15 of 15
+Admin: 15 of 15
+PC1: 15 of 15
+PC2: 15 of 15
+PC3: 15 of 15
+PC4: 15 of 15
+Example-Server: 15 of 15
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Admin ssh -l cisco 10.0.1.4 | tee session.tx
+t
+The authenticity of host '10.0.1.4 (10.0.1.4)' can't be established.
+RSA key fingerprint is SHA256:GSGP7MswoizQswx9tG3JHsPNPyX6ystGNtyqVWP3VcY.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '10.0.1.4' (RSA) to the list of known hosts.
+(cisco@10.0.1.4) Password:
+
+SWR3#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR3#ssh -l cisco 10.0.1.5
+Password:
+
+SWR4#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR4#exit
+
+[Connection to 10.0.1.5 closed by foreign host]
+SWR3#ssh -l cisco 10.0.1.2
+Password:
+
+SWR1#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR1#exit
+
+[Connection to 10.0.1.2 closed by foreign host]
+SWR3#ssh -l cisco 10.0.1.3
+Password:
+
+SWR2#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR2#exit
+
+[Connection to 10.0.1.3 closed by foreign host]
+SWR3#ssh -l cisco 192.168.101.2
+Password:
+
+SWL1#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWL1#exit
+
+[Connection to 192.168.101.2 closed by foreign host]
+SWR3#ssh -l cisco 192.168.102.2
+Password:
+
+SWL2#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWL2#exit
+
+[Connection to 192.168.102.2 closed by foreign host]
+SWR3#ssh -l cisco 192.168.101.1
+Password:
+
+R1#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+R1#exit
+
+[Connection to 192.168.101.1 closed by foreign host]
+SWR3#ssh -l cisco 192.168.102.1
+Password:
+
+R2#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+R2#exit
+
+[Connection to 192.168.102.1 closed by foreign host]
+SWR3#ssh -l cisco 10.0.1.1
+Password:
+
+R3#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+R3#exit
+
+[Connection to 10.0.1.1 closed by foreign host]
+SWR3#exit
+Connection to 10.0.1.4 closed.
+devasc@labvm:~/labs/devnet-src/ptna$ grep RELEASE session.txt | tr -d '\r' > software-versions.txt;
+cat software-versions.txt
+SWR3#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR4#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR1#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWR2#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWL1#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+SWL2#show version | include RELEASE
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.2,
+RELEASE SOFTWARE (fc4)
+BOOTLDR: CAT3K_CAA Boot Loader (CAT3K_CAA-HBOOT-M) Version 4.26, RELEASE SOFTWARE (P)
+R1#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+R2#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+R3#show version | include RELEASE
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTW
+ARE (fc2)
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console SWL1
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+SWL1>enable
+SWL1#show ip interface brief | include 1/0/[1-5][^0-9]
+GigabitEthernet1/0/1   unassigned      YES unset  up                    up
+GigabitEthernet1/0/2   unassigned      YES unset  down                  down
+GigabitEthernet1/0/3   unassigned      YES unset  up                    up
+GigabitEthernet1/0/4   unassigned      YES unset  down                  down
+GigabitEthernet1/0/5   unassigned      YES unset  down                  down
+SWL1#exit
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[SWL1 console disconnected]
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns add PT-Controller
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip link add Gi0 netns PT-Controller type veth peer name Gi
+1-0-2 netns SWL1
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n SWL1 link set Gi1-0-2 alias GigabitEthernet1/0/2 mas
+ter vlan1 up
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller link set Gi0 alias GigabitEthernet0 up
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller address add 192.168.101.254/24 dev Gi0
+ && sudo ip -n PT-Controller route add default via 192.168.101.1
+devasc@labvm:~/labs/devnet-src/ptna$ sudo systemctl start pt-controller pt-controller-access
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller -4 -br address show Gi0; sudo ip -n PT
+-Controller route; sudo ss -lntp 'sport = :58000'
+Gi0@if5          UP             192.168.101.254/24
+default via 192.168.101.1 dev Gi0
+192.168.101.0/24 dev Gi0 proto kernel scope link src 192.168.101.254
+State      Recv-Q     Send-Q         Local Address:Port           Peer Address:Port     Process
+LISTEN     0          5                  127.0.0.1:58000               0.0.0.0:*         users:(("so
+cat",pid=15078,fd=5))
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Admin ping -c 4 192.168.101.254
+PING 192.168.101.254 (192.168.101.254) 56(84) bytes of data.
+64 bytes from 192.168.101.254: icmp_seq=1 ttl=62 time=0.108 ms
+64 bytes from 192.168.101.254: icmp_seq=2 ttl=62 time=0.071 ms
+64 bytes from 192.168.101.254: icmp_seq=3 ttl=62 time=0.082 ms
+64 bytes from 192.168.101.254: icmp_seq=4 ttl=62 time=0.084 ms
+
+--- 192.168.101.254 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3065ms
+rtt min/avg/max/mdev = 0.071/0.086/0.108/0.013 ms
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec SWL1 tcpdump -n -v -c 1 -Q in -i Gi1-0-1 eth
+er dst 01:00:0c:cc:cc:cc
+libibverbs: Warning: couldn't open config directory '/etc/libibverbs.d'.
+tcpdump: listening on Gi1-0-1, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+20:46:12.478940 CDPv2, ttl: 180s, checksum: 0x78f8 (unverified), length 201
+        Device-ID (0x01), value length: 2 bytes: 'R1'
+        Address (0x02), value length: 22 bytes: IPv4 (2) 192.168.101.1 IPv4 (1) 192.168.1.2
+        Port-ID (0x03), value length: 20 bytes: 'GigabitEthernet0/0/0'
+        Capability (0x04), value length: 4 bytes: (0x00000011): Router, L3 capable
+        Version String (0x05), value length: 109 bytes:
+          Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, REL
+EASE SOFTWARE (fc2)
+        Platform (0x06), value length: 16 bytes: 'cisco ISR4331/K9'
+1 packet captured
+2 packets received by filter
+0 packets dropped by kernel
+devasc@labvm:~/labs/devnet-src/ptna$ sudo journalctl -u pt-controller -o cat --no-pager | grep '^20'
+ | sed '/Completed/q'
+2026-12-29 20:46:26,467 ssh cisco@192.168.101.2
+2026-12-29 20:46:26,688 192.168.101.2: show version
+2026-12-29 20:46:26,905 192.168.101.2: show interfaces
+2026-12-29 20:46:26,995 192.168.101.2: show cdp neighbors detail
+2026-12-29 20:46:27,118 192.168.101.2: show lldp neighbors detail
+2026-12-29 20:46:27,255 ssh cisco@192.168.101.1
+2026-12-29 20:46:27,516 192.168.101.1: show version
+2026-12-29 20:46:27,648 192.168.101.1: show interfaces
+2026-12-29 20:46:27,781 192.168.101.1: show cdp neighbors detail
+2026-12-29 20:46:27,928 192.168.101.1: show lldp neighbors detail
+2026-12-29 20:46:28,100 ssh cisco@10.0.1.1
+2026-12-29 20:46:28,355 10.0.1.1: show version
+2026-12-29 20:46:28,487 10.0.1.1: show interfaces
+2026-12-29 20:46:28,595 10.0.1.1: show cdp neighbors detail
+2026-12-29 20:46:28,702 10.0.1.1: show lldp neighbors detail
+2026-12-29 20:46:28,900 ssh cisco@10.0.1.2
+2026-12-29 20:46:29,147 10.0.1.2: show version
+2026-12-29 20:46:29,279 10.0.1.2: show interfaces
+2026-12-29 20:46:29,391 10.0.1.2: show cdp neighbors detail
+2026-12-29 20:46:29,498 10.0.1.2: show lldp neighbors detail
+2026-12-29 20:46:29,696 ssh cisco@10.0.1.3
+2026-12-29 20:46:29,910 10.0.1.3: show version
+2026-12-29 20:46:30,042 10.0.1.3: show interfaces
+2026-12-29 20:46:30,158 10.0.1.3: show cdp neighbors detail
+2026-12-29 20:46:30,264 10.0.1.3: show lldp neighbors detail
+2026-12-29 20:46:30,452 ssh cisco@192.168.102.1
+2026-12-29 20:46:30,666 192.168.102.1: show version
+2026-12-29 20:46:30,798 192.168.102.1: show interfaces
+2026-12-29 20:46:30,906 192.168.102.1: show cdp neighbors detail
+2026-12-29 20:46:31,027 192.168.102.1: show lldp neighbors detail
+2026-12-29 20:46:31,200 ssh cisco@10.0.1.4
+2026-12-29 20:46:31,414 10.0.1.4: show version
+2026-12-29 20:46:31,546 10.0.1.4: show interfaces
+2026-12-29 20:46:31,659 10.0.1.4: show cdp neighbors detail
+2026-12-29 20:46:31,781 10.0.1.4: show lldp neighbors detail
+2026-12-29 20:46:31,953 ssh cisco@10.0.1.5
+2026-12-29 20:46:32,210 10.0.1.5: show version
+2026-12-29 20:46:32,342 10.0.1.5: show interfaces
+2026-12-29 20:46:32,455 10.0.1.5: show cdp neighbors detail
+2026-12-29 20:46:32,577 10.0.1.5: show lldp neighbors detail
+2026-12-29 20:46:32,750 ssh cisco@192.168.102.2
+2026-12-29 20:46:32,964 192.168.102.2: show version
+2026-12-29 20:46:33,096 192.168.102.2: show interfaces
+2026-12-29 20:46:33,237 192.168.102.2: show cdp neighbors detail
+2026-12-29 20:46:33,384 192.168.102.2: show lldp neighbors detail
+2026-12-29 20:46:33,564 discovery SWL1: Completed, 9 devices, 6 hosts
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec PC1 traceroute -n -q 1 192.168.102.3
+traceroute to 192.168.102.3 (192.168.102.3), 30 hops max, 60 byte packets
+ 1  10.0.1.1  0.056 ms
+ 2  192.168.2.2  0.033 ms
+ 3  192.168.102.3  0.026 ms
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec Example-Server ss -lnup
+State  Recv-Q Send-Q     Local Address:Port   Peer Address:Port Process
+UNCONN 0      0        192.168.101.100:53          0.0.0.0:*     users:(("dnsmasq",pid=11316,fd=4))
+UNCONN 0      0        192.168.101.100:123         0.0.0.0:*     users:(("chronyd",pid=11319,fd=6))
+UNCONN 0      0              127.0.0.1:323         0.0.0.0:*     users:(("chronyd",pid=11319,fd=5))
+UNCONN 0      0        192.168.101.100:514         0.0.0.0:*     users:(("rsyslogd",pid=11321,fd=3))
+devasc@labvm:~/labs/devnet-src/ptna$ cat /etc/labnet/dns.conf; echo; cat /etc/chrony/Example-Server.
+conf; echo; cat /etc/labnet/syslog.conf
+port=53
+listen-address=192.168.101.100
+bind-interfaces
+no-resolv
+no-hosts
+host-record=www.example.com,192.168.101.100
+pid-file=/run/labnet/dns.pid
+
+local stratum 1
+allow
+bindaddress 192.168.101.100
+bindcmdaddress /run/chrony/Example-Server.sock
+pidfile /run/chrony/Example-Server.pid
+
+module(load="imudp")
+input(type="imudp" address="192.168.101.100" port="514")
+global(net.enableDNS="off")
+template(name="line" type="string"
+  string="%timegenerated:::date-rfc3339% %fromhost-ip% %rawmsg-after-pri%\n")
+*.* action(type="omfile" file="/var/log/labnet/syslog.log" template="line")
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R1
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R1>enable
+R1#show run | include domain|name-server|ntp|logging
+R1#show clock
+*00:03:20.464 UTC Mon Mar 1 1993
+R1#exit
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R1 console disconnected]
+devasc@labvm:~/labs/devnet-src/ptna$ sudo journalctl -u pt-controller -o cat --no-pager | grep 'name
+-server'
+2026-12-29 20:47:19,307 R1: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100
+2026-12-29 20:47:19,307 R3: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100
+2026-12-29 20:47:19,347 R2: ip domain-name example.com; ip name-server 192.168.101.100; ntp server 1
+92.168.101.100; logging 192.168.101.100
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R1
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R1>enable
+R1#show run | begin ip domain
+ip domain-name example.com
+ip name-server 192.168.101.100
+!
+interface GigabitEthernet0/0/0
+ ip address 192.168.101.1 255.255.255.0
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ shutdown
+!
+interface Serial0/1/0
+ ip address 192.168.1.2 255.255.255.0
+!
+interface Serial0/1/1
+ no ip address
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ network 192.168.101.0 0.0.0.255 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+!
+logging 192.168.101.100
+line con 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 192.168.101.100
+!
+end
+R1#ping www.example.com
+Translating "www.example.com"...domain server (192.168.101.100) [OK]
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.101.100, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+R1#show ntp associations
+  address         ref clock       st   when   poll reach  delay  offset   disp
+*~192.168.101.100 127.127.1.1      1      0     16     7  0.041  -0.002  0.000
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+R1#show clock
+20:47:52.003 UTC Tue Dec 29 2026
+R1#show run | include logging
+logging 192.168.101.100
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface s0/1/0
+R1(config-if)#shutdown
+R1(config-if)#
+%LINK-5-CHANGED: Interface Serial0/1/0, changed state to administratively down
+R1(config-if)#
+20:47:52: %OSPF-5-ADJCHG: Process 1, Nbr 192.168.2.1 on Serial0/1/0 from FULL to DOWN, Neighbor Down
+: Interface down or detached
+R1(config-if)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/1/0, changed state to down
+R1(config-if)#no shutdown
+R1(config-if)#
+%LINK-5-CHANGED: Interface Serial0/1/0, changed state to up
+R1(config-if)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/1/0, changed state to up
+R1(config-if)#
+20:48:05: %OSPF-5-ADJCHG: Process 1, Nbr 192.168.2.1 on Serial0/1/0 from EXCHANGE to FULL, Exchange
+Done
+R1(config-if)#end
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+R1#exit
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R1 console disconnected]
+devasc@labvm:~/labs/devnet-src/ptna$ date -u
+Tue Dec 29 20:48:06 UTC 2026
+devasc@labvm:~/labs/devnet-src/ptna$ sudo cat /var/log/labnet/syslog.log
+2026-12-29T20:47:20.194519+00:00 192.168.1.1 3: Dec 29 20:47:20.194: %SYS-5-CONFIG_I: Configured fro
+m console by cisco on vty0 (192.168.101.254)
+2026-12-29T20:47:20.212539+00:00 192.168.101.1 2: Dec 29 20:47:20.212: %SYS-5-CONFIG_I: Configured f
+rom console by cisco on vty0 (192.168.101.254)
+2026-12-29T20:47:20.243082+00:00 192.168.2.2 2: Dec 29 20:47:20.242: %SYS-5-CONFIG_I: Configured fro
+m console by cisco on vty0 (192.168.101.254)
+2026-12-29T20:47:52.210252+00:00 192.168.101.1 3: Dec 29 20:47:52.210: %LINK-5-CHANGED: Interface Se
+rial0/1/0, changed state to administratively down
+2026-12-29T20:47:52.210336+00:00 192.168.101.1 4: Dec 29 20:47:52.210: %OSPF-5-ADJCHG: Process 1, Nb
+r 192.168.2.1 on Serial0/1/0 from FULL to DOWN, Neighbor Down: Interface down or detached
+2026-12-29T20:47:52.210359+00:00 192.168.101.1 5: Dec 29 20:47:52.210: %LINEPROTO-5-UPDOWN: Line pro
+tocol on Interface Serial0/1/0, changed state to down
+2026-12-29T20:47:55.264469+00:00 192.168.101.1 6: Dec 29 20:47:55.264: %LINK-5-CHANGED: Interface Se
+rial0/1/0, changed state to up
+2026-12-29T20:47:55.264543+00:00 192.168.101.1 7: Dec 29 20:47:55.264: %LINEPROTO-5-UPDOWN: Line pro
+tocol on Interface Serial0/1/0, changed state to up
+2026-12-29T20:48:05.264645+00:00 192.168.101.1 8: Dec 29 20:48:05.264: %OSPF-5-ADJCHG: Process 1, Nb
+r 192.168.2.1 on Serial0/1/0 from EXCHANGE to FULL, Exchange Done
+2026-12-29T20:48:06.818731+00:00 192.168.101.1 9: Dec 29 20:48:06.818: %SYS-5-CONFIG_I: Configured f
+rom console by console
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console SWL1
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+SWL1>enable
+SWL1#show run | include domain|name-server|ntp|logging
+SWL1#exit
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[SWL1 console disconnected]
+devasc@labvm:~/labs/devnet-src/ptna$

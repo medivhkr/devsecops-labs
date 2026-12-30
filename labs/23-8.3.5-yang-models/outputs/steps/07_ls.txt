@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/pyang$ ls -l && wc -l ietf-interfaces.yang
+total 24
+-rw-rw-r--+ 1 devasc devasc 24248 Dec 29 19:04 ietf-interfaces.yang
+725 ietf-interfaces.yang

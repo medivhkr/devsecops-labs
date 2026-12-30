@@ -1,0 +1,62 @@
+lab: "8.3.5"
+title: "Lab - Explore YANG Models"
+shell_init:
+  - "export PIP_BREAK_SYSTEM_PACKAGES=1 PATH=$HOME/.local/bin:$PATH"
+collect:
+  - ~/labs/devnet-src/pyang
+  - /var/lib/shots
+steps:
+  - id: shot_repo
+    host: "shot web https://github.com/YangModels/yang/tree/main/vendor/cisco/xe/1693 github_1693 --wait 6"
+  - id: shot_leaf
+    host: "shot web 'https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/1693/ietf-interfaces.yang#L221-L238' github_enabled --wait 8"
+  - id: cd_src
+    title: "Part 2 Step 2: каталог devnet-src"
+    cmd: "cd ~/labs/devnet-src"
+  - id: mkdir
+    title: "Part 2 Step 2e: каталог pyang"
+    cmd: "mkdir pyang"
+  - id: cd_pyang
+    title: "Part 2 Step 2h: переход в каталог"
+    cmd: "cd pyang"
+  - id: wget
+    title: "Part 2 Step 2i: загрузка модели ietf-interfaces.yang"
+    cmd: "wget https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/1693/ietf-interfaces.yang"
+  - id: ls
+    title: "Part 2: сохранённый файл"
+    cmd: "ls -l && wc -l ietf-interfaces.yang"
+  - id: leaf_enabled
+    title: "Part 2 Step 1d: лист enabled"
+    cmd: "grep -n -A 18 'leaf enabled' ietf-interfaces.yang"
+  - id: shot_yang
+    host: "shot code /home/devasc/labs/devnet-src/pyang/ietf-interfaces.yang vscode_yang --line 235"
+  - id: pyang_v
+    title: "Part 3 Step 1b: версия pyang"
+    cmd: "pyang -v"
+  - id: pip_upgrade
+    title: "Part 3 Step 1c: обновление pyang"
+    cmd: "pip3 install pyang --upgrade"
+  - id: pyang_help
+    title: "Part 3 Step 2b: параметры pyang"
+    cmd: "pyang -h | more"
+    interact:
+      - expect: "--More--"
+        send: "q"
+        raw: true
+  - id: pyang_formats
+    title: "Part 3 Step 2b: параметр -f"
+    cmd: "pyang -h | grep -A 4 -e '--format'"
+  - id: tree
+    title: "Part 3 Step 2c: модель в виде дерева"
+    cmd: "pyang -f tree ietf-interfaces.yang"
+  - id: shot_tree
+    host: "shot code /home/devasc/labs/devnet-src/pyang/ietf-interfaces.yang vscode_tree --run \"pyang -f tree ietf-interfaces.yang | head -16\""
+  - id: wget_types
+    title: "Part 3: модель, на которую ссылается ietf-interfaces"
+    cmd: "wget -q https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/1693/ietf-yang-types.yang && ls"
+  - id: tree_clean
+    title: "Part 3: то же дерево без ошибки"
+    cmd: "pyang -f tree ietf-interfaces.yang | head -8"
+  - id: skeleton
+    title: "Part 3: пример XML по модели"
+    cmd: "pyang -f sample-xml-skeleton --sample-xml-skeleton-doctype=config ietf-interfaces.yang"

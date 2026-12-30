@@ -1,0 +1,201 @@
+{
+  "lab": "8.3.5",
+  "title": "Lab - Explore YANG Models",
+  "finished": "2026-12-29T19:04:44.397820Z",
+  "steps": [
+    {
+      "n": 1,
+      "id": "shot_repo",
+      "title": "",
+      "start": "2026-12-29T19:04:00.497965Z",
+      "type": "host",
+      "cmd": "shot web https://github.com/YangModels/yang/tree/main/vendor/cisco/xe/1693 github_1693 --wait 6",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 2,
+      "id": "shot_leaf",
+      "title": "",
+      "start": "2026-12-29T19:04:09.181458Z",
+      "type": "host",
+      "cmd": "shot web 'https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/1693/ietf-interfaces.yang#L221-L238' github_enabled --wait 8",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 3,
+      "id": "cd_src",
+      "title": "Part 2 Step 2: каталог devnet-src",
+      "start": "2026-12-29T19:04:19.709487Z",
+      "type": "cmd",
+      "cmd": "cd ~/labs/devnet-src",
+      "exit": 0,
+      "seconds": 0.08,
+      "file": "steps/03_cd_src.txt"
+    },
+    {
+      "n": 4,
+      "id": "mkdir",
+      "title": "Part 2 Step 2e: каталог pyang",
+      "start": "2026-12-29T19:04:19.788054Z",
+      "type": "cmd",
+      "cmd": "mkdir pyang",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/04_mkdir.txt"
+    },
+    {
+      "n": 5,
+      "id": "cd_pyang",
+      "title": "Part 2 Step 2h: переход в каталог",
+      "start": "2026-12-29T19:04:19.842535Z",
+      "type": "cmd",
+      "cmd": "cd pyang",
+      "exit": 0,
+      "seconds": 0.05,
+      "file": "steps/05_cd_pyang.txt"
+    },
+    {
+      "n": 6,
+      "id": "wget",
+      "title": "Part 2 Step 2i: загрузка модели ietf-interfaces.yang",
+      "start": "2026-12-29T19:04:19.895594Z",
+      "type": "cmd",
+      "cmd": "wget https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/1693/ietf-interfaces.yang",
+      "exit": 0,
+      "seconds": 0.21,
+      "file": "steps/06_wget.txt"
+    },
+    {
+      "n": 7,
+      "id": "ls",
+      "title": "Part 2: сохранённый файл",
+      "start": "2026-12-29T19:04:20.107170Z",
+      "type": "cmd",
+      "cmd": "ls -l && wc -l ietf-interfaces.yang",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/07_ls.txt"
+    },
+    {
+      "n": 8,
+      "id": "leaf_enabled",
+      "title": "Part 2 Step 1d: лист enabled",
+      "start": "2026-12-29T19:04:20.163195Z",
+      "type": "cmd",
+      "cmd": "grep -n -A 18 'leaf enabled' ietf-interfaces.yang",
+      "exit": 0,
+      "seconds": 0.06,
+      "file": "steps/08_leaf_enabled.txt"
+    },
+    {
+      "n": 9,
+      "id": "shot_yang",
+      "title": "",
+      "start": "2026-12-29T19:04:20.219791Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/pyang/ietf-interfaces.yang vscode_yang --line 235",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 10,
+      "id": "pyang_v",
+      "title": "Part 3 Step 1b: версия pyang",
+      "start": "2026-12-29T19:04:29.512878Z",
+      "type": "cmd",
+      "cmd": "pyang -v",
+      "exit": 0,
+      "seconds": 0.18,
+      "file": "steps/10_pyang_v.txt"
+    },
+    {
+      "n": 11,
+      "id": "pip_upgrade",
+      "title": "Part 3 Step 1c: обновление pyang",
+      "start": "2026-12-29T19:04:29.688200Z",
+      "type": "cmd",
+      "cmd": "pip3 install pyang --upgrade",
+      "exit": 0,
+      "seconds": 0.67,
+      "file": "steps/11_pip_upgrade.txt"
+    },
+    {
+      "n": 12,
+      "id": "pyang_help",
+      "title": "Part 3 Step 2b: параметры pyang",
+      "start": "2026-12-29T19:04:30.357951Z",
+      "type": "cmd",
+      "cmd": "pyang -h | more",
+      "exit": 0,
+      "seconds": 0.21,
+      "file": "steps/12_pyang_help.txt"
+    },
+    {
+      "n": 13,
+      "id": "pyang_formats",
+      "title": "Part 3 Step 2b: параметр -f",
+      "start": "2026-12-29T19:04:30.570468Z",
+      "type": "cmd",
+      "cmd": "pyang -h | grep -A 4 -e '--format'",
+      "exit": 0,
+      "seconds": 0.17,
+      "file": "steps/13_pyang_formats.txt"
+    },
+    {
+      "n": 14,
+      "id": "tree",
+      "title": "Part 3 Step 2c: модель в виде дерева",
+      "start": "2026-12-29T19:04:30.741764Z",
+      "type": "cmd",
+      "cmd": "pyang -f tree ietf-interfaces.yang",
+      "exit": 1,
+      "seconds": 0.26,
+      "file": "steps/14_tree.txt"
+    },
+    {
+      "n": 15,
+      "id": "shot_tree",
+      "title": "",
+      "start": "2026-12-29T19:04:30.997247Z",
+      "type": "host",
+      "cmd": "shot code /home/devasc/labs/devnet-src/pyang/ietf-interfaces.yang vscode_tree --run \"pyang -f tree ietf-interfaces.yang | head -16\"",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "n": 16,
+      "id": "wget_types",
+      "title": "Part 3: модель, на которую ссылается ietf-interfaces",
+      "start": "2026-12-29T19:04:43.623029Z",
+      "type": "cmd",
+      "cmd": "wget -q https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/1693/ietf-yang-types.yang && ls",
+      "exit": 0,
+      "seconds": 0.2,
+      "file": "steps/16_wget_types.txt"
+    },
+    {
+      "n": 17,
+      "id": "tree_clean",
+      "title": "Part 3: то же дерево без ошибки",
+      "start": "2026-12-29T19:04:43.822741Z",
+      "type": "cmd",
+      "cmd": "pyang -f tree ietf-interfaces.yang | head -8",
+      "exit": 0,
+      "seconds": 0.26,
+      "file": "steps/17_tree_clean.txt"
+    },
+    {
+      "n": 18,
+      "id": "skeleton",
+      "title": "Part 3: пример XML по модели",
+      "start": "2026-12-29T19:04:44.085182Z",
+      "type": "cmd",
+      "cmd": "pyang -f sample-xml-skeleton --sample-xml-skeleton-doctype=config ietf-interfaces.yang",
+      "exit": 0,
+      "seconds": 0.26,
+      "file": "steps/18_skeleton.txt"
+    }
+  ]
+}

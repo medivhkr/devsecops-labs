@@ -1,0 +1,1 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns add PT-Controller

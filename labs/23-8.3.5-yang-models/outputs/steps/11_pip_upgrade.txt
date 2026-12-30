@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/pyang$ pip3 install pyang --upgrade
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pyang in /home/devasc/.local/lib/python3.12/site-packages (2.7.1)
+Requirement already satisfied: lxml in /home/devasc/.local/lib/python3.12/site-packages (from pyang)
+ (6.2.1)

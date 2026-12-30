@@ -1,0 +1,3 @@
+devasc@labvm:~$ newman --version && ls -l restconf.postman_collection.json
+6.2.3
+-rw-r--r-- 1 devasc devasc 4594 Dec 29 20:04 restconf.postman_collection.json

@@ -1,0 +1,24 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R1
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R1>enable
+R1#show run | include domain|name-server|ntp|logging
+R1#show clock
+*00:03:20.464 UTC Mon Mar 1 1993
+R1#exit
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R1 console disconnected]

@@ -1,0 +1,37 @@
+devasc@labvm:~$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
+CSR1kv#show running-config interface GigabitEthernet1
+Building configuration...
+
+Current configuration : 117 bytes
+!
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ negotiation auto
+ no mop enabled
+ no mop sysid
+end
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.

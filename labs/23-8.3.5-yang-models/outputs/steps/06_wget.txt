@@ -1,0 +1,15 @@
+devasc@labvm:~/labs/devnet-src/pyang$ wget https://raw.githubusercontent.com/YangModels/yang/master/
+vendor/cisco/xe/1693/ietf-interfaces.yang
+--2026-12-29 19:04:19--  https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/16
+93/ietf-interfaces.yang
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 185.199.111.133, 185.199.110.133,
+ 185.199.109.133, ...
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|185.199.111.133|:443... connecte
+d.
+HTTP request sent, awaiting response... 200 OK
+Length: 24248 (24K) [text/plain]
+Saving to: ‘ietf-interfaces.yang’
+
+ietf-interfaces.yang     100%[==================================>]  23.68K  --.-KB/s    in 0s
+
+2026-12-29 19:04:20 (141 MB/s) - ‘ietf-interfaces.yang’ saved [24248/24248]

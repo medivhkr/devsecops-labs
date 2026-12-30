@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/restconf$ python3 restconf-get.py
+<Response [200]>

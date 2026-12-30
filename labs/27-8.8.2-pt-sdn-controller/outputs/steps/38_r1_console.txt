@@ -1,0 +1,97 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R1
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R1>enable
+R1#show run | begin ip domain
+ip domain-name example.com
+ip name-server 192.168.101.100
+!
+interface GigabitEthernet0/0/0
+ ip address 192.168.101.1 255.255.255.0
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ shutdown
+!
+interface Serial0/1/0
+ ip address 192.168.1.2 255.255.255.0
+!
+interface Serial0/1/1
+ no ip address
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ network 192.168.101.0 0.0.0.255 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+!
+logging 192.168.101.100
+line con 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp server 192.168.101.100
+!
+end
+R1#ping www.example.com
+Translating "www.example.com"...domain server (192.168.101.100) [OK]
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.101.100, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+R1#show ntp associations
+  address         ref clock       st   when   poll reach  delay  offset   disp
+*~192.168.101.100 127.127.1.1      1      0     16     7  0.041  -0.002  0.000
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+R1#show clock
+20:47:52.003 UTC Tue Dec 29 2026
+R1#show run | include logging
+logging 192.168.101.100
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface s0/1/0
+R1(config-if)#shutdown
+R1(config-if)#
+%LINK-5-CHANGED: Interface Serial0/1/0, changed state to administratively down
+R1(config-if)#
+20:47:52: %OSPF-5-ADJCHG: Process 1, Nbr 192.168.2.1 on Serial0/1/0 from FULL to DOWN, Neighbor Down
+: Interface down or detached
+R1(config-if)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/1/0, changed state to down
+R1(config-if)#no shutdown
+R1(config-if)#
+%LINK-5-CHANGED: Interface Serial0/1/0, changed state to up
+R1(config-if)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/1/0, changed state to up
+R1(config-if)#
+20:48:05: %OSPF-5-ADJCHG: Process 1, Nbr 192.168.2.1 on Serial0/1/0 from EXCHANGE to FULL, Exchange
+Done
+R1(config-if)#end
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+R1#exit
+
+R1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R1 console disconnected]

@@ -1,0 +1,57 @@
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "PUT Loopback1" --ve
+rbose
+newman
+
+CSR1kv RESTCONF
+
+→ PUT Loopback1
+  PUT https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
+  201 Created ★ 7.4s time ★ 759B↑ 404B↓ size ★ 10↑ 10↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 344B
+  │ {
+  │   "ietf-interfaces:interface": {
+  │     "name": "Loopback1",
+  │     "description": "My first RESTCONF loopback",
+  │     "type": "iana-if-type:softwareLoopback",
+  │     "enabled": true,
+  │     "ietf-ip:ipv4": {
+  │       "address": [
+  │         {
+  │           "ip": "10.1.1.1",
+  │           "netmask": "255.255.255.0"
+  │         }
+  │       ]
+  │     },
+  │     "ietf-ip:ipv6": {}
+  │   }
+  │ }
+  └
+  ↓ text/html ★ text ★ html ★ utf8
+
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  150ms     466ms   (cache)      21ms            52ms            6.8s             113ms      6ms
+   7.6s
+
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 0 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 8.4s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 0B (approx)                                │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 7.4s [min: 7.4s, max: 7.4s, s.d.: 0µs]   │
+├─────────────────────────────────────────────────────────────────┤
+│ average first byte time: 6.8s [min: 6.8s, max: 6.8s, s.d.: 0µs] │
+└─────────────────────────────────────────────────────────────────┘

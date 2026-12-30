@@ -1,0 +1,2926 @@
+devasc@labvm:~$ ping -c 5 192.168.56.101
+PING 192.168.56.101 (192.168.56.101) 56(84) bytes of data.
+64 bytes from 192.168.56.101: icmp_seq=1 ttl=255 time=3.80 ms
+64 bytes from 192.168.56.101: icmp_seq=2 ttl=255 time=2.36 ms
+64 bytes from 192.168.56.101: icmp_seq=3 ttl=255 time=1.44 ms
+64 bytes from 192.168.56.101: icmp_seq=4 ttl=255 time=1.08 ms
+64 bytes from 192.168.56.101: icmp_seq=5 ttl=255 time=1.54 ms
+
+--- 192.168.56.101 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4012ms
+rtt min/avg/max/mdev = 1.075/2.042/3.803/0.974 ms
+devasc@labvm:~$ ssh cisco@192.168.56.101
+The authenticity of host '192.168.56.101 (192.168.56.101)' can't be established.
+RSA key fingerprint is SHA256:2rI0hMl8eS4FM1OJh6LCegGA/1VPaDcPk8MTgbdYM7Y.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.56.101' (RSA) to the list of known hosts.
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+
+CSR1kv#show platform software yang-management process
+confd            : Running
+nesd             : Running
+syncfd           : Running
+ncsshd           : Running
+dmiauthd         : Running
+nginx            : Running
+ndbmand          : Running
+pubd             : Running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~$ ssh cisco@192.168.56.101 -p 830 -s netconf | tee session.txt
+cisco@192.168.56.101's password:
+<?xml version="1.0" encoding="UTF-8"?>
+<hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+<capabilities>
+<capability>urn:ietf:params:netconf:base:1.0</capability>
+<capability>urn:ietf:params:netconf:base:1.1</capability>
+<capability>urn:ietf:params:netconf:capability:writable-running:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:rollback-on-error:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:validate:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:validate:1.1</capability>
+<capability>urn:ietf:params:netconf:capability:xpath:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:notification:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:interleave:1.0</capability>
+<capability>urn:ietf:params:netconf:capability:with-defaults:1.0?basic-mode=explicit&amp;also-suppor
+ted=report-all-tagged,report-all</capability>
+<capability>urn:ietf:params:netconf:capability:yang-library:1.0?revision=2016-06-21&amp;module-set-i
+d=9a21a4b66ce28c110b54d5a052486d1f</capability>
+<capability>http://tail-f.com/ns/netconf/actions/1.0</capability>
+<capability>http://cisco.com/ns/cisco-xe-ietf-ip-deviation?module=cisco-xe-ietf-ip-deviation&amp;rev
+ision=2016-08-10</capability>
+<capability>http://cisco.com/ns/cisco-xe-ietf-ipv4-unicast-routing-deviation?module=cisco-xe-ietf-ip
+v4-unicast-routing-deviation&amp;revision=2015-09-11</capability>
+<capability>http://cisco.com/ns/cisco-xe-ietf-ipv6-unicast-routing-deviation?module=cisco-xe-ietf-ip
+v6-unicast-routing-deviation&amp;revision=2015-09-11</capability>
+<capability>http://cisco.com/ns/cisco-xe-ietf-ospf-deviation?module=cisco-xe-ietf-ospf-deviation&amp
+;revision=2018-02-09</capability>
+<capability>http://cisco.com/ns/cisco-xe-ietf-routing-deviation?module=cisco-xe-ietf-routing-deviati
+on&amp;revision=2016-07-09</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-acl-deviation?module=cisco-xe-openconfig-acl-dev
+iation&amp;revision=2017-08-25</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-aft-deviation?module=cisco-xe-openconfig-aft-dev
+iation&amp;revision=2018-12-05</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-isis-deviation?module=cisco-xe-openconfig-isis-d
+eviation&amp;revision=2018-12-05</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-lldp-deviation?module=cisco-xe-openconfig-lldp-d
+eviation&amp;revision=2018-07-25</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-mpls-deviation?module=cisco-xe-openconfig-mpls-d
+eviation&amp;revision=2019-06-27</capability>
+<capability>http://cisco.com/ns/cisco-xe-openconfig-segment-routing-deviation?module=cisco-xe-openco
+nfig-segment-routing-deviation&amp;revision=2018-12-05</capability>
+<capability>http://cisco.com/ns/cisco-xe-routing-openconfig-system-management-deviation?module=cisco
+-xe-routing-openconfig-system-management-deviation&amp;revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/mpls-static/devs?module=common-mpls-static-devs&amp;revision=2015-09
+-11</capability>
+<capability>http://cisco.com/ns/nvo/devs?module=nvo-devs&amp;revision=2015-09-11</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-aaa?module=Cisco-IOS-XE-aaa&amp;revision=2020-07-0
+5</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-aaa-oper?module=Cisco-IOS-XE-aaa-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-acl?module=Cisco-IOS-XE-acl&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-acl-oper?module=Cisco-IOS-XE-acl-oper&amp;revision
+=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-app-hosting-cfg?module=Cisco-IOS-XE-app-hosting-cf
+g&amp;revision=2020-07-03</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-app-hosting-oper?module=Cisco-IOS-XE-app-hosting-o
+per&amp;revision=2020-07-03</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-arp?module=Cisco-IOS-XE-arp&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-arp-oper?module=Cisco-IOS-XE-arp-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-atm?module=Cisco-IOS-XE-atm&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bba-group?module=Cisco-IOS-XE-bba-group&amp;revisi
+on=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bfd?module=Cisco-IOS-XE-bfd&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bfd-oper?module=Cisco-IOS-XE-bfd-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bgp?module=Cisco-IOS-XE-bgp&amp;revision=2020-07-0
+4</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-common-oper?module=Cisco-IOS-XE-bgp-common-ope
+r&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-oper?module=Cisco-IOS-XE-bgp-oper&amp;revision
+=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-route-oper?module=Cisco-IOS-XE-bgp-route-oper&
+amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-bridge-domain?module=Cisco-IOS-XE-bridge-domain&am
+p;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-call-home?module=Cisco-IOS-XE-call-home&amp;revisi
+on=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-card?module=Cisco-IOS-XE-card&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cdp?module=Cisco-IOS-XE-cdp&amp;revision=2020-07-0
+1&amp;deviations=Cisco-IOS-XE-cdp-deviation</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cdp-deviation?module=Cisco-IOS-XE-cdp-deviation&am
+p;revision=2019-07-23</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cdp-oper?module=Cisco-IOS-XE-cdp-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cef?module=Cisco-IOS-XE-cef&amp;revision=2019-11-0
+1&amp;features=asr1k-dpi</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cellular?module=Cisco-IOS-XE-cellular&amp;revision
+=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cellular-rpc?module=Cisco-IOS-XE-cellular-rpc&amp;
+revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cellwan-oper?module=Cisco-IOS-XE-cellwan-oper&amp;
+revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cfm-oper?module=Cisco-IOS-XE-cfm-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-checkpoint-archive-oper?module=Cisco-IOS-XE-checkp
+oint-archive-oper&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-common-types?module=Cisco-IOS-XE-common-types&amp;
+revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-controller?module=Cisco-IOS-XE-controller&amp;revi
+sion=2020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-common?module=Cisco-IOS-XE-contro
+ller-shdsl-common&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-events?module=Cisco-IOS-XE-contro
+ller-shdsl-events&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-oper?module=Cisco-IOS-XE-controll
+er-shdsl-oper&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-controller-vdsl-oper?module=Cisco-IOS-XE-controlle
+r-vdsl-oper&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-crypto?module=Cisco-IOS-XE-crypto&amp;revision=202
+0-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-oper?module=Cisco-IOS-XE-crypto-oper&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-pki-events?module=Cisco-IOS-XE-crypto-pki-e
+vents&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-pki-oper?module=Cisco-IOS-XE-crypto-pki-ope
+r&amp;revision=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cts?module=Cisco-IOS-XE-cts&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-cts-rpc?module=Cisco-IOS-XE-cts-rpc&amp;revision=2
+019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dapr?module=Cisco-IOS-XE-dapr&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-device-hardware-oper?module=Cisco-IOS-XE-device-ha
+rdware-oper&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-device-tracking?module=Cisco-IOS-XE-device-trackin
+g&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dhcp?module=Cisco-IOS-XE-dhcp&amp;revision=2020-07
+-04</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dhcp-oper?module=Cisco-IOS-XE-dhcp-oper&amp;revisi
+on=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-diagnostics?module=Cisco-IOS-XE-diagnostics&amp;re
+vision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dialer?module=Cisco-IOS-XE-dialer&amp;revision=202
+0-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dialer-deviation?module=Cisco-IOS-XE-dialer-deviat
+ion&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-dot1x?module=Cisco-IOS-XE-dot1x&amp;revision=2020-
+03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-eem?module=Cisco-IOS-XE-eem&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-efp-oper?module=Cisco-IOS-XE-efp-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-eigrp?module=Cisco-IOS-XE-eigrp&amp;revision=2019-
+11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-eigrp-oper?module=Cisco-IOS-XE-eigrp-oper&amp;revi
+sion=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-environment-oper?module=Cisco-IOS-XE-environment-o
+per&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-eta?module=Cisco-IOS-XE-eta&amp;revision=2019-11-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet?module=Cisco-IOS-XE-ethernet&amp;revision
+=2020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-event-history-types?module=Cisco-IOS-XE-event-hist
+ory-types&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ezpm?module=Cisco-IOS-XE-ezpm&amp;revision=2020-03
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-features?module=Cisco-IOS-XE-features&amp;revision
+=2020-07-02&amp;features=virtual-template,routing-platform,punt-num,parameter-map,multilink,macsec-c
+ommon,l2vpn,l2,ezpm,eth-evc,esmc,efp,dhcp-border-relay,crypto</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-fib-oper?module=Cisco-IOS-XE-fib-oper&amp;revision
+=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-flow?module=Cisco-IOS-XE-flow&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-flow-monitor-oper?module=Cisco-IOS-XE-flow-monitor
+-oper&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-flow-rpc?module=Cisco-IOS-XE-flow-rpc&amp;revision
+=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-fw-oper?module=Cisco-IOS-XE-fw-oper&amp;revision=2
+020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-gir-oper?module=Cisco-IOS-XE-gir-oper&amp;revision
+=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-gnss-oper?module=Cisco-IOS-XE-gnss-oper&amp;revisi
+on=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-http?module=Cisco-IOS-XE-http&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-icmp?module=Cisco-IOS-XE-icmp&amp;revision=2020-03
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-igmp?module=Cisco-IOS-XE-igmp&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-im-events-oper?module=Cisco-IOS-XE-im-events-oper&
+amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-install-events?module=Cisco-IOS-XE-install-events&
+amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-install-oper?module=Cisco-IOS-XE-install-oper&amp;
+revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-install-rpc?module=Cisco-IOS-XE-install-rpc&amp;re
+vision=2020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-interface-common?module=Cisco-IOS-XE-interface-com
+mon&amp;revision=2020-07-05</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-interfaces-oper?module=Cisco-IOS-XE-interfaces-ope
+r&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ios-common-oper?module=Cisco-IOS-XE-ios-common-ope
+r&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ios-events-oper?module=Cisco-IOS-XE-ios-events-ope
+r&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ip-sla-events?module=Cisco-IOS-XE-ip-sla-events&am
+p;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ip-sla-oper?module=Cisco-IOS-XE-ip-sla-oper&amp;re
+vision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ipmux?module=Cisco-IOS-XE-ipmux&amp;revision=2019-
+10-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ipv6-oper?module=Cisco-IOS-XE-ipv6-oper&amp;revisi
+on=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-isg?module=Cisco-IOS-XE-isg&amp;revision=2019-11-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-isis?module=Cisco-IOS-XE-isis&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-iwanfabric?module=Cisco-IOS-XE-iwanfabric&amp;revi
+sion=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-l2tp-oper?module=Cisco-IOS-XE-l2tp-oper&amp;revisi
+on=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-l2vpn?module=Cisco-IOS-XE-l2vpn&amp;revision=2020-
+07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-l3vpn?module=Cisco-IOS-XE-l3vpn&amp;revision=2019-
+11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-lisp?module=Cisco-IOS-XE-lisp&amp;revision=2020-07
+-04</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-lisp-oper?module=Cisco-IOS-XE-lisp-oper&amp;revisi
+on=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-lldp?module=Cisco-IOS-XE-lldp&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-lldp-oper?module=Cisco-IOS-XE-lldp-oper&amp;revisi
+on=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mdns-gateway?module=Cisco-IOS-XE-mdns-gateway&amp;
+revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-cfg?module=Cisco-IOS-XE-mdt-cfg&amp;revision=2
+020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-common-defs?module=Cisco-IOS-XE-mdt-common-def
+s&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-oper?module=Cisco-IOS-XE-mdt-oper&amp;revision
+=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-oper-v2?module=Cisco-IOS-XE-mdt-oper-v2&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-memory-oper?module=Cisco-IOS-XE-memory-oper&amp;re
+vision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mld?module=Cisco-IOS-XE-mld&amp;revision=2020-03-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mlppp-oper?module=Cisco-IOS-XE-mlppp-oper&amp;revi
+sion=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mobileip?module=Cisco-IOS-XE-mobileip&amp;revision
+=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mpls?module=Cisco-IOS-XE-mpls&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mpls-forwarding-oper?module=Cisco-IOS-XE-mpls-forw
+arding-oper&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mpls-ldp-oper?module=Cisco-IOS-XE-mpls-ldp-oper&am
+p;revision=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-mroute-oper?module=Cisco-IOS-XE-mroute-oper&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-multicast?module=Cisco-IOS-XE-multicast&amp;revisi
+on=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nam?module=Cisco-IOS-XE-nam&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nat?module=Cisco-IOS-XE-nat&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nat-oper?module=Cisco-IOS-XE-nat-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-native?module=Cisco-IOS-XE-native&amp;revision=202
+0-07-04&amp;deviations=Cisco-IOS-XE-cdp-deviation,Cisco-IOS-XE-dialer-deviation,Cisco-IOS-XE-nd-devi
+ation,Cisco-IOS-XE-policy-deviation,Cisco-IOS-XE-sanet-deviation</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nbar?module=Cisco-IOS-XE-nbar&amp;revision=2020-09
+-28</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ncch-cfg?module=Cisco-IOS-XE-ncch-cfg&amp;revision
+=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ncch-oper?module=Cisco-IOS-XE-ncch-oper&amp;revisi
+on=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nd?module=Cisco-IOS-XE-nd&amp;revision=2020-07-01&
+amp;deviations=Cisco-IOS-XE-nd-deviation</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nd-deviation.yang?module=Cisco-IOS-XE-nd-deviation
+</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-nhrp?module=Cisco-IOS-XE-nhrp&amp;revision=2020-03
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ntp?module=Cisco-IOS-XE-ntp&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ntp-oper?module=Cisco-IOS-XE-ntp-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-object-group?module=Cisco-IOS-XE-object-group&amp;
+revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ospf?module=Cisco-IOS-XE-ospf&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-common?module=Cisco-IOS-XE-ospf-common&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-events?module=Cisco-IOS-XE-ospf-events&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-oper?module=Cisco-IOS-XE-ospf-oper&amp;revisi
+on=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ospfv3?module=Cisco-IOS-XE-ospfv3&amp;revision=202
+0-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-otv?module=Cisco-IOS-XE-otv&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-pathmgr?module=Cisco-IOS-XE-pathmgr&amp;revision=2
+019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure?module=Cisco-IOS-XE-perf-measure&amp;
+revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure-events?module=Cisco-IOS-XE-perf-measu
+re-events&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure-oper?module=Cisco-IOS-XE-perf-measure
+-oper&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-pfr?module=Cisco-IOS-XE-pfr&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-pim-oper?module=Cisco-IOS-XE-pim-oper&amp;revision
+=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-platform?module=Cisco-IOS-XE-platform&amp;revision
+=2020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-platform-oper?module=Cisco-IOS-XE-platform-oper&am
+p;revision=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-platform-software-oper?module=Cisco-IOS-XE-platfor
+m-software-oper&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-pnp?module=Cisco-IOS-XE-pnp&amp;revision=2019-11-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-policy?module=Cisco-IOS-XE-policy&amp;revision=202
+0-07-03&amp;deviations=Cisco-IOS-XE-policy-deviation</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-policy-deviation?module=Cisco-IOS-XE-policy-deviat
+ion&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ppp?module=Cisco-IOS-XE-ppp&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-ppp-oper?module=Cisco-IOS-XE-ppp-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-pppoe?module=Cisco-IOS-XE-pppoe&amp;revision=2020-
+07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-process-cpu-oper?module=Cisco-IOS-XE-process-cpu-o
+per&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-process-memory-oper?module=Cisco-IOS-XE-process-me
+mory-oper&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-classification-oper?module=Cisco-IOS-XE-qfp-cl
+assification-oper&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-resource-utilization-oper?module=Cisco-IOS-XE-
+qfp-resource-utilization-oper&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-stats?module=Cisco-IOS-XE-qfp-stats&amp;revisi
+on=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-stats-oper?module=Cisco-IOS-XE-qfp-stats-oper&
+amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-qos?module=Cisco-IOS-XE-qos&amp;revision=2019-11-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-rip?module=Cisco-IOS-XE-rip&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-rmi-dad?module=Cisco-IOS-XE-rmi-dad&amp;revision=2
+020-07-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-route-map?module=Cisco-IOS-XE-route-map&amp;revisi
+on=2020-07-05</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-rpc?module=Cisco-IOS-XE-rpc&amp;revision=2020-07-0
+2</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-rsvp?module=Cisco-IOS-XE-rsvp&amp;revision=2019-11
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sanet?module=Cisco-IOS-XE-sanet&amp;revision=2020-
+07-01&amp;deviations=Cisco-IOS-XE-sanet-deviation</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sanet-deviation?module=Cisco-IOS-XE-sanet-deviatio
+n&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sd-vxlan-oper?module=Cisco-IOS-XE-sd-vxlan-oper&am
+p;revision=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-segment-routing?module=Cisco-IOS-XE-segment-routin
+g&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-service-discovery?module=Cisco-IOS-XE-service-disc
+overy&amp;revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-service-insertion?module=Cisco-IOS-XE-service-inse
+rtion&amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-service-routing?module=Cisco-IOS-XE-service-routin
+g&amp;revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-site-manager?module=Cisco-IOS-XE-site-manager&amp;
+revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sla?module=Cisco-IOS-XE-sla&amp;revision=2020-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sm-enum-types?module=Cisco-IOS-XE-sm-enum-types&am
+p;revision=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-sm-events-oper?module=Cisco-IOS-XE-sm-events-oper&
+amp;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-snmp?module=Cisco-IOS-XE-snmp&amp;revision=2020-07
+-02</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-spanning-tree?module=Cisco-IOS-XE-spanning-tree&am
+p;revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-switch?module=Cisco-IOS-XE-switch&amp;revision=202
+0-07-06</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-track?module=Cisco-IOS-XE-track&amp;revision=2020-
+07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-trustsec-oper?module=Cisco-IOS-XE-trustsec-oper&am
+p;revision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel?module=Cisco-IOS-XE-tunnel&amp;revision=202
+0-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel-oper?module=Cisco-IOS-XE-tunnel-oper&amp;re
+vision=2020-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel-types?module=Cisco-IOS-XE-tunnel-types&amp;
+revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-types?module=Cisco-IOS-XE-types&amp;revision=2019-
+11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella?module=Cisco-IOS-XE-umbrella&amp;revision
+=2020-03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-oper?module=Cisco-IOS-XE-umbrella-oper&am
+p;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-oper-dp?module=Cisco-IOS-XE-umbrella-oper
+-dp&amp;revision=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-rpc?module=Cisco-IOS-XE-umbrella-rpc&amp;
+revision=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-utd?module=Cisco-IOS-XE-utd&amp;revision=2020-03-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-utd-common-oper?module=Cisco-IOS-XE-utd-common-ope
+r&amp;revision=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-utd-oper?module=Cisco-IOS-XE-utd-oper&amp;revision
+=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-utd-rpc?module=Cisco-IOS-XE-utd-rpc&amp;revision=2
+019-11-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vlan?module=Cisco-IOS-XE-vlan&amp;revision=2020-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vpdn?module=Cisco-IOS-XE-vpdn&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vrf-oper?module=Cisco-IOS-XE-vrf-oper&amp;revision
+=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vrrp?module=Cisco-IOS-XE-vrrp&amp;revision=2019-11
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vrrp-oper?module=Cisco-IOS-XE-vrrp-oper&amp;revisi
+on=2019-05-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vservice?module=Cisco-IOS-XE-vservice&amp;revision
+=2019-07-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vtp?module=Cisco-IOS-XE-vtp&amp;revision=2019-07-0
+1</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-vxlan?module=Cisco-IOS-XE-vxlan&amp;revision=2020-
+03-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-wccp?module=Cisco-IOS-XE-wccp&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-wsma?module=Cisco-IOS-XE-wsma&amp;revision=2019-07
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-yang-interfaces-cfg?module=Cisco-IOS-XE-yang-inter
+faces-cfg&amp;revision=2019-05-21</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-zone?module=Cisco-IOS-XE-zone&amp;revision=2019-11
+-01</capability>
+<capability>http://cisco.com/ns/yang/Cisco-IOS-XE-zone-rpc?module=Cisco-IOS-XE-zone-rpc&amp;revision
+=2019-11-01</capability>
+<capability>http://cisco.com/ns/yang/cisco-semver?module=cisco-semver&amp;revision=2019-03-20</capab
+ility>
+<capability>http://cisco.com/ns/yang/cisco-smart-license?module=cisco-smart-license&amp;revision=202
+0-07-01</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-bgp-policy-deviation?module=cisco-xe-openconfig-bgp-po
+licy-deviation&amp;revision=2017-07-24</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-ietf-event-notifications-deviation?module=cisco-xe-iet
+f-event-notifications-deviation&amp;revision=2018-12-03</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-ietf-yang-push-deviation?module=cisco-xe-ietf-yang-pus
+h-deviation&amp;revision=2018-12-03</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-acl-ext?module=cisco-xe-openconfig-acl-ext&
+amp;revision=2017-03-30</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-bgp-deviation?module=cisco-xe-openconfig-bg
+p-deviation&amp;revision=2018-05-21</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-if-ethernet-ext?module=cisco-xe-openconfig-
+if-ethernet-ext&amp;revision=2017-10-30</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-interfaces-ext?module=cisco-xe-openconfig-i
+nterfaces-ext&amp;revision=2018-07-14</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-network-instance-deviation?module=cisco-xe-
+openconfig-network-instance-deviation&amp;revision=2017-02-14</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-rib-bgp-ext?module=cisco-xe-openconfig-rib-
+bgp-ext&amp;revision=2016-11-30</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-openconfig-system-ext?module=cisco-xe-openconfig-syste
+m-ext&amp;revision=2018-03-21</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-routing-openconfig-vlan-deviation?module=cisco-xe-rout
+ing-openconfig-vlan-deviation&amp;revision=2018-12-12</capability>
+<capability>http://cisco.com/ns/yang/cisco-xe-routing-policy-deviation?module=cisco-xe-openconfig-ro
+uting-policy-deviation&amp;revision=2017-03-30</capability>
+<capability>http://cisco.com/ns/yang/ios-xe/template?module=Cisco-IOS-XE-template&amp;revision=2020-
+07-02</capability>
+<capability>http://cisco.com/yang/cisco-ia?module=cisco-ia&amp;revision=2020-03-01</capability>
+<capability>http://cisco.com/yang/cisco-self-mgmt?module=cisco-self-mgmt&amp;revision=2019-07-01</ca
+pability>
+<capability>http://openconfig.net/yang/aaa?module=openconfig-aaa&amp;revision=2017-09-18</capability
+>
+<capability>http://openconfig.net/yang/aaa/types?module=openconfig-aaa-types&amp;revision=2017-09-18
+</capability>
+<capability>http://openconfig.net/yang/acl?module=openconfig-acl&amp;revision=2017-05-26&amp;deviati
+ons=cisco-xe-openconfig-acl-deviation</capability>
+<capability>http://openconfig.net/yang/aft?module=openconfig-aft&amp;revision=2017-01-13</capability
+>
+<capability>http://openconfig.net/yang/alarms?module=openconfig-alarms&amp;revision=2017-08-24</capa
+bility>
+<capability>http://openconfig.net/yang/alarms/types?module=openconfig-alarm-types&amp;revision=2018-
+11-21</capability>
+<capability>http://openconfig.net/yang/bgp?module=openconfig-bgp&amp;revision=2016-06-21</capability
+>
+<capability>http://openconfig.net/yang/bgp-policy?module=openconfig-bgp-policy&amp;revision=2016-06-
+21&amp;deviations=cisco-xe-openconfig-bgp-policy-deviation</capability>
+<capability>http://openconfig.net/yang/bgp-types?module=openconfig-bgp-types&amp;revision=2016-06-21
+</capability>
+<capability>http://openconfig.net/yang/cisco-xe-openconfig-if-ip-deviation?module=cisco-xe-openconfi
+g-if-ip-deviation&amp;revision=2017-03-04</capability>
+<capability>http://openconfig.net/yang/cisco-xe-openconfig-interfaces-deviation?module=cisco-xe-open
+config-interfaces-deviation&amp;revision=2018-08-21</capability>
+<capability>http://openconfig.net/yang/cisco-xe-routing-csr-openconfig-platform-deviation?module=cis
+co-xe-routing-csr-openconfig-platform-deviation&amp;revision=2010-10-09</capability>
+<capability>http://openconfig.net/yang/cisco-xe-routing-openconfig-system-deviation?module=cisco-xe-
+routing-openconfig-system-deviation&amp;revision=2017-11-27</capability>
+<capability>http://openconfig.net/yang/fib-types?module=openconfig-aft-types&amp;revision=2017-01-13
+</capability>
+<capability>http://openconfig.net/yang/header-fields?module=openconfig-packet-match&amp;revision=201
+7-05-26</capability>
+<capability>http://openconfig.net/yang/interfaces?module=openconfig-interfaces&amp;revision=2018-01-
+05&amp;deviations=cisco-xe-openconfig-if-ip-deviation,cisco-xe-openconfig-interfaces-deviation,cisco
+-xe-routing-openconfig-vlan-deviation</capability>
+<capability>http://openconfig.net/yang/interfaces/aggregate?module=openconfig-if-aggregate&amp;revis
+ion=2018-01-05</capability>
+<capability>http://openconfig.net/yang/interfaces/ethernet?module=openconfig-if-ethernet&amp;revisio
+n=2018-01-05</capability>
+<capability>http://openconfig.net/yang/interfaces/ip?module=openconfig-if-ip&amp;revision=2018-01-05
+&amp;deviations=cisco-xe-openconfig-if-ip-deviation,cisco-xe-openconfig-interfaces-deviation</capabi
+lity>
+<capability>http://openconfig.net/yang/interfaces/ip-ext?module=openconfig-if-ip-ext&amp;revision=20
+18-01-05</capability>
+<capability>http://openconfig.net/yang/isis-lsdb-types?module=openconfig-isis-lsdb-types&amp;revisio
+n=2017-01-13</capability>
+<capability>http://openconfig.net/yang/isis-types?module=openconfig-isis-types&amp;revision=2017-01-
+13</capability>
+<capability>http://openconfig.net/yang/lacp?module=openconfig-lacp&amp;revision=2016-05-26</capabili
+ty>
+<capability>http://openconfig.net/yang/ldp?module=openconfig-mpls-ldp&amp;revision=2016-12-15</capab
+ility>
+<capability>http://openconfig.net/yang/lldp?module=openconfig-lldp&amp;revision=2018-11-21&amp;devia
+tions=cisco-xe-openconfig-lldp-deviation</capability>
+<capability>http://openconfig.net/yang/lldp/types?module=openconfig-lldp-types&amp;revision=2016-05-
+16</capability>
+<capability>http://openconfig.net/yang/local-routing?module=openconfig-local-routing&amp;revision=20
+16-05-11</capability>
+<capability>http://openconfig.net/yang/mpls?module=openconfig-mpls&amp;revision=2016-12-15&amp;devia
+tions=cisco-xe-openconfig-mpls-deviation</capability>
+<capability>http://openconfig.net/yang/mpls-sr?module=openconfig-mpls-sr&amp;revision=2016-12-15</ca
+pability>
+<capability>http://openconfig.net/yang/mpls-types?module=openconfig-mpls-types&amp;revision=2016-12-
+15</capability>
+<capability>http://openconfig.net/yang/network-instance?module=openconfig-network-instance&amp;revis
+ion=2017-01-13&amp;deviations=cisco-xe-openconfig-aft-deviation,cisco-xe-openconfig-bgp-deviation,ci
+sco-xe-openconfig-isis-deviation,cisco-xe-openconfig-mpls-deviation,cisco-xe-openconfig-network-inst
+ance-deviation,cisco-xe-openconfig-segment-routing-deviation</capability>
+<capability>http://openconfig.net/yang/network-instance-l3?module=openconfig-network-instance-l3&amp
+;revision=2017-01-13</capability>
+<capability>http://openconfig.net/yang/network-instance-types?module=openconfig-network-instance-typ
+es&amp;revision=2016-12-15</capability>
+<capability>http://openconfig.net/yang/openconfig-ext?module=openconfig-extensions&amp;revision=2018
+-10-17</capability>
+<capability>http://openconfig.net/yang/openconfig-isis?module=openconfig-isis&amp;revision=2017-01-1
+3</capability>
+<capability>http://openconfig.net/yang/openconfig-isis-policy?module=openconfig-isis-policy&amp;revi
+sion=2017-01-13</capability>
+<capability>http://openconfig.net/yang/openconfig-types?module=openconfig-types&amp;revision=2019-04
+-16</capability>
+<capability>http://openconfig.net/yang/packet-match-types?module=openconfig-packet-match-types&amp;r
+evision=2017-05-26</capability>
+<capability>http://openconfig.net/yang/platform?module=openconfig-platform&amp;revision=2018-11-21&a
+mp;deviations=cisco-xe-routing-csr-openconfig-platform-deviation</capability>
+<capability>http://openconfig.net/yang/platform-types?module=openconfig-platform-types&amp;revision=
+2018-11-21</capability>
+<capability>http://openconfig.net/yang/policy-types?module=openconfig-policy-types&amp;revision=2016
+-05-12</capability>
+<capability>http://openconfig.net/yang/rib/bgp?module=openconfig-rib-bgp&amp;revision=2017-03-07</ca
+pability>
+<capability>http://openconfig.net/yang/rib/bgp-ext?module=openconfig-rib-bgp-ext&amp;revision=2016-0
+4-11</capability>
+<capability>http://openconfig.net/yang/rib/bgp-types?module=openconfig-rib-bgp-types&amp;revision=20
+16-04-11</capability>
+<capability>http://openconfig.net/yang/routing-policy?module=openconfig-routing-policy&amp;revision=
+2016-05-12&amp;deviations=cisco-xe-openconfig-bgp-policy-deviation,cisco-xe-openconfig-routing-polic
+y-deviation</capability>
+<capability>http://openconfig.net/yang/rsvp?module=openconfig-mpls-rsvp&amp;revision=2016-12-15</cap
+ability>
+<capability>http://openconfig.net/yang/sr?module=openconfig-segment-routing&amp;revision=2017-01-12<
+/capability>
+<capability>http://openconfig.net/yang/system?module=openconfig-system&amp;revision=2018-07-17&amp;d
+eviations=cisco-xe-routing-openconfig-system-deviation,cisco-xe-routing-openconfig-system-management
+-deviation</capability>
+<capability>http://openconfig.net/yang/system/logging?module=openconfig-system-logging&amp;revision=
+2017-09-18</capability>
+<capability>http://openconfig.net/yang/system/management?module=openconfig-system-management&amp;rev
+ision=2018-11-21</capability>
+<capability>http://openconfig.net/yang/system/procmon?module=openconfig-procmon&amp;revision=2017-09
+-18</capability>
+<capability>http://openconfig.net/yang/system/terminal?module=openconfig-system-terminal&amp;revisio
+n=2017-09-18</capability>
+<capability>http://openconfig.net/yang/types/inet?module=openconfig-inet-types&amp;revision=2017-08-
+24</capability>
+<capability>http://openconfig.net/yang/types/yang?module=openconfig-yang-types&amp;revision=2018-11-
+21</capability>
+<capability>http://openconfig.net/yang/vlan?module=openconfig-vlan&amp;revision=2016-05-26&amp;devia
+tions=cisco-xe-routing-openconfig-vlan-deviation</capability>
+<capability>http://openconfig.net/yang/vlan-types?module=openconfig-vlan-types&amp;revision=2016-05-
+26</capability>
+<capability>http://tail-f.com/ns/common/query?module=tailf-common-query&amp;revision=2017-12-15</cap
+ability>
+<capability>http://tail-f.com/yang/common?module=tailf-common&amp;revision=2019-05-16</capability>
+<capability>http://tail-f.com/yang/common-monitoring?module=tailf-common-monitoring&amp;revision=201
+9-04-09</capability>
+<capability>http://tail-f.com/yang/confd-monitoring?module=tailf-confd-monitoring&amp;revision=2019-
+10-30</capability>
+<capability>http://tail-f.com/yang/netconf-monitoring?module=tailf-netconf-monitoring&amp;revision=2
+019-03-28</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-bridge-common?module=cisco-bridge-common&amp;revision
+=2019-07-01&amp;features=configurable-bd-mac-limit-notif,configurable-bd-mac-limit-max,configurable-
+bd-mac-limit-actions,configurable-bd-mac-aging-types,configurable-bd-flooding-control</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-bridge-domain?module=cisco-bridge-domain&amp;revision
+=2019-07-01&amp;features=parameterized-bridge-domains,configurable-bd-storm-control,configurable-bd-
+static-mac,configurable-bd-snooping-profiles,configurable-bd-sh-group-number,configurable-bd-mtu,con
+figurable-bd-member-features,configurable-bd-mac-secure,configurable-bd-mac-features,configurable-bd
+-mac-event-action,configurable-bd-ipsg,configurable-bd-groups,configurable-bd-flooding-mode,configur
+able-bd-flooding,configurable-bd-dai,clear-bridge-domain</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-ethernet?module=cisco-ethernet&amp;revision=2016-05-1
+0</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-routing-ext?module=cisco-routing-ext&amp;revision=201
+9-11-01</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-storm-control?module=cisco-storm-control&amp;revision
+=2019-07-01&amp;features=configurable-storm-control-actions</capability>
+<capability>urn:cisco:params:xml:ns:yang:cisco-xe-ietf-yang-push-ext?module=cisco-xe-ietf-yang-push-
+ext&amp;revision=2020-04-27</capability>
+<capability>urn:cisco:params:xml:ns:yang:pim?module=pim&amp;revision=2019-07-01&amp;features=bsr,aut
+o-rp</capability>
+<capability>urn:cisco:params:xml:ns:yang:pw?module=cisco-pw&amp;revision=2019-07-01&amp;features=sta
+tic-label-direct-config,pw-vccv,pw-tag-impose-vlan-id,pw-status-config,pw-static-oam-config,pw-short
+-config,pw-sequencing,pw-preferred-path,pw-port-profiles,pw-oam-refresh-config,pw-mac-withdraw-confi
+g,pw-load-balancing,pw-ipv6-source,pw-interface,pw-grouping-config,pw-class-tag-rewrite,pw-class-swi
+tchover-delay,pw-class-status,pw-class-source-ip,pw-class-flow-setting,preferred-path-peer,predictiv
+e-redundancy-config,flow-label-tlv-code17,flow-label-static-config</capability>
+<capability>urn:ietf:params:xml:ns:netconf:base:1.0?module=ietf-netconf&amp;revision=2011-06-01&amp;
+features=writable-running,rollback-on-error,validate,xpath</capability>
+<capability>urn:ietf:params:xml:ns:yang:c3pl-types?module=policy-types&amp;revision=2019-07-01&amp;f
+eatures=protocol-name-support,match-wlan-user-priority-support,match-vpls-support,match-vlan-support
+,match-vlan-inner-support,match-src-mac-support,match-security-group-support,match-qos-group-support
+,match-prec-support,match-packet-length-support,match-mpls-exp-top-support,match-mpls-exp-imp-suppor
+t,match-metadata-support,match-ipv6-acl-support,match-ipv6-acl-name-support,match-ipv4-acl-support,m
+atch-ipv4-acl-name-support,match-ip-rtp-support,match-input-interface-support,match-fr-dlci-support,
+match-fr-de-support,match-flow-record-support,match-flow-ip-support,match-dst-mac-support,match-disc
+ard-class-support,match-dei-support,match-dei-inner-support,match-cos-support,match-cos-inner-suppor
+t,match-class-map-support,match-atm-vci-support,match-atm-clp-support,match-application-support</cap
+ability>
+<capability>urn:ietf:params:xml:ns:yang:cisco-ospf?module=cisco-ospf&amp;revision=2019-07-01&amp;fea
+tures=graceful-shutdown,flood-reduction,database-filter</capability>
+<capability>urn:ietf:params:xml:ns:yang:cisco-policy?module=cisco-policy&amp;revision=2019-07-01</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:cisco-policy-filters?module=cisco-policy-filters&amp;revisio
+n=2019-07-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:cisco-policy-target?module=cisco-policy-target&amp;revision=
+2019-07-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:common-mpls-static?module=common-mpls-static&amp;revision=20
+19-07-01&amp;deviations=common-mpls-static-devs</capability>
+<capability>urn:ietf:params:xml:ns:yang:common-mpls-types?module=common-mpls-types&amp;revision=2019
+-07-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:iana-crypt-hash?module=iana-crypt-hash&amp;revision=2014-08-
+06&amp;features=crypt-hash-sha-512,crypt-hash-sha-256,crypt-hash-md5</capability>
+<capability>urn:ietf:params:xml:ns:yang:iana-if-type?module=iana-if-type&amp;revision=2014-05-08</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-diffserv-action?module=ietf-diffserv-action&amp;revisio
+n=2015-04-07&amp;features=priority-rate-burst-support,hierarchial-policy-support,aqm-red-support</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-diffserv-classifier?module=ietf-diffserv-classifier&amp
+;revision=2015-04-07&amp;features=policy-inline-classifier-config</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-diffserv-policy?module=ietf-diffserv-policy&amp;revisio
+n=2015-04-07&amp;features=policy-template-support,hierarchial-policy-support</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-diffserv-target?module=ietf-diffserv-target&amp;revisio
+n=2015-04-07&amp;features=target-inline-policy-config</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-event-notifications?module=ietf-event-notifications&amp
+;revision=2016-10-27&amp;features=json,configured-subscriptions&amp;deviations=cisco-xe-ietf-event-n
+otifications-deviation,cisco-xe-ietf-yang-push-deviation</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-inet-types?module=ietf-inet-types&amp;revision=2013-07-
+15</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-interfaces?module=ietf-interfaces&amp;revision=2014-05-
+08&amp;features=pre-provisioning,if-mib,arbitrary-names&amp;deviations=cisco-xe-ietf-ip-deviation</c
+apability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-interfaces-ext?module=ietf-interfaces-ext</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-ip?module=ietf-ip&amp;revision=2014-06-16&amp;features=
+ipv6-privacy-autoconf,ipv4-non-contiguous-netmasks&amp;deviations=cisco-xe-ietf-ip-deviation</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:ietf-ipv4-unicast-routing?module=ietf-ipv4-unicast-routing&a
+mp;revision=2015-05-25&amp;deviations=cisco-xe-ietf-ipv4-unicast-routing-deviation</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-ipv6-unicast-routing?module=ietf-ipv6-unicast-routing&a
+mp;revision=2015-05-25&amp;deviations=cisco-xe-ietf-ipv6-unicast-routing-deviation</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-key-chain?module=ietf-key-chain&amp;revision=2015-02-24
+&amp;features=independent-send-accept-lifetime,hex-key-string,accept-tolerance</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-netconf-acm?module=ietf-netconf-acm&amp;revision=2012-0
+2-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-netconf-monitoring?module=ietf-netconf-monitoring&amp;r
+evision=2010-10-04</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-netconf-notifications?module=ietf-netconf-notifications
+&amp;revision=2012-02-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-netconf-with-defaults?module=ietf-netconf-with-defaults
+&amp;revision=2011-06-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-ospf?module=ietf-ospf&amp;revision=2015-03-09&amp;featu
+res=ttl-security,te-rid,router-id,remote-lfa,prefix-suppression,ospfv3-authentication-ipsec,nsr,node
+-flag,multi-topology,multi-area-adj,mtu-ignore,max-lsa,max-ecmp,lls,lfa,ldp-igp-sync,ldp-igp-autocon
+fig,interface-inheritance,instance-inheritance,graceful-restart,fast-reroute,demand-circuit,bfd,auto
+-cost,area-inheritance,admin-control&amp;deviations=cisco-xe-ietf-ospf-deviation</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-restconf-monitoring?module=ietf-restconf-monitoring&amp
+;revision=2017-01-26</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-routing?module=ietf-routing&amp;revision=2015-05-25&amp
+;features=router-id,multiple-ribs&amp;deviations=cisco-xe-ietf-ipv4-unicast-routing-deviation,cisco-
+xe-ietf-ipv6-unicast-routing-deviation,cisco-xe-ietf-ospf-deviation,cisco-xe-ietf-routing-deviation<
+/capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-yang-library?module=ietf-yang-library&amp;revision=2016
+-06-21</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-yang-push?module=ietf-yang-push&amp;revision=2016-10-28
+&amp;features=on-change&amp;deviations=cisco-xe-ietf-yang-push-deviation</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-yang-smiv2?module=ietf-yang-smiv2&amp;revision=2012-06-
+22</capability>
+<capability>urn:ietf:params:xml:ns:yang:ietf-yang-types?module=ietf-yang-types&amp;revision=2013-07-
+15</capability>
+<capability>urn:ietf:params:xml:ns:yang:nvo?module=nvo&amp;revision=2019-07-01&amp;deviations=nvo-de
+vs</capability>
+<capability>urn:ietf:params:xml:ns:yang:policy-attr?module=policy-attr&amp;revision=2019-07-01</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ATM-FORUM-TC-MIB?module=ATM-FORUM-TC-MIB</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ATM-MIB?module=ATM-MIB&amp;revision=1998-10-19</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ATM-TC-MIB?module=ATM-TC-MIB&amp;revision=1998-10-19</
+capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:BGP4-MIB?module=BGP4-MIB&amp;revision=1994-05-05</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:BRIDGE-MIB?module=BRIDGE-MIB&amp;revision=2005-09-19</
+capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAA-SERVER-MIB?module=CISCO-AAA-SERVER-MIB&amp;r
+evision=2003-11-17</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAA-SESSION-MIB?module=CISCO-AAA-SESSION-MIB&amp
+;revision=2006-03-21</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAL5-MIB?module=CISCO-AAL5-MIB&amp;revision=2003
+-09-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-EXT-MIB?module=CISCO-ATM-EXT-MIB&amp;revisio
+n=2003-01-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-PVCTRAP-EXTN-MIB?module=CISCO-ATM-PVCTRAP-EX
+TN-MIB&amp;revision=2003-01-20</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-QOS-MIB?module=CISCO-ATM-QOS-MIB&amp;revisio
+n=2002-06-10</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-BGP-POLICY-ACCOUNTING-MIB?module=CISCO-BGP-POLIC
+Y-ACCOUNTING-MIB&amp;revision=2002-07-26</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-BGP4-MIB?module=CISCO-BGP4-MIB&amp;revision=2010
+-09-30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-BULK-FILE-MIB?module=CISCO-BULK-FILE-MIB&amp;rev
+ision=2002-06-10</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TARGET-MIB?module=CISCO-CBP-TARGET-MIB&amp;r
+evision=2006-05-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TARGET-TC-MIB?module=CISCO-CBP-TARGET-TC-MIB
+&amp;revision=2006-03-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TC-MIB?module=CISCO-CBP-TC-MIB&amp;revision=
+2008-06-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CDP-MIB?module=CISCO-CDP-MIB&amp;revision=2005-0
+3-21</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CEF-MIB?module=CISCO-CEF-MIB&amp;revision=2006-0
+1-30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CEF-TC?module=CISCO-CEF-TC&amp;revision=2005-09-
+30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONFIG-COPY-MIB?module=CISCO-CONFIG-COPY-MIB&amp
+;revision=2005-04-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONFIG-MAN-MIB?module=CISCO-CONFIG-MAN-MIB&amp;r
+evision=2007-04-27</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONTEXT-MAPPING-MIB?module=CISCO-CONTEXT-MAPPING
+-MIB&amp;revision=2008-11-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-DATA-COLLECTION-MIB?module=CISCO-DATA-COLLECTION
+-MIB&amp;revision=2002-10-30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-DIAL-CONTROL-MIB?module=CISCO-DIAL-CONTROL-MIB&a
+mp;revision=2005-05-26</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-DOT3-OAM-MIB?module=CISCO-DOT3-OAM-MIB&amp;revis
+ion=2006-05-31</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-DYNAMIC-TEMPLATE-MIB?module=CISCO-DYNAMIC-TEMPLA
+TE-MIB&amp;revision=2007-09-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-DYNAMIC-TEMPLATE-TC-MIB?module=CISCO-DYNAMIC-TEM
+PLATE-TC-MIB&amp;revision=2012-01-27</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-EIGRP-MIB?module=CISCO-EIGRP-MIB&amp;revision=20
+04-11-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-EMBEDDED-EVENT-MGR-MIB?module=CISCO-EMBEDDED-EVE
+NT-MGR-MIB&amp;revision=2006-11-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENHANCED-MEMPOOL-MIB?module=CISCO-ENHANCED-MEMPO
+OL-MIB&amp;revision=2008-12-05</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-ALARM-MIB?module=CISCO-ENTITY-ALARM-MIB&a
+mp;revision=1999-07-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-EXT-MIB?module=CISCO-ENTITY-EXT-MIB&amp;r
+evision=2008-11-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-FRU-CONTROL-MIB?module=CISCO-ENTITY-FRU-C
+ONTROL-MIB&amp;revision=2013-08-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-QFP-MIB?module=CISCO-ENTITY-QFP-MIB&amp;r
+evision=2014-06-18</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-SENSOR-MIB?module=CISCO-ENTITY-SENSOR-MIB
+&amp;revision=2015-01-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-VENDORTYPE-OID-MIB?module=CISCO-ENTITY-VE
+NDORTYPE-OID-MIB&amp;revision=2014-12-09</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ETHER-CFM-MIB?module=CISCO-ETHER-CFM-MIB&amp;rev
+ision=2004-12-28</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ETHERLIKE-EXT-MIB?module=CISCO-ETHERLIKE-EXT-MIB
+&amp;revision=2010-06-04</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-FIREWALL-TC?module=CISCO-FIREWALL-TC&amp;revisio
+n=2006-03-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-FLASH-MIB?module=CISCO-FLASH-MIB&amp;revision=20
+13-08-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-FTP-CLIENT-MIB?module=CISCO-FTP-CLIENT-MIB&amp;r
+evision=2006-03-31</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-HSRP-EXT-MIB?module=CISCO-HSRP-EXT-MIB&amp;revis
+ion=2010-09-02</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-HSRP-MIB?module=CISCO-HSRP-MIB&amp;revision=2010
+-09-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ATM2-PVCTRAP-MIB?module=CISCO-IETF-ATM2-PVC
+TRAP-MIB&amp;revision=1998-02-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ATM2-PVCTRAP-MIB-EXTN?module=CISCO-IETF-ATM
+2-PVCTRAP-MIB-EXTN&amp;revision=2000-07-11</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-BFD-MIB?module=CISCO-IETF-BFD-MIB&amp;revis
+ion=2011-04-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-FRR-MIB?module=CISCO-IETF-FRR-MIB&amp;revis
+ion=2008-04-29</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ISIS-MIB?module=CISCO-IETF-ISIS-MIB&amp;rev
+ision=2005-08-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-MPLS-ID-STD-03-MIB?module=CISCO-IETF-MPLS-I
+D-STD-03-MIB&amp;revision=2012-06-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-MPLS-TE-EXT-STD-03-MIB?module=CISCO-IETF-MP
+LS-TE-EXT-STD-03-MIB&amp;revision=2012-06-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-ATM-MIB?module=CISCO-IETF-PW-ATM-MIB&amp
+;revision=2005-04-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-ENET-MIB?module=CISCO-IETF-PW-ENET-MIB&a
+mp;revision=2002-09-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-MIB?module=CISCO-IETF-PW-MIB&amp;revisio
+n=2004-03-17</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-MPLS-MIB?module=CISCO-IETF-PW-MPLS-MIB&a
+mp;revision=2003-02-26</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-TC-MIB?module=CISCO-IETF-PW-TC-MIB&amp;r
+evision=2006-07-21</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-TDM-MIB?module=CISCO-IETF-PW-TDM-MIB&amp
+;revision=2006-07-21</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IF-EXTENSION-MIB?module=CISCO-IF-EXTENSION-MIB&a
+mp;revision=2013-03-13</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IGMP-FILTER-MIB?module=CISCO-IGMP-FILTER-MIB&amp
+;revision=2005-11-29</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IMAGE-LICENSE-MGMT-MIB?module=CISCO-IMAGE-LICENS
+E-MGMT-MIB&amp;revision=2007-10-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IMAGE-MIB?module=CISCO-IMAGE-MIB&amp;revision=19
+95-08-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-LOCAL-POOL-MIB?module=CISCO-IP-LOCAL-POOL-MIB
+&amp;revision=2007-11-12</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-TAP-MIB?module=CISCO-IP-TAP-MIB&amp;revision=
+2004-03-11</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-URPF-MIB?module=CISCO-IP-URPF-MIB&amp;revisio
+n=2011-12-29</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPMROUTE-MIB?module=CISCO-IPMROUTE-MIB&amp;revis
+ion=2005-03-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-FLOW-MONITOR-MIB?module=CISCO-IPSEC-FLOW-M
+ONITOR-MIB&amp;revision=2007-10-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-MIB?module=CISCO-IPSEC-MIB&amp;revision=20
+00-08-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-POLICY-MAP-MIB?module=CISCO-IPSEC-POLICY-M
+AP-MIB&amp;revision=2000-08-17</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-AUTOMEASURE-MIB?module=CISCO-IPSLA-AUTOMEA
+SURE-MIB&amp;revision=2007-06-13</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-ECHO-MIB?module=CISCO-IPSLA-ECHO-MIB&amp;r
+evision=2007-08-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-JITTER-MIB?module=CISCO-IPSLA-JITTER-MIB&a
+mp;revision=2007-07-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-TC-MIB?module=CISCO-IPSLA-TC-MIB&amp;revis
+ion=2007-03-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-LICENSE-MGMT-MIB?module=CISCO-LICENSE-MGMT-MIB&a
+mp;revision=2012-04-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-MEDIA-GATEWAY-MIB?module=CISCO-MEDIA-GATEWAY-MIB
+&amp;revision=2009-02-25</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-MPLS-LSR-EXT-STD-MIB?module=CISCO-MPLS-LSR-EXT-S
+TD-MIB&amp;revision=2012-04-30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-MPLS-TC-EXT-STD-MIB?module=CISCO-MPLS-TC-EXT-STD
+-MIB&amp;revision=2012-02-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-NBAR-PROTOCOL-DISCOVERY-MIB?module=CISCO-NBAR-PR
+OTOCOL-DISCOVERY-MIB&amp;revision=2002-08-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-NETSYNC-MIB?module=CISCO-NETSYNC-MIB&amp;revisio
+n=2010-10-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-NTP-MIB?module=CISCO-NTP-MIB&amp;revision=2006-0
+7-31</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-OSPF-MIB?module=CISCO-OSPF-MIB&amp;revision=2003
+-07-18</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-OSPF-TRAP-MIB?module=CISCO-OSPF-TRAP-MIB&amp;rev
+ision=2003-07-18</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-PIM-MIB?module=CISCO-PIM-MIB&amp;revision=2000-1
+1-02</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-PING-MIB?module=CISCO-PING-MIB&amp;revision=2001
+-08-28</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-PROCESS-MIB?module=CISCO-PROCESS-MIB&amp;revisio
+n=2011-06-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-PRODUCTS-MIB?module=CISCO-PRODUCTS-MIB&amp;revis
+ion=2014-11-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-PTP-MIB?module=CISCO-PTP-MIB&amp;revision=2011-0
+1-28</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-QOS-PIB-MIB?module=CISCO-QOS-PIB-MIB&amp;revisio
+n=2007-08-29</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-RADIUS-EXT-MIB?module=CISCO-RADIUS-EXT-MIB&amp;r
+evision=2010-05-25</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-RF-MIB?module=CISCO-RF-MIB&amp;revision=2005-09-
+01</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-RTTMON-MIB?module=CISCO-RTTMON-MIB&amp;revision=
+2012-08-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-RTTMON-TC-MIB?module=CISCO-RTTMON-TC-MIB&amp;rev
+ision=2012-05-25</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SESS-BORDER-CTRLR-CALL-STATS-MIB?module=CISCO-SE
+SS-BORDER-CTRLR-CALL-STATS-MIB&amp;revision=2010-09-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SESS-BORDER-CTRLR-STATS-MIB?module=CISCO-SESS-BO
+RDER-CTRLR-STATS-MIB&amp;revision=2010-09-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SIP-UA-MIB?module=CISCO-SIP-UA-MIB&amp;revision=
+2004-02-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SMI?module=CISCO-SMI&amp;revision=2012-08-29</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SONET-MIB?module=CISCO-SONET-MIB&amp;revision=20
+03-03-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-ST-TC?module=CISCO-ST-TC&amp;revision=2012-08-08
+</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-STP-EXTENSIONS-MIB?module=CISCO-STP-EXTENSIONS-M
+IB&amp;revision=2013-03-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-IDENTITY-TC-MIB?module=CISCO-SUBSCRIB
+ER-IDENTITY-TC-MIB&amp;revision=2011-12-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-SESSION-MIB?module=CISCO-SUBSCRIBER-S
+ESSION-MIB&amp;revision=2012-08-08</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-SESSION-TC-MIB?module=CISCO-SUBSCRIBE
+R-SESSION-TC-MIB&amp;revision=2012-01-27</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-SYSLOG-MIB?module=CISCO-SYSLOG-MIB&amp;revision=
+2005-12-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-TAP2-MIB?module=CISCO-TAP2-MIB&amp;revision=2009
+-11-06</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-TC?module=CISCO-TC&amp;revision=2011-11-11</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-UBE-MIB?module=CISCO-UBE-MIB&amp;revision=2010-1
+1-29</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-UNIFIED-FIREWALL-MIB?module=CISCO-UNIFIED-FIREWA
+LL-MIB&amp;revision=2005-09-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VLAN-IFTABLE-RELATIONSHIP-MIB?module=CISCO-VLAN-
+IFTABLE-RELATIONSHIP-MIB&amp;revision=2013-07-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VLAN-MEMBERSHIP-MIB?module=CISCO-VLAN-MEMBERSHIP
+-MIB&amp;revision=2007-12-14</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-COMMON-DIAL-CONTROL-MIB?module=CISCO-VOICE
+-COMMON-DIAL-CONTROL-MIB&amp;revision=2010-06-30</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-DIAL-CONTROL-MIB?module=CISCO-VOICE-DIAL-C
+ONTROL-MIB&amp;revision=2012-05-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-DNIS-MIB?module=CISCO-VOICE-DNIS-MIB&amp;r
+evision=2002-05-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VPDN-MGMT-MIB?module=CISCO-VPDN-MGMT-MIB&amp;rev
+ision=2009-06-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:CISCO-VTP-MIB?module=CISCO-VTP-MIB&amp;revision=2013-1
+0-14</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DIAL-CONTROL-MIB?module=DIAL-CONTROL-MIB&amp;revision=
+1996-09-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DIFFSERV-DSCP-TC?module=DIFFSERV-DSCP-TC&amp;revision=
+2002-05-09</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DIFFSERV-MIB?module=DIFFSERV-MIB&amp;revision=2002-02-
+07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DISMAN-EVENT-MIB?module=DISMAN-EVENT-MIB&amp;revision=
+2000-10-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DISMAN-EXPRESSION-MIB?module=DISMAN-EXPRESSION-MIB&amp
+;revision=2000-10-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DRAFT-MSDP-MIB?module=DRAFT-MSDP-MIB&amp;revision=1999
+-12-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DS1-MIB?module=DS1-MIB&amp;revision=1998-08-01</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:DS3-MIB?module=DS3-MIB&amp;revision=1998-08-01</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ENTITY-MIB?module=ENTITY-MIB&amp;revision=2005-08-10</
+capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ENTITY-SENSOR-MIB?module=ENTITY-SENSOR-MIB&amp;revisio
+n=2002-12-16</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ENTITY-STATE-MIB?module=ENTITY-STATE-MIB&amp;revision=
+2005-11-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ENTITY-STATE-TC-MIB?module=ENTITY-STATE-TC-MIB&amp;rev
+ision=2005-11-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:ETHER-WIS?module=ETHER-WIS&amp;revision=2003-09-19</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:EXPRESSION-MIB?module=EXPRESSION-MIB&amp;revision=2005
+-11-24</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:EtherLike-MIB?module=EtherLike-MIB&amp;revision=2003-0
+9-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:FRAME-RELAY-DTE-MIB?module=FRAME-RELAY-DTE-MIB&amp;rev
+ision=1997-05-01</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:HCNUM-TC?module=HCNUM-TC&amp;revision=2000-06-08</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IANA-ADDRESS-FAMILY-NUMBERS-MIB?module=IANA-ADDRESS-FA
+MILY-NUMBERS-MIB&amp;revision=2000-09-08</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IANA-RTPROTO-MIB?module=IANA-RTPROTO-MIB&amp;revision=
+2000-09-26</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IANAifType-MIB?module=IANAifType-MIB&amp;revision=2006
+-03-31</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IEEE8021-TC-MIB?module=IEEE8021-TC-MIB&amp;revision=20
+08-10-15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IF-MIB?module=IF-MIB&amp;revision=2000-06-14</capabili
+ty>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IGMP-STD-MIB?module=IGMP-STD-MIB&amp;revision=2000-09-
+28</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:INET-ADDRESS-MIB?module=INET-ADDRESS-MIB&amp;revision=
+2005-02-04</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:INT-SERV-MIB?module=INT-SERV-MIB&amp;revision=1997-10-
+03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:INTEGRATED-SERVICES-MIB?module=INTEGRATED-SERVICES-MIB
+&amp;revision=1995-11-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IP-FORWARD-MIB?module=IP-FORWARD-MIB&amp;revision=1996
+-09-19</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IP-MIB?module=IP-MIB&amp;revision=2006-02-02</capabili
+ty>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IPMROUTE-STD-MIB?module=IPMROUTE-STD-MIB&amp;revision=
+2000-09-22</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:IPV6-FLOW-LABEL-MIB?module=IPV6-FLOW-LABEL-MIB&amp;rev
+ision=2003-08-28</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:LLDP-MIB?module=LLDP-MIB&amp;revision=2005-05-06</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-L3VPN-STD-MIB?module=MPLS-L3VPN-STD-MIB&amp;revis
+ion=2006-01-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-LDP-GENERIC-STD-MIB?module=MPLS-LDP-GENERIC-STD-M
+IB&amp;revision=2004-06-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-LDP-STD-MIB?module=MPLS-LDP-STD-MIB&amp;revision=
+2004-06-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-LSR-STD-MIB?module=MPLS-LSR-STD-MIB&amp;revision=
+2004-06-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-TC-MIB?module=MPLS-TC-MIB&amp;revision=2001-01-04
+</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-TC-STD-MIB?module=MPLS-TC-STD-MIB&amp;revision=20
+04-06-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-TE-STD-MIB?module=MPLS-TE-STD-MIB&amp;revision=20
+04-06-03</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:MPLS-VPN-MIB?module=MPLS-VPN-MIB&amp;revision=2001-10-
+15</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:NHRP-MIB?module=NHRP-MIB&amp;revision=1999-08-26</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:NOTIFICATION-LOG-MIB?module=NOTIFICATION-LOG-MIB&amp;r
+evision=2000-11-27</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:OSPF-MIB?module=OSPF-MIB&amp;revision=2006-11-10</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:OSPF-TRAP-MIB?module=OSPF-TRAP-MIB&amp;revision=2006-1
+1-10</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:P-BRIDGE-MIB?module=P-BRIDGE-MIB&amp;revision=2006-01-
+09</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:PIM-MIB?module=PIM-MIB&amp;revision=2000-09-28</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:PerfHist-TC-MIB?module=PerfHist-TC-MIB&amp;revision=19
+98-11-07</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:Q-BRIDGE-MIB?module=Q-BRIDGE-MIB&amp;revision=2006-01-
+09</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RFC-1212?module=RFC-1212</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RFC-1215?module=RFC-1215</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RFC1155-SMI?module=RFC1155-SMI</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RFC1213-MIB?module=RFC1213-MIB</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RFC1315-MIB?module=RFC1315-MIB</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RMON-MIB?module=RMON-MIB&amp;revision=2000-05-11</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RMON2-MIB?module=RMON2-MIB&amp;revision=1996-05-27</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:RSVP-MIB?module=RSVP-MIB&amp;revision=1998-08-25</capa
+bility>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SNMP-FRAMEWORK-MIB?module=SNMP-FRAMEWORK-MIB&amp;revis
+ion=2002-10-14</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SNMP-PROXY-MIB?module=SNMP-PROXY-MIB&amp;revision=2002
+-10-14</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SNMP-TARGET-MIB?module=SNMP-TARGET-MIB&amp;revision=19
+98-08-04</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SNMPv2-MIB?module=SNMPv2-MIB&amp;revision=2002-10-16</
+capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SNMPv2-TC?module=SNMPv2-TC</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:SONET-MIB?module=SONET-MIB&amp;revision=2003-08-11</ca
+pability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:TCP-MIB?module=TCP-MIB&amp;revision=2005-02-18</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:TOKEN-RING-RMON-MIB?module=TOKEN-RING-RMON-MIB</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:TOKENRING-MIB?module=TOKENRING-MIB&amp;revision=1994-1
+0-23</capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:TUNNEL-MIB?module=TUNNEL-MIB&amp;revision=2005-05-16</
+capability>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:UDP-MIB?module=UDP-MIB&amp;revision=2005-05-20</capabi
+lity>
+<capability>urn:ietf:params:xml:ns:yang:smiv2:VPN-TC-STD-MIB?module=VPN-TC-STD-MIB&amp;revision=2005
+-11-15</capability>
+<capability>
+        urn:ietf:params:netconf:capability:notification:1.1
+      </capability>
+</capabilities>
+<session-id>38</session-id></hello>]]>]]><hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+ <capabilities>
+   <capability>urn:ietf:params:netconf:base:1.0</capability>
+ </capabilities>
+</hello>
+]]>]]>
+<rpc message-id="103" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+ <get>
+  <filter>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces"/>
+   </filter>
+ </get>
+</rpc>
+]]>]]>
+<?xml version="1.0" encoding="UTF-8"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="103"><data><interfaces xmlns=
+"urn:ietf:params:xml:ns:yang:ietf-interfaces"><interface><name>GigabitEthernet1</name><description>V
+Box</description><type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:ethernetCsma
+cd</type><enabled>true</enabled><ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv4><ipv6 xmlns
+="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv6></interface></interfaces></data></rpc-reply>]]>]]><rpc
+ message-id="9999999" xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+ <close-session />
+</rpc>
+]]>]]>
+<?xml version="1.0" encoding="UTF-8"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="9999999"><ok/></rpc-reply>]]>
+]]>
+devasc@labvm:~$ grep -o '<rpc-reply.*</interfaces></data></rpc-reply>' session.txt | xmllint --forma
+t -
+<?xml version="1.0"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="103">
+  <data>
+    <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+      <interface>
+        <name>GigabitEthernet1</name>
+        <description>VBox</description>
+        <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:ethernetCsmacd</type>
+        <enabled>true</enabled>
+        <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+        <ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+      </interface>
+    </interfaces>
+  </data>
+</rpc-reply>
+devasc@labvm:~$ pip3 list --format=columns | grep -E "Package|^---|ncclient|lxml|paramiko"
+Package               Version
+--------------------- ---------------
+lxml                  6.2.1
+ncclient              0.8.0
+paramiko              5.1.0
+devasc@labvm:~$ cd ~/labs/devnet-src && mkdir netconf && cd netconf
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+#Supported Capabilities (YANG models):
+urn:ietf:params:netconf:base:1.0
+urn:ietf:params:netconf:base:1.1
+urn:ietf:params:netconf:capability:writable-running:1.0
+urn:ietf:params:netconf:capability:rollback-on-error:1.0
+urn:ietf:params:netconf:capability:validate:1.0
+urn:ietf:params:netconf:capability:validate:1.1
+urn:ietf:params:netconf:capability:xpath:1.0
+urn:ietf:params:netconf:capability:notification:1.0
+urn:ietf:params:netconf:capability:interleave:1.0
+urn:ietf:params:netconf:capability:with-defaults:1.0?basic-mode=explicit&also-supported=report-all-t
+agged,report-all
+urn:ietf:params:netconf:capability:yang-library:1.0?revision=2016-06-21&module-set-id=9a21a4b66ce28c
+110b54d5a052486d1f
+http://tail-f.com/ns/netconf/actions/1.0
+http://cisco.com/ns/cisco-xe-ietf-ip-deviation?module=cisco-xe-ietf-ip-deviation&revision=2016-08-10
+http://cisco.com/ns/cisco-xe-ietf-ipv4-unicast-routing-deviation?module=cisco-xe-ietf-ipv4-unicast-r
+outing-deviation&revision=2015-09-11
+http://cisco.com/ns/cisco-xe-ietf-ipv6-unicast-routing-deviation?module=cisco-xe-ietf-ipv6-unicast-r
+outing-deviation&revision=2015-09-11
+http://cisco.com/ns/cisco-xe-ietf-ospf-deviation?module=cisco-xe-ietf-ospf-deviation&revision=2018-0
+2-09
+http://cisco.com/ns/cisco-xe-ietf-routing-deviation?module=cisco-xe-ietf-routing-deviation&revision=
+2016-07-09
+http://cisco.com/ns/cisco-xe-openconfig-acl-deviation?module=cisco-xe-openconfig-acl-deviation&revis
+ion=2017-08-25
+http://cisco.com/ns/cisco-xe-openconfig-aft-deviation?module=cisco-xe-openconfig-aft-deviation&revis
+ion=2018-12-05
+http://cisco.com/ns/cisco-xe-openconfig-isis-deviation?module=cisco-xe-openconfig-isis-deviation&rev
+ision=2018-12-05
+http://cisco.com/ns/cisco-xe-openconfig-lldp-deviation?module=cisco-xe-openconfig-lldp-deviation&rev
+ision=2018-07-25
+http://cisco.com/ns/cisco-xe-openconfig-mpls-deviation?module=cisco-xe-openconfig-mpls-deviation&rev
+ision=2019-06-27
+http://cisco.com/ns/cisco-xe-openconfig-segment-routing-deviation?module=cisco-xe-openconfig-segment
+-routing-deviation&revision=2018-12-05
+http://cisco.com/ns/cisco-xe-routing-openconfig-system-management-deviation?module=cisco-xe-routing-
+openconfig-system-management-deviation&revision=2019-07-01
+http://cisco.com/ns/mpls-static/devs?module=common-mpls-static-devs&revision=2015-09-11
+http://cisco.com/ns/nvo/devs?module=nvo-devs&revision=2015-09-11
+http://cisco.com/ns/yang/Cisco-IOS-XE-aaa?module=Cisco-IOS-XE-aaa&revision=2020-07-05
+http://cisco.com/ns/yang/Cisco-IOS-XE-aaa-oper?module=Cisco-IOS-XE-aaa-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-acl?module=Cisco-IOS-XE-acl&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-acl-oper?module=Cisco-IOS-XE-acl-oper&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-app-hosting-cfg?module=Cisco-IOS-XE-app-hosting-cfg&revision=2
+020-07-03
+http://cisco.com/ns/yang/Cisco-IOS-XE-app-hosting-oper?module=Cisco-IOS-XE-app-hosting-oper&revision
+=2020-07-03
+http://cisco.com/ns/yang/Cisco-IOS-XE-arp?module=Cisco-IOS-XE-arp&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-arp-oper?module=Cisco-IOS-XE-arp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-atm?module=Cisco-IOS-XE-atm&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bba-group?module=Cisco-IOS-XE-bba-group&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bfd?module=Cisco-IOS-XE-bfd&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bfd-oper?module=Cisco-IOS-XE-bfd-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bgp?module=Cisco-IOS-XE-bgp&revision=2020-07-04
+http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-common-oper?module=Cisco-IOS-XE-bgp-common-oper&revision=2
+019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-oper?module=Cisco-IOS-XE-bgp-oper&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bgp-route-oper?module=Cisco-IOS-XE-bgp-route-oper&revision=201
+9-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-bridge-domain?module=Cisco-IOS-XE-bridge-domain&revision=2020-
+03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-call-home?module=Cisco-IOS-XE-call-home&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-card?module=Cisco-IOS-XE-card&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cdp?module=Cisco-IOS-XE-cdp&revision=2020-07-01&deviations=Cis
+co-IOS-XE-cdp-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-cdp-deviation?module=Cisco-IOS-XE-cdp-deviation&revision=2019-
+07-23
+http://cisco.com/ns/yang/Cisco-IOS-XE-cdp-oper?module=Cisco-IOS-XE-cdp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cef?module=Cisco-IOS-XE-cef&revision=2019-11-01&features=asr1k
+-dpi
+http://cisco.com/ns/yang/Cisco-IOS-XE-cellular?module=Cisco-IOS-XE-cellular&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cellular-rpc?module=Cisco-IOS-XE-cellular-rpc&revision=2019-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cellwan-oper?module=Cisco-IOS-XE-cellwan-oper&revision=2019-05
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cfm-oper?module=Cisco-IOS-XE-cfm-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-checkpoint-archive-oper?module=Cisco-IOS-XE-checkpoint-archive
+-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-common-types?module=Cisco-IOS-XE-common-types&revision=2020-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-controller?module=Cisco-IOS-XE-controller&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-common?module=Cisco-IOS-XE-controller-shdsl-c
+ommon&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-events?module=Cisco-IOS-XE-controller-shdsl-e
+vents&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-controller-shdsl-oper?module=Cisco-IOS-XE-controller-shdsl-ope
+r&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-controller-vdsl-oper?module=Cisco-IOS-XE-controller-vdsl-oper&
+revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-crypto?module=Cisco-IOS-XE-crypto&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-oper?module=Cisco-IOS-XE-crypto-oper&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-pki-events?module=Cisco-IOS-XE-crypto-pki-events&revisi
+on=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-crypto-pki-oper?module=Cisco-IOS-XE-crypto-pki-oper&revision=2
+019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cts?module=Cisco-IOS-XE-cts&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-cts-rpc?module=Cisco-IOS-XE-cts-rpc&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-dapr?module=Cisco-IOS-XE-dapr&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-device-hardware-oper?module=Cisco-IOS-XE-device-hardware-oper&
+revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-device-tracking?module=Cisco-IOS-XE-device-tracking&revision=2
+020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-dhcp?module=Cisco-IOS-XE-dhcp&revision=2020-07-04
+http://cisco.com/ns/yang/Cisco-IOS-XE-dhcp-oper?module=Cisco-IOS-XE-dhcp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-diagnostics?module=Cisco-IOS-XE-diagnostics&revision=2019-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-dialer?module=Cisco-IOS-XE-dialer&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-dialer-deviation?module=Cisco-IOS-XE-dialer-deviation&revision
+=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-dot1x?module=Cisco-IOS-XE-dot1x&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-eem?module=Cisco-IOS-XE-eem&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-efp-oper?module=Cisco-IOS-XE-efp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-eigrp?module=Cisco-IOS-XE-eigrp&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-eigrp-oper?module=Cisco-IOS-XE-eigrp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-environment-oper?module=Cisco-IOS-XE-environment-oper&revision
+=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-eta?module=Cisco-IOS-XE-eta&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet?module=Cisco-IOS-XE-ethernet&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-event-history-types?module=Cisco-IOS-XE-event-history-types&re
+vision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ezpm?module=Cisco-IOS-XE-ezpm&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-features?module=Cisco-IOS-XE-features&revision=2020-07-02&feat
+ures=virtual-template,routing-platform,punt-num,parameter-map,multilink,macsec-common,l2vpn,l2,ezpm,
+eth-evc,esmc,efp,dhcp-border-relay,crypto
+http://cisco.com/ns/yang/Cisco-IOS-XE-fib-oper?module=Cisco-IOS-XE-fib-oper&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-flow?module=Cisco-IOS-XE-flow&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-flow-monitor-oper?module=Cisco-IOS-XE-flow-monitor-oper&revisi
+on=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-flow-rpc?module=Cisco-IOS-XE-flow-rpc&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-fw-oper?module=Cisco-IOS-XE-fw-oper&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-gir-oper?module=Cisco-IOS-XE-gir-oper&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-gnss-oper?module=Cisco-IOS-XE-gnss-oper&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-http?module=Cisco-IOS-XE-http&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-icmp?module=Cisco-IOS-XE-icmp&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-igmp?module=Cisco-IOS-XE-igmp&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-im-events-oper?module=Cisco-IOS-XE-im-events-oper&revision=202
+0-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-install-events?module=Cisco-IOS-XE-install-events&revision=202
+0-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-install-oper?module=Cisco-IOS-XE-install-oper&revision=2020-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-install-rpc?module=Cisco-IOS-XE-install-rpc&revision=2020-07-0
+2
+http://cisco.com/ns/yang/Cisco-IOS-XE-interface-common?module=Cisco-IOS-XE-interface-common&revision
+=2020-07-05
+http://cisco.com/ns/yang/Cisco-IOS-XE-interfaces-oper?module=Cisco-IOS-XE-interfaces-oper&revision=2
+020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ios-common-oper?module=Cisco-IOS-XE-ios-common-oper&revision=2
+020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ios-events-oper?module=Cisco-IOS-XE-ios-events-oper&revision=2
+020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ip-sla-events?module=Cisco-IOS-XE-ip-sla-events&revision=2020-
+07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ip-sla-oper?module=Cisco-IOS-XE-ip-sla-oper&revision=2019-05-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-ipmux?module=Cisco-IOS-XE-ipmux&revision=2019-10-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ipv6-oper?module=Cisco-IOS-XE-ipv6-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-isg?module=Cisco-IOS-XE-isg&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-isis?module=Cisco-IOS-XE-isis&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-iwanfabric?module=Cisco-IOS-XE-iwanfabric&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-l2tp-oper?module=Cisco-IOS-XE-l2tp-oper&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-l2vpn?module=Cisco-IOS-XE-l2vpn&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-l3vpn?module=Cisco-IOS-XE-l3vpn&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-lisp?module=Cisco-IOS-XE-lisp&revision=2020-07-04
+http://cisco.com/ns/yang/Cisco-IOS-XE-lisp-oper?module=Cisco-IOS-XE-lisp-oper&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-lldp?module=Cisco-IOS-XE-lldp&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-lldp-oper?module=Cisco-IOS-XE-lldp-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mdns-gateway?module=Cisco-IOS-XE-mdns-gateway&revision=2020-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-cfg?module=Cisco-IOS-XE-mdt-cfg&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-common-defs?module=Cisco-IOS-XE-mdt-common-defs&revision=2
+020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-oper?module=Cisco-IOS-XE-mdt-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mdt-oper-v2?module=Cisco-IOS-XE-mdt-oper-v2&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-memory-oper?module=Cisco-IOS-XE-memory-oper&revision=2019-05-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-mld?module=Cisco-IOS-XE-mld&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mlppp-oper?module=Cisco-IOS-XE-mlppp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mobileip?module=Cisco-IOS-XE-mobileip&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mpls?module=Cisco-IOS-XE-mpls&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mpls-forwarding-oper?module=Cisco-IOS-XE-mpls-forwarding-oper&
+revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mpls-ldp-oper?module=Cisco-IOS-XE-mpls-ldp-oper&revision=2019-
+11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-mroute-oper?module=Cisco-IOS-XE-mroute-oper&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-multicast?module=Cisco-IOS-XE-multicast&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-nam?module=Cisco-IOS-XE-nam&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-nat?module=Cisco-IOS-XE-nat&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-nat-oper?module=Cisco-IOS-XE-nat-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-native?module=Cisco-IOS-XE-native&revision=2020-07-04&deviatio
+ns=Cisco-IOS-XE-cdp-deviation,Cisco-IOS-XE-dialer-deviation,Cisco-IOS-XE-nd-deviation,Cisco-IOS-XE-p
+olicy-deviation,Cisco-IOS-XE-sanet-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-nbar?module=Cisco-IOS-XE-nbar&revision=2020-09-28
+http://cisco.com/ns/yang/Cisco-IOS-XE-ncch-cfg?module=Cisco-IOS-XE-ncch-cfg&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ncch-oper?module=Cisco-IOS-XE-ncch-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-nd?module=Cisco-IOS-XE-nd&revision=2020-07-01&deviations=Cisco
+-IOS-XE-nd-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-nd-deviation.yang?module=Cisco-IOS-XE-nd-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-nhrp?module=Cisco-IOS-XE-nhrp&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ntp?module=Cisco-IOS-XE-ntp&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ntp-oper?module=Cisco-IOS-XE-ntp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-object-group?module=Cisco-IOS-XE-object-group&revision=2020-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ospf?module=Cisco-IOS-XE-ospf&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-common?module=Cisco-IOS-XE-ospf-common&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-events?module=Cisco-IOS-XE-ospf-events&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-ospf-oper?module=Cisco-IOS-XE-ospf-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ospfv3?module=Cisco-IOS-XE-ospfv3&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-otv?module=Cisco-IOS-XE-otv&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-pathmgr?module=Cisco-IOS-XE-pathmgr&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure?module=Cisco-IOS-XE-perf-measure&revision=2020-03
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure-events?module=Cisco-IOS-XE-perf-measure-events&re
+vision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-perf-measure-oper?module=Cisco-IOS-XE-perf-measure-oper&revisi
+on=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-pfr?module=Cisco-IOS-XE-pfr&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-pim-oper?module=Cisco-IOS-XE-pim-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-platform?module=Cisco-IOS-XE-platform&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-platform-oper?module=Cisco-IOS-XE-platform-oper&revision=2019-
+11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-platform-software-oper?module=Cisco-IOS-XE-platform-software-o
+per&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-pnp?module=Cisco-IOS-XE-pnp&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-policy?module=Cisco-IOS-XE-policy&revision=2020-07-03&deviatio
+ns=Cisco-IOS-XE-policy-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-policy-deviation?module=Cisco-IOS-XE-policy-deviation&revision
+=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ppp?module=Cisco-IOS-XE-ppp&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-ppp-oper?module=Cisco-IOS-XE-ppp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-pppoe?module=Cisco-IOS-XE-pppoe&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-process-cpu-oper?module=Cisco-IOS-XE-process-cpu-oper&revision
+=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-process-memory-oper?module=Cisco-IOS-XE-process-memory-oper&re
+vision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-classification-oper?module=Cisco-IOS-XE-qfp-classification
+-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-resource-utilization-oper?module=Cisco-IOS-XE-qfp-resource
+-utilization-oper&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-stats?module=Cisco-IOS-XE-qfp-stats&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-qfp-stats-oper?module=Cisco-IOS-XE-qfp-stats-oper&revision=202
+0-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-qos?module=Cisco-IOS-XE-qos&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-rip?module=Cisco-IOS-XE-rip&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-rmi-dad?module=Cisco-IOS-XE-rmi-dad&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-route-map?module=Cisco-IOS-XE-route-map&revision=2020-07-05
+http://cisco.com/ns/yang/Cisco-IOS-XE-rpc?module=Cisco-IOS-XE-rpc&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-rsvp?module=Cisco-IOS-XE-rsvp&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-sanet?module=Cisco-IOS-XE-sanet&revision=2020-07-01&deviations
+=Cisco-IOS-XE-sanet-deviation
+http://cisco.com/ns/yang/Cisco-IOS-XE-sanet-deviation?module=Cisco-IOS-XE-sanet-deviation&revision=2
+020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-sd-vxlan-oper?module=Cisco-IOS-XE-sd-vxlan-oper&revision=2020-
+03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-segment-routing?module=Cisco-IOS-XE-segment-routing&revision=2
+020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-service-discovery?module=Cisco-IOS-XE-service-discovery&revisi
+on=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-service-insertion?module=Cisco-IOS-XE-service-insertion&revisi
+on=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-service-routing?module=Cisco-IOS-XE-service-routing&revision=2
+019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-site-manager?module=Cisco-IOS-XE-site-manager&revision=2020-07
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-sla?module=Cisco-IOS-XE-sla&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-sm-enum-types?module=Cisco-IOS-XE-sm-enum-types&revision=2019-
+11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-sm-events-oper?module=Cisco-IOS-XE-sm-events-oper&revision=202
+0-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-snmp?module=Cisco-IOS-XE-snmp&revision=2020-07-02
+http://cisco.com/ns/yang/Cisco-IOS-XE-spanning-tree?module=Cisco-IOS-XE-spanning-tree&revision=2019-
+07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-switch?module=Cisco-IOS-XE-switch&revision=2020-07-06
+http://cisco.com/ns/yang/Cisco-IOS-XE-track?module=Cisco-IOS-XE-track&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-trustsec-oper?module=Cisco-IOS-XE-trustsec-oper&revision=2020-
+07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel?module=Cisco-IOS-XE-tunnel&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel-oper?module=Cisco-IOS-XE-tunnel-oper&revision=2020-07-0
+1
+http://cisco.com/ns/yang/Cisco-IOS-XE-tunnel-types?module=Cisco-IOS-XE-tunnel-types&revision=2019-05
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-types?module=Cisco-IOS-XE-types&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella?module=Cisco-IOS-XE-umbrella&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-oper?module=Cisco-IOS-XE-umbrella-oper&revision=2019-
+05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-oper-dp?module=Cisco-IOS-XE-umbrella-oper-dp&revision
+=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-umbrella-rpc?module=Cisco-IOS-XE-umbrella-rpc&revision=2019-11
+-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-utd?module=Cisco-IOS-XE-utd&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-utd-common-oper?module=Cisco-IOS-XE-utd-common-oper&revision=2
+019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-utd-oper?module=Cisco-IOS-XE-utd-oper&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-utd-rpc?module=Cisco-IOS-XE-utd-rpc&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vlan?module=Cisco-IOS-XE-vlan&revision=2020-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vpdn?module=Cisco-IOS-XE-vpdn&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vrf-oper?module=Cisco-IOS-XE-vrf-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vrrp?module=Cisco-IOS-XE-vrrp&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vrrp-oper?module=Cisco-IOS-XE-vrrp-oper&revision=2019-05-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vservice?module=Cisco-IOS-XE-vservice&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vtp?module=Cisco-IOS-XE-vtp&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-vxlan?module=Cisco-IOS-XE-vxlan&revision=2020-03-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-wccp?module=Cisco-IOS-XE-wccp&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-wsma?module=Cisco-IOS-XE-wsma&revision=2019-07-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-yang-interfaces-cfg?module=Cisco-IOS-XE-yang-interfaces-cfg&re
+vision=2019-05-21
+http://cisco.com/ns/yang/Cisco-IOS-XE-zone?module=Cisco-IOS-XE-zone&revision=2019-11-01
+http://cisco.com/ns/yang/Cisco-IOS-XE-zone-rpc?module=Cisco-IOS-XE-zone-rpc&revision=2019-11-01
+http://cisco.com/ns/yang/cisco-semver?module=cisco-semver&revision=2019-03-20
+http://cisco.com/ns/yang/cisco-smart-license?module=cisco-smart-license&revision=2020-07-01
+http://cisco.com/ns/yang/cisco-xe-bgp-policy-deviation?module=cisco-xe-openconfig-bgp-policy-deviati
+on&revision=2017-07-24
+http://cisco.com/ns/yang/cisco-xe-ietf-event-notifications-deviation?module=cisco-xe-ietf-event-noti
+fications-deviation&revision=2018-12-03
+http://cisco.com/ns/yang/cisco-xe-ietf-yang-push-deviation?module=cisco-xe-ietf-yang-push-deviation&
+revision=2018-12-03
+http://cisco.com/ns/yang/cisco-xe-openconfig-acl-ext?module=cisco-xe-openconfig-acl-ext&revision=201
+7-03-30
+http://cisco.com/ns/yang/cisco-xe-openconfig-bgp-deviation?module=cisco-xe-openconfig-bgp-deviation&
+revision=2018-05-21
+http://cisco.com/ns/yang/cisco-xe-openconfig-if-ethernet-ext?module=cisco-xe-openconfig-if-ethernet-
+ext&revision=2017-10-30
+http://cisco.com/ns/yang/cisco-xe-openconfig-interfaces-ext?module=cisco-xe-openconfig-interfaces-ex
+t&revision=2018-07-14
+http://cisco.com/ns/yang/cisco-xe-openconfig-network-instance-deviation?module=cisco-xe-openconfig-n
+etwork-instance-deviation&revision=2017-02-14
+http://cisco.com/ns/yang/cisco-xe-openconfig-rib-bgp-ext?module=cisco-xe-openconfig-rib-bgp-ext&revi
+sion=2016-11-30
+http://cisco.com/ns/yang/cisco-xe-openconfig-system-ext?module=cisco-xe-openconfig-system-ext&revisi
+on=2018-03-21
+http://cisco.com/ns/yang/cisco-xe-routing-openconfig-vlan-deviation?module=cisco-xe-routing-openconf
+ig-vlan-deviation&revision=2018-12-12
+http://cisco.com/ns/yang/cisco-xe-routing-policy-deviation?module=cisco-xe-openconfig-routing-policy
+-deviation&revision=2017-03-30
+http://cisco.com/ns/yang/ios-xe/template?module=Cisco-IOS-XE-template&revision=2020-07-02
+http://cisco.com/yang/cisco-ia?module=cisco-ia&revision=2020-03-01
+http://cisco.com/yang/cisco-self-mgmt?module=cisco-self-mgmt&revision=2019-07-01
+http://openconfig.net/yang/aaa?module=openconfig-aaa&revision=2017-09-18
+http://openconfig.net/yang/aaa/types?module=openconfig-aaa-types&revision=2017-09-18
+http://openconfig.net/yang/acl?module=openconfig-acl&revision=2017-05-26&deviations=cisco-xe-opencon
+fig-acl-deviation
+http://openconfig.net/yang/aft?module=openconfig-aft&revision=2017-01-13
+http://openconfig.net/yang/alarms?module=openconfig-alarms&revision=2017-08-24
+http://openconfig.net/yang/alarms/types?module=openconfig-alarm-types&revision=2018-11-21
+http://openconfig.net/yang/bgp?module=openconfig-bgp&revision=2016-06-21
+http://openconfig.net/yang/bgp-policy?module=openconfig-bgp-policy&revision=2016-06-21&deviations=ci
+sco-xe-openconfig-bgp-policy-deviation
+http://openconfig.net/yang/bgp-types?module=openconfig-bgp-types&revision=2016-06-21
+http://openconfig.net/yang/cisco-xe-openconfig-if-ip-deviation?module=cisco-xe-openconfig-if-ip-devi
+ation&revision=2017-03-04
+http://openconfig.net/yang/cisco-xe-openconfig-interfaces-deviation?module=cisco-xe-openconfig-inter
+faces-deviation&revision=2018-08-21
+http://openconfig.net/yang/cisco-xe-routing-csr-openconfig-platform-deviation?module=cisco-xe-routin
+g-csr-openconfig-platform-deviation&revision=2010-10-09
+http://openconfig.net/yang/cisco-xe-routing-openconfig-system-deviation?module=cisco-xe-routing-open
+config-system-deviation&revision=2017-11-27
+http://openconfig.net/yang/fib-types?module=openconfig-aft-types&revision=2017-01-13
+http://openconfig.net/yang/header-fields?module=openconfig-packet-match&revision=2017-05-26
+http://openconfig.net/yang/interfaces?module=openconfig-interfaces&revision=2018-01-05&deviations=ci
+sco-xe-openconfig-if-ip-deviation,cisco-xe-openconfig-interfaces-deviation,cisco-xe-routing-openconf
+ig-vlan-deviation
+http://openconfig.net/yang/interfaces/aggregate?module=openconfig-if-aggregate&revision=2018-01-05
+http://openconfig.net/yang/interfaces/ethernet?module=openconfig-if-ethernet&revision=2018-01-05
+http://openconfig.net/yang/interfaces/ip?module=openconfig-if-ip&revision=2018-01-05&deviations=cisc
+o-xe-openconfig-if-ip-deviation,cisco-xe-openconfig-interfaces-deviation
+http://openconfig.net/yang/interfaces/ip-ext?module=openconfig-if-ip-ext&revision=2018-01-05
+http://openconfig.net/yang/isis-lsdb-types?module=openconfig-isis-lsdb-types&revision=2017-01-13
+http://openconfig.net/yang/isis-types?module=openconfig-isis-types&revision=2017-01-13
+http://openconfig.net/yang/lacp?module=openconfig-lacp&revision=2016-05-26
+http://openconfig.net/yang/ldp?module=openconfig-mpls-ldp&revision=2016-12-15
+http://openconfig.net/yang/lldp?module=openconfig-lldp&revision=2018-11-21&deviations=cisco-xe-openc
+onfig-lldp-deviation
+http://openconfig.net/yang/lldp/types?module=openconfig-lldp-types&revision=2016-05-16
+http://openconfig.net/yang/local-routing?module=openconfig-local-routing&revision=2016-05-11
+http://openconfig.net/yang/mpls?module=openconfig-mpls&revision=2016-12-15&deviations=cisco-xe-openc
+onfig-mpls-deviation
+http://openconfig.net/yang/mpls-sr?module=openconfig-mpls-sr&revision=2016-12-15
+http://openconfig.net/yang/mpls-types?module=openconfig-mpls-types&revision=2016-12-15
+http://openconfig.net/yang/network-instance?module=openconfig-network-instance&revision=2017-01-13&d
+eviations=cisco-xe-openconfig-aft-deviation,cisco-xe-openconfig-bgp-deviation,cisco-xe-openconfig-is
+is-deviation,cisco-xe-openconfig-mpls-deviation,cisco-xe-openconfig-network-instance-deviation,cisco
+-xe-openconfig-segment-routing-deviation
+http://openconfig.net/yang/network-instance-l3?module=openconfig-network-instance-l3&revision=2017-0
+1-13
+http://openconfig.net/yang/network-instance-types?module=openconfig-network-instance-types&revision=
+2016-12-15
+http://openconfig.net/yang/openconfig-ext?module=openconfig-extensions&revision=2018-10-17
+http://openconfig.net/yang/openconfig-isis?module=openconfig-isis&revision=2017-01-13
+http://openconfig.net/yang/openconfig-isis-policy?module=openconfig-isis-policy&revision=2017-01-13
+http://openconfig.net/yang/openconfig-types?module=openconfig-types&revision=2019-04-16
+http://openconfig.net/yang/packet-match-types?module=openconfig-packet-match-types&revision=2017-05-
+26
+http://openconfig.net/yang/platform?module=openconfig-platform&revision=2018-11-21&deviations=cisco-
+xe-routing-csr-openconfig-platform-deviation
+http://openconfig.net/yang/platform-types?module=openconfig-platform-types&revision=2018-11-21
+http://openconfig.net/yang/policy-types?module=openconfig-policy-types&revision=2016-05-12
+http://openconfig.net/yang/rib/bgp?module=openconfig-rib-bgp&revision=2017-03-07
+http://openconfig.net/yang/rib/bgp-ext?module=openconfig-rib-bgp-ext&revision=2016-04-11
+http://openconfig.net/yang/rib/bgp-types?module=openconfig-rib-bgp-types&revision=2016-04-11
+http://openconfig.net/yang/routing-policy?module=openconfig-routing-policy&revision=2016-05-12&devia
+tions=cisco-xe-openconfig-bgp-policy-deviation,cisco-xe-openconfig-routing-policy-deviation
+http://openconfig.net/yang/rsvp?module=openconfig-mpls-rsvp&revision=2016-12-15
+http://openconfig.net/yang/sr?module=openconfig-segment-routing&revision=2017-01-12
+http://openconfig.net/yang/system?module=openconfig-system&revision=2018-07-17&deviations=cisco-xe-r
+outing-openconfig-system-deviation,cisco-xe-routing-openconfig-system-management-deviation
+http://openconfig.net/yang/system/logging?module=openconfig-system-logging&revision=2017-09-18
+http://openconfig.net/yang/system/management?module=openconfig-system-management&revision=2018-11-21
+http://openconfig.net/yang/system/procmon?module=openconfig-procmon&revision=2017-09-18
+http://openconfig.net/yang/system/terminal?module=openconfig-system-terminal&revision=2017-09-18
+http://openconfig.net/yang/types/inet?module=openconfig-inet-types&revision=2017-08-24
+http://openconfig.net/yang/types/yang?module=openconfig-yang-types&revision=2018-11-21
+http://openconfig.net/yang/vlan?module=openconfig-vlan&revision=2016-05-26&deviations=cisco-xe-routi
+ng-openconfig-vlan-deviation
+http://openconfig.net/yang/vlan-types?module=openconfig-vlan-types&revision=2016-05-26
+http://tail-f.com/ns/common/query?module=tailf-common-query&revision=2017-12-15
+http://tail-f.com/yang/common?module=tailf-common&revision=2019-05-16
+http://tail-f.com/yang/common-monitoring?module=tailf-common-monitoring&revision=2019-04-09
+http://tail-f.com/yang/confd-monitoring?module=tailf-confd-monitoring&revision=2019-10-30
+http://tail-f.com/yang/netconf-monitoring?module=tailf-netconf-monitoring&revision=2019-03-28
+urn:cisco:params:xml:ns:yang:cisco-bridge-common?module=cisco-bridge-common&revision=2019-07-01&feat
+ures=configurable-bd-mac-limit-notif,configurable-bd-mac-limit-max,configurable-bd-mac-limit-actions
+,configurable-bd-mac-aging-types,configurable-bd-flooding-control
+urn:cisco:params:xml:ns:yang:cisco-bridge-domain?module=cisco-bridge-domain&revision=2019-07-01&feat
+ures=parameterized-bridge-domains,configurable-bd-storm-control,configurable-bd-static-mac,configura
+ble-bd-snooping-profiles,configurable-bd-sh-group-number,configurable-bd-mtu,configurable-bd-member-
+features,configurable-bd-mac-secure,configurable-bd-mac-features,configurable-bd-mac-event-action,co
+nfigurable-bd-ipsg,configurable-bd-groups,configurable-bd-flooding-mode,configurable-bd-flooding,con
+figurable-bd-dai,clear-bridge-domain
+urn:cisco:params:xml:ns:yang:cisco-ethernet?module=cisco-ethernet&revision=2016-05-10
+urn:cisco:params:xml:ns:yang:cisco-routing-ext?module=cisco-routing-ext&revision=2019-11-01
+urn:cisco:params:xml:ns:yang:cisco-storm-control?module=cisco-storm-control&revision=2019-07-01&feat
+ures=configurable-storm-control-actions
+urn:cisco:params:xml:ns:yang:cisco-xe-ietf-yang-push-ext?module=cisco-xe-ietf-yang-push-ext&revision
+=2020-04-27
+urn:cisco:params:xml:ns:yang:pim?module=pim&revision=2019-07-01&features=bsr,auto-rp
+urn:cisco:params:xml:ns:yang:pw?module=cisco-pw&revision=2019-07-01&features=static-label-direct-con
+fig,pw-vccv,pw-tag-impose-vlan-id,pw-status-config,pw-static-oam-config,pw-short-config,pw-sequencin
+g,pw-preferred-path,pw-port-profiles,pw-oam-refresh-config,pw-mac-withdraw-config,pw-load-balancing,
+pw-ipv6-source,pw-interface,pw-grouping-config,pw-class-tag-rewrite,pw-class-switchover-delay,pw-cla
+ss-status,pw-class-source-ip,pw-class-flow-setting,preferred-path-peer,predictive-redundancy-config,
+flow-label-tlv-code17,flow-label-static-config
+urn:ietf:params:xml:ns:netconf:base:1.0?module=ietf-netconf&revision=2011-06-01&features=writable-ru
+nning,rollback-on-error,validate,xpath
+urn:ietf:params:xml:ns:yang:c3pl-types?module=policy-types&revision=2019-07-01&features=protocol-nam
+e-support,match-wlan-user-priority-support,match-vpls-support,match-vlan-support,match-vlan-inner-su
+pport,match-src-mac-support,match-security-group-support,match-qos-group-support,match-prec-support,
+match-packet-length-support,match-mpls-exp-top-support,match-mpls-exp-imp-support,match-metadata-sup
+port,match-ipv6-acl-support,match-ipv6-acl-name-support,match-ipv4-acl-support,match-ipv4-acl-name-s
+upport,match-ip-rtp-support,match-input-interface-support,match-fr-dlci-support,match-fr-de-support,
+match-flow-record-support,match-flow-ip-support,match-dst-mac-support,match-discard-class-support,ma
+tch-dei-support,match-dei-inner-support,match-cos-support,match-cos-inner-support,match-class-map-su
+pport,match-atm-vci-support,match-atm-clp-support,match-application-support
+urn:ietf:params:xml:ns:yang:cisco-ospf?module=cisco-ospf&revision=2019-07-01&features=graceful-shutd
+own,flood-reduction,database-filter
+urn:ietf:params:xml:ns:yang:cisco-policy?module=cisco-policy&revision=2019-07-01
+urn:ietf:params:xml:ns:yang:cisco-policy-filters?module=cisco-policy-filters&revision=2019-07-01
+urn:ietf:params:xml:ns:yang:cisco-policy-target?module=cisco-policy-target&revision=2019-07-01
+urn:ietf:params:xml:ns:yang:common-mpls-static?module=common-mpls-static&revision=2019-07-01&deviati
+ons=common-mpls-static-devs
+urn:ietf:params:xml:ns:yang:common-mpls-types?module=common-mpls-types&revision=2019-07-01
+urn:ietf:params:xml:ns:yang:iana-crypt-hash?module=iana-crypt-hash&revision=2014-08-06&features=cryp
+t-hash-sha-512,crypt-hash-sha-256,crypt-hash-md5
+urn:ietf:params:xml:ns:yang:iana-if-type?module=iana-if-type&revision=2014-05-08
+urn:ietf:params:xml:ns:yang:ietf-diffserv-action?module=ietf-diffserv-action&revision=2015-04-07&fea
+tures=priority-rate-burst-support,hierarchial-policy-support,aqm-red-support
+urn:ietf:params:xml:ns:yang:ietf-diffserv-classifier?module=ietf-diffserv-classifier&revision=2015-0
+4-07&features=policy-inline-classifier-config
+urn:ietf:params:xml:ns:yang:ietf-diffserv-policy?module=ietf-diffserv-policy&revision=2015-04-07&fea
+tures=policy-template-support,hierarchial-policy-support
+urn:ietf:params:xml:ns:yang:ietf-diffserv-target?module=ietf-diffserv-target&revision=2015-04-07&fea
+tures=target-inline-policy-config
+urn:ietf:params:xml:ns:yang:ietf-event-notifications?module=ietf-event-notifications&revision=2016-1
+0-27&features=json,configured-subscriptions&deviations=cisco-xe-ietf-event-notifications-deviation,c
+isco-xe-ietf-yang-push-deviation
+urn:ietf:params:xml:ns:yang:ietf-inet-types?module=ietf-inet-types&revision=2013-07-15
+urn:ietf:params:xml:ns:yang:ietf-interfaces?module=ietf-interfaces&revision=2014-05-08&features=pre-
+provisioning,if-mib,arbitrary-names&deviations=cisco-xe-ietf-ip-deviation
+urn:ietf:params:xml:ns:yang:ietf-interfaces-ext?module=ietf-interfaces-ext
+urn:ietf:params:xml:ns:yang:ietf-ip?module=ietf-ip&revision=2014-06-16&features=ipv6-privacy-autocon
+f,ipv4-non-contiguous-netmasks&deviations=cisco-xe-ietf-ip-deviation
+urn:ietf:params:xml:ns:yang:ietf-ipv4-unicast-routing?module=ietf-ipv4-unicast-routing&revision=2015
+-05-25&deviations=cisco-xe-ietf-ipv4-unicast-routing-deviation
+urn:ietf:params:xml:ns:yang:ietf-ipv6-unicast-routing?module=ietf-ipv6-unicast-routing&revision=2015
+-05-25&deviations=cisco-xe-ietf-ipv6-unicast-routing-deviation
+urn:ietf:params:xml:ns:yang:ietf-key-chain?module=ietf-key-chain&revision=2015-02-24&features=indepe
+ndent-send-accept-lifetime,hex-key-string,accept-tolerance
+urn:ietf:params:xml:ns:yang:ietf-netconf-acm?module=ietf-netconf-acm&revision=2012-02-22
+urn:ietf:params:xml:ns:yang:ietf-netconf-monitoring?module=ietf-netconf-monitoring&revision=2010-10-
+04
+urn:ietf:params:xml:ns:yang:ietf-netconf-notifications?module=ietf-netconf-notifications&revision=20
+12-02-06
+urn:ietf:params:xml:ns:yang:ietf-netconf-with-defaults?module=ietf-netconf-with-defaults&revision=20
+11-06-01
+urn:ietf:params:xml:ns:yang:ietf-ospf?module=ietf-ospf&revision=2015-03-09&features=ttl-security,te-
+rid,router-id,remote-lfa,prefix-suppression,ospfv3-authentication-ipsec,nsr,node-flag,multi-topology
+,multi-area-adj,mtu-ignore,max-lsa,max-ecmp,lls,lfa,ldp-igp-sync,ldp-igp-autoconfig,interface-inheri
+tance,instance-inheritance,graceful-restart,fast-reroute,demand-circuit,bfd,auto-cost,area-inheritan
+ce,admin-control&deviations=cisco-xe-ietf-ospf-deviation
+urn:ietf:params:xml:ns:yang:ietf-restconf-monitoring?module=ietf-restconf-monitoring&revision=2017-0
+1-26
+urn:ietf:params:xml:ns:yang:ietf-routing?module=ietf-routing&revision=2015-05-25&features=router-id,
+multiple-ribs&deviations=cisco-xe-ietf-ipv4-unicast-routing-deviation,cisco-xe-ietf-ipv6-unicast-rou
+ting-deviation,cisco-xe-ietf-ospf-deviation,cisco-xe-ietf-routing-deviation
+urn:ietf:params:xml:ns:yang:ietf-yang-library?module=ietf-yang-library&revision=2016-06-21
+urn:ietf:params:xml:ns:yang:ietf-yang-push?module=ietf-yang-push&revision=2016-10-28&features=on-cha
+nge&deviations=cisco-xe-ietf-yang-push-deviation
+urn:ietf:params:xml:ns:yang:ietf-yang-smiv2?module=ietf-yang-smiv2&revision=2012-06-22
+urn:ietf:params:xml:ns:yang:ietf-yang-types?module=ietf-yang-types&revision=2013-07-15
+urn:ietf:params:xml:ns:yang:nvo?module=nvo&revision=2019-07-01&deviations=nvo-devs
+urn:ietf:params:xml:ns:yang:policy-attr?module=policy-attr&revision=2019-07-01
+urn:ietf:params:xml:ns:yang:smiv2:ATM-FORUM-TC-MIB?module=ATM-FORUM-TC-MIB
+urn:ietf:params:xml:ns:yang:smiv2:ATM-MIB?module=ATM-MIB&revision=1998-10-19
+urn:ietf:params:xml:ns:yang:smiv2:ATM-TC-MIB?module=ATM-TC-MIB&revision=1998-10-19
+urn:ietf:params:xml:ns:yang:smiv2:BGP4-MIB?module=BGP4-MIB&revision=1994-05-05
+urn:ietf:params:xml:ns:yang:smiv2:BRIDGE-MIB?module=BRIDGE-MIB&revision=2005-09-19
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAA-SERVER-MIB?module=CISCO-AAA-SERVER-MIB&revision=2003-11-
+17
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAA-SESSION-MIB?module=CISCO-AAA-SESSION-MIB&revision=2006-0
+3-21
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-AAL5-MIB?module=CISCO-AAL5-MIB&revision=2003-09-22
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-EXT-MIB?module=CISCO-ATM-EXT-MIB&revision=2003-01-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-PVCTRAP-EXTN-MIB?module=CISCO-ATM-PVCTRAP-EXTN-MIB&revis
+ion=2003-01-20
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ATM-QOS-MIB?module=CISCO-ATM-QOS-MIB&revision=2002-06-10
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-BGP-POLICY-ACCOUNTING-MIB?module=CISCO-BGP-POLICY-ACCOUNTING
+-MIB&revision=2002-07-26
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-BGP4-MIB?module=CISCO-BGP4-MIB&revision=2010-09-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-BULK-FILE-MIB?module=CISCO-BULK-FILE-MIB&revision=2002-06-10
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TARGET-MIB?module=CISCO-CBP-TARGET-MIB&revision=2006-05-
+24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TARGET-TC-MIB?module=CISCO-CBP-TARGET-TC-MIB&revision=20
+06-03-24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CBP-TC-MIB?module=CISCO-CBP-TC-MIB&revision=2008-06-24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CDP-MIB?module=CISCO-CDP-MIB&revision=2005-03-21
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CEF-MIB?module=CISCO-CEF-MIB&revision=2006-01-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CEF-TC?module=CISCO-CEF-TC&revision=2005-09-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONFIG-COPY-MIB?module=CISCO-CONFIG-COPY-MIB&revision=2005-0
+4-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONFIG-MAN-MIB?module=CISCO-CONFIG-MAN-MIB&revision=2007-04-
+27
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-CONTEXT-MAPPING-MIB?module=CISCO-CONTEXT-MAPPING-MIB&revisio
+n=2008-11-22
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-DATA-COLLECTION-MIB?module=CISCO-DATA-COLLECTION-MIB&revisio
+n=2002-10-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-DIAL-CONTROL-MIB?module=CISCO-DIAL-CONTROL-MIB&revision=2005
+-05-26
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-DOT3-OAM-MIB?module=CISCO-DOT3-OAM-MIB&revision=2006-05-31
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-DYNAMIC-TEMPLATE-MIB?module=CISCO-DYNAMIC-TEMPLATE-MIB&revis
+ion=2007-09-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-DYNAMIC-TEMPLATE-TC-MIB?module=CISCO-DYNAMIC-TEMPLATE-TC-MIB
+&revision=2012-01-27
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-EIGRP-MIB?module=CISCO-EIGRP-MIB&revision=2004-11-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-EMBEDDED-EVENT-MGR-MIB?module=CISCO-EMBEDDED-EVENT-MGR-MIB&r
+evision=2006-11-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENHANCED-MEMPOOL-MIB?module=CISCO-ENHANCED-MEMPOOL-MIB&revis
+ion=2008-12-05
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-ALARM-MIB?module=CISCO-ENTITY-ALARM-MIB&revision=1999
+-07-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-EXT-MIB?module=CISCO-ENTITY-EXT-MIB&revision=2008-11-
+24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-FRU-CONTROL-MIB?module=CISCO-ENTITY-FRU-CONTROL-MIB&r
+evision=2013-08-19
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-QFP-MIB?module=CISCO-ENTITY-QFP-MIB&revision=2014-06-
+18
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-SENSOR-MIB?module=CISCO-ENTITY-SENSOR-MIB&revision=20
+15-01-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ENTITY-VENDORTYPE-OID-MIB?module=CISCO-ENTITY-VENDORTYPE-OID
+-MIB&revision=2014-12-09
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ETHER-CFM-MIB?module=CISCO-ETHER-CFM-MIB&revision=2004-12-28
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ETHERLIKE-EXT-MIB?module=CISCO-ETHERLIKE-EXT-MIB&revision=20
+10-06-04
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-FIREWALL-TC?module=CISCO-FIREWALL-TC&revision=2006-03-03
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-FLASH-MIB?module=CISCO-FLASH-MIB&revision=2013-08-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-FTP-CLIENT-MIB?module=CISCO-FTP-CLIENT-MIB&revision=2006-03-
+31
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-HSRP-EXT-MIB?module=CISCO-HSRP-EXT-MIB&revision=2010-09-02
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-HSRP-MIB?module=CISCO-HSRP-MIB&revision=2010-09-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ATM2-PVCTRAP-MIB?module=CISCO-IETF-ATM2-PVCTRAP-MIB&rev
+ision=1998-02-03
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ATM2-PVCTRAP-MIB-EXTN?module=CISCO-IETF-ATM2-PVCTRAP-MI
+B-EXTN&revision=2000-07-11
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-BFD-MIB?module=CISCO-IETF-BFD-MIB&revision=2011-04-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-FRR-MIB?module=CISCO-IETF-FRR-MIB&revision=2008-04-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-ISIS-MIB?module=CISCO-IETF-ISIS-MIB&revision=2005-08-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-MPLS-ID-STD-03-MIB?module=CISCO-IETF-MPLS-ID-STD-03-MIB
+&revision=2012-06-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-MPLS-TE-EXT-STD-03-MIB?module=CISCO-IETF-MPLS-TE-EXT-ST
+D-03-MIB&revision=2012-06-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-ATM-MIB?module=CISCO-IETF-PW-ATM-MIB&revision=2005-0
+4-19
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-ENET-MIB?module=CISCO-IETF-PW-ENET-MIB&revision=2002
+-09-22
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-MIB?module=CISCO-IETF-PW-MIB&revision=2004-03-17
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-MPLS-MIB?module=CISCO-IETF-PW-MPLS-MIB&revision=2003
+-02-26
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-TC-MIB?module=CISCO-IETF-PW-TC-MIB&revision=2006-07-
+21
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IETF-PW-TDM-MIB?module=CISCO-IETF-PW-TDM-MIB&revision=2006-0
+7-21
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IF-EXTENSION-MIB?module=CISCO-IF-EXTENSION-MIB&revision=2013
+-03-13
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IGMP-FILTER-MIB?module=CISCO-IGMP-FILTER-MIB&revision=2005-1
+1-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IMAGE-LICENSE-MGMT-MIB?module=CISCO-IMAGE-LICENSE-MGMT-MIB&r
+evision=2007-10-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IMAGE-MIB?module=CISCO-IMAGE-MIB&revision=1995-08-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-LOCAL-POOL-MIB?module=CISCO-IP-LOCAL-POOL-MIB&revision=20
+07-11-12
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-TAP-MIB?module=CISCO-IP-TAP-MIB&revision=2004-03-11
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IP-URPF-MIB?module=CISCO-IP-URPF-MIB&revision=2011-12-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPMROUTE-MIB?module=CISCO-IPMROUTE-MIB&revision=2005-03-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-FLOW-MONITOR-MIB?module=CISCO-IPSEC-FLOW-MONITOR-MIB&r
+evision=2007-10-24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-MIB?module=CISCO-IPSEC-MIB&revision=2000-08-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSEC-POLICY-MAP-MIB?module=CISCO-IPSEC-POLICY-MAP-MIB&revis
+ion=2000-08-17
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-AUTOMEASURE-MIB?module=CISCO-IPSLA-AUTOMEASURE-MIB&rev
+ision=2007-06-13
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-ECHO-MIB?module=CISCO-IPSLA-ECHO-MIB&revision=2007-08-
+16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-JITTER-MIB?module=CISCO-IPSLA-JITTER-MIB&revision=2007
+-07-24
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-IPSLA-TC-MIB?module=CISCO-IPSLA-TC-MIB&revision=2007-03-23
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-LICENSE-MGMT-MIB?module=CISCO-LICENSE-MGMT-MIB&revision=2012
+-04-19
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-MEDIA-GATEWAY-MIB?module=CISCO-MEDIA-GATEWAY-MIB&revision=20
+09-02-25
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-MPLS-LSR-EXT-STD-MIB?module=CISCO-MPLS-LSR-EXT-STD-MIB&revis
+ion=2012-04-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-MPLS-TC-EXT-STD-MIB?module=CISCO-MPLS-TC-EXT-STD-MIB&revisio
+n=2012-02-22
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-NBAR-PROTOCOL-DISCOVERY-MIB?module=CISCO-NBAR-PROTOCOL-DISCO
+VERY-MIB&revision=2002-08-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-NETSYNC-MIB?module=CISCO-NETSYNC-MIB&revision=2010-10-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-NTP-MIB?module=CISCO-NTP-MIB&revision=2006-07-31
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-OSPF-MIB?module=CISCO-OSPF-MIB&revision=2003-07-18
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-OSPF-TRAP-MIB?module=CISCO-OSPF-TRAP-MIB&revision=2003-07-18
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-PIM-MIB?module=CISCO-PIM-MIB&revision=2000-11-02
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-PING-MIB?module=CISCO-PING-MIB&revision=2001-08-28
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-PROCESS-MIB?module=CISCO-PROCESS-MIB&revision=2011-06-23
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-PRODUCTS-MIB?module=CISCO-PRODUCTS-MIB&revision=2014-11-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-PTP-MIB?module=CISCO-PTP-MIB&revision=2011-01-28
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-QOS-PIB-MIB?module=CISCO-QOS-PIB-MIB&revision=2007-08-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-RADIUS-EXT-MIB?module=CISCO-RADIUS-EXT-MIB&revision=2010-05-
+25
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-RF-MIB?module=CISCO-RF-MIB&revision=2005-09-01
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-RTTMON-MIB?module=CISCO-RTTMON-MIB&revision=2012-08-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-RTTMON-TC-MIB?module=CISCO-RTTMON-TC-MIB&revision=2012-05-25
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SESS-BORDER-CTRLR-CALL-STATS-MIB?module=CISCO-SESS-BORDER-CT
+RLR-CALL-STATS-MIB&revision=2010-09-03
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SESS-BORDER-CTRLR-STATS-MIB?module=CISCO-SESS-BORDER-CTRLR-S
+TATS-MIB&revision=2010-09-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SIP-UA-MIB?module=CISCO-SIP-UA-MIB&revision=2004-02-19
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SMI?module=CISCO-SMI&revision=2012-08-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SONET-MIB?module=CISCO-SONET-MIB&revision=2003-03-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-ST-TC?module=CISCO-ST-TC&revision=2012-08-08
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-STP-EXTENSIONS-MIB?module=CISCO-STP-EXTENSIONS-MIB&revision=
+2013-03-07
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-IDENTITY-TC-MIB?module=CISCO-SUBSCRIBER-IDENTITY-
+TC-MIB&revision=2011-12-23
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-SESSION-MIB?module=CISCO-SUBSCRIBER-SESSION-MIB&r
+evision=2012-08-08
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SUBSCRIBER-SESSION-TC-MIB?module=CISCO-SUBSCRIBER-SESSION-TC
+-MIB&revision=2012-01-27
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-SYSLOG-MIB?module=CISCO-SYSLOG-MIB&revision=2005-12-03
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-TAP2-MIB?module=CISCO-TAP2-MIB&revision=2009-11-06
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-TC?module=CISCO-TC&revision=2011-11-11
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-UBE-MIB?module=CISCO-UBE-MIB&revision=2010-11-29
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-UNIFIED-FIREWALL-MIB?module=CISCO-UNIFIED-FIREWALL-MIB&revis
+ion=2005-09-22
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VLAN-IFTABLE-RELATIONSHIP-MIB?module=CISCO-VLAN-IFTABLE-RELA
+TIONSHIP-MIB&revision=2013-07-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VLAN-MEMBERSHIP-MIB?module=CISCO-VLAN-MEMBERSHIP-MIB&revisio
+n=2007-12-14
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-COMMON-DIAL-CONTROL-MIB?module=CISCO-VOICE-COMMON-DIAL
+-CONTROL-MIB&revision=2010-06-30
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-DIAL-CONTROL-MIB?module=CISCO-VOICE-DIAL-CONTROL-MIB&r
+evision=2012-05-15
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VOICE-DNIS-MIB?module=CISCO-VOICE-DNIS-MIB&revision=2002-05-
+01
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VPDN-MGMT-MIB?module=CISCO-VPDN-MGMT-MIB&revision=2009-06-16
+urn:ietf:params:xml:ns:yang:smiv2:CISCO-VTP-MIB?module=CISCO-VTP-MIB&revision=2013-10-14
+urn:ietf:params:xml:ns:yang:smiv2:DIAL-CONTROL-MIB?module=DIAL-CONTROL-MIB&revision=1996-09-23
+urn:ietf:params:xml:ns:yang:smiv2:DIFFSERV-DSCP-TC?module=DIFFSERV-DSCP-TC&revision=2002-05-09
+urn:ietf:params:xml:ns:yang:smiv2:DIFFSERV-MIB?module=DIFFSERV-MIB&revision=2002-02-07
+urn:ietf:params:xml:ns:yang:smiv2:DISMAN-EVENT-MIB?module=DISMAN-EVENT-MIB&revision=2000-10-16
+urn:ietf:params:xml:ns:yang:smiv2:DISMAN-EXPRESSION-MIB?module=DISMAN-EXPRESSION-MIB&revision=2000-1
+0-16
+urn:ietf:params:xml:ns:yang:smiv2:DRAFT-MSDP-MIB?module=DRAFT-MSDP-MIB&revision=1999-12-16
+urn:ietf:params:xml:ns:yang:smiv2:DS1-MIB?module=DS1-MIB&revision=1998-08-01
+urn:ietf:params:xml:ns:yang:smiv2:DS3-MIB?module=DS3-MIB&revision=1998-08-01
+urn:ietf:params:xml:ns:yang:smiv2:ENTITY-MIB?module=ENTITY-MIB&revision=2005-08-10
+urn:ietf:params:xml:ns:yang:smiv2:ENTITY-SENSOR-MIB?module=ENTITY-SENSOR-MIB&revision=2002-12-16
+urn:ietf:params:xml:ns:yang:smiv2:ENTITY-STATE-MIB?module=ENTITY-STATE-MIB&revision=2005-11-22
+urn:ietf:params:xml:ns:yang:smiv2:ENTITY-STATE-TC-MIB?module=ENTITY-STATE-TC-MIB&revision=2005-11-22
+urn:ietf:params:xml:ns:yang:smiv2:ETHER-WIS?module=ETHER-WIS&revision=2003-09-19
+urn:ietf:params:xml:ns:yang:smiv2:EXPRESSION-MIB?module=EXPRESSION-MIB&revision=2005-11-24
+urn:ietf:params:xml:ns:yang:smiv2:EtherLike-MIB?module=EtherLike-MIB&revision=2003-09-19
+urn:ietf:params:xml:ns:yang:smiv2:FRAME-RELAY-DTE-MIB?module=FRAME-RELAY-DTE-MIB&revision=1997-05-01
+urn:ietf:params:xml:ns:yang:smiv2:HCNUM-TC?module=HCNUM-TC&revision=2000-06-08
+urn:ietf:params:xml:ns:yang:smiv2:IANA-ADDRESS-FAMILY-NUMBERS-MIB?module=IANA-ADDRESS-FAMILY-NUMBERS
+-MIB&revision=2000-09-08
+urn:ietf:params:xml:ns:yang:smiv2:IANA-RTPROTO-MIB?module=IANA-RTPROTO-MIB&revision=2000-09-26
+urn:ietf:params:xml:ns:yang:smiv2:IANAifType-MIB?module=IANAifType-MIB&revision=2006-03-31
+urn:ietf:params:xml:ns:yang:smiv2:IEEE8021-TC-MIB?module=IEEE8021-TC-MIB&revision=2008-10-15
+urn:ietf:params:xml:ns:yang:smiv2:IF-MIB?module=IF-MIB&revision=2000-06-14
+urn:ietf:params:xml:ns:yang:smiv2:IGMP-STD-MIB?module=IGMP-STD-MIB&revision=2000-09-28
+urn:ietf:params:xml:ns:yang:smiv2:INET-ADDRESS-MIB?module=INET-ADDRESS-MIB&revision=2005-02-04
+urn:ietf:params:xml:ns:yang:smiv2:INT-SERV-MIB?module=INT-SERV-MIB&revision=1997-10-03
+urn:ietf:params:xml:ns:yang:smiv2:INTEGRATED-SERVICES-MIB?module=INTEGRATED-SERVICES-MIB&revision=19
+95-11-03
+urn:ietf:params:xml:ns:yang:smiv2:IP-FORWARD-MIB?module=IP-FORWARD-MIB&revision=1996-09-19
+urn:ietf:params:xml:ns:yang:smiv2:IP-MIB?module=IP-MIB&revision=2006-02-02
+urn:ietf:params:xml:ns:yang:smiv2:IPMROUTE-STD-MIB?module=IPMROUTE-STD-MIB&revision=2000-09-22
+urn:ietf:params:xml:ns:yang:smiv2:IPV6-FLOW-LABEL-MIB?module=IPV6-FLOW-LABEL-MIB&revision=2003-08-28
+urn:ietf:params:xml:ns:yang:smiv2:LLDP-MIB?module=LLDP-MIB&revision=2005-05-06
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-L3VPN-STD-MIB?module=MPLS-L3VPN-STD-MIB&revision=2006-01-23
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-LDP-GENERIC-STD-MIB?module=MPLS-LDP-GENERIC-STD-MIB&revision=
+2004-06-03
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-LDP-STD-MIB?module=MPLS-LDP-STD-MIB&revision=2004-06-03
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-LSR-STD-MIB?module=MPLS-LSR-STD-MIB&revision=2004-06-03
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-TC-MIB?module=MPLS-TC-MIB&revision=2001-01-04
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-TC-STD-MIB?module=MPLS-TC-STD-MIB&revision=2004-06-03
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-TE-STD-MIB?module=MPLS-TE-STD-MIB&revision=2004-06-03
+urn:ietf:params:xml:ns:yang:smiv2:MPLS-VPN-MIB?module=MPLS-VPN-MIB&revision=2001-10-15
+urn:ietf:params:xml:ns:yang:smiv2:NHRP-MIB?module=NHRP-MIB&revision=1999-08-26
+urn:ietf:params:xml:ns:yang:smiv2:NOTIFICATION-LOG-MIB?module=NOTIFICATION-LOG-MIB&revision=2000-11-
+27
+urn:ietf:params:xml:ns:yang:smiv2:OSPF-MIB?module=OSPF-MIB&revision=2006-11-10
+urn:ietf:params:xml:ns:yang:smiv2:OSPF-TRAP-MIB?module=OSPF-TRAP-MIB&revision=2006-11-10
+urn:ietf:params:xml:ns:yang:smiv2:P-BRIDGE-MIB?module=P-BRIDGE-MIB&revision=2006-01-09
+urn:ietf:params:xml:ns:yang:smiv2:PIM-MIB?module=PIM-MIB&revision=2000-09-28
+urn:ietf:params:xml:ns:yang:smiv2:PerfHist-TC-MIB?module=PerfHist-TC-MIB&revision=1998-11-07
+urn:ietf:params:xml:ns:yang:smiv2:Q-BRIDGE-MIB?module=Q-BRIDGE-MIB&revision=2006-01-09
+urn:ietf:params:xml:ns:yang:smiv2:RFC-1212?module=RFC-1212
+urn:ietf:params:xml:ns:yang:smiv2:RFC-1215?module=RFC-1215
+urn:ietf:params:xml:ns:yang:smiv2:RFC1155-SMI?module=RFC1155-SMI
+urn:ietf:params:xml:ns:yang:smiv2:RFC1213-MIB?module=RFC1213-MIB
+urn:ietf:params:xml:ns:yang:smiv2:RFC1315-MIB?module=RFC1315-MIB
+urn:ietf:params:xml:ns:yang:smiv2:RMON-MIB?module=RMON-MIB&revision=2000-05-11
+urn:ietf:params:xml:ns:yang:smiv2:RMON2-MIB?module=RMON2-MIB&revision=1996-05-27
+urn:ietf:params:xml:ns:yang:smiv2:RSVP-MIB?module=RSVP-MIB&revision=1998-08-25
+urn:ietf:params:xml:ns:yang:smiv2:SNMP-FRAMEWORK-MIB?module=SNMP-FRAMEWORK-MIB&revision=2002-10-14
+urn:ietf:params:xml:ns:yang:smiv2:SNMP-PROXY-MIB?module=SNMP-PROXY-MIB&revision=2002-10-14
+urn:ietf:params:xml:ns:yang:smiv2:SNMP-TARGET-MIB?module=SNMP-TARGET-MIB&revision=1998-08-04
+urn:ietf:params:xml:ns:yang:smiv2:SNMPv2-MIB?module=SNMPv2-MIB&revision=2002-10-16
+urn:ietf:params:xml:ns:yang:smiv2:SNMPv2-TC?module=SNMPv2-TC
+urn:ietf:params:xml:ns:yang:smiv2:SONET-MIB?module=SONET-MIB&revision=2003-08-11
+urn:ietf:params:xml:ns:yang:smiv2:TCP-MIB?module=TCP-MIB&revision=2005-02-18
+urn:ietf:params:xml:ns:yang:smiv2:TOKEN-RING-RMON-MIB?module=TOKEN-RING-RMON-MIB
+urn:ietf:params:xml:ns:yang:smiv2:TOKENRING-MIB?module=TOKENRING-MIB&revision=1994-10-23
+urn:ietf:params:xml:ns:yang:smiv2:TUNNEL-MIB?module=TUNNEL-MIB&revision=2005-05-16
+urn:ietf:params:xml:ns:yang:smiv2:UDP-MIB?module=UDP-MIB&revision=2005-05-20
+urn:ietf:params:xml:ns:yang:smiv2:VPN-TC-STD-MIB?module=VPN-TC-STD-MIB&revision=2005-11-15
+
+        urn:ietf:params:netconf:capability:notification:1.1
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" encoding="UTF-8"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:2e44b947-ac16-47dc-b
+824-02c9a922dffb" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0"><data><native xmlns="http://cis
+co.com/ns/yang/Cisco-IOS-XE-native"><version>17.3</version><boot-start-marker/><boot-end-marker/><ba
+nner><motd><banner>
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+</banner></motd></banner><memory><free><low-watermark><processor>71464</processor></low-watermark></
+free></memory><call-home><contact-email-addr xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-call-home"
+>sch-smart-licensing@cisco.com</contact-email-addr><tac-profile xmlns="http://cisco.com/ns/yang/Cisc
+o-IOS-XE-call-home"><profile><CiscoTAC-1><active>true</active><destination><transport-method>http</t
+ransport-method></destination></CiscoTAC-1></profile></tac-profile></call-home><service><timestamps>
+<debug><datetime><msec></msec></datetime></debug><log><datetime><msec/></datetime></log></timestamps
+><call-home/></service><platform><console xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform"><ou
+tput>virtual</output></console><qfp xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform"><utilizat
+ion><monitor><load>80</load></monitor></utilization></qfp><punt-keepalive xmlns="http://cisco.com/ns
+/yang/Cisco-IOS-XE-platform"><disable-kernel-core>true</disable-kernel-core></punt-keepalive></platf
+orm><hostname>CSR1kv</hostname><username><name>cisco</name><privilege>15</privilege><password><encry
+ption>0</encryption><password>cisco123!</password></password></username><ip><forward-protocol><proto
+col>nd</protocol></forward-protocol><ftp><passive/></ftp><multicast><route-limit xmlns="http://cisco
+.com/ns/yang/Cisco-IOS-XE-multicast">2147483647</route-limit></multicast><http xmlns="http://cisco.c
+om/ns/yang/Cisco-IOS-XE-http"><authentication><local/></authentication><server>false</server><secure
+-server>true</secure-server></http><nbar xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-nbar"><classif
+ication><dns><classify-by-domain/></dns></classification></nbar></ip><interface><GigabitEthernet><na
+me>1</name><description>VBox</description><ip><address><dhcp></dhcp></address></ip><logging><event><
+link-status/></event></logging><mop><enabled>false</enabled><sysid>false</sysid></mop><negotiation x
+mlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet"><auto>true</auto></negotiation></GigabitEthern
+et></interface><control-plane></control-plane><logging><monitor-conf><monitor>false</monitor></monit
+or-conf><console-conf><console>false</console></console-conf></logging><login><on-success><log></log
+></on-success></login><multilink><bundle-name xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ppp">auth
+enticated</bundle-name></multilink><redundancy></redundancy><spanning-tree><extend xmlns="http://cis
+co.com/ns/yang/Cisco-IOS-XE-spanning-tree"><system-id/></extend></spanning-tree><subscriber><templat
+ing/></subscriber><ethernet><cfm xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet"><alarm><dela
+y>2500</delay><reset>10000</reset></alarm></cfm></ethernet><crypto><pki xmlns="http://cisco.com/ns/y
+ang/Cisco-IOS-XE-crypto"><certificate><chain><name>SLA-TrustPoint</name><certificate><serial>01</ser
+ial><certtype>ca</certtype></certificate></chain><chain><name>TP-self-signed-2659168586</name><certi
+ficate><serial>01</serial><certtype>self-signed</certtype></certificate></chain></certificate><trust
+point><id>SLA-TrustPoint</id><enrollment><pkcs12/></enrollment><revocation-check>crl</revocation-che
+ck></trustpoint><trustpoint><id>TP-self-signed-2659168586</id><enrollment><selfsigned/></enrollment>
+<revocation-check>none</revocation-check><subject-name>cn=IOS-Self-Signed-Certificate-2659168586</su
+bject-name></trustpoint></pki></crypto><license><udi><pid>CSR1000V</pid><sn>9220GZBQDPT</sn></udi></
+license><line><console><first>0</first><logging><synchronous/></logging><stopbits>1</stopbits></cons
+ole><vty><first>0</first><last>4</last><login><local/></login><transport><input><input>ssh</input></
+input></transport></vty><vty><first>5</first><last>15</last><login><local/></login><transport><input
+><input>ssh</input></input></transport></vty></line><diagnostic xmlns="http://cisco.com/ns/yang/Cisc
+o-IOS-XE-diagnostics"><bootup><level>minimal</level></bootup></diagnostic></native><netconf-yang xml
+ns="http://cisco.com/yang/cisco-self-mgmt"><cisco-ia xmlns="http://cisco.com/yang/cisco-ia"><snmp-tr
+ap-control><global-forwarding>true</global-forwarding></snmp-trap-control><snmp-community-string>pri
+vate</snmp-community-string></cisco-ia></netconf-yang><licensing xmlns="http://cisco.com/ns/yang/cis
+co-smart-license"><config><enable>false</enable><privacy><hostname>false</hostname><version>false</v
+ersion></privacy><utility><utility-enable>false</utility-enable></utility></config></licensing><inte
+rfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces"><interface><name>GigabitEthernet1</name><
+description>VBox</description><type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift
+:ethernetCsmacd</type><enabled>true</enabled><ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv
+4><ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv6></interface></interfaces><nacm xmlns="urn
+:ietf:params:xml:ns:yang:ietf-netconf-acm"><enable-nacm>true</enable-nacm><read-default>deny</read-d
+efault><write-default>deny</write-default><exec-default>deny</exec-default><enable-external-groups>t
+rue</enable-external-groups><rule-list><name>admin</name><group>PRIV15</group><rule><name>permit-all
+</name><module-name>*</module-name><access-operations>*</access-operations><action>permit</action></
+rule></rule-list></nacm><routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing"><routing-instance>
+<name>default</name><description>default-vrf [read-only]</description><routing-protocols><routing-pr
+otocol><type>static</type><name>1</name></routing-protocol></routing-protocols></routing-instance></
+routing><interfaces xmlns="http://openconfig.net/yang/interfaces"><interface><name>GigabitEthernet1<
+/name><config><name>GigabitEthernet1</name><type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-
+type">ianaift:ethernetCsmacd</type><description>VBox</description><enabled>true</enabled></config><s
+ubinterfaces><subinterface><index>0</index><config><index>0</index><description>VBox</description><e
+nabled>true</enabled></config><ipv6 xmlns="http://openconfig.net/yang/interfaces/ip"><config><enable
+d>false</enabled></config></ipv6></subinterface></subinterfaces><ethernet xmlns="http://openconfig.n
+et/yang/interfaces/ethernet"><config><mac-address>08:00:27:73:d6:a2</mac-address><auto-negotiate>tru
+e</auto-negotiate><enable-flow-control>true</enable-flow-control></config></ethernet></interface></i
+nterfaces><lldp xmlns="http://openconfig.net/yang/lldp"><config><enabled>false</enabled></config><in
+terfaces><interface><name>GigabitEthernet1</name><config><name>GigabitEthernet1</name><enabled>true<
+/enabled></config></interface></interfaces></lldp><network-instances xmlns="http://openconfig.net/ya
+ng/network-instance"><network-instance><name>default</name><config><name>default</name><type xmlns:o
+c-ni-types="http://openconfig.net/yang/network-instance-types">oc-ni-types:DEFAULT_INSTANCE</type><d
+escription>default-vrf [read-only]</description></config><tables><table><protocol xmlns:oc-pol-types
+="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family
+ xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV4</address-family><config>
+<protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECT
+ED</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:I
+PV4</address-family></config></table><table><protocol xmlns:oc-pol-types="http://openconfig.net/yang
+/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family xmlns:oc-types="http://open
+config.net/yang/openconfig-types">oc-types:IPV6</address-family><config><protocol xmlns:oc-pol-types
+="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family
+ xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family></config
+></table><table><protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-pol-types:
+STATIC</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-typ
+es:IPV4</address-family><config><protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-type
+s">oc-pol-types:STATIC</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconf
+ig-types">oc-types:IPV4</address-family></config></table><table><protocol xmlns:oc-pol-types="http:/
+/openconfig.net/yang/policy-types">oc-pol-types:STATIC</protocol><address-family xmlns:oc-types="htt
+p://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family><config><protocol xmlns:oc-p
+ol-types="http://openconfig.net/yang/policy-types">oc-pol-types:STATIC</protocol><address-family xml
+ns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family></config></t
+able></tables><protocols><protocol><identifier xmlns:oc-pol-types="http://openconfig.net/yang/policy
+-types">oc-pol-types:STATIC</identifier><name>DEFAULT</name><config><identifier xmlns:oc-pol-types="
+http://openconfig.net/yang/policy-types">oc-pol-types:STATIC</identifier><name>DEFAULT</name></confi
+g></protocol><protocol><identifier xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-p
+ol-types:DIRECTLY_CONNECTED</identifier><name>DEFAULT</name><config><identifier xmlns:oc-pol-types="
+http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</identifier><name>DEFAULT</
+name></config></protocol></protocols></network-instance></network-instances></data></rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show netconf-yang datastores
+Datastore Name             : running
+
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:bb6c8468-48ae-4618-b111-4d1312483ecd">
+        <data>
+                <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+                        <version>17.3</version>
+                        <boot-start-marker/>
+                        <boot-end-marker/>
+                        <banner>
+                                <motd>
+                                        <banner>
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+</banner>
+                                </motd>
+                        </banner>
+                        <memory>
+                                <free>
+                                        <low-watermark>
+                                                <processor>71464</processor>
+                                        </low-watermark>
+                                </free>
+                        </memory>
+                        <call-home>
+                                <contact-email-addr xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-cal
+l-home">sch-smart-licensing@cisco.com</contact-email-addr>
+                                <tac-profile xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-call-home"
+>
+                                        <profile>
+                                                <CiscoTAC-1>
+                                                        <active>true</active>
+                                                        <destination>
+                                                                <transport-method>http</transport-me
+thod>
+                                                        </destination>
+                                                </CiscoTAC-1>
+                                        </profile>
+                                </tac-profile>
+                        </call-home>
+                        <service>
+                                <timestamps>
+                                        <debug>
+                                                <datetime>
+                                                        <msec/>
+                                                </datetime>
+                                        </debug>
+                                        <log>
+                                                <datetime>
+                                                        <msec/>
+                                                </datetime>
+                                        </log>
+                                </timestamps>
+                                <call-home/>
+                        </service>
+                        <platform>
+                                <console xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform">
+                                        <output>virtual</output>
+                                </console>
+                                <qfp xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform">
+                                        <utilization>
+                                                <monitor>
+                                                        <load>80</load>
+                                                </monitor>
+                                        </utilization>
+                                </qfp>
+                                <punt-keepalive xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platfor
+m">
+                                        <disable-kernel-core>true</disable-kernel-core>
+                                </punt-keepalive>
+                        </platform>
+                        <hostname>CSR1kv</hostname>
+                        <username>
+                                <name>cisco</name>
+                                <privilege>15</privilege>
+                                <password>
+                                        <encryption>0</encryption>
+                                        <password>cisco123!</password>
+                                </password>
+                        </username>
+                        <ip>
+                                <forward-protocol>
+                                        <protocol>nd</protocol>
+                                </forward-protocol>
+                                <ftp>
+                                        <passive/>
+                                </ftp>
+                                <multicast>
+                                        <route-limit xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-mu
+lticast">2147483647</route-limit>
+                                </multicast>
+                                <http xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-http">
+                                        <authentication>
+                                                <local/>
+                                        </authentication>
+                                        <server>false</server>
+                                        <secure-server>true</secure-server>
+                                </http>
+                                <nbar xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-nbar">
+                                        <classification>
+                                                <dns>
+                                                        <classify-by-domain/>
+                                                </dns>
+                                        </classification>
+                                </nbar>
+                        </ip>
+                        <interface>
+                                <GigabitEthernet>
+                                        <name>1</name>
+                                        <description>VBox</description>
+                                        <ip>
+                                                <address>
+                                                        <dhcp/>
+                                                </address>
+                                        </ip>
+                                        <logging>
+                                                <event>
+                                                        <link-status/>
+                                                </event>
+                                        </logging>
+                                        <mop>
+                                                <enabled>false</enabled>
+                                                <sysid>false</sysid>
+                                        </mop>
+                                        <negotiation xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-et
+hernet">
+                                                <auto>true</auto>
+                                        </negotiation>
+                                </GigabitEthernet>
+                        </interface>
+                        <control-plane/>
+                        <logging>
+                                <monitor-conf>
+                                        <monitor>false</monitor>
+                                </monitor-conf>
+                                <console-conf>
+                                        <console>false</console>
+                                </console-conf>
+                        </logging>
+                        <login>
+                                <on-success>
+                                        <log/>
+                                </on-success>
+                        </login>
+                        <multilink>
+                                <bundle-name xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ppp">authe
+nticated</bundle-name>
+                        </multilink>
+                        <redundancy/>
+                        <spanning-tree>
+                                <extend xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-spanning-tree">
+                                        <system-id/>
+                                </extend>
+                        </spanning-tree>
+                        <subscriber>
+                                <templating/>
+                        </subscriber>
+                        <ethernet>
+                                <cfm xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet">
+                                        <alarm>
+                                                <delay>2500</delay>
+                                                <reset>10000</reset>
+                                        </alarm>
+                                </cfm>
+                        </ethernet>
+                        <crypto>
+                                <pki xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-crypto">
+                                        <certificate>
+                                                <chain>
+                                                        <name>SLA-TrustPoint</name>
+                                                        <certificate>
+                                                                <serial>01</serial>
+                                                                <certtype>ca</certtype>
+                                                        </certificate>
+                                                </chain>
+                                                <chain>
+                                                        <name>TP-self-signed-2659168586</name>
+                                                        <certificate>
+                                                                <serial>01</serial>
+                                                                <certtype>self-signed</certtype>
+                                                        </certificate>
+                                                </chain>
+                                        </certificate>
+                                        <trustpoint>
+                                                <id>SLA-TrustPoint</id>
+                                                <enrollment>
+                                                        <pkcs12/>
+                                                </enrollment>
+                                                <revocation-check>crl</revocation-check>
+                                        </trustpoint>
+                                        <trustpoint>
+                                                <id>TP-self-signed-2659168586</id>
+                                                <enrollment>
+                                                        <selfsigned/>
+                                                </enrollment>
+                                                <revocation-check>none</revocation-check>
+                                                <subject-name>cn=IOS-Self-Signed-Certificate-2659168
+586</subject-name>
+                                        </trustpoint>
+                                </pki>
+                        </crypto>
+                        <license>
+                                <udi>
+                                        <pid>CSR1000V</pid>
+                                        <sn>9220GZBQDPT</sn>
+                                </udi>
+                        </license>
+                        <line>
+                                <console>
+                                        <first>0</first>
+                                        <logging>
+                                                <synchronous/>
+                                        </logging>
+                                        <stopbits>1</stopbits>
+                                </console>
+                                <vty>
+                                        <first>0</first>
+                                        <last>4</last>
+                                        <login>
+                                                <local/>
+                                        </login>
+                                        <transport>
+                                                <input>
+                                                        <input>ssh</input>
+                                                </input>
+                                        </transport>
+                                </vty>
+                                <vty>
+                                        <first>5</first>
+                                        <last>15</last>
+                                        <login>
+                                                <local/>
+                                        </login>
+                                        <transport>
+                                                <input>
+                                                        <input>ssh</input>
+                                                </input>
+                                        </transport>
+                                </vty>
+                        </line>
+                        <diagnostic xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-diagnostics">
+                                <bootup>
+                                        <level>minimal</level>
+                                </bootup>
+                        </diagnostic>
+                </native>
+                <netconf-yang xmlns="http://cisco.com/yang/cisco-self-mgmt">
+                        <cisco-ia xmlns="http://cisco.com/yang/cisco-ia">
+                                <snmp-trap-control>
+                                        <global-forwarding>true</global-forwarding>
+                                </snmp-trap-control>
+                                <snmp-community-string>private</snmp-community-string>
+                        </cisco-ia>
+                </netconf-yang>
+                <licensing xmlns="http://cisco.com/ns/yang/cisco-smart-license">
+                        <config>
+                                <enable>false</enable>
+                                <privacy>
+                                        <hostname>false</hostname>
+                                        <version>false</version>
+                                </privacy>
+                                <utility>
+                                        <utility-enable>false</utility-enable>
+                                </utility>
+                        </config>
+                </licensing>
+                <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+                        <interface>
+                                <name>GigabitEthernet1</name>
+                                <description>VBox</description>
+                                <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianai
+ft:ethernetCsmacd</type>
+                                <enabled>true</enabled>
+                                <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+                                <ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"/>
+                        </interface>
+                </interfaces>
+                <nacm xmlns="urn:ietf:params:xml:ns:yang:ietf-netconf-acm">
+                        <enable-nacm>true</enable-nacm>
+                        <read-default>deny</read-default>
+                        <write-default>deny</write-default>
+                        <exec-default>deny</exec-default>
+                        <enable-external-groups>true</enable-external-groups>
+                        <rule-list>
+                                <name>admin</name>
+                                <group>PRIV15</group>
+                                <rule>
+                                        <name>permit-all</name>
+                                        <module-name>*</module-name>
+                                        <access-operations>*</access-operations>
+                                        <action>permit</action>
+                                </rule>
+                        </rule-list>
+                </nacm>
+                <routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing">
+                        <routing-instance>
+                                <name>default</name>
+                                <description>default-vrf [read-only]</description>
+                                <routing-protocols>
+                                        <routing-protocol>
+                                                <type>static</type>
+                                                <name>1</name>
+                                        </routing-protocol>
+                                </routing-protocols>
+                        </routing-instance>
+                </routing>
+                <interfaces xmlns="http://openconfig.net/yang/interfaces">
+                        <interface>
+                                <name>GigabitEthernet1</name>
+                                <config>
+                                        <name>GigabitEthernet1</name>
+                                        <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-typ
+e">ianaift:ethernetCsmacd</type>
+                                        <description>VBox</description>
+                                        <enabled>true</enabled>
+                                </config>
+                                <subinterfaces>
+                                        <subinterface>
+                                                <index>0</index>
+                                                <config>
+                                                        <index>0</index>
+                                                        <description>VBox</description>
+                                                        <enabled>true</enabled>
+                                                </config>
+                                                <ipv6 xmlns="http://openconfig.net/yang/interfaces/i
+p">
+                                                        <config>
+                                                                <enabled>false</enabled>
+                                                        </config>
+                                                </ipv6>
+                                        </subinterface>
+                                </subinterfaces>
+                                <ethernet xmlns="http://openconfig.net/yang/interfaces/ethernet">
+                                        <config>
+                                                <mac-address>08:00:27:73:d6:a2</mac-address>
+                                                <auto-negotiate>true</auto-negotiate>
+                                                <enable-flow-control>true</enable-flow-control>
+                                        </config>
+                                </ethernet>
+                        </interface>
+                </interfaces>
+                <lldp xmlns="http://openconfig.net/yang/lldp">
+                        <config>
+                                <enabled>false</enabled>
+                        </config>
+                        <interfaces>
+                                <interface>
+                                        <name>GigabitEthernet1</name>
+                                        <config>
+                                                <name>GigabitEthernet1</name>
+                                                <enabled>true</enabled>
+                                        </config>
+                                </interface>
+                        </interfaces>
+                </lldp>
+                <network-instances xmlns="http://openconfig.net/yang/network-instance">
+                        <network-instance>
+                                <name>default</name>
+                                <config>
+                                        <name>default</name>
+                                        <type xmlns:oc-ni-types="http://openconfig.net/yang/network-
+instance-types">oc-ni-types:DEFAULT_INSTANCE</type>
+                                        <description>default-vrf [read-only]</description>
+                                </config>
+                                <tables>
+                                        <table>
+                                                <protocol xmlns:oc-pol-types="http://openconfig.net/
+yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol>
+                                                <address-family xmlns:oc-types="http://openconfig.ne
+t/yang/openconfig-types">oc-types:IPV4</address-family>
+                                                <config>
+                                                        <protocol xmlns:oc-pol-types="http://opencon
+fig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol>
+                                                        <address-family xmlns:oc-types="http://openc
+onfig.net/yang/openconfig-types">oc-types:IPV4</address-family>
+                                                </config>
+                                        </table>
+                                        <table>
+                                                <protocol xmlns:oc-pol-types="http://openconfig.net/
+yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol>
+                                                <address-family xmlns:oc-types="http://openconfig.ne
+t/yang/openconfig-types">oc-types:IPV6</address-family>
+                                                <config>
+                                                        <protocol xmlns:oc-pol-types="http://opencon
+fig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol>
+                                                        <address-family xmlns:oc-types="http://openc
+onfig.net/yang/openconfig-types">oc-types:IPV6</address-family>
+                                                </config>
+                                        </table>
+                                        <table>
+                                                <protocol xmlns:oc-pol-types="http://openconfig.net/
+yang/policy-types">oc-pol-types:STATIC</protocol>
+                                                <address-family xmlns:oc-types="http://openconfig.ne
+t/yang/openconfig-types">oc-types:IPV4</address-family>
+                                                <config>
+                                                        <protocol xmlns:oc-pol-types="http://opencon
+fig.net/yang/policy-types">oc-pol-types:STATIC</protocol>
+                                                        <address-family xmlns:oc-types="http://openc
+onfig.net/yang/openconfig-types">oc-types:IPV4</address-family>
+                                                </config>
+                                        </table>
+                                        <table>
+                                                <protocol xmlns:oc-pol-types="http://openconfig.net/
+yang/policy-types">oc-pol-types:STATIC</protocol>
+                                                <address-family xmlns:oc-types="http://openconfig.ne
+t/yang/openconfig-types">oc-types:IPV6</address-family>
+                                                <config>
+                                                        <protocol xmlns:oc-pol-types="http://opencon
+fig.net/yang/policy-types">oc-pol-types:STATIC</protocol>
+                                                        <address-family xmlns:oc-types="http://openc
+onfig.net/yang/openconfig-types">oc-types:IPV6</address-family>
+                                                </config>
+                                        </table>
+                                </tables>
+                                <protocols>
+                                        <protocol>
+                                                <identifier xmlns:oc-pol-types="http://openconfig.ne
+t/yang/policy-types">oc-pol-types:STATIC</identifier>
+                                                <name>DEFAULT</name>
+                                                <config>
+                                                        <identifier xmlns:oc-pol-types="http://openc
+onfig.net/yang/policy-types">oc-pol-types:STATIC</identifier>
+                                                        <name>DEFAULT</name>
+                                                </config>
+                                        </protocol>
+                                        <protocol>
+                                                <identifier xmlns:oc-pol-types="http://openconfig.ne
+t/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</identifier>
+                                                <name>DEFAULT</name>
+                                                <config>
+                                                        <identifier xmlns:oc-pol-types="http://openc
+onfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</identifier>
+                                                        <name>DEFAULT</name>
+                                                </config>
+                                        </protocol>
+                                </protocols>
+                        </network-instance>
+                </network-instances>
+        </data>
+</rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+Traceback (most recent call last):
+  File "/home/devasc/labs/devnet-src/netconf/ncclient-netconf.py", line 18, in <module>
+    netconf_reply = m.get_config(source="running", filter=netconf_filter)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/manager.py", line 334, in execute
+    return cls(self._session,
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/retrieve.py", line 166,
+ in request
+    return self._request(node)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/rpc.py", line 376, in _
+request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: {'type': 'protocol', 'tag': 'unknown-element', 'app_tag': None, 's
+everity': 'error', 'info': '<?xml version="1.0" encoding="UTF-8"?><error-info xmlns="urn:ietf:params
+:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0"><bad-element>filter</ba
+d-element>\n</error-info>\n', 'path': '\n    /rpc/get-config\n  ', 'message': None}
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:3a76fa3c-9368-43a3-98c3-2419e7f105ea">
+        <data>
+                <native xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-native">
+                        <version>17.3</version>
+                        <boot-start-marker/>
+                        <boot-end-marker/>
+                        <banner>
+                                <motd>
+                                        <banner>
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+</banner>
+                                </motd>
+                        </banner>
+                        <memory>
+                                <free>
+                                        <low-watermark>
+                                                <processor>71464</processor>
+                                        </low-watermark>
+                                </free>
+                        </memory>
+                        <call-home>
+                                <contact-email-addr xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-cal
+l-home">sch-smart-licensing@cisco.com</contact-email-addr>
+                                <tac-profile xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-call-home"
+>
+                                        <profile>
+                                                <CiscoTAC-1>
+                                                        <active>true</active>
+                                                        <destination>
+                                                                <transport-method>http</transport-me
+thod>
+                                                        </destination>
+                                                </CiscoTAC-1>
+                                        </profile>
+                                </tac-profile>
+                        </call-home>
+                        <service>
+                                <timestamps>
+                                        <debug>
+                                                <datetime>
+                                                        <msec/>
+                                                </datetime>
+                                        </debug>
+                                        <log>
+                                                <datetime>
+                                                        <msec/>
+                                                </datetime>
+                                        </log>
+                                </timestamps>
+                                <call-home/>
+                        </service>
+                        <platform>
+                                <console xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform">
+                                        <output>virtual</output>
+                                </console>
+                                <qfp xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform">
+                                        <utilization>
+                                                <monitor>
+                                                        <load>80</load>
+                                                </monitor>
+                                        </utilization>
+                                </qfp>
+                                <punt-keepalive xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platfor
+m">
+                                        <disable-kernel-core>true</disable-kernel-core>
+                                </punt-keepalive>
+                        </platform>
+                        <hostname>CSR1kv</hostname>
+                        <username>
+                                <name>cisco</name>
+                                <privilege>15</privilege>
+                                <password>
+                                        <encryption>0</encryption>
+                                        <password>cisco123!</password>
+                                </password>
+                        </username>
+                        <ip>
+                                <forward-protocol>
+                                        <protocol>nd</protocol>
+                                </forward-protocol>
+                                <ftp>
+                                        <passive/>
+                                </ftp>
+                                <multicast>
+                                        <route-limit xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-mu
+lticast">2147483647</route-limit>
+                                </multicast>
+                                <http xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-http">
+                                        <authentication>
+                                                <local/>
+                                        </authentication>
+                                        <server>false</server>
+                                        <secure-server>true</secure-server>
+                                </http>
+                                <nbar xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-nbar">
+                                        <classification>
+                                                <dns>
+                                                        <classify-by-domain/>
+                                                </dns>
+                                        </classification>
+                                </nbar>
+                        </ip>
+                        <interface>
+                                <GigabitEthernet>
+                                        <name>1</name>
+                                        <description>VBox</description>
+                                        <ip>
+                                                <address>
+                                                        <dhcp/>
+                                                </address>
+                                        </ip>
+                                        <logging>
+                                                <event>
+                                                        <link-status/>
+                                                </event>
+                                        </logging>
+                                        <mop>
+                                                <enabled>false</enabled>
+                                                <sysid>false</sysid>
+                                        </mop>
+                                        <negotiation xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-et
+hernet">
+                                                <auto>true</auto>
+                                        </negotiation>
+                                </GigabitEthernet>
+                        </interface>
+                        <control-plane/>
+                        <logging>
+                                <monitor-conf>
+                                        <monitor>false</monitor>
+                                </monitor-conf>
+                                <console-conf>
+                                        <console>false</console>
+                                </console-conf>
+                        </logging>
+                        <login>
+                                <on-success>
+                                        <log/>
+                                </on-success>
+                        </login>
+                        <multilink>
+                                <bundle-name xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ppp">authe
+nticated</bundle-name>
+                        </multilink>
+                        <redundancy/>
+                        <spanning-tree>
+                                <extend xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-spanning-tree">
+                                        <system-id/>
+                                </extend>
+                        </spanning-tree>
+                        <subscriber>
+                                <templating/>
+                        </subscriber>
+                        <ethernet>
+                                <cfm xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet">
+                                        <alarm>
+                                                <delay>2500</delay>
+                                                <reset>10000</reset>
+                                        </alarm>
+                                </cfm>
+                        </ethernet>
+                        <crypto>
+                                <pki xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-crypto">
+                                        <certificate>
+                                                <chain>
+                                                        <name>SLA-TrustPoint</name>
+                                                        <certificate>
+                                                                <serial>01</serial>
+                                                                <certtype>ca</certtype>
+                                                        </certificate>
+                                                </chain>
+                                                <chain>
+                                                        <name>TP-self-signed-2659168586</name>
+                                                        <certificate>
+                                                                <serial>01</serial>
+                                                                <certtype>self-signed</certtype>
+                                                        </certificate>
+                                                </chain>
+                                        </certificate>
+                                        <trustpoint>
+                                                <id>SLA-TrustPoint</id>
+                                                <enrollment>
+                                                        <pkcs12/>
+                                                </enrollment>
+                                                <revocation-check>crl</revocation-check>
+                                        </trustpoint>
+                                        <trustpoint>
+                                                <id>TP-self-signed-2659168586</id>
+                                                <enrollment>
+                                                        <selfsigned/>
+                                                </enrollment>
+                                                <revocation-check>none</revocation-check>
+                                                <subject-name>cn=IOS-Self-Signed-Certificate-2659168
+586</subject-name>
+                                        </trustpoint>
+                                </pki>
+                        </crypto>
+                        <license>
+                                <udi>
+                                        <pid>CSR1000V</pid>
+                                        <sn>9220GZBQDPT</sn>
+                                </udi>
+                        </license>
+                        <line>
+                                <console>
+                                        <first>0</first>
+                                        <logging>
+                                                <synchronous/>
+                                        </logging>
+                                        <stopbits>1</stopbits>
+                                </console>
+                                <vty>
+                                        <first>0</first>
+                                        <last>4</last>
+                                        <login>
+                                                <local/>
+                                        </login>
+                                        <transport>
+                                                <input>
+                                                        <input>ssh</input>
+                                                </input>
+                                        </transport>
+                                </vty>
+                                <vty>
+                                        <first>5</first>
+                                        <last>15</last>
+                                        <login>
+                                                <local/>
+                                        </login>
+                                        <transport>
+                                                <input>
+                                                        <input>ssh</input>
+                                                </input>
+                                        </transport>
+                                </vty>
+                        </line>
+                        <diagnostic xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-diagnostics">
+                                <bootup>
+                                        <level>minimal</level>
+                                </bootup>
+                        </diagnostic>
+                </native>
+        </data>
+</rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:ae69ac24-dc54-4329-a73e-847d3dad09a6">
+        <ok/>
+</rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:f51b9b77-4fad-4d00-afd5-5fa965db1304">
+        <ok/>
+</rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:1770a4bf-601f-4861-8877-a620cf468dc9">
+        <ok/>
+</rpc-reply>
+devasc@labvm:~/labs/devnet-src/netconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
+Loopback1              10.1.1.1        YES other  up                    up
+CSR1kv#show run | section interface Loopback1
+interface Loopback1
+ description My first NETCONF loopback
+ ip address 10.1.1.1 255.255.255.0
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+Traceback (most recent call last):
+  File "/home/devasc/labs/devnet-src/netconf/ncclient-netconf.py", line 33, in <module>
+    netconf_reply = m.edit_config(target="running", config=netconf_newloop)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/manager.py", line 334, in execute
+    return cls(self._session,
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/edit.py", line 76, in r
+equest
+    return self._request(node)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/devasc/.local/lib/python3.12/site-packages/ncclient/operations/rpc.py", line 376, in _
+request
+    raise self._reply.error
+ncclient.operations.rpc.RPCError: inconsistent value: Device refused one or more commands
+devasc@labvm:~/labs/devnet-src/netconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
+Loopback1              10.1.1.1        YES other  up                    up
+CSR1kv#exit
+Connection to 192.168.56.101 closed by remote host.
+Connection to 192.168.56.101 closed.
+devasc@labvm:~/labs/devnet-src/netconf$ python3 interfaces.py
+Interface         Status  MAC                   Received      Sent
+GigabitEthernet1  up      08:00:27:73:d6:a2       294646   1646874
+Loopback1         up      00:1e:e6:f6:0d:00            0         0
+
+Loopback2: ok
+
+Interface         Status  MAC                   Received      Sent
+GigabitEthernet1  up      08:00:27:73:d6:a2       300292   1727759
+Loopback1         up      00:1e:e6:f6:0d:00            0         0
+Loopback2         up      00:1e:e6:f6:0d:00            0         0
+devasc@labvm:~/labs/devnet-src/netconf$ ssh cisco@192.168.56.101
+(cisco@192.168.56.101) Password:
+
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+
+
+CSR1kv#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet1       192.168.56.101  YES DHCP   up                    up
+Loopback1              10.1.1.1        YES other  up                    up
+Loopback2              10.2.1.1        YES other  up                    up
+CSR1kv#show run | section interface
+interface Loopback1
+ description My first NETCONF loopback
+ ip address 10.1.1.1 255.255.255.0
+interface Loopback2
+ description Created by interfaces.py
+ ip address 10.2.1.1 255.255.255.0
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ negotiation auto
+ no mop enabled
+ no mop sysid
+CSR1kv#exit
+Connection to 192.168.56.101 closed.
+devasc@labvm:~/labs/devnet-src/netconf$

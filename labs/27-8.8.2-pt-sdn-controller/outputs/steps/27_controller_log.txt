@@ -1,0 +1,48 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo journalctl -u pt-controller -o cat --no-pager | grep '^20'
+ | sed '/Completed/q'
+2026-12-29 20:46:26,467 ssh cisco@192.168.101.2
+2026-12-29 20:46:26,688 192.168.101.2: show version
+2026-12-29 20:46:26,905 192.168.101.2: show interfaces
+2026-12-29 20:46:26,995 192.168.101.2: show cdp neighbors detail
+2026-12-29 20:46:27,118 192.168.101.2: show lldp neighbors detail
+2026-12-29 20:46:27,255 ssh cisco@192.168.101.1
+2026-12-29 20:46:27,516 192.168.101.1: show version
+2026-12-29 20:46:27,648 192.168.101.1: show interfaces
+2026-12-29 20:46:27,781 192.168.101.1: show cdp neighbors detail
+2026-12-29 20:46:27,928 192.168.101.1: show lldp neighbors detail
+2026-12-29 20:46:28,100 ssh cisco@10.0.1.1
+2026-12-29 20:46:28,355 10.0.1.1: show version
+2026-12-29 20:46:28,487 10.0.1.1: show interfaces
+2026-12-29 20:46:28,595 10.0.1.1: show cdp neighbors detail
+2026-12-29 20:46:28,702 10.0.1.1: show lldp neighbors detail
+2026-12-29 20:46:28,900 ssh cisco@10.0.1.2
+2026-12-29 20:46:29,147 10.0.1.2: show version
+2026-12-29 20:46:29,279 10.0.1.2: show interfaces
+2026-12-29 20:46:29,391 10.0.1.2: show cdp neighbors detail
+2026-12-29 20:46:29,498 10.0.1.2: show lldp neighbors detail
+2026-12-29 20:46:29,696 ssh cisco@10.0.1.3
+2026-12-29 20:46:29,910 10.0.1.3: show version
+2026-12-29 20:46:30,042 10.0.1.3: show interfaces
+2026-12-29 20:46:30,158 10.0.1.3: show cdp neighbors detail
+2026-12-29 20:46:30,264 10.0.1.3: show lldp neighbors detail
+2026-12-29 20:46:30,452 ssh cisco@192.168.102.1
+2026-12-29 20:46:30,666 192.168.102.1: show version
+2026-12-29 20:46:30,798 192.168.102.1: show interfaces
+2026-12-29 20:46:30,906 192.168.102.1: show cdp neighbors detail
+2026-12-29 20:46:31,027 192.168.102.1: show lldp neighbors detail
+2026-12-29 20:46:31,200 ssh cisco@10.0.1.4
+2026-12-29 20:46:31,414 10.0.1.4: show version
+2026-12-29 20:46:31,546 10.0.1.4: show interfaces
+2026-12-29 20:46:31,659 10.0.1.4: show cdp neighbors detail
+2026-12-29 20:46:31,781 10.0.1.4: show lldp neighbors detail
+2026-12-29 20:46:31,953 ssh cisco@10.0.1.5
+2026-12-29 20:46:32,210 10.0.1.5: show version
+2026-12-29 20:46:32,342 10.0.1.5: show interfaces
+2026-12-29 20:46:32,455 10.0.1.5: show cdp neighbors detail
+2026-12-29 20:46:32,577 10.0.1.5: show lldp neighbors detail
+2026-12-29 20:46:32,750 ssh cisco@192.168.102.2
+2026-12-29 20:46:32,964 192.168.102.2: show version
+2026-12-29 20:46:33,096 192.168.102.2: show interfaces
+2026-12-29 20:46:33,237 192.168.102.2: show cdp neighbors detail
+2026-12-29 20:46:33,384 192.168.102.2: show lldp neighbors detail
+2026-12-29 20:46:33,564 discovery SWL1: Completed, 9 devices, 6 hosts

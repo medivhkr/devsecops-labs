@@ -1,0 +1,113 @@
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" encoding="UTF-8"?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="urn:uuid:2e44b947-ac16-47dc-b
+824-02c9a922dffb" xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0"><data><native xmlns="http://cis
+co.com/ns/yang/Cisco-IOS-XE-native"><version>17.3</version><boot-start-marker/><boot-end-marker/><ba
+nner><motd><banner>
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***   Emerging Technologies Workshop:     ***
+***    Model Driven Programmability       ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+</banner></motd></banner><memory><free><low-watermark><processor>71464</processor></low-watermark></
+free></memory><call-home><contact-email-addr xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-call-home"
+>sch-smart-licensing@cisco.com</contact-email-addr><tac-profile xmlns="http://cisco.com/ns/yang/Cisc
+o-IOS-XE-call-home"><profile><CiscoTAC-1><active>true</active><destination><transport-method>http</t
+ransport-method></destination></CiscoTAC-1></profile></tac-profile></call-home><service><timestamps>
+<debug><datetime><msec></msec></datetime></debug><log><datetime><msec/></datetime></log></timestamps
+><call-home/></service><platform><console xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform"><ou
+tput>virtual</output></console><qfp xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-platform"><utilizat
+ion><monitor><load>80</load></monitor></utilization></qfp><punt-keepalive xmlns="http://cisco.com/ns
+/yang/Cisco-IOS-XE-platform"><disable-kernel-core>true</disable-kernel-core></punt-keepalive></platf
+orm><hostname>CSR1kv</hostname><username><name>cisco</name><privilege>15</privilege><password><encry
+ption>0</encryption><password>cisco123!</password></password></username><ip><forward-protocol><proto
+col>nd</protocol></forward-protocol><ftp><passive/></ftp><multicast><route-limit xmlns="http://cisco
+.com/ns/yang/Cisco-IOS-XE-multicast">2147483647</route-limit></multicast><http xmlns="http://cisco.c
+om/ns/yang/Cisco-IOS-XE-http"><authentication><local/></authentication><server>false</server><secure
+-server>true</secure-server></http><nbar xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-nbar"><classif
+ication><dns><classify-by-domain/></dns></classification></nbar></ip><interface><GigabitEthernet><na
+me>1</name><description>VBox</description><ip><address><dhcp></dhcp></address></ip><logging><event><
+link-status/></event></logging><mop><enabled>false</enabled><sysid>false</sysid></mop><negotiation x
+mlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet"><auto>true</auto></negotiation></GigabitEthern
+et></interface><control-plane></control-plane><logging><monitor-conf><monitor>false</monitor></monit
+or-conf><console-conf><console>false</console></console-conf></logging><login><on-success><log></log
+></on-success></login><multilink><bundle-name xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ppp">auth
+enticated</bundle-name></multilink><redundancy></redundancy><spanning-tree><extend xmlns="http://cis
+co.com/ns/yang/Cisco-IOS-XE-spanning-tree"><system-id/></extend></spanning-tree><subscriber><templat
+ing/></subscriber><ethernet><cfm xmlns="http://cisco.com/ns/yang/Cisco-IOS-XE-ethernet"><alarm><dela
+y>2500</delay><reset>10000</reset></alarm></cfm></ethernet><crypto><pki xmlns="http://cisco.com/ns/y
+ang/Cisco-IOS-XE-crypto"><certificate><chain><name>SLA-TrustPoint</name><certificate><serial>01</ser
+ial><certtype>ca</certtype></certificate></chain><chain><name>TP-self-signed-2659168586</name><certi
+ficate><serial>01</serial><certtype>self-signed</certtype></certificate></chain></certificate><trust
+point><id>SLA-TrustPoint</id><enrollment><pkcs12/></enrollment><revocation-check>crl</revocation-che
+ck></trustpoint><trustpoint><id>TP-self-signed-2659168586</id><enrollment><selfsigned/></enrollment>
+<revocation-check>none</revocation-check><subject-name>cn=IOS-Self-Signed-Certificate-2659168586</su
+bject-name></trustpoint></pki></crypto><license><udi><pid>CSR1000V</pid><sn>9220GZBQDPT</sn></udi></
+license><line><console><first>0</first><logging><synchronous/></logging><stopbits>1</stopbits></cons
+ole><vty><first>0</first><last>4</last><login><local/></login><transport><input><input>ssh</input></
+input></transport></vty><vty><first>5</first><last>15</last><login><local/></login><transport><input
+><input>ssh</input></input></transport></vty></line><diagnostic xmlns="http://cisco.com/ns/yang/Cisc
+o-IOS-XE-diagnostics"><bootup><level>minimal</level></bootup></diagnostic></native><netconf-yang xml
+ns="http://cisco.com/yang/cisco-self-mgmt"><cisco-ia xmlns="http://cisco.com/yang/cisco-ia"><snmp-tr
+ap-control><global-forwarding>true</global-forwarding></snmp-trap-control><snmp-community-string>pri
+vate</snmp-community-string></cisco-ia></netconf-yang><licensing xmlns="http://cisco.com/ns/yang/cis
+co-smart-license"><config><enable>false</enable><privacy><hostname>false</hostname><version>false</v
+ersion></privacy><utility><utility-enable>false</utility-enable></utility></config></licensing><inte
+rfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces"><interface><name>GigabitEthernet1</name><
+description>VBox</description><type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift
+:ethernetCsmacd</type><enabled>true</enabled><ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv
+4><ipv6 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip"></ipv6></interface></interfaces><nacm xmlns="urn
+:ietf:params:xml:ns:yang:ietf-netconf-acm"><enable-nacm>true</enable-nacm><read-default>deny</read-d
+efault><write-default>deny</write-default><exec-default>deny</exec-default><enable-external-groups>t
+rue</enable-external-groups><rule-list><name>admin</name><group>PRIV15</group><rule><name>permit-all
+</name><module-name>*</module-name><access-operations>*</access-operations><action>permit</action></
+rule></rule-list></nacm><routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing"><routing-instance>
+<name>default</name><description>default-vrf [read-only]</description><routing-protocols><routing-pr
+otocol><type>static</type><name>1</name></routing-protocol></routing-protocols></routing-instance></
+routing><interfaces xmlns="http://openconfig.net/yang/interfaces"><interface><name>GigabitEthernet1<
+/name><config><name>GigabitEthernet1</name><type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-
+type">ianaift:ethernetCsmacd</type><description>VBox</description><enabled>true</enabled></config><s
+ubinterfaces><subinterface><index>0</index><config><index>0</index><description>VBox</description><e
+nabled>true</enabled></config><ipv6 xmlns="http://openconfig.net/yang/interfaces/ip"><config><enable
+d>false</enabled></config></ipv6></subinterface></subinterfaces><ethernet xmlns="http://openconfig.n
+et/yang/interfaces/ethernet"><config><mac-address>08:00:27:73:d6:a2</mac-address><auto-negotiate>tru
+e</auto-negotiate><enable-flow-control>true</enable-flow-control></config></ethernet></interface></i
+nterfaces><lldp xmlns="http://openconfig.net/yang/lldp"><config><enabled>false</enabled></config><in
+terfaces><interface><name>GigabitEthernet1</name><config><name>GigabitEthernet1</name><enabled>true<
+/enabled></config></interface></interfaces></lldp><network-instances xmlns="http://openconfig.net/ya
+ng/network-instance"><network-instance><name>default</name><config><name>default</name><type xmlns:o
+c-ni-types="http://openconfig.net/yang/network-instance-types">oc-ni-types:DEFAULT_INSTANCE</type><d
+escription>default-vrf [read-only]</description></config><tables><table><protocol xmlns:oc-pol-types
+="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family
+ xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV4</address-family><config>
+<protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECT
+ED</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:I
+PV4</address-family></config></table><table><protocol xmlns:oc-pol-types="http://openconfig.net/yang
+/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family xmlns:oc-types="http://open
+config.net/yang/openconfig-types">oc-types:IPV6</address-family><config><protocol xmlns:oc-pol-types
+="http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</protocol><address-family
+ xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family></config
+></table><table><protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-pol-types:
+STATIC</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconfig-types">oc-typ
+es:IPV4</address-family><config><protocol xmlns:oc-pol-types="http://openconfig.net/yang/policy-type
+s">oc-pol-types:STATIC</protocol><address-family xmlns:oc-types="http://openconfig.net/yang/openconf
+ig-types">oc-types:IPV4</address-family></config></table><table><protocol xmlns:oc-pol-types="http:/
+/openconfig.net/yang/policy-types">oc-pol-types:STATIC</protocol><address-family xmlns:oc-types="htt
+p://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family><config><protocol xmlns:oc-p
+ol-types="http://openconfig.net/yang/policy-types">oc-pol-types:STATIC</protocol><address-family xml
+ns:oc-types="http://openconfig.net/yang/openconfig-types">oc-types:IPV6</address-family></config></t
+able></tables><protocols><protocol><identifier xmlns:oc-pol-types="http://openconfig.net/yang/policy
+-types">oc-pol-types:STATIC</identifier><name>DEFAULT</name><config><identifier xmlns:oc-pol-types="
+http://openconfig.net/yang/policy-types">oc-pol-types:STATIC</identifier><name>DEFAULT</name></confi
+g></protocol><protocol><identifier xmlns:oc-pol-types="http://openconfig.net/yang/policy-types">oc-p
+ol-types:DIRECTLY_CONNECTED</identifier><name>DEFAULT</name><config><identifier xmlns:oc-pol-types="
+http://openconfig.net/yang/policy-types">oc-pol-types:DIRECTLY_CONNECTED</identifier><name>DEFAULT</
+name></config></protocol></protocols></network-instance></network-instances></data></rpc-reply>

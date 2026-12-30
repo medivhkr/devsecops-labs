@@ -1,0 +1,2 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n SWL1 link set Gi1-0-2 alias GigabitEthernet1/0/2 mas
+ter vlan1 up

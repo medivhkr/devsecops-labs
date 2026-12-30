@@ -1,0 +1,5 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip netns exec PC1 traceroute -n -q 1 192.168.102.3
+traceroute to 192.168.102.3 (192.168.102.3), 30 hops max, 60 byte packets
+ 1  10.0.1.1  0.056 ms
+ 2  192.168.2.2  0.033 ms
+ 3  192.168.102.3  0.026 ms

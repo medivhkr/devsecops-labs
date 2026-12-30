@@ -1,0 +1,3 @@
+devasc@labvm:~/labs/devnet-src/pyang$ wget -q https://raw.githubusercontent.com/YangModels/yang/mast
+er/vendor/cisco/xe/1693/ietf-yang-types.yang && ls
+ietf-interfaces.yang  ietf-yang-types.yang

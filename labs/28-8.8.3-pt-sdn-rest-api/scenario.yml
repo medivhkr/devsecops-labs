@@ -1,0 +1,107 @@
+lab: "8.8.3"
+title: "Packet Tracer - Implement REST APIs with an SDN Controller"
+shell_init:
+  - "mkdir -p ~/labs/devnet-src/ptna/REST-APIs && cd ~/labs/devnet-src/ptna"
+collect:
+  - /var/lib/shots
+  - ~/labs/devnet-src/ptna
+steps:
+  - id: external_access
+    title: "Part 2 Step 2: внешний доступ к контроллеру включён, порт 58000"
+    cmd: "systemctl is-active pt-controller pt-controller-access; sudo ss -lntp 'sport = :58000'"
+  - id: shot_external_access
+    host: "sdn-cli cli_external_access 'systemctl is-active pt-controller pt-controller-access' \"sudo ss -lntp 'sport = :58000'\" 'curl http://localhost:58000/api/v1/host'"
+  - id: empty_ticket
+    title: "Part 2 Step 3: запрос списка узлов без билета"
+    cmd: "curl http://localhost:58000/api/v1/host"
+  - id: shot_empty_ticket
+    host: "shot web http://localhost:58000/api/v1/host empty_ticket --height 320"
+  - id: gui_docs
+    host: "sdn-gui login docs"
+  - id: postman
+    host: "sudo -u devasc -H env -u XDG_CONFIG_HOME DISPLAY=:99 python3 /opt/labnet/postman.py"
+  - id: ticket_file
+    title: "Part 3 Step 3b: билет из ответа Postman сохранён в файл"
+    cmd: "cat ticket.txt"
+  - id: script_ticket
+    title: "Part 5 Step 1c: 01_get-ticket.py"
+    write_file:
+      path: "~/labs/devnet-src/ptna/01_get-ticket.py"
+      content: |
+        import requests
+
+        api_url = "http://localhost:58000/api/v1/ticket"
+        body = {"username": "cisco", "password": "cisco123!"}
+
+        resp = requests.post(api_url, json=body)
+        print("Ticket request status: ", resp.status_code)
+        print("The service ticket number is: ", resp.json()["response"]["serviceTicket"])
+  - id: script_network_device
+    title: "Part 5 Step 1c: 02_get-network-device.py"
+    write_file:
+      path: "~/labs/devnet-src/ptna/02_get-network-device.py"
+      content: |
+        import requests
+
+        api_url = "http://localhost:58000/api/v1/network-device"
+        headers = {"X-Auth-Token": "your_serviceTicket"}
+
+        resp = requests.get(api_url, headers=headers)
+        print("Request status: ", resp.status_code)
+
+        for device in resp.json()["response"]:
+            print(device["hostname"], "\t", device["platformId"], "\t", device["managementIpAddress"])
+  - id: script_host
+    title: "Part 5 Step 1c: 03_get-host.py"
+    write_file:
+      path: "~/labs/devnet-src/ptna/03_get-host.py"
+      content: |
+        import requests
+
+        api_url = "http://localhost:58000/api/v1/host"
+        headers = {"X-Auth-Token": "your_serviceTicket"}
+
+        resp = requests.get(api_url, headers=headers)
+        print("Request status: ", resp.status_code)
+
+        for host in resp.json()["response"]:
+            print(host["hostName"], "\t", host["hostIp"], "\t", host["hostMac"], "\t",
+                  host["connectedInterfaceName"])
+  - id: get_ticket
+    title: "Part 5 Step 1e: запрос билета"
+    cmd: "python3 01_get-ticket.py"
+  - id: shot_get_ticket
+    host: "shot code /home/devasc/labs/devnet-src/ptna/01_get-ticket.py vscode_get_ticket --run 'python3 01_get-ticket.py'"
+  - id: replace_ticket
+    title: "Part 5 Step 1f: билет из ticket.txt подставлен в 02_get-network-device.py и 03_get-host.py"
+    cmd: "sed -i \"s/your_serviceTicket/$(cat ticket.txt)/\" 02_get-network-device.py 03_get-host.py && grep X-Auth-Token 0*.py"
+  - id: get_network_device
+    title: "Part 5 Step 2: список сетевых устройств"
+    cmd: "python3 02_get-network-device.py"
+  - id: shot_network_device
+    host: "shot code /home/devasc/labs/devnet-src/ptna/02_get-network-device.py vscode_get_network_device --run 'python3 02_get-network-device.py'"
+  - id: get_host
+    title: "Part 5 Step 3: список узлов"
+    cmd: "python3 03_get-host.py"
+  - id: shot_host
+    host: "shot code /home/devasc/labs/devnet-src/ptna/03_get-host.py vscode_get_host --run 'python3 03_get-host.py'"
+  - id: main_host
+    title: "Part 6 Step 2a-d: 03_get-host.py перенесён в main.py, адрес изменён"
+    cmd: "sed 's/localhost:58000/192.168.101.254/' 03_get-host.py > REST-APIs/main.py; grep api_url REST-APIs/main.py"
+  - id: run_main_host
+    title: "Part 6 Step 2e: запуск main.py на узле Admin внутри сети"
+    cmd: "sudo ip netns exec Admin python3 REST-APIs/main.py"
+  - id: shot_main_host
+    host: "shot code /home/devasc/labs/devnet-src/ptna/REST-APIs/main.py admin_main_host --run 'sudo ip netns exec Admin python3 main.py'"
+  - id: main_network_device
+    title: "Part 6 Step 2f: 02_get-network-device.py в main.py"
+    cmd: "sed 's/localhost:58000/192.168.101.254/' 02_get-network-device.py > REST-APIs/main.py; grep api_url REST-APIs/main.py"
+  - id: run_main_network_device
+    title: "Part 6 Step 2f: запуск main.py на узле Admin внутри сети"
+    cmd: "sudo ip netns exec Admin python3 REST-APIs/main.py"
+  - id: shot_main_network_device
+    host: "shot code /home/devasc/labs/devnet-src/ptna/REST-APIs/main.py admin_main_network_device --run 'sudo ip netns exec Admin python3 main.py'"
+  - id: shot_code_tickets
+    host: "shot code /opt/labnet/controller.py code_tickets --line $(grep -n 'def guard' /opt/labnet/controller.py | cut -d: -f1) --height 1000"
+  - id: shot_code_api
+    host: "shot code /opt/labnet/controller.py code_api --line $(grep -n 'def add_ticket' /opt/labnet/controller.py | cut -d: -f1) --height 1000"

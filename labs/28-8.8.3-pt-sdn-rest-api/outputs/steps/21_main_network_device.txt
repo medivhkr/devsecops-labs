@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sed 's/localhost:58000/192.168.101.254/' 02_get-network-device.
+py > REST-APIs/main.py; grep api_url REST-APIs/main.py
+api_url = "http://192.168.101.254/api/v1/network-device"
+resp = requests.get(api_url, headers=headers)

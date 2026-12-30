@@ -1,0 +1,13 @@
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -f sample-xml-skeleton --sample-xml-skeleton-doctype=con
+fig ietf-interfaces.yang
+<?xml version='1.0' encoding='UTF-8'?>
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+    <interface>
+      <name/>
+      <description/>
+      <type/>
+      <link-up-down-trap-enable/>
+    </interface>
+  </interfaces>
+</config>

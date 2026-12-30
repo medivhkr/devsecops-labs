@@ -1,0 +1,4 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sed -i "s/your_serviceTicket/$(cat ticket.txt)/" 02_get-network
+-device.py 03_get-host.py && grep X-Auth-Token 0*.py
+02_get-network-device.py:headers = {"X-Auth-Token": "77529961007732193620"}
+03_get-host.py:headers = {"X-Auth-Token": "77529961007732193620"}

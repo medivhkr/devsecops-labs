@@ -1,0 +1,27 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console SWL1
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+SWL1>enable
+SWL1#show ip interface brief | include 1/0/[1-5][^0-9]
+GigabitEthernet1/0/1   unassigned      YES unset  up                    up
+GigabitEthernet1/0/2   unassigned      YES unset  down                  down
+GigabitEthernet1/0/3   unassigned      YES unset  up                    up
+GigabitEthernet1/0/4   unassigned      YES unset  down                  down
+GigabitEthernet1/0/5   unassigned      YES unset  down                  down
+SWL1#exit
+
+SWL1 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[SWL1 console disconnected]

@@ -1,0 +1,168 @@
+devasc@labvm:~$ cd ~/labs/devnet-src
+devasc@labvm:~/labs/devnet-src$ mkdir pyang
+devasc@labvm:~/labs/devnet-src$ cd pyang
+devasc@labvm:~/labs/devnet-src/pyang$ wget https://raw.githubusercontent.com/YangModels/yang/master/
+vendor/cisco/xe/1693/ietf-interfaces.yang
+--2026-12-29 19:04:19--  https://raw.githubusercontent.com/YangModels/yang/master/vendor/cisco/xe/16
+93/ietf-interfaces.yang
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 185.199.111.133, 185.199.110.133,
+ 185.199.109.133, ...
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|185.199.111.133|:443... connecte
+d.
+HTTP request sent, awaiting response... 200 OK
+Length: 24248 (24K) [text/plain]
+Saving to: ‘ietf-interfaces.yang’
+
+ietf-interfaces.yang     100%[==================================>]  23.68K  --.-KB/s    in 0s
+
+2026-12-29 19:04:20 (141 MB/s) - ‘ietf-interfaces.yang’ saved [24248/24248]
+devasc@labvm:~/labs/devnet-src/pyang$ ls -l && wc -l ietf-interfaces.yang
+total 24
+-rw-rw-r--+ 1 devasc devasc 24248 Dec 29 19:04 ietf-interfaces.yang
+725 ietf-interfaces.yang
+devasc@labvm:~/labs/devnet-src/pyang$ grep -n -A 18 'leaf enabled' ietf-interfaces.yang
+221:      leaf enabled {
+222-        type boolean;
+223-        default "true";
+224-        description
+225-          "This leaf contains the configured, desired state of the
+226-           interface.
+227-
+228-           Systems that implement the IF-MIB use the value of this
+229-           leaf in the 'running' datastore to set
+230-           IF-MIB.ifAdminStatus to 'up' or 'down' after an ifEntry
+231-           has been initialized, as described in RFC 2863.
+232-
+233-
+234-
+235-           Changes in this leaf in the 'running' datastore are
+236-           reflected in ifAdminStatus, but if ifAdminStatus is
+237-           changed over SNMP, this leaf is not affected.";
+238-        reference
+239-          "RFC 2863: The Interfaces Group MIB - ifAdminStatus";
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -v
+pyang 2.7.1
+devasc@labvm:~/labs/devnet-src/pyang$ pip3 install pyang --upgrade
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: pyang in /home/devasc/.local/lib/python3.12/site-packages (2.7.1)
+Requirement already satisfied: lxml in /home/devasc/.local/lib/python3.12/site-packages (from pyang)
+ (6.2.1)
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -h | more
+Usage: pyang [options] [<filename>...]
+
+Validates the YANG module in <filename> (or stdin), and all its dependencies.
+
+Options:
+  -h, --help            Show this help message and exit
+  -v, --version         Show version number and exit
+  -V, --verbose
+  -e, --list-errors     Print a listing of all error and warning codes and exit.
+  --print-error-code    On errors, print the error code instead of the error message.
+  --print-error-basename
+                        On errors, print the basename of files of the error message.
+  --msg-template=MSG_TEMPLATE
+                        Template used to display error messages. This is a python new-style format
+                        string used to format the message information with keys file, line, code,
+                        type and msg. Example: --msg-template='{file} || {line} || {code} ||
+                        {type} || {level} || {msg}'
+  -W WARNING            If WARNING is 'error', treat all warnings as errors, except any listed
+                        WARNING. If WARNING is 'none', do not report any warnings.
+  -E WARNING            Treat each WARNING as an error.  For a list of warnings, use --list-
+                        errors.
+  --ignore-error=ERROR  Ignore ERROR.  Use with care.  For a list of errors, use --list-errors.
+  --ignore-errors       Ignore all errors.  Use with care.
+  --canonical           Validate the module(s) according to the canonical YANG order.
+  --verify-revision-history
+                        Ensure that all old revisions in the revision history can be found in the
+                        module search path.
+  --max-line-length=MAX_LINE_LEN
+  --max-identifier-length=MAX_IDENTIFIER_LEN
+  -t TRANSFORMS, --transform=TRANSFORMS
+                        Apply transform TRANSFORM.  Supported transforms are: edit
+  -f FORMAT, --format=FORMAT
+                        Convert to FORMAT.  Supported formats are: yang, yin, dsdl, capability,
+                        jtox, omni, name, tree, jstree, sample-xml-skeleton, identifiers, flatten,
+                        jsonxsl, depend, uml
+  -o OUTFILE, --output=OUTFILE
+                        Write the output to OUTFILE instead of stdout.
+  -O, --overwrite       Overwrite the output file, if it already exists.
+  -F FEATURES, --features=FEATURES
+                        Features to support, default all. <modname>:[<feature>,]*
+  -X EXCLUDE_FEATURES, --exclude-features=EXCLUDE_FEATURES
+                        Features not to support, default none. <modname>:[<feature>,]*
+  --max-status=MAXSTATUS
+                        Max status to support, one of: current, deprecated, obsolete
+  --deviation-module=DEVIATION
+                        Deviation module
+  -p PATH, --path=PATH  :-separated search path for yin and yang modules
+  --plugindir=PLUGINDIR
+                        Load pyang plugins from PLUGINDIR
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -h | grep -A 4 -e '--format'
+  -f FORMAT, --format=FORMAT
+                        Convert to FORMAT.  Supported formats are: yang, yin, dsdl, capability,
+                        jtox, omni, name, tree, jstree, sample-xml-skeleton, identifiers, flatten,
+                        jsonxsl, depend, uml
+  -o OUTFILE, --output=OUTFILE
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -f tree ietf-interfaces.yang
+ietf-interfaces.yang:6: error: module "ietf-yang-types" not found in search path
+module: ietf-interfaces
+  +--rw interfaces
+  |  +--rw interface* [name]
+  |     +--rw name                        string
+  |     +--rw description?                string
+  |     +--rw type                        identityref
+  |     +--rw enabled?                    boolean
+  |     +--rw link-up-down-trap-enable?   enumeration {if-mib}?
+  +--ro interfaces-state
+     +--ro interface* [name]
+        +--ro name               string
+        +--ro type               identityref
+        +--ro admin-status       enumeration {if-mib}?
+        +--ro oper-status        enumeration
+        +--ro last-change?       yang:date-and-time
+        +--ro if-index           int32 {if-mib}?
+        +--ro phys-address?      yang:phys-address
+        +--ro higher-layer-if*   interface-state-ref
+        +--ro lower-layer-if*    interface-state-ref
+        +--ro speed?             yang:gauge64
+        +--ro statistics
+           +--ro discontinuity-time    yang:date-and-time
+           +--ro in-octets?            yang:counter64
+           +--ro in-unicast-pkts?      yang:counter64
+           +--ro in-broadcast-pkts?    yang:counter64
+           +--ro in-multicast-pkts?    yang:counter64
+           +--ro in-discards?          yang:counter32
+           +--ro in-errors?            yang:counter32
+           +--ro in-unknown-protos?    yang:counter32
+           +--ro out-octets?           yang:counter64
+           +--ro out-unicast-pkts?     yang:counter64
+           +--ro out-broadcast-pkts?   yang:counter64
+           +--ro out-multicast-pkts?   yang:counter64
+           +--ro out-discards?         yang:counter32
+           +--ro out-errors?           yang:counter32
+devasc@labvm:~/labs/devnet-src/pyang$ wget -q https://raw.githubusercontent.com/YangModels/yang/mast
+er/vendor/cisco/xe/1693/ietf-yang-types.yang && ls
+ietf-interfaces.yang  ietf-yang-types.yang
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -f tree ietf-interfaces.yang | head -8
+module: ietf-interfaces
+  +--rw interfaces
+  |  +--rw interface* [name]
+  |     +--rw name                        string
+  |     +--rw description?                string
+  |     +--rw type                        identityref
+  |     +--rw enabled?                    boolean
+  |     +--rw link-up-down-trap-enable?   enumeration {if-mib}?
+devasc@labvm:~/labs/devnet-src/pyang$ pyang -f sample-xml-skeleton --sample-xml-skeleton-doctype=con
+fig ietf-interfaces.yang
+<?xml version='1.0' encoding='UTF-8'?>
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+    <interface>
+      <name/>
+      <description/>
+      <type/>
+      <link-up-down-trap-enable/>
+    </interface>
+  </interfaces>
+</config>
+devasc@labvm:~/labs/devnet-src/pyang$

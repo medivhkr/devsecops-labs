@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "CSR1kv RESTCONF",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "cisco",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "cisco123!",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "GET restconf",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/yang-data+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "https://192.168.56.101/restconf/",
+          "protocol": "https",
+          "host": [
+            "192",
+            "168",
+            "56",
+            "101"
+          ],
+          "path": [
+            "restconf",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET interfaces",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/yang-data+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "https://192.168.56.101/restconf/data/ietf-interfaces:interfaces",
+          "protocol": "https",
+          "host": [
+            "192",
+            "168",
+            "56",
+            "101"
+          ],
+          "path": [
+            "restconf",
+            "data",
+            "ietf-interfaces:interfaces"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET GigabitEthernet1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/yang-data+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1",
+          "protocol": "https",
+          "host": [
+            "192",
+            "168",
+            "56",
+            "101"
+          ],
+          "path": [
+            "restconf",
+            "data",
+            "ietf-interfaces:interfaces",
+            "interface=GigabitEthernet1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT Loopback1 without body",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/yang-data+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1",
+          "protocol": "https",
+          "host": [
+            "192",
+            "168",
+            "56",
+            "101"
+          ],
+          "path": [
+            "restconf",
+            "data",
+            "ietf-interfaces:interfaces",
+            "interface=Loopback1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        }
+      }
+    },
+    {
+      "name": "PUT Loopback1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/yang-data+json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1",
+          "protocol": "https",
+          "host": [
+            "192",
+            "168",
+            "56",
+            "101"
+          ],
+          "path": [
+            "restconf",
+            "data",
+            "ietf-interfaces:interfaces",
+            "interface=Loopback1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ietf-interfaces:interface\": {\n    \"name\": \"Loopback1\",\n    \"description\": \"My first RESTCONF loopback\",\n    \"type\": \"iana-if-type:softwareLoopback\",\n    \"enabled\": true,\n    \"ietf-ip:ipv4\": {\n      \"address\": [\n        {\n          \"ip\": \"10.1.1.1\",\n          \"netmask\": \"255.255.255.0\"\n        }\n      ]\n    },\n    \"ietf-ip:ipv6\": {}\n  }\n}"
+        }
+      }
+    }
+  ]
+}

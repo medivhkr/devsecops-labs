@@ -1,0 +1,39 @@
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET restconf" --ver
+bose
+newman
+
+CSR1kv RESTCONF
+
+→ GET restconf
+  GET https://192.168.56.101/restconf/
+  200 OK ★ 1596ms time ★ 343B↑ 369B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 90B
+  │ {"ietf-restconf:restconf":{"data":{},"operations":{},"yang-library-version":"2016-06-21"}}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  259ms     588ms   (cache)      44ms            391ms           444ms            126ms      7ms
+   1861ms
+
+
+┌─────────────────────────┬──────────────────────┬────────────────────┐
+│                         │             executed │             failed │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              iterations │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│                requests │                    1 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│            test-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│      prerequest-scripts │                    0 │                  0 │
+├─────────────────────────┼──────────────────────┼────────────────────┤
+│              assertions │                    0 │                  0 │
+├─────────────────────────┴──────────────────────┴────────────────────┤
+│ total run duration: 2.8s                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 90B (approx)                                   │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 1596ms [min: 1596ms, max: 1596ms, s.d.: 0µs] │
+├─────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 444ms [min: 444ms, max: 444ms, s.d.: 0µs]  │
+└─────────────────────────────────────────────────────────────────────┘

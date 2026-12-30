@@ -1,0 +1,58 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo pt-console R3
+
+R3 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+
+R3>enable
+R3#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+192.168.101.1     1   FULL/  -        00:00:37    192.168.1.2     Serial0/1/0
+192.168.102.1     1   FULL/  -        00:00:37    192.168.2.2     Serial0/1/1
+R3#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C        10.0.1.0/24 is directly connected, GigabitEthernet0/0/0
+L        10.0.1.1/32 is directly connected, GigabitEthernet0/0/0
+C        10.0.2.0/24 is directly connected, GigabitEthernet0/0/1
+L        10.0.2.1/32 is directly connected, GigabitEthernet0/0/1
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, Serial0/1/0
+L        192.168.1.1/32 is directly connected, Serial0/1/0
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, Serial0/1/1
+L        192.168.2.1/32 is directly connected, Serial0/1/1
+O     192.168.101.0/24 [110/65] via 192.168.1.2, 00:00:08, Serial0/1/0
+O     192.168.102.0/24 [110/65] via 192.168.2.2, 00:00:02, Serial0/1/1
+R3#show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform    Port ID
+SWR1             Gi0/0/0           180              S     WS-C3650-2  Gi1/0/1
+SWR2             Gi0/0/1           180              S     WS-C3650-2  Gi1/0/1
+R1               Se0/1/0           180              R     ISR4331/K9  Se0/1/0
+R2               Se0/1/1           180              R     ISR4331/K9  Se0/1/1
+R3#exit
+
+R3 con0 is now available
+
+
+
+
+
+Press RETURN to get started.
+[R3 console disconnected]

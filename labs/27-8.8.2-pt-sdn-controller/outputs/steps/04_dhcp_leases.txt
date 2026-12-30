@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo cat /var/lib/labnet/R3-Gi0-0-0.leases /var/lib/labnet/R3-G
+i0-0-1.leases
+1798663435 00:e0:a3:30:33:59 10.0.1.130 PC1 01:00:e0:a3:30:33:59
+1798663435 00:50:0f:ce:b0:95 10.0.1.129 Admin 01:00:50:0f:ce:b0:95
+1798663439 00:04:9a:42:c2:45 10.0.2.130 PC3 01:00:04:9a:42:c2:45
+1798663439 00:60:47:c1:a4:db 10.0.2.129 PC2 01:00:60:47:c1:a4:db

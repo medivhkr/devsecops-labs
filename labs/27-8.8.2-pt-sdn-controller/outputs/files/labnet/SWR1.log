@@ -1,0 +1,58 @@
+2026-12-29 20:43:52,995 SWR1 ready
+2026-12-29 20:44:13,259 ssh from 10.0.1.130: Error reading SSH protocol banner
+2026-12-29 20:44:59,780 [10.0.1.4 cisco] exec: show version | include RELEASE
+2026-12-29 20:44:59,836 [10.0.1.4 cisco] exec: exit
+2026-12-29 20:44:59,836 session closed by 'exit' (10.0.1.4)
+2026-12-29 20:46:29,006 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:29,016 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:29,218 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:29,350 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:29,436 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:29,569 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:29,696 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:29,696 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:46:39,845 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:39,855 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:40,022 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:40,154 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:40,243 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:40,375 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:40,501 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:40,501 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:46:58,925 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:58,935 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:59,107 [192.168.101.254 cisco] exec: show mac address-table
+2026-12-29 20:46:59,219 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:59,219 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:11,479 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:11,489 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:11,690 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:11,823 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:11,961 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:12,093 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:12,219 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:12,219 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:43,168 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:43,178 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:43,389 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:43,523 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:43,666 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:43,798 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:43,926 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:43,926 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:48:15,921 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:48:15,931 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:48:16,103 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:48:16,238 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:48:16,379 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:48:16,511 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:48:16,628 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:48:16,628 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:49:26,664 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:49:26,674 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:49:26,886 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:49:27,018 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:49:27,158 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:49:27,290 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:49:27,418 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:49:27,418 session closed by 'exit' (192.168.101.254)

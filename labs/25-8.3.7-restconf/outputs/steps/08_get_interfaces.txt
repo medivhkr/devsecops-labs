@@ -1,0 +1,54 @@
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "GET interfaces" --v
+erbose
+newman
+
+CSR1kv RESTCONF
+
+→ GET interfaces
+  GET https://192.168.56.101/restconf/data/ietf-interfaces:interfaces
+  200 OK ★ 2.7s time ★ 374B↑ 551B↓ size ★ 9↑ 7↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 295B
+  │ {
+  │   "ietf-interfaces:interfaces": {
+  │     "interface": [
+  │       {
+  │         "name": "GigabitEthernet1",
+  │         "description": "VBox",
+  │         "type": "iana-if-type:ethernetCsmacd",
+  │         "enabled": true,
+  │         "ietf-ip:ipv4": {
+  │         },
+  │         "ietf-ip:ipv6": {
+  │         }
+  │       }
+  │     ]
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  182ms     764ms   (cache)      55ms            92ms            1705ms           143ms      8ms
+   2.9s
+
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│                         │             executed │               failed │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              iterations │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│                requests │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│            test-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│      prerequest-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              assertions │                    0 │                    0 │
+├─────────────────────────┴──────────────────────┴──────────────────────┤
+│ total run duration: 3.9s                                              │
+├───────────────────────────────────────────────────────────────────────┤
+│ total data received: 295B (approx)                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│ average response time: 2.7s [min: 2.7s, max: 2.7s, s.d.: 0µs]         │
+├───────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 1705ms [min: 1705ms, max: 1705ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────────────┘

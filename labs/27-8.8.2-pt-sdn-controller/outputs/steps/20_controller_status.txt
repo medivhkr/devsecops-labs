@@ -1,0 +1,8 @@
+devasc@labvm:~/labs/devnet-src/ptna$ sudo ip -n PT-Controller -4 -br address show Gi0; sudo ip -n PT
+-Controller route; sudo ss -lntp 'sport = :58000'
+Gi0@if5          UP             192.168.101.254/24
+default via 192.168.101.1 dev Gi0
+192.168.101.0/24 dev Gi0 proto kernel scope link src 192.168.101.254
+State      Recv-Q     Send-Q         Local Address:Port           Peer Address:Port     Process
+LISTEN     0          5                  127.0.0.1:58000               0.0.0.0:*         users:(("so
+cat",pid=15078,fd=5))

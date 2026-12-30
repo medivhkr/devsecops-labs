@@ -1,0 +1,9 @@
+devasc@labvm:~/labs/devnet-src/ptna$ curl http://localhost:58000/api/v1/host
+{
+    "response": {
+        "detail": "Security Authentication Failure",
+        "errorCode": "REST_API_EXTERNAL_ACCESS",
+        "message": "Ticket-based authorization: empty ticket."
+    },
+    "version": "1.0"
+}

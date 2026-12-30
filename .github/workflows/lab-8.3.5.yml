@@ -1,0 +1,22 @@
+name: "Лаб. 8.3.5: Модели YANG"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "labs/23-8.3.5-yang-models/scenario.yml"
+      - "labs/23-8.3.5-yang-models/prepare.sh"
+      - "labs/23-8.3.5-yang-models/src/**"
+      - "tools/shots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    uses: ./.github/workflows/_run-lab.yml
+    secrets: inherit
+    with:
+      lab: 23-8.3.5-yang-models
+      env: vm

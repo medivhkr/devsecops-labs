@@ -1,0 +1,88 @@
+2026-12-29 20:43:52,972 R3 ready
+2026-12-29 20:44:13,249 ssh from 10.0.1.130: Error reading SSH protocol banner
+2026-12-29 20:44:15,076 console session opened
+2026-12-29 20:44:15,127 [con0 console] exec: enable
+2026-12-29 20:44:15,177 [con0 console] exec: show ip ospf neighbor
+2026-12-29 20:44:15,248 [con0 console] exec: show ip route
+2026-12-29 20:44:15,321 [con0 console] exec: show cdp neighbors
+2026-12-29 20:44:15,374 [con0 console] exec: exit
+2026-12-29 20:44:15,375 session closed by 'exit' (con0)
+2026-12-29 20:44:25,252 console session opened
+2026-12-29 20:44:26,836 [con0 console] exec: enable
+2026-12-29 20:44:28,586 [con0 console] exec: show ip ospf neighbor
+2026-12-29 20:44:30,237 [con0 console] exec: show ip route
+2026-12-29 20:44:31,936 [con0 console] exec: show cdp neighbors
+2026-12-29 20:45:01,407 [10.0.1.4 cisco] exec: show version | include RELEASE
+2026-12-29 20:45:01,466 [10.0.1.4 cisco] exec: exit
+2026-12-29 20:45:01,466 session closed by 'exit' (10.0.1.4)
+2026-12-29 20:46:28,204 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:28,214 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:28,426 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:28,558 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:28,641 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:28,772 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:28,900 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:28,900 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:46:39,807 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:39,815 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:40,026 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:40,159 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:40,245 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:40,377 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:40,504 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:40,504 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:46:59,322 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:59,332 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:59,504 [192.168.101.254 cisco] exec: show ip route
+2026-12-29 20:46:59,638 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:59,638 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:11,480 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:11,490 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:11,691 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:11,823 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:11,910 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:12,042 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:12,168 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:12,168 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:19,197 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:19,206 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:19,349 [192.168.101.254 cisco] exec: configure terminal
+2026-12-29 20:47:19,450 [192.168.101.254 cisco] config: ip domain-name example.com
+2026-12-29 20:47:19,501 [192.168.101.254 cisco] config: ip name-server 192.168.101.100
+2026-12-29 20:47:19,542 [192.168.101.254 cisco] config: ntp server 192.168.101.100
+2026-12-29 20:47:19,543 ntp server 192.168.101.100 configured
+2026-12-29 20:47:19,543 NTP: clock synchronized to 192.168.101.100 (stratum 1, refid .., offset -0.004 ms, delay 0.065 ms)
+2026-12-29 20:47:19,593 [192.168.101.254 cisco] config: logging 192.168.101.100
+2026-12-29 20:47:19,693 [192.168.101.254 cisco] config: end
+2026-12-29 20:47:19,845 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:19,845 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:43,169 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:43,179 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:43,351 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:43,483 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:43,617 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:43,749 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:43,876 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:43,876 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:52,209 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:47:52,210 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:47:52,210 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:47:55,264 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:47:55,264 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:05,264 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:07,544 NTP 192.168.101.100: no valid reply ([Errno 101] Network is unreachable)
+2026-12-29 20:48:44,114 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:44,115 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:44,116 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:45,780 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:45,781 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:45,781 syslog 192.168.101.100: [Errno 101] Network is unreachable
+2026-12-29 20:48:55,545 NTP 192.168.101.100: no valid reply ([Errno 101] Network is unreachable)
+2026-12-29 20:49:26,663 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:49:26,673 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:49:26,845 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:49:26,977 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:49:27,061 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:49:27,197 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:49:27,315 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:49:27,315 session closed by 'exit' (192.168.101.254)

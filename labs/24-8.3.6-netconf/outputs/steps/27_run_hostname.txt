@@ -1,0 +1,6 @@
+devasc@labvm:~/labs/devnet-src/netconf$ python3 ncclient-netconf.py
+<?xml version="1.0" ?>
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" xmlns:nc="urn:ietf:params:xml:ns:netconf:
+base:1.0" message-id="urn:uuid:ae69ac24-dc54-4329-a73e-847d3dad09a6">
+        <ok/>
+</rpc-reply>

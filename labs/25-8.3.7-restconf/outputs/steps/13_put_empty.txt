@@ -1,0 +1,50 @@
+devasc@labvm:~$ newman run restconf.postman_collection.json --insecure --folder "PUT Loopback1 witho
+ut body" --verbose
+newman
+
+CSR1kv RESTCONF
+
+→ PUT Loopback1 without body
+  PUT https://192.168.56.101/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
+  400 Bad Request ★ 2.8s time ★ 413B↑ 541B↓ size ★ 10↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/yang-data+json ★ text ★ json ★ utf8 ★ 253B
+  │ {
+  │   "errors": {
+  │     "error": [
+  │       {
+  │         "error-message": "0: end of file",
+  │         "error-path": "/ietf-interfaces:interfaces/interface=Loopback1",
+  │         "error-tag": "malformed-message",
+  │         "error-type": "application"
+  │       }
+  │     ]
+  │   }
+  │ }
+  └
+  prepare   wait    dns-lookup   tcp-handshake   ssl-handshake   transfer-start   download   process
+   total
+  235ms     796ms   (cache)      46ms            64ms            1814ms           149ms      10ms
+   3.1s
+
+
+┌─────────────────────────┬──────────────────────┬──────────────────────┐
+│                         │             executed │               failed │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              iterations │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│                requests │                    1 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│            test-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│      prerequest-scripts │                    0 │                    0 │
+├─────────────────────────┼──────────────────────┼──────────────────────┤
+│              assertions │                    0 │                    0 │
+├─────────────────────────┴──────────────────────┴──────────────────────┤
+│ total run duration: 4.1s                                              │
+├───────────────────────────────────────────────────────────────────────┤
+│ total data received: 253B (approx)                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│ average response time: 2.8s [min: 2.8s, max: 2.8s, s.d.: 0µs]         │
+├───────────────────────────────────────────────────────────────────────┤
+│ average first byte time: 1814ms [min: 1814ms, max: 1814ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,45 @@
+2026-12-29 20:43:52,924 SWR2 ready
+2026-12-29 20:44:13,262 ssh from 10.0.1.130: Error reading SSH protocol banner
+2026-12-29 20:45:00,051 [10.0.1.4 cisco] exec: show version | include RELEASE
+2026-12-29 20:45:00,110 [10.0.1.4 cisco] exec: exit
+2026-12-29 20:45:00,110 session closed by 'exit' (10.0.1.4)
+2026-12-29 20:46:29,799 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:29,809 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:29,981 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:30,113 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:30,204 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:30,335 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:30,452 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:30,452 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:46:39,813 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:46:39,819 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:46:40,016 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:46:40,149 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:46:40,289 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:46:40,420 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:46:40,547 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:46:40,547 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:11,480 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:11,490 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:11,701 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:11,833 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:11,926 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:12,058 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:12,184 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:12,184 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:47:43,169 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:47:43,179 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:47:43,390 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:47:43,523 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:47:43,666 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:47:43,798 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:47:43,915 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:47:43,915 session closed by 'exit' (192.168.101.254)
+2026-12-29 20:49:26,666 [192.168.101.254 cisco] exec: terminal width 511
+2026-12-29 20:49:26,676 [192.168.101.254 cisco] exec: terminal length 0
+2026-12-29 20:49:26,887 [192.168.101.254 cisco] exec: show version
+2026-12-29 20:49:27,021 [192.168.101.254 cisco] exec: show interfaces
+2026-12-29 20:49:27,140 [192.168.101.254 cisco] exec: show cdp neighbors detail
+2026-12-29 20:49:27,271 [192.168.101.254 cisco] exec: show lldp neighbors detail
+2026-12-29 20:49:27,399 [192.168.101.254 cisco] exec: exit
+2026-12-29 20:49:27,399 session closed by 'exit' (192.168.101.254)
